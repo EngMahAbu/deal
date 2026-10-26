@@ -1,3 +1,27 @@
 <resources>
-    <string name="app_name">Deal</string>
+    <string name="app_name">ديل</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_back">رجوع</string>
+    <string name="loading">جارٍ التحميل…</string>
+
+    <!-- Errors -->
+    <string name="error_title">حدث خطأ</string>
+    <string name="error_network">تعذّر الاتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="error_unauthorized">انتهت جلستك. سجّل الدخول مرة أخرى.</string>
+    <string name="error_not_found">لم نعثر على ما تبحث عنه.</string>
+    <string name="error_validation">تحقق من البيانات المدخلة.</string>
+    <string name="error_server">حدث خطأ في الخادم. حاول لاحقًا.</string>
+    <string name="error_unknown">حدث خطأ غير متوقع.</string>
+
+    <!-- Empty -->
+    <string name="empty_title">لا توجد نتائج</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_search">بحث</string>
+    <string name="tab_sell">بيع</string>
+    <string name="tab_offers">العروض</string>
+    <string name="tab_profile">حسابي</string>
 </resources>
