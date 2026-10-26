@@ -130,13 +130,31 @@ Rules:
 
 The repo is **local only** for now (`E:\Hijazy\deal` on the owner's PC, no remote). Agents never add a remote or push unless the owner asks.
 
-- `main` is always buildable. **No direct commits to `main`.**
-- One branch per task: `feature/<short-slug>`, `fix/<short-slug>`, `chore/<short-slug>` (agents in cloud sessions may use the branch name they are given).
-- Small PRs: one feature slice or one concern, aim for under ~400 changed lines excluding generated files.
+### Long-lived branches
+| Branch | Holds | Receives merges from |
+|---|---|---|
+| `main` | Released code only. Every commit on it is a shipped version, tagged `vX.Y.Z` | `release` and `hotfix/*`, by the owner |
+| `release` | The version being stabilized for shipping (QA, version bump, last fixes) | `development`, plus `fix/*` branches made from `release` |
+| `development` | Integration branch, always buildable. **Default base for all new work** | `feature/*`, `fix/*`, `chore/*` (squash merges) |
+
+**No direct commits** to `main`, `release` or `development`; only the owner's merge commits land there.
+
+### Short-lived branches
+- One branch per task, created from `development`: `feature/<short-slug>`, `fix/<short-slug>`, `chore/<short-slug>` (agents in cloud sessions may use the branch name they are given).
+- A bug found while stabilizing a release: `fix/<slug>` from `release`, merged back into `release`.
+- An urgent fix to a shipped version: `hotfix/<slug>` from `main`, merged into `main` (and tagged), then into `development`.
+- Delete a branch after it is merged (`git branch -D <branch>`; `-D` because squash merges don't mark it as merged).
+
+### Merging (owner only)
+- Task branch into `development` or `release`: **squash merge** (`git merge --squash <branch>`, then one Conventional Commit).
+- `development` into `release`, `release` into `main`, `hotfix/*` into `main`, and `release`/`main` back into `development`: **regular merge** (`git merge --no-ff`), never squash, so the branches keep a shared history and don't conflict on the next release.
+- After a release reaches `main`: tag it (`git tag v1.0.0`) and merge `main` back into `development`.
+
+### Commits and reviews
+- Small changes: one feature slice or one concern, aim for under ~400 changed lines excluding generated files.
 - Commits: **Conventional Commits** (`feat(units): add search filters`, `fix(auth): refresh token race`). Imperative, English.
-- PR description: what and why, screenshots (LTR + RTL) for UI changes, how it was tested, any API differences found, open questions.
-- While the repo is local, a "PR" means: the agent commits on its branch and posts a summary (what, why, how tested, screenshots) in the project thread. **The owner reviews and merges into `main`.**
-- **Merge: the owner reviews and merges.** Agents never merge their own work into `main`, never force-push to `main`, never rewrite history on a shared branch. Merges into `main` are **squash merges** (`git merge --squash <branch>`, then one Conventional Commit).
+- While the repo is local, a "PR" means: the agent commits on its branch and posts a summary in the project thread (what and why, screenshots LTR + RTL for UI, how it was tested, API differences found, open questions). **The owner reviews and merges.**
+- Agents never merge their own work, never force-push, never rewrite history on a shared branch.
 - CI (GitHub Actions) is added once the repo is on GitHub. Until then the agent runs the same checks locally (sections 9 and 10) and reports the result.
 
 ## 9. Git hooks (enforced for humans and agents)
