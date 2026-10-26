@@ -1,0 +1,128 @@
+# 08 — Project structure (files and folders)
+
+> Status: **2026-10-26**, matches `development` after slice 1.4, with the `core/data/lookups` layout that slice 1.5 (`feature/lookups`) introduces.
+> The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
+> When you add a folder or move a file, update this file in the same slice.
+
+## 1. Repository root
+
+```
+deal/
+├── AGENTS.md, CLAUDE.md          Agent rules (CLAUDE.md only imports AGENTS.md)
+├── 00_ … 06_*.md                 Product, design, API and milestone docs (see AGENTS.md section 1)
+├── 07_app_structure.md           Screens and navigation
+├── 08_project_structure.md       This file
+├── swagger.json                  Backend API spec (source of truth with doc 05)
+├── .githooks/                    pre-commit, commit-msg (AGENTS.md section 9)
+├── .editorconfig                 ktlint rules (android_studio style)
+├── .gitignore, .gitattributes
+├── build.gradle.kts              Root: plugin aliases, Spotless config, sets core.hooksPath on every sync
+├── settings.gradle.kts           Repositories, single :app module
+├── gradle.properties
+├── gradle/libs.versions.toml     Version catalog: every dependency and plugin version lives here
+├── gradle/wrapper/, gradlew*     Gradle wrapper
+├── local.properties              Git-ignored: sdk.dir and secrets (test account). Never commit
+└── app/                          The only module
+```
+
+## 2. The `app` module
+
+```
+app/
+├── build.gradle.kts              SDK levels, BuildConfig.API_BASE_URL per build type, dependencies
+├── proguard-rules.pro
+└── src/
+    ├── main/
+    │   ├── AndroidManifest.xml
+    │   ├── assets/licenses/      Third-party licences (IBM Plex Sans Arabic OFL)
+    │   ├── java/com/korashigroup/deal/   All Kotlin code (section 3)
+    │   └── res/                  Resources (section 4)
+    ├── test/                     JVM unit tests + Robolectric (section 5)
+    └── androidTest/              Instrumented tests (only the template test so far)
+```
+
+Kotlin sources sit under `src/main/java/` (the Android default); there is no separate `kotlin/` folder.
+
+## 3. Kotlin packages (`com.korashigroup.deal`)
+
+```
+com.korashigroup.deal
+├── DealApplication.kt            @HiltAndroidApp
+├── MainActivity.kt               Single activity: edge to edge, DealTheme { DealApp() }
+│
+├── core/                         Shared by every feature. No feature code imports another feature
+│   ├── designsystem/
+│   │   ├── theme/                Tokens from doc 01: Color, DealColors, Type, Shape, DealSpacing, DealSize, DealMotion, Theme (DealTheme)
+│   │   ├── component/            Shared composables from doc 02: DealButton, DealTextField, DealFilterChip, DealBadge, DealTopBar, Loading, States (Empty/Error)
+│   │   ├── icon/                 DealIcons (vector drawables in res/drawable)
+│   │   └── preview/              @DealPreviews (LTR/RTL × light/dark) and DealPreviewSurface
+│   ├── network/                  ApiResult, DataError, safeApiCall, PagedDto, interceptors (Accept-Language, auth), RedactingLogger, TokenStore
+│   │   └── di/                   NetworkModule: Json, OkHttpClient, Retrofit
+│   ├── data/                     Repositories that several features use, one folder each
+│   │   └── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
+│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts)
+│   └── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
+│
+├── feature/                      One package per feature, added as milestones land
+│   └── <feature>/
+│       ├── data/                 XxxApi, XxxDto, mappers, XxxRepositoryImpl, Hilt module
+│       ├── domain/               Domain models, XxxRepository interface, use cases with real logic only
+│       └── ui/                   XxxContract (State/Intent/Effect), XxxViewModel, XxxScreen, XxxContent (+ previews)
+│
+└── navigation/                   DealApp (Scaffold + bottom bar), DealNavHost, DealRoutes, TopLevelDestination, DealBottomBar, PlaceholderScreen
+```
+
+### Features: today and planned
+
+| Package | Holds | Milestone |
+|---|---|---|
+| `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
+| `feature/units` | Home, search, unit detail, similar units, unit card | M2 |
+| `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
+| `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
+| `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |
+| `feature/notifications` | Notifications list, unread count | M4 |
+| `feature/offers` | Sent/received offers, negotiation | M5 |
+| `feature/sell` | Sell request form, uploads | M6 |
+| `feature/inquiries` | Contact, swap, alert, statement sheets; verify a unit | M7 |
+
+## 4. What goes where
+
+| You are adding… | Put it in | Notes |
+|---|---|---|
+| A new screen | `feature/<name>/ui/` (Contract, ViewModel, Screen, Content) | Add its route to `navigation/DealRoutes.kt`, wire it in `DealNavHost.kt`, update `07_app_structure.md` |
+| An endpoint used by one feature | `feature/<name>/data/<Name>Api.kt` | DTO field names mirror Swagger exactly |
+| An endpoint or data used by two or more features | `core/data/<name>/` | Repository interface sits next to its impl here; the domain models go in `core/model/` |
+| A domain model used by one feature | `feature/<name>/domain/` | No Android, Retrofit or serialization imports |
+| A domain model shared across features | `core/model/` | Same rule |
+| A backend integer enum | Kotlin enum implementing `IntEnum` (`core/model/IntEnum.kt`) with an `UNKNOWN` entry, parsed with `intEnumOf(code, UNKNOWN)` | Lives with the model that uses it |
+| A reusable composable (used by 2+ features, or listed in doc 02) | `core/designsystem/component/` | Needs `@DealPreviews` |
+| A composable used by one screen | Same file as the screen, or `feature/<name>/ui/component/` if it grows | — |
+| A color, size, spacing, radius, motion value | `core/designsystem/theme/` | Ask the owner before changing tokens (AGENTS.md section 11) |
+| An icon | Vector in `res/drawable/ic_*.xml`, exposed through `DealIcons` | Directional icons use `autoMirrored` |
+| User-facing text | `res/values/strings.xml` (Arabic) **and** `res/values-en/strings.xml` | Names: `tab_*`, `screen_*`, `<feature>_*`, common ones without a prefix |
+| A Hilt binding for a feature | `feature/<name>/data/<Name>Module.kt` | Network-wide bindings stay in `core/network/di` |
+| Interceptors, error mapping, auth headers | `core/network/` | One place maps exceptions to `DataError` |
+| A library | `gradle/libs.versions.toml` then `app/build.gradle.kts` | PR says why (AGENTS.md section 2) |
+| A secret or machine path | `local.properties`, read through Gradle/`BuildConfig` | Never in git |
+
+## 5. Tests
+
+```
+app/src/test/
+├── java/com/korashigroup/deal/   Mirrors the main package: a test sits in the same package as the class it tests
+│   ├── core/testing/             Shared test helpers (MainDispatcherRule)
+│   ├── core/network/             safeApiCall, interceptors, redaction
+│   ├── core/model/, core/ui/     IntEnum, LocalizedText, MviViewModel
+│   ├── core/data/lookups/        Lookups mappers and repository (MockWebServer)
+│   ├── feature/<name>/…          ViewModel, mapper, repository tests per feature
+│   └── navigation/               DealAppNavigationTest (Robolectric + Compose UI test)
+└── resources/fixtures/<area>/    JSON captured from Swagger examples or read-only live calls, personal data removed
+```
+
+- Robolectric tests pin `@Config(sdk = [35])` and a phone-sized screen.
+- `androidTest/` is not used in v1 (AGENTS.md section 5).
+
+## 6. Generated and local-only folders
+
+Git-ignored, never edit or commit: `build/`, `app/build/`, `.gradle/`, `.kotlin/`, `.idea/`, `*.iml`, `captures/`, `local.properties`, keystores, `google-services.json`, `.env*`.
