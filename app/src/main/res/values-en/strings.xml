@@ -40,4 +40,10 @@
     <string name="screen_terms">Terms and privacy</string>
     <string name="screen_my_sell_requests">My listed units</string>
     <string name="placeholder_subtitle">This screen is under construction.</string>
+
+    <!-- Lookups debug screen (temporary, M1) -->
+    <string name="screen_lookups">Reference data (debug)</string>
+    <string name="lookups_regions">Regions</string>
+    <string name="lookups_categories">Categories</string>
+    <string name="lookups_districts_count">Districts: %1$s</string>
 </resources>

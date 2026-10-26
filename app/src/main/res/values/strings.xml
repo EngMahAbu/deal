@@ -40,4 +40,10 @@
     <string name="screen_terms">الشروط والخصوصية</string>
     <string name="screen_my_sell_requests">وحداتي المعروضة</string>
     <string name="placeholder_subtitle">هذه الشاشة قيد التطوير.</string>
+
+    <!-- Lookups debug screen (temporary, M1) -->
+    <string name="screen_lookups">البيانات المرجعية (تجريبي)</string>
+    <string name="lookups_regions">المناطق</string>
+    <string name="lookups_categories">التصنيفات</string>
+    <string name="lookups_districts_count">الأحياء: %1$s</string>
 </resources>
