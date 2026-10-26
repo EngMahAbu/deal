@@ -45,5 +45,5 @@
     <string name="screen_lookups">البيانات المرجعية (تجريبي)</string>
     <string name="lookups_regions">المناطق</string>
     <string name="lookups_categories">التصنيفات</string>
-    <string name="lookups_districts_count">الأحياء: %1$d</string>
+    <string name="lookups_districts_count">الأحياء: %1$s</string>
 </resources>

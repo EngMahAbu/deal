@@ -1,4 +1,4 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
 import retrofit2.http.GET
 import retrofit2.http.Path

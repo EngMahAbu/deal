@@ -1,6 +1,4 @@
-package com.korashigroup.deal.feature.lookups.domain
-
-import com.korashigroup.deal.core.model.LocalizedText
+package com.korashigroup.deal.core.model
 
 /** Reference data for filters and forms, from `GET /api/lookups`. */
 data class Lookups(

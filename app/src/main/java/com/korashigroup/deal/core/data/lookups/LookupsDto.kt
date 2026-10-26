@@ -1,4 +1,4 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
 import kotlinx.serialization.Serializable
 

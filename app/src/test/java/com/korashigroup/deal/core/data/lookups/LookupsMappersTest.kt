@@ -1,4 +1,4 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
 import com.korashigroup.deal.core.model.LocalizedText
 import org.junit.Assert.assertEquals

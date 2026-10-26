@@ -1,11 +1,11 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
+import com.korashigroup.deal.core.model.Category
+import com.korashigroup.deal.core.model.District
 import com.korashigroup.deal.core.model.LocalizedText
-import com.korashigroup.deal.feature.lookups.domain.Category
-import com.korashigroup.deal.feature.lookups.domain.District
-import com.korashigroup.deal.feature.lookups.domain.Lookups
-import com.korashigroup.deal.feature.lookups.domain.Region
-import com.korashigroup.deal.feature.lookups.domain.SubArea
+import com.korashigroup.deal.core.model.Lookups
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 
 internal fun LocalizedDto.toDomain() = LocalizedText(ar = ar, en = en)
 

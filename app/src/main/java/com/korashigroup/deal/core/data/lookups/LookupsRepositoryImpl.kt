@@ -1,13 +1,12 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
+import com.korashigroup.deal.core.model.District
+import com.korashigroup.deal.core.model.Lookups
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.onSuccess
 import com.korashigroup.deal.core.network.safeApiCall
-import com.korashigroup.deal.feature.lookups.domain.District
-import com.korashigroup.deal.feature.lookups.domain.Lookups
-import com.korashigroup.deal.feature.lookups.domain.LookupsRepository
-import com.korashigroup.deal.feature.lookups.domain.Region
-import com.korashigroup.deal.feature.lookups.domain.SubArea
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton

@@ -1,6 +1,6 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
-import com.korashigroup.deal.feature.lookups.domain.LookupsRepository
+import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

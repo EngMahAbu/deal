@@ -1,15 +1,15 @@
 package com.korashigroup.deal.feature.lookups.ui
 
 import app.cash.turbine.test
+import com.korashigroup.deal.core.data.lookups.LookupsRepository
+import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.LocalizedText
+import com.korashigroup.deal.core.model.Lookups
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.testing.MainDispatcherRule
-import com.korashigroup.deal.feature.lookups.domain.Category
-import com.korashigroup.deal.feature.lookups.domain.Lookups
-import com.korashigroup.deal.feature.lookups.domain.LookupsRepository
-import com.korashigroup.deal.feature.lookups.domain.Region
-import com.korashigroup.deal.feature.lookups.domain.SubArea
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk

@@ -1,5 +1,9 @@
-package com.korashigroup.deal.feature.lookups.domain
+package com.korashigroup.deal.core.data.lookups
 
+import com.korashigroup.deal.core.model.District
+import com.korashigroup.deal.core.model.Lookups
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.network.ApiResult
 
 /** Read-only reference data. Successful results are cached for the app session. */

@@ -1,9 +1,9 @@
 package com.korashigroup.deal.feature.lookups.ui
 
+import com.korashigroup.deal.core.model.Category
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.network.DataError
-import com.korashigroup.deal.feature.lookups.domain.Category
-import com.korashigroup.deal.feature.lookups.domain.Region
-import com.korashigroup.deal.feature.lookups.domain.SubArea
 
 data class LookupsState(
     val isLoading: Boolean = true,

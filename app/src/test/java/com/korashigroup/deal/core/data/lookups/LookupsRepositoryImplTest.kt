@@ -1,10 +1,10 @@
-package com.korashigroup.deal.feature.lookups.data
+package com.korashigroup.deal.core.data.lookups
 
 import com.korashigroup.deal.core.model.LocalizedText
+import com.korashigroup.deal.core.model.Lookups
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.di.dealJson
-import com.korashigroup.deal.feature.lookups.domain.Lookups
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer

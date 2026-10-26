@@ -45,5 +45,5 @@
     <string name="screen_lookups">Reference data (debug)</string>
     <string name="lookups_regions">Regions</string>
     <string name="lookups_categories">Categories</string>
-    <string name="lookups_districts_count">Districts: %1$d</string>
+    <string name="lookups_districts_count">Districts: %1$s</string>
 </resources>

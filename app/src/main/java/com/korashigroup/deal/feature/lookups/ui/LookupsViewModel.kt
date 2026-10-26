@@ -1,9 +1,9 @@
 package com.korashigroup.deal.feature.lookups.ui
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
-import com.korashigroup.deal.feature.lookups.domain.LookupsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch

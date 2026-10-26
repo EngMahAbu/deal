@@ -36,14 +36,15 @@ import com.korashigroup.deal.core.designsystem.component.LoadingSkeleton
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.LocalizedText
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.CollectEffects
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.messageRes
-import com.korashigroup.deal.feature.lookups.domain.Category
-import com.korashigroup.deal.feature.lookups.domain.Region
-import com.korashigroup.deal.feature.lookups.domain.SubArea
+import com.korashigroup.deal.core.util.formatNumber
 
 /** Temporary debug screen proving the stack end to end with live reference data (M1 slice 1.5). */
 @Composable
@@ -152,7 +153,10 @@ private fun SubAreas(subAreas: List<SubArea>, loading: Boolean, language: String
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(subArea.name.get(language), style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    text = stringResource(R.string.lookups_districts_count, subArea.districtsCount),
+                    text = stringResource(
+                        R.string.lookups_districts_count,
+                        formatNumber(subArea.districtsCount)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = DealTheme.colors.muted
                 )
