@@ -1,0 +1,128 @@
+package com.korashigroup.deal.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
+import com.korashigroup.deal.R
+
+/** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
+@Composable
+fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+    val navigate: (Any) -> Unit = { navController.navigate(it) }
+    val back: () -> Unit = { navController.navigateUp() }
+
+    NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
+        tabs(navigate)
+        details(navigate, back)
+        profileScreens(navigate, back)
+        authGraph(navigate, back)
+    }
+}
+
+private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit) {
+    composable<HomeRoute> {
+        PlaceholderScreen(
+            title = R.string.tab_home,
+            onNavigate = navigate,
+            links = listOf(PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")))
+        )
+    }
+    composable<SearchRoute> {
+        PlaceholderScreen(
+            title = R.string.tab_search,
+            onNavigate = navigate,
+            links = listOf(PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")))
+        )
+    }
+    composable<SellRoute> {
+        PlaceholderScreen(
+            title = R.string.tab_sell,
+            onNavigate = navigate,
+            links = listOf(PlaceholderLink(R.string.screen_sell_request, SellRequestRoute))
+        )
+    }
+    composable<OffersRoute> {
+        PlaceholderScreen(
+            title = R.string.tab_offers,
+            onNavigate = navigate,
+            links = listOf(
+                PlaceholderLink(R.string.screen_offer_detail, OfferDetailRoute("sample")),
+                PlaceholderLink(R.string.screen_received_offers, ReceivedOffersRoute)
+            )
+        )
+    }
+    composable<ProfileRoute> {
+        PlaceholderScreen(
+            title = R.string.tab_profile,
+            onNavigate = navigate,
+            links = listOf(
+                PlaceholderLink(R.string.screen_login, AuthGraph),
+                PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
+                PlaceholderLink(R.string.screen_notifications, NotificationsRoute),
+                PlaceholderLink(R.string.screen_my_sell_requests, MySellRequestsRoute),
+                PlaceholderLink(R.string.screen_settings, SettingsRoute),
+                PlaceholderLink(R.string.screen_terms, TermsRoute)
+            )
+        )
+    }
+}
+
+private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
+    composable<UnitDetailRoute> {
+        PlaceholderScreen(R.string.screen_unit_detail, navigate, onBack = back)
+    }
+    composable<OfferDetailRoute> {
+        PlaceholderScreen(R.string.screen_offer_detail, navigate, onBack = back)
+    }
+    composable<ReceivedOffersRoute> {
+        PlaceholderScreen(R.string.screen_received_offers, navigate, onBack = back)
+    }
+    composable<SellRequestRoute> {
+        PlaceholderScreen(R.string.screen_sell_request, navigate, onBack = back)
+    }
+}
+
+private fun NavGraphBuilder.profileScreens(navigate: (Any) -> Unit, back: () -> Unit) {
+    composable<FavouritesRoute> {
+        PlaceholderScreen(R.string.screen_favourites, navigate, onBack = back)
+    }
+    composable<NotificationsRoute> {
+        PlaceholderScreen(R.string.screen_notifications, navigate, onBack = back)
+    }
+    composable<SettingsRoute> {
+        PlaceholderScreen(R.string.screen_settings, navigate, onBack = back)
+    }
+    composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
+    composable<MySellRequestsRoute> {
+        PlaceholderScreen(R.string.screen_my_sell_requests, navigate, onBack = back)
+    }
+}
+
+private fun NavGraphBuilder.authGraph(navigate: (Any) -> Unit, back: () -> Unit) {
+    navigation<AuthGraph>(startDestination = LoginRoute) {
+        composable<LoginRoute> {
+            PlaceholderScreen(
+                title = R.string.screen_login,
+                onNavigate = navigate,
+                onBack = back,
+                links = listOf(
+                    PlaceholderLink(R.string.screen_register, RegisterRoute),
+                    PlaceholderLink(R.string.screen_reset_password, ResetPasswordRoute)
+                )
+            )
+        }
+        composable<RegisterRoute> {
+            PlaceholderScreen(R.string.screen_register, navigate, onBack = back)
+        }
+        composable<VerifyOtpRoute> {
+            PlaceholderScreen(R.string.screen_verify_otp, navigate, onBack = back)
+        }
+        composable<ResetPasswordRoute> {
+            PlaceholderScreen(R.string.screen_reset_password, navigate, onBack = back)
+        }
+    }
+}
