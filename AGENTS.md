@@ -31,7 +31,7 @@ If the docs and the live API disagree, the live API wins: note the difference in
 | Images | Coil 3 |
 | Local storage | DataStore (prefs); tokens encrypted (Tink-backed). Room only where offline data is needed (e.g. favourites cache) |
 | Build | Gradle 9 + AGP 9 (built-in Kotlin support, so no separate `kotlin-android` plugin), Kotlin DSL, version catalog `gradle/libs.versions.toml` |
-| SDK | minSdk 26, targetSdk/compileSdk 36 (already set in `app/build.gradle.kts`) |
+| SDK | minSdk 26, targetSdk 36, compileSdk 37 (`release(37)`, minor API level 2; set in `app/build.gradle.kts`). Raising targetSdk changes runtime behavior: ask the owner first |
 | Package | `com.korashigroup.deal` (namespace and applicationId) |
 | Firebase | **Not used for now.** Do not add any Firebase dependency. If a feature needs it (push, crash reporting), stop and ask the owner, who will set up the project together with the agent |
 | Formatting | Spotless + ktlint (`android_studio` style, rules in `.editorconfig`) |

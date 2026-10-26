@@ -47,6 +47,7 @@ fun DealTheme(
         }
 
         darkTheme -> DarkColorScheme
+
         else -> LightColorScheme
     }
 
