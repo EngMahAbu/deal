@@ -1,5 +1,10 @@
 #!/bin/sh
-# Enforces Conventional Commits, e.g. "feat(units): add search filters".
+# Enforces Conventional Commits, e.g. "feat(units): add search filters", and keeps AI/agent attribution out of commits.
+
+if grep -v '^#' "$1" | grep -qiE '^co-authored-by:.*(claude|anthropic|copilot|openai|gpt|gemini|cursor|agent|\[bot\]|\bai\b)'; then
+    echo "commit-msg: AI/agent Co-authored-by lines are not allowed (see AGENTS.md section 8). Remove the trailer and commit again."
+    exit 1
+fi
 
 msg=$(grep -v '^#' "$1" | head -n 1)
 

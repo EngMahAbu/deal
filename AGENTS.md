@@ -165,7 +165,7 @@ The hooks live in `.githooks/` and are activated automatically: every Gradle syn
 | Hook | What it checks | Fails when |
 |---|---|---|
 | `pre-commit` | Blocks secret files (`local.properties`, `google-services.json`, keystores, `.env`). If any `.kt`, `.kts`, `.xml` or `.toml` file is staged, runs `./gradlew spotlessCheck` then `./gradlew testDebugUnitTest` | A secret file is staged, formatting is wrong (fix with `./gradlew spotlessApply` and stage again), or a unit test fails |
-| `commit-msg` | Conventional Commits format | Message does not look like `type(scope): summary` (merge, revert, fixup and squash messages are allowed) |
+| `commit-msg` | Conventional Commits format; no AI/agent co-author lines | Message does not look like `type(scope): summary` (merge, revert, fixup and squash messages are allowed), or contains a `Co-authored-by` trailer naming Claude, an AI or an agent |
 
 Rules:
 - **Agents never bypass hooks** (`--no-verify` is forbidden). Only the owner may bypass, in an emergency, and says so in the commit summary.
