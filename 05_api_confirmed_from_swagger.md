@@ -1,0 +1,71 @@
+# 05 — API confirmed from Swagger (supersedes guesses in 04)
+
+Source: `swagger.json` (Aqar API v1, OpenAPI 3.0.1), shared 2026-10-26.
+Base URL: `https://forsa-h3bmgghpcybshtfg.westus3-01.azurewebsites.net/` — **all app paths are under `/api/`**.
+Auth: `Authorization: Bearer <JWT>`. `/api/admin/*` is the staff dashboard and is out of scope for the app.
+
+## Auth
+| Method | Path | Body → Response |
+|---|---|---|
+| POST | /api/auth/login | `{phone, password}` → AuthResponse |
+| POST | /api/auth/register/start | `{fullName, phone, password}` → sends OTP |
+| POST | /api/auth/register | `{fullName, phone, password, code}` → AuthResponse |
+| POST | /api/auth/otp/request | `{phone}` |
+| POST | /api/auth/otp/verify | `{phone, code, fullName?, role?, email?}` → AuthResponse (passwordless login) |
+| POST | /api/auth/password/reset | `{phone, code, newPassword}` → AuthResponse |
+| POST | /api/auth/refresh | `{refreshToken}` → AuthResponse |
+| POST | /api/auth/logout | `{refreshToken}` |
+| GET/PUT | /api/auth/me | UserDto / `{fullName, email, role, avatarUrl}` |
+
+AuthResponse = `{accessToken, refreshToken, expiresAt, user: UserDto, isNewUser}`.
+UserDto = `{id (uuid), fullName, phone, email, role, isPhoneVerified, avatarUrl, createdAt}`.
+
+## Units, lookups, locations (no auth)
+| Method | Path | Notes |
+|---|---|---|
+| GET | /api/units | Paged<UnitDto>. Filters: Query, RegionIds, SubAreaIds, DistrictIds, Categories, Types, Developers, Bedrooms, AreaMin/Max, PriceMin/Max, MaxCash, Delivery, Finishing, Frequency, Discounted, Negotiable, Swappable, NoTransferFee, NoPenalties, FeaturedOnly, Sort, Page, PageSize |
+| GET | /api/units/{idOrCode} | UnitDto (accepts numeric id or public code) |
+| GET | /api/units/{id}/similar?take= | [UnitDto] |
+| GET | /api/units/by-ids?ids= | [UnitDto] (offline favourites) |
+| GET | /api/lookups | regions, categories, typesByCategory, deliveryStatuses, finishings, frequencies, developers, subAreas |
+| GET | /api/locations/regions → /regions/{id}/sub-areas → /sub-areas/{id}/districts | `{id, ar, en}` |
+| GET | /api/verify/{code} | public verification result with checks |
+
+Paged<T> = `{items, page, pageSize, totalCount, totalPages, hasNext}` (offset pagination).
+
+## Offers (auth)
+| Method | Path | Notes |
+|---|---|---|
+| GET | /api/offers/unit/{unitId} | UnitOfferStateDto: canOffer, reason, askingPrice, floorPrice, maxOffer, step, buyerFeePercent, existing thread |
+| POST | /api/offers | `{unitId, amount, cashPlan}` → OfferThreadDto |
+| GET | /api/offers/{id} | OfferThreadDto (includes `moves`, `actions`, `nextMin/nextMax`, `deadlineAt`, moves left) |
+| POST | /api/offers/{id}/raise · /counter | `{amount, cashPlan}` |
+| POST | /api/offers/{id}/accept · /reject · /withdraw | no body |
+| GET | /api/me/offers · /api/me/offers/received | [OfferThreadDto] (not paged) |
+
+The server returns allowed `actions` and the valid amount range, so the app should render buttons from them rather than re-implement the rules.
+
+## Sell requests (auth; also an access token per request)
+| Method | Path | Notes |
+|---|---|---|
+| POST | /api/sell-requests?draft= | SellFormDto → `{code, accessToken, request}` |
+| GET/PUT/DELETE | /api/sell-requests/{code} | PUT supports `?draft=true` (server-side drafts) |
+| POST/DELETE | /api/sell-requests/{code}/documents[/{documentId}] | multipart upload, DocumentType enum |
+| POST/DELETE | /api/sell-requests/{code}/photos | multipart; delete by `?url=` |
+| GET | /api/sell-requests/{code}/track | stage tracker |
+| GET | /api/me/sell-requests | [SellRequestDto] |
+
+## Inquiries, favourites, notifications
+- Inquiries: POST /api/inquiries (generic), /contact, /swap, /alert, /statement (multipart); GET /api/me/inquiries.
+- Favourites: GET /api/me/favorites (ids), GET /api/me/favorites/units, PUT/DELETE /api/me/favorites/{unitId}, POST /api/me/favorites/sync `{unitIds}`.
+- Notifications: GET /api/me/notifications?take= → `{items, unreadCount}`; POST /{id}/read; POST /read-all.
+- Files: GET /api/files/{token}, GET /media/{path}.
+
+## Gaps closed vs doc 04
+Unit endpoints, offer actions, reference data, uploads, token refresh, and pagination are all confirmed above.
+
+## Still open
+1. **Enums are bare integers** in Swagger (e.g. OfferThreadStatus 1–7, OfferMoveType 1–8, UnitStatus 1–10, NotificationType 1–12, DocumentType 1–7/99, OfferCashPlan 1–2). Names must come from the backend team or be read from live responses.
+2. **No push-notification device registration endpoint** — backend needs to add one (e.g. `POST /api/me/devices {fcmToken, platform}`) for both Android and iOS.
+3. **No real-time channel** (WebSocket/SignalR) for offers — the app will poll / refresh on notification.
+4. **Error response schema** not declared (likely ASP.NET ProblemDetails) — confirm from a live 400.

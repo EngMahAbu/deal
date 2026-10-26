@@ -1,0 +1,28 @@
+#!/bin/sh
+# Enforces the AGENTS.md rules before every commit: no secret files, formatted code, passing unit tests.
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+secrets=$(echo "$staged" | grep -E '(^|/)(local\.properties|google-services\.json|\.env[^/]*|[^/]+\.(jks|keystore|p12|pem))$')
+if [ -n "$secrets" ]; then
+    echo "pre-commit: these files must never be committed (see AGENTS.md section 7):"
+    echo "$secrets" | sed 's/^/  /'
+    echo "Unstage them with: git restore --staged <file>"
+    exit 1
+fi
+
+# Only code and build files need Gradle; docs-only commits stay fast.
+echo "$staged" | grep -qE '\.(kt|kts|xml|toml|pro)$' || exit 0
+
+echo "pre-commit: checking formatting (spotlessCheck)..."
+if ! ./gradlew --quiet spotlessCheck; then
+    echo "pre-commit: formatting is wrong. Run ./gradlew spotlessApply, stage the changes and commit again."
+    exit 1
+fi
+
+echo "pre-commit: running unit tests (testDebugUnitTest)..."
+if ! ./gradlew --quiet testDebugUnitTest; then
+    echo "pre-commit: unit tests failed. Fix them before committing; never skip or disable a test."
+    exit 1
+fi

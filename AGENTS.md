@@ -1,0 +1,184 @@
+# AGENTS.md — How AI agents work on the DEAL Android app
+
+> Status: **v1.0, agreed with the owner on 2026-10-26.**
+> This file lives at the repo root. `CLAUDE.md` contains only `@AGENTS.md` so every tool reads the same rules.
+> Owner: Devops Salamtak. When this file and a direct instruction from the owner disagree, the owner wins; then update this file.
+
+## 1. What we are building
+
+Native Android app for DEAL (ديل), a real-estate resale platform (web: https://aqarnew-1.ai.studio). Arabic-first, RTL, with English as second language. iOS is built separately by another developer and is out of scope.
+
+Source of truth, in priority order:
+All docs sit at the repo root.
+1. `05_api_confirmed_from_swagger.md` and `swagger.json` (API, confirmed). These **override** doc 04 where they differ.
+2. `01_design_system.md`, `02_ui_components_catalog.md` (look and feel).
+3. `03_features_and_navigation.md` (screens, routes).
+4. `00_platform_overview.md`, `04_api_contracts_and_domain_mapping.md`, `ai_android_implementation_plan.md` (background; 04 was reverse-engineered and contains guesses).
+
+If the docs and the live API disagree, the live API wins: note the difference in the PR and update doc 05.
+
+## 2. Tech stack (fixed unless the owner changes it)
+
+| Concern | Choice |
+|---|---|
+| Language | Kotlin only (no Java) |
+| UI | Jetpack Compose + Material 3. No XML layouts, no Fragments |
+| Architecture | **MVI** on top of Clean layers (ui / domain / data). See section 4 |
+| DI | Hilt |
+| Async | Coroutines + Flow (`StateFlow` for UI state). No RxJava, no LiveData |
+| Network | Retrofit + OkHttp + **kotlinx.serialization** (not Moshi/Gson) |
+| Navigation | Navigation Compose with **type-safe routes** (`@Serializable` route objects) |
+| Images | Coil 3 |
+| Local storage | DataStore (prefs); tokens encrypted (Tink-backed). Room only where offline data is needed (e.g. favourites cache) |
+| Build | Gradle 9 + AGP 9 (built-in Kotlin support, so no separate `kotlin-android` plugin), Kotlin DSL, version catalog `gradle/libs.versions.toml` |
+| SDK | minSdk 26, targetSdk/compileSdk 36 (already set in `app/build.gradle.kts`) |
+| Package | `com.korashigroup.deal` (namespace and applicationId) |
+| Firebase | **Not used for now.** Do not add any Firebase dependency. If a feature needs it (push, crash reporting), stop and ask the owner, who will set up the project together with the agent |
+| Formatting | Spotless + ktlint (`android_studio` style, rules in `.editorconfig`) |
+
+Adding any new library: allowed only via the version catalog, and the PR must say why. Never add a library that duplicates one above.
+
+## 3. Project structure
+
+Start as a **single `:app` module, packaged by feature**. Split into Gradle modules only when build time or team size calls for it, and only with owner approval.
+
+```
+com.korashigroup.deal
+├── core/
+│   ├── designsystem/   Theme.kt, Color.kt, Type.kt, Spacing, shared components (DealButton, DealChip, ...)
+│   ├── network/        Retrofit setup, AuthInterceptor, token refresh Authenticator, ApiResult, error mapping
+│   ├── data/           DataStore, token storage, shared repositories (lookups, locations)
+│   ├── model/          shared domain models (Money, LocalizedText, Paged<T>)
+│   └── util/
+├── feature/
+│   ├── auth/           ui/  domain/  data/
+│   ├── units/          (browse, search, detail, similar)
+│   ├── offers/
+│   ├── sell/
+│   ├── favorites/
+│   ├── inquiries/
+│   ├── notifications/
+│   └── profile/
+└── navigation/         DealNavHost, routes, bottom bar
+```
+
+Inside each feature:
+- `data/` — `XxxApi` (Retrofit), `XxxDto` (`@Serializable`, mirrors Swagger names exactly), `XxxRepositoryImpl`, DTO→domain mappers.
+- `domain/` — domain models, `XxxRepository` interface, use cases **only when they hold logic** (no pass-through use cases).
+- `ui/` — `XxxContract.kt` (`XxxState`, `XxxIntent`, `XxxEffect`), `XxxViewModel`, `XxxScreen` (stateful, collects state and effects), `XxxContent` (stateless, previewable).
+
+Dependency rule: `ui → domain ← data`. Domain has no Android, Retrofit or serialization imports. DTOs never reach the UI.
+
+## 4. Code conventions
+
+- Formatting: **Spotless + ktlint**. `./gradlew spotlessApply` fixes formatting, `./gradlew spotlessCheck` verifies it. Android Lint must also pass (`./gradlew lint`) before a PR.
+
+### MVI contract (every screen)
+- `XxxState`: one immutable data class holding everything the screen renders (loading flags, content, error). No mutable collections.
+- `XxxIntent`: sealed interface of everything the user (or the screen lifecycle) can do, e.g. `Refresh`, `QueryChanged(text)`, `UnitClicked(id)`.
+- `XxxEffect`: sealed interface of one-off events the UI must handle once: navigation, snackbar, opening the dialer/WhatsApp.
+- The ViewModel exposes `val state: StateFlow<XxxState>`, `val effects: Flow<XxxEffect>` (backed by a `Channel`), and a single entry point `fun onIntent(intent: XxxIntent)`.
+- State changes happen only inside the ViewModel via `_state.update { it.copy(...) }` (a pure reduce step). Side work (repository calls) runs in `viewModelScope` and ends with a state update or an effect.
+- Composables never call the repository, never hold business state, and send all user actions as intents. `XxxContent(state, onIntent)` is stateless and previewable.
+- A shared `MviViewModel<S, I, E>` base class in `core/` may hold the boilerplate, kept small.
+
+### Data layer
+- Repositories return **`ApiResult<T>`** (sealed: `Success(data)`, `Failure(error: DataError)`), defined in `core/network`. They never throw to the ViewModel.
+- `DataError` is a small sealed type: `Network`, `Unauthorized`, `NotFound`, `Validation(fieldErrors)`, `Server(code)`, `Unknown`. Map HTTP and IO exceptions to it in one place.
+- Composables: every reusable component and every `XxxContent` has `@Preview`s in **both LTR and RTL**, light and dark.
+- No hard-coded user-facing strings. All in `strings.xml`. Default `values/` = **Arabic**, `values-en/` = English.
+- RTL: use `start`/`end`, never `left`/`right`. Mirror directional icons (`autoMirror = true`). Numbers and prices are formatted with the current locale. Test every screen in RTL.
+- Colors, type, spacing, radii only from `core/designsystem` tokens (from doc 01). No raw hex or dp literals in feature code beyond trivial cases.
+- Backend enums are bare integers. Model them as Kotlin enums with an explicit `code: Int` and an `UNKNOWN` fallback; never crash on an unknown value.
+- For offers, render buttons and amount limits from the server's `actions`, `nextMin/nextMax`, `step`. Do not re-implement negotiation rules on the client.
+- Keep files small and focused; no god-classes. Comments explain *why*, not *what*.
+
+## 5. Testing
+
+| Layer | Required | Tools |
+|---|---|---|
+| ViewModels | Yes, every new ViewModel: send intents, assert states and effects | JUnit 4, MockK, Turbine, kotlinx-coroutines-test |
+| Mappers / use cases / repositories | Yes | JUnit, MockK, MockWebServer for API parsing (use real JSON fixtures in `src/test/resources`) |
+| Composables | Key screens only | Compose UI test (`createComposeRule`), Robolectric where practical |
+| End-to-end on device | Not required in v1 | — |
+
+Rules:
+- `./gradlew testDebugUnitTest` must pass before any PR. Never skip, disable or `@Ignore` a test to get green.
+- A bug fix comes with a test that fails without the fix.
+- Tests never call the real backend. Capture JSON from Swagger examples or (read-only) live responses into fixtures, with personal data removed.
+
+## 6. Using the API
+
+- Base URL: `https://forsa-h3bmgghpcybshtfg.westus3-01.azurewebsites.net/`, all app paths under `/api/`. Set via `BuildConfig.API_BASE_URL` per build type so a staging URL can be added later without code changes.
+- Auth: `Authorization: Bearer <accessToken>`; refresh via `POST /api/auth/refresh` in an OkHttp `Authenticator` (single-flight, so concurrent 401s refresh once). On refresh failure, clear session and route to login.
+- Send `Accept-Language: ar` or `en` from the current app locale.
+- `/api/admin/*` is the staff dashboard: **never call it from the app**.
+- There is currently **only production** and one test account.
+  - **Read-only calls** (GET units, lookups, locations, `/auth/me`, my offers/favourites/notifications) are allowed freely during development.
+  - **Any write is forbidden without the owner's explicit approval in the thread**: offers (create/raise/counter/accept/reject/withdraw), sell requests, uploads, inquiries, profile updates, favourites changes, register/OTP (sends real SMS), password reset. Real sellers and staff see these.
+  - Logging in with the test account is allowed.
+- Open backend gaps (do not invent solutions, flag them): enum names, FCM device-registration endpoint, no realtime channel (poll / refresh on notification), undeclared error schema (assume ProblemDetails until confirmed).
+
+## 7. Secrets and personal data
+
+- **Never commit secrets**: test-account credentials, API keys, keystores, `google-services.json`, signing configs. They live in `local.properties` (git-ignored) or CI secrets, read via `BuildConfig`/Gradle.
+- Never write credentials into code, tests, fixtures, docs, commit messages, PR text or agent memory.
+- Never log tokens, passwords, OTPs or phone numbers. HTTP body logging only in debug builds, with `Authorization` redacted.
+- Before every commit, check the diff for secrets. If one was committed, stop and tell the owner (rotation is needed; rewriting history is not enough).
+
+## 8. Git workflow
+
+The repo is **local only** for now (`E:\Hijazy\deal` on the owner's PC, no remote). Agents never add a remote or push unless the owner asks.
+
+- `main` is always buildable. **No direct commits to `main`.**
+- One branch per task: `feature/<short-slug>`, `fix/<short-slug>`, `chore/<short-slug>` (agents in cloud sessions may use the branch name they are given).
+- Small PRs: one feature slice or one concern, aim for under ~400 changed lines excluding generated files.
+- Commits: **Conventional Commits** (`feat(units): add search filters`, `fix(auth): refresh token race`). Imperative, English.
+- PR description: what and why, screenshots (LTR + RTL) for UI changes, how it was tested, any API differences found, open questions.
+- While the repo is local, a "PR" means: the agent commits on its branch and posts a summary (what, why, how tested, screenshots) in the project thread. **The owner reviews and merges into `main`.**
+- **Merge: the owner reviews and merges.** Agents never merge their own work into `main`, never force-push to `main`, never rewrite history on a shared branch. Merges into `main` are **squash merges** (`git merge --squash <branch>`, then one Conventional Commit).
+- CI (GitHub Actions) is added once the repo is on GitHub. Until then the agent runs the same checks locally (sections 9 and 10) and reports the result.
+
+## 9. Git hooks (enforced for humans and agents)
+
+The hooks live in `.githooks/` and are activated automatically: every Gradle sync or build runs `git config core.hooksPath .githooks` (see the root `build.gradle.kts`). Android Studio's commit dialog runs them too.
+
+| Hook | What it checks | Fails when |
+|---|---|---|
+| `pre-commit` | Blocks secret files (`local.properties`, `google-services.json`, keystores, `.env`). If any `.kt`, `.kts`, `.xml` or `.toml` file is staged, runs `./gradlew spotlessCheck` then `./gradlew testDebugUnitTest` | A secret file is staged, formatting is wrong (fix with `./gradlew spotlessApply` and stage again), or a unit test fails |
+| `commit-msg` | Conventional Commits format | Message does not look like `type(scope): summary` (merge, revert, fixup and squash messages are allowed) |
+
+Rules:
+- **Agents never bypass hooks** (`--no-verify` is forbidden). Only the owner may bypass, in an emergency, and says so in the commit summary.
+- The checks run on the working tree, so stage everything you intend to commit, or stash the rest.
+- Do not edit or disable hooks without the owner's approval.
+
+## 10. How an agent takes on a task
+
+1. Read this file and the relevant docs section. Check the issue/task scope.
+2. If the task is ambiguous, pick the most likely reading, state it in the PR, and proceed (if it is reversible).
+3. Work in vertical slices: data → domain → ViewModel (+ tests) → UI (+ previews) → navigation wiring.
+4. Build and test locally: `./gradlew spotlessApply lint testDebugUnitTest assembleDebug`.
+5. Open a PR, keep it updated until CI is green and review comments are addressed.
+6. Update docs (05, this file) when you learn something that a future agent would otherwise have to rediscover.
+
+## 11. When to stop and ask the owner
+
+Ask **before**:
+- any write call to the production API (section 6);
+- adding a new library or changing the stack, module structure, minSdk, applicationId or package name;
+- changing the design system tokens or deviating from the website's design;
+- anything involving signing, Play Console, Firebase, or releases;
+- deleting files or features you did not create in the same task;
+- work that goes beyond the task's scope (propose it instead).
+
+Do **not** ask, just do and report: implementation choices inside the agreed architecture, refactors within the task, test additions, doc fixes.
+
+## 12. Build order (v1)
+
+1. Project setup: version catalog, Hilt, Spotless/ktlint, git hooks, `core/designsystem` (theme from doc 01, RTL previews), `core/network` (Retrofit, auth, refresh, error mapping).
+2. Lookups & locations, units list/search/detail (read-only, can be fully tested against prod).
+3. Auth (login with test account; register/OTP flows built, but exercised only with approval).
+4. Favourites, notifications (read), profile.
+5. Offers (read, then writes with approval), sell requests, inquiries.
+6. Firebase only if the owner decides it is needed (push needs a backend device-registration endpoint first).

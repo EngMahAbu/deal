@@ -1,0 +1,13 @@
+#!/bin/sh
+# Enforces Conventional Commits, e.g. "feat(units): add search filters".
+
+msg=$(grep -v '^#' "$1" | head -n 1)
+
+echo "$msg" | grep -qE '^(Merge |Revert "|fixup! |squash! )' && exit 0
+echo "$msg" | grep -qE '^(feat|fix|refactor|perf|test|docs|style|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .{3,}$' && exit 0
+
+echo "commit-msg: the first line must follow Conventional Commits (see AGENTS.md section 8):"
+echo "  type(scope): summary      e.g. feat(units): add search filters"
+echo "  types: feat fix refactor perf test docs style build ci chore revert"
+echo "Got: $msg"
+exit 1

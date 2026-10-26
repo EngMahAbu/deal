@@ -1,0 +1,8 @@
+* text=auto
+# Hooks and the Gradle wrapper run under sh, even on Windows, so they need LF.
+.githooks/* text eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.webp binary
+*.png binary
