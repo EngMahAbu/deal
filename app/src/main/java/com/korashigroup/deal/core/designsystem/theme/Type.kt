@@ -2,14 +2,22 @@ package com.korashigroup.deal.core.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.korashigroup.deal.R
 
-// Doc 01 asks for IBM Plex Sans Arabic. The font files are not bundled yet (waiting on the owner), so the system
-// font stands in; swapping this one value applies the real family everywhere.
-internal val DealFontFamily: FontFamily = FontFamily.Default
+// IBM Plex Sans Arabic (doc 01 section 2.1, SIL OFL, licence in assets/licenses). It also covers Latin, so English
+// uses it too. The family stops at Bold (700): ExtraBold display styles render as Bold.
+internal val DealFontFamily: FontFamily = FontFamily(
+    Font(R.font.ibm_plex_sans_arabic_light, FontWeight.Light),
+    Font(R.font.ibm_plex_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
+    Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+    Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold)
+)
 
 private fun style(size: Float, lineHeight: Float, weight: FontWeight, letterSpacingEm: Float = 0f) =
     TextStyle(
