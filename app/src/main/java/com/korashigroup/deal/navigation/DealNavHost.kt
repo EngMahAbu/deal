@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
+import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 
 /** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
 @Composable
@@ -28,7 +29,10 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit) {
         PlaceholderScreen(
             title = R.string.tab_home,
             onNavigate = navigate,
-            links = listOf(PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")))
+            links = listOf(
+                PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")),
+                PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
+            )
         )
     }
     composable<SearchRoute> {
@@ -81,6 +85,7 @@ private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
     composable<ReceivedOffersRoute> {
         PlaceholderScreen(R.string.screen_received_offers, navigate, onBack = back)
     }
+    composable<LookupsDebugRoute> { LookupsScreen(onBack = back) }
     composable<SellRequestRoute> {
         PlaceholderScreen(R.string.screen_sell_request, navigate, onBack = back)
     }

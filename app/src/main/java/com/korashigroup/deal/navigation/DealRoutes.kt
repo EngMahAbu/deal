@@ -46,3 +46,6 @@ import kotlinx.serialization.Serializable
 @Serializable data object TermsRoute
 
 @Serializable data object MySellRequestsRoute
+
+// Temporary (M1): live reference data, reached from the Home placeholder
+@Serializable data object LookupsDebugRoute

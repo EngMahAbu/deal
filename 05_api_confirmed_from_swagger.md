@@ -31,6 +31,13 @@ UserDto = `{id (uuid), fullName, phone, email, role, isPhoneVerified, avatarUrl,
 | GET | /api/locations/regions → /regions/{id}/sub-areas → /sub-areas/{id}/districts | `{id, ar, en}` |
 | GET | /api/verify/{code} | public verification result with checks |
 
+Lookups response shape (live, checked 2026-10-26; fixtures in `app/src/test/resources/fixtures/lookups/`):
+- `regions`: `[{id, ar, en}]` (same 10 regions as `/api/locations/regions`).
+- `categories`, `deliveryStatuses`, `finishings`: `[{ar, en}]` with **no id**. Categories and types are identified by their Arabic name, which is the value to send back in filters.
+- `typesByCategory`: object keyed by the category's **Arabic** name → `[{ar, en}]`.
+- `frequencies`, `subAreas`: plain Arabic strings, no English. `developers`: strings like `"سوديك (SODIC)"`.
+- Sub-areas from `/regions/{id}/sub-areas` also carry `districtsCount`.
+
 Paged<T> = `{items, page, pageSize, totalCount, totalPages, hasNext}` (offset pagination).
 
 ## Offers (auth)
