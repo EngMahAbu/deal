@@ -24,4 +24,20 @@
     <string name="tab_sell">بيع</string>
     <string name="tab_offers">العروض</string>
     <string name="tab_profile">حسابي</string>
+
+    <!-- Screens (placeholders until each feature lands) -->
+    <string name="screen_login">تسجيل الدخول</string>
+    <string name="screen_register">إنشاء حساب</string>
+    <string name="screen_verify_otp">تأكيد رقم الهاتف</string>
+    <string name="screen_reset_password">إعادة تعيين كلمة المرور</string>
+    <string name="screen_unit_detail">تفاصيل الوحدة</string>
+    <string name="screen_offer_detail">تفاصيل العرض</string>
+    <string name="screen_received_offers">العروض المستلمة</string>
+    <string name="screen_sell_request">طلب بيع وحدة</string>
+    <string name="screen_favourites">المفضلة</string>
+    <string name="screen_notifications">الإشعارات</string>
+    <string name="screen_settings">الإعدادات</string>
+    <string name="screen_terms">الشروط والخصوصية</string>
+    <string name="screen_my_sell_requests">وحداتي المعروضة</string>
+    <string name="placeholder_subtitle">هذه الشاشة قيد التطوير.</string>
 </resources>
