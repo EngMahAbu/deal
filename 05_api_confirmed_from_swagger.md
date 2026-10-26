@@ -68,6 +68,18 @@ The server returns allowed `actions` and the valid amount range, so the app shou
 - Notifications: GET /api/me/notifications?take= → `{items, unreadCount}`; POST /{id}/read; POST /read-all.
 - Files: GET /api/files/{token}, GET /media/{path}.
 
+## Differences found against the live API
+Found with read-only production calls during M1 (2026-10-26). The live API wins over Swagger and doc 04.
+
+| Area | Swagger / earlier assumption | Live behaviour | How the app handles it |
+|---|---|---|---|
+| Error body | Not declared; assumed ASP.NET ProblemDetails | `{"message": "...", "errors": ["Field: text", ...]}` for 400 and 404; 401 has an empty body | `core/network/SafeApiCall.kt` parses this shape (and ProblemDetails as a fallback) into `DataError` |
+| Error language | `message` follows `Accept-Language` | `message` is always Arabic, even with `Accept-Language: en` | UI shows its own localized text per `DataError` type (`core/ui/DataErrorMessage.kt`) |
+| Lookup ids | Lookup items have ids | Categories, types, delivery statuses and finishings are `{ar, en}` with no id; categories and types are identified by their Arabic name | Arabic name is the key sent back in filters (`Category.name.ar`) |
+| `typesByCategory` | — | Object keyed by the category's Arabic name | Mapper matches types to categories by Arabic name |
+| Bilingual lookups | All lookups bilingual | `frequencies` and `subAreas` in `/api/lookups` are Arabic-only strings; `developers` are strings like `"سوديك (SODIC)"` | Shown as sent; ask backend for English if needed |
+| Sub-areas | `{id, ar, en}` | Also carry `districtsCount` | Kept in `SubArea.districtsCount` |
+
 ## Gaps closed vs doc 04
 Unit endpoints, offer actions, reference data, uploads, token refresh, and pagination are all confirmed above.
 
