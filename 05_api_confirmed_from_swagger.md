@@ -68,4 +68,4 @@ Unit endpoints, offer actions, reference data, uploads, token refresh, and pagin
 1. **Enums are bare integers** in Swagger (e.g. OfferThreadStatus 1–7, OfferMoveType 1–8, UnitStatus 1–10, NotificationType 1–12, DocumentType 1–7/99, OfferCashPlan 1–2). Names must come from the backend team or be read from live responses.
 2. **No push-notification device registration endpoint** — backend needs to add one (e.g. `POST /api/me/devices {fcmToken, platform}`) for both Android and iOS.
 3. **No real-time channel** (WebSocket/SignalR) for offers — the app will poll / refresh on notification.
-4. **Error response schema** not declared (likely ASP.NET ProblemDetails) — confirm from a live 400.
+4. **Error response schema** is not declared in Swagger. Live responses (checked 2026-10-26) use `{"message": "...", "errors": ["Field: text", ...]}` for 400 and 404, not ProblemDetails; 401 has an empty body. `message` is always Arabic, even with `Accept-Language: en`, so the app shows its own localized text per error type. `core/network/SafeApiCall.kt` parses both this shape and ProblemDetails.
