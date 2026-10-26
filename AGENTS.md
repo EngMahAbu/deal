@@ -92,7 +92,7 @@ Dependency rule: `ui → domain ← data`. Domain has no Android, Retrofit or se
 - `DataError` is a small sealed type: `Network`, `Unauthorized`, `NotFound`, `Validation(fieldErrors)`, `Server(code)`, `Unknown`. Map HTTP and IO exceptions to it in one place.
 - Composables: every reusable component and every `XxxContent` has `@Preview`s in **both LTR and RTL**, light and dark.
 - No hard-coded user-facing strings. All in `strings.xml`. Default `values/` = **Arabic**, `values-en/` = English.
-- RTL: use `start`/`end`, never `left`/`right`. Mirror directional icons (`autoMirror = true`). Numbers and prices are formatted with the current locale. Test every screen in RTL.
+- RTL: use `start`/`end`, never `left`/`right`. Mirror directional icons (`autoMirror = true`). Numbers and prices match the website in both languages: Latin digits with comma grouping (`1,200,000`), formatted only with `core/util/formatNumber`, never `String.format` or the app locale. Test every screen in RTL.
 - Colors, type, spacing, radii only from `core/designsystem` tokens (from doc 01). No raw hex or dp literals in feature code beyond trivial cases.
 - Backend enums are bare integers. Model them as Kotlin enums with an explicit `code: Int` and an `UNKNOWN` fallback; never crash on an unknown value.
 - For offers, render buttons and amount limits from the server's `actions`, `nextMin/nextMax`, `step`. Do not re-implement negotiation rules on the client.
