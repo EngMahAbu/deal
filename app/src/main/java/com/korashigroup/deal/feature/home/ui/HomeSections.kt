@@ -143,12 +143,15 @@ private fun StepCard(number: Int, step: Step, modifier: Modifier) {
     }
 }
 
-/** "Your money stays safe": six rule tiles, the seller and buyer rules buttons and the verify card. */
+/**
+ * "Your money stays safe": six rule tiles, the seller and buyer rules buttons and the verify card. Pass a null
+ * [onVerify] to leave the verify card out, as the Your protection page does.
+ */
 @Composable
 fun SafetySection(
     onSellerRules: () -> Unit,
     onBuyerRules: () -> Unit,
-    onVerify: () -> Unit,
+    onVerify: (() -> Unit)?,
     modifier: Modifier = Modifier,
     swap: Boolean = false
 ) {
@@ -207,7 +210,7 @@ fun SafetySection(
                 Modifier.weight(1f)
             )
         }
-        VerifyCard(onVerify)
+        if (onVerify != null) VerifyCard(onVerify)
     }
 }
 

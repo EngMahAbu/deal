@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card`, `feature/home-part1`, `feature/unit-filters`, `feature/home-part2` and `feature/buy-list`.
+> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card`, `feature/home-part1`, `feature/unit-filters`, `feature/home-part2`, `feature/buy-list`, `feature/unit-detail` and `feature/your-protection`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -82,6 +82,7 @@ com.korashigroup.deal
 |---|---|---|
 | `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
 | `feature/home` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content. `ui/`: shared hero (`HomeHero`), Buy (quick search, steps, regions, budget picker, offers, safety rules, closing card), Sell (pitch, benefits, cancellation calculator, why sell, comparison, closing card) and Swap (pitch, steps, "Only on DEAL" example, swappable units, closing card). `domain/`: region, budget and offers figures and the cancellation estimate (website rules) | M2 |
+| `feature/protection` | `ui/`: Your protection (ضمان حقك): promise cards, the Home safety tiles, selling/buying rules switch, Not allowed, transfer day, contact card. Static copy, no data layer | M2 |
 | `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time) and BuyFilterSheet (budget, area, location, category, type, developer). `domain/`: ActiveFilters (pills). `ui/detail`: unit detail (gallery, price card, savings, figures, checks and payment plan, dues, similar units). Data in `core/data/units`, card in `core/ui/unit` | M2 |
 | `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |

@@ -121,4 +121,12 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_paintbrush)
     val ChevronRight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_right)
+    val Undo: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_undo)
+    val CircleX: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_x)
+    val Banknote: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_banknote)
+    val SquarePen: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_pen)
 }

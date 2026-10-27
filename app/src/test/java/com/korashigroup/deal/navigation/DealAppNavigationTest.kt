@@ -130,7 +130,8 @@ class DealAppNavigationTest {
         tab(TopLevelDestination.Home).performClick()
         scrollHomeTo(R.string.home_seller_rules)
         rule.onNode(hasText(text(R.string.home_seller_rules)) and hasClickAction()).performClick()
-        rule.onAllNodesWithText(text(R.string.screen_seller_rules)).assertCountEquals(2)
+        // The page title shows in its top bar and as its heading.
+        rule.onAllNodesWithText(text(R.string.protection_title)).assertCountEquals(2)
     }
 
     @Test

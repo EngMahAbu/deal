@@ -438,8 +438,6 @@
     <string name="unit_detail_viewing_text">I\'d like to book a free viewing of %1$s (%2$s)</string>
 
     <!-- Screens (placeholders until each feature lands) -->
-    <string name="screen_seller_rules">Seller rules</string>
-    <string name="screen_buyer_rules">Buyer rules</string>
     <string name="screen_verify_unit">Verify a unit</string>
     <string name="screen_offers">Offers</string>
     <string name="screen_menu">Menu</string>
@@ -463,4 +461,70 @@
     <string name="lookups_regions">Regions</string>
     <string name="lookups_categories">Categories</string>
     <string name="lookups_districts_count">Districts: %1$s</string>
+
+    <!-- Your protection, opened by Seller rules / Buyer rules. Copy from the iOS app, else the website. -->
+    <string name="action_close">Close</string>
+    <string name="protection_title">Your protection</string>
+    <string name="protection_subtitle">Simple rules that protect the seller and the buyer. The full legal version is in the %1$s.</string>
+    <string name="protection_terms_link">Terms &amp; Conditions</string>
+    <string name="protection_promise_zero_title">Zero over-price</string>
+    <string name="protection_promise_zero_text">The price is what the seller paid. Not a pound more.</string>
+    <string name="protection_promise_no_money_title">No money before the transfer</string>
+    <string name="protection_promise_no_money_text">All the money is paid at the developer\'s office on transfer day.</string>
+    <string name="protection_promise_writing_title">Everything in writing</string>
+    <string name="protection_promise_writing_text">Arrears and fees are written in the listing before you decide.</string>
+    <string name="protection_promise_source_title">Every number has a known source</string>
+    <string name="protection_promise_source_text">What we confirmed from documents is marked \"verified\"; estimates are marked \"estimate\".</string>
+    <string name="protection_side_seller">If you\'re selling</string>
+    <string name="protection_side_buyer">If you\'re buying</string>
+    <string name="protection_seller_owners_title">Owners only — no brokers</string>
+    <string name="protection_seller_owners_text">The contract is in your name, or you hold an official power of attorney we review. Brokers and middlemen may not list units, and any unit that looks like it\'s from a middleman is removed for good.</string>
+    <string name="protection_seller_price_title">The price = what you paid</string>
+    <string name="protection_seller_price_text">You can give a discount, but you can\'t mark it up.</string>
+    <string name="protection_seller_fee_title">Zero commission for you</string>
+    <string name="protection_seller_fee_text">You won\'t pay us a single pound.</string>
+    <string name="protection_seller_dues_title">Tell us about the debts</string>
+    <string name="protection_seller_dues_text">Any overdue instalments or penalties must be written down. If they\'re hidden, the listing is removed.</string>
+    <string name="protection_seller_review_title">Reviewed before publishing</string>
+    <string name="protection_seller_review_text">We review the contract and the account statement with the developer within 24 hours.</string>
+    <string name="protection_seller_paid_title">You get paid at the developer\'s office</string>
+    <string name="protection_seller_paid_text">By bank cheque, and your old cheques come back to you the same day.</string>
+    <string name="protection_seller_private_title">You can choose a private offer</string>
+    <string name="protection_seller_private_text">Your unit doesn\'t appear on the site at all, and we only show it to verified buyers who fit.</string>
+    <string name="protection_seller_advice_title">Honest advice</string>
+    <string name="protection_seller_advice_text">We show you all your options, and if keeping your contract is better for you, we\'ll tell you.</string>
+    <string name="protection_withdraw_title">You can withdraw</string>
+    <string name="protection_seller_withdraw_text">Before signing, you can take your listing down any time at no cost.</string>
+    <string name="protection_buyer_pay_title">Pay only what the seller paid</string>
+    <string name="protection_buyer_pay_text">The rest carries on as instalments to the developer, on the same plan.</string>
+    <string name="protection_buyer_fee_title">Our fee is %1$s%% of the unit price</string>
+    <string name="protection_buyer_fee_text">Paid only if the transfer goes through. If it doesn\'t, for any reason, nobody pays a fee.</string>
+    <string name="protection_buyer_costs_title">Fees are on the buyer</string>
+    <string name="protection_buyer_costs_text">Any fees, such as the developer\'s transfer fee, are paid by the buyer; the amount depends on the developer.</string>
+    <string name="protection_buyer_interest_title">Showing interest is free</string>
+    <string name="protection_buyer_interest_text">Tap \"Interested in buying\" on the unit page and our team calls you to go ahead.</string>
+    <string name="protection_buyer_overdue_title">Overdues aren\'t on you</string>
+    <string name="protection_buyer_overdue_text">They\'re paid to the developer on transfer day and deducted from the seller.</string>
+    <string name="protection_buyer_contract_title">The contract becomes yours</string>
+    <string name="protection_buyer_contract_text">After the transfer, the contract and the new cheques are in your name.</string>
+    <string name="protection_buyer_withdraw_text">You can back out any time before signing the sale contract.</string>
+    <string name="protection_never_title">Not allowed</string>
+    <string name="protection_never_seller_deposit">Taking a deposit or any money outside on transfer day</string>
+    <string name="protection_never_seller_markup">Asking for any amount above what you paid</string>
+    <string name="protection_never_seller_originals">Handing over the original contract or the cheques to anyone before the transfer</string>
+    <string name="protection_never_buyer_transfer">Transferring money to a personal account</string>
+    <string name="protection_never_buyer_impostor">Trusting anyone who says they\'re from us without checking on %1$s</string>
+    <string name="protection_day_title">What happens on transfer day?</string>
+    <string name="protection_day1_title">Both sides at the developer\'s office</string>
+    <string name="protection_day1_text">With an advisor from us</string>
+    <string name="protection_day2_title">The buyer hands over a bank cheque</string>
+    <string name="protection_day2_text">For the amount the seller paid</string>
+    <string name="protection_day3_title">The developer transfers the contract</string>
+    <string name="protection_day3_text">And gives the seller their old cheques back</string>
+    <string name="protection_day4_title">The buyer carries on the instalments</string>
+    <string name="protection_day4_text">With new cheques in their name</string>
+    <string name="protection_contact_title">Did someone break the rules, or do you have a question?</string>
+    <string name="protection_contact_text">Call us on %1$s or WhatsApp</string>
+    <string name="protection_browse_units">Browse units</string>
+    <string name="protection_whatsapp_text">I have a question about the rules</string>
 </resources>

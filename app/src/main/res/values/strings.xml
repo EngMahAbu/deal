@@ -444,8 +444,6 @@
     <string name="unit_detail_viewing_text">عايز أحجز معاينة مجانية للوحدة %1$s (%2$s)</string>
 
     <!-- Screens (placeholders until each feature lands) -->
-    <string name="screen_seller_rules">قواعد البايع</string>
-    <string name="screen_buyer_rules">قواعد المشتري</string>
     <string name="screen_verify_unit">اتأكد من وحدة</string>
     <string name="screen_offers">العروض</string>
     <string name="screen_menu">القائمة</string>
@@ -469,4 +467,70 @@
     <string name="lookups_regions">المناطق</string>
     <string name="lookups_categories">التصنيفات</string>
     <string name="lookups_districts_count">الأحياء: %1$s</string>
+
+    <!-- Your protection (ضمان حقك), opened by Seller rules / Buyer rules. Copy from the website's rules page. -->
+    <string name="action_close">إغلاق</string>
+    <string name="protection_title">ضمان حقك</string>
+    <string name="protection_subtitle">قواعد بسيطة بتحمي البايع والمشتري. النسخة القانونية الكاملة في %1$s.</string>
+    <string name="protection_terms_link">الشروط والأحكام</string>
+    <string name="protection_promise_zero_title">صفر أوفر برايس</string>
+    <string name="protection_promise_zero_text">السعر هو اللي البايع دفعه. مش جنيه زيادة.</string>
+    <string name="protection_promise_no_money_title">مفيش فلوس قبل التنازل</string>
+    <string name="protection_promise_no_money_text">كل الفلوس بتتدفع في مقر المطور يوم التنازل.</string>
+    <string name="protection_promise_writing_title">كل حاجة مكتوبة</string>
+    <string name="protection_promise_writing_text">المديونية والرسوم مكتوبة في الإعلان قبل ما تقرر.</string>
+    <string name="protection_promise_source_title">كل رقم معروف مصدره</string>
+    <string name="protection_promise_source_text">اللي اتأكدنا منه بالمستندات مكتوب عليه \"متأكد\"، والتقديري مكتوب عليه \"تقديري\".</string>
+    <string name="protection_side_seller">لو هتبيع</string>
+    <string name="protection_side_buyer">لو هتشتري</string>
+    <string name="protection_seller_owners_title">الملّاك بس — مفيش سماسرة</string>
+    <string name="protection_seller_owners_text">العقد باسمك، أو معاك توكيل رسمي بنراجعه. ممنوع السماسرة والوسطاء يعرضوا وحدات، وأي وحدة يبان إنها من وسيط بتتشال نهائياً.</string>
+    <string name="protection_seller_price_title">السعر = اللي دفعته</string>
+    <string name="protection_seller_price_text">تقدر تعمل خصم، بس ما تقدرش تزوّد.</string>
+    <string name="protection_seller_fee_title">صفر عمولة عليك</string>
+    <string name="protection_seller_fee_text">مش هتدفع لينا ولا جنيه.</string>
+    <string name="protection_seller_dues_title">قول على المديونية</string>
+    <string name="protection_seller_dues_text">أي أقساط متأخرة أو غرامات لازم تتكتب. لو اتخبّت، الإعلان بيتشال.</string>
+    <string name="protection_seller_review_title">مراجعة قبل النشر</string>
+    <string name="protection_seller_review_text">بنراجع العقد وكشف الحساب مع المطور خلال 24 ساعة.</string>
+    <string name="protection_seller_paid_title">تقبض في مقر المطور</string>
+    <string name="protection_seller_paid_text">بشيك مصرفي، وشيكاتك القديمة بترجعلك في نفس اليوم.</string>
+    <string name="protection_seller_private_title">تقدر تختار العرض الخاص</string>
+    <string name="protection_seller_private_text">وحدتك ما تظهرش في الموقع خالص، وبنعرضها بس على مشترين متحقق منهم ومناسبين ليها.</string>
+    <string name="protection_seller_advice_title">نصيحة بصراحة</string>
+    <string name="protection_seller_advice_text">بنعرض عليك كل الاختيارات، ولو الأحسن ليك إنك تكمّل تعاقدك هنقولك.</string>
+    <string name="protection_withdraw_title">تقدر تنسحب</string>
+    <string name="protection_seller_withdraw_text">قبل التوقيع تشيل إعلانك في أي وقت ومن غير تكلفة.</string>
+    <string name="protection_buyer_pay_title">تدفع اللي البايع دفعه بس</string>
+    <string name="protection_buyer_pay_text">والباقي أقساط للمطور بنفس نظامها القديم.</string>
+    <string name="protection_buyer_fee_title">عمولتنا &#x2066;%1$s%%&#x2069; من سعر الوحدة</string>
+    <string name="protection_buyer_fee_text">وبتتدفع بس لو التنازل تم. لو ما تمش لأي سبب، مفيش عمولة على حد.</string>
+    <string name="protection_buyer_costs_title">الرسوم على المشتري</string>
+    <string name="protection_buyer_costs_text">أي رسوم زي رسوم التنازل عند المطور بيدفعها المشتري، وقيمتها بتختلف حسب المطور.</string>
+    <string name="protection_buyer_interest_title">إنك تقول مهتم ببلاش</string>
+    <string name="protection_buyer_interest_text">دوس \"مهتم بالشراء\" من صفحة الوحدة وفريقنا يكلّمك يكمّل معاك.</string>
+    <string name="protection_buyer_overdue_title">المتأخرات مش عليك</string>
+    <string name="protection_buyer_overdue_text">بتتسدد للمطور يوم التنازل وتتخصم من البايع.</string>
+    <string name="protection_buyer_contract_title">العقد بيبقى باسمك</string>
+    <string name="protection_buyer_contract_text">بعد التنازل العقد والشيكات الجديدة باسمك.</string>
+    <string name="protection_buyer_withdraw_text">تقدر تنسحب في أي وقت قبل توقيع عقد البيع.</string>
+    <string name="protection_never_title">ممنوع</string>
+    <string name="protection_never_seller_deposit">تاخد عربون أو أي فلوس برّه يوم التنازل</string>
+    <string name="protection_never_seller_markup">تطلب أي مبلغ فوق اللي دفعته</string>
+    <string name="protection_never_seller_originals">تسلّم أصل العقد أو الشيكات لحد قبل التنازل</string>
+    <string name="protection_never_buyer_transfer">تحوّل فلوس على حساب شخصي</string>
+    <string name="protection_never_buyer_impostor">تصدّق حد بيقول إنه من طرفنا من غير ما تتأكد على %1$s</string>
+    <string name="protection_day_title">يوم التنازل بيحصل إيه؟</string>
+    <string name="protection_day1_title">الطرفين في مقر المطور</string>
+    <string name="protection_day1_text">ومعاهم مستشار من عندنا</string>
+    <string name="protection_day2_title">المشتري يسلّم شيك مصرفي</string>
+    <string name="protection_day2_text">بالمبلغ اللي البايع دفعه</string>
+    <string name="protection_day3_title">المطور ينقل العقد</string>
+    <string name="protection_day3_text">ويرجّع للبايع شيكاته القديمة</string>
+    <string name="protection_day4_title">المشتري يكمّل الأقساط</string>
+    <string name="protection_day4_text">بشيكات جديدة باسمه</string>
+    <string name="protection_contact_title">حد خالف القواعد أو عندك سؤال؟</string>
+    <string name="protection_contact_text">كلمنا على %1$s أو واتساب</string>
+    <string name="protection_browse_units">تصفح الوحدات</string>
+    <string name="protection_whatsapp_text">عندي سؤال عن القواعد</string>
 </resources>

@@ -52,7 +52,7 @@ graph TD
     UNIT --> OFFERS
     UNIT --> SELL
     BUY --> SELL
-    HOME --> RULES["Seller / Buyer rules<br/>SellerRulesRoute, BuyerRulesRoute"]
+    HOME --> RULES["Your protection (Seller / Buyer rules)<br/>ProtectionRoute(buyer)"]
     HOME --> VERIFY["Verify a unit<br/>VerifyUnitRoute"]
     HOME --> BUY
     MENU --> OFFERS["Offers<br/>OffersRoute"]
@@ -114,7 +114,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
 | Settings | `SettingsRoute` | Account, Menu | 3.8 | M4 |
 | Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
-| Seller rules / Buyer rules | `SellerRulesRoute`, `BuyerRulesRoute` | Home (safety section) | — | Placeholder; both become the "Your Protection" page (owner, 2026-10-27), also opened from the menu |
+| Your protection (ضمان حقك) | `ProtectionRoute(buyer)` | Home safety section (Seller rules → seller side, Buyer rules → buyer side), Menu. Leads to Terms, Sell tab, Buy tab, WhatsApp | website `rules` page | M2 (built; full screen with a Close bar, a sheet on iOS) |
 | Free statement request | `StatementRequestRoute` | Home > Sell ("Free statement", "Get my statement") | — | Placeholder; the statement inquiry sheet comes in M7 |
 | Verify a unit | `VerifyUnitRoute` | Home (safety section) | — | Placeholder; M7 |
 | Lookups debug (temporary) | `LookupsDebugRoute` | Menu | — | M1; remove before release |

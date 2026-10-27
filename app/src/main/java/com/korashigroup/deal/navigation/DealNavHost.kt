@@ -12,6 +12,7 @@ import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
+import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
 
@@ -33,8 +34,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     composable<HomeRoute> {
         HomeScreen(
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenSellerRules = { navigate(SellerRulesRoute) },
-            onOpenBuyerRules = { navigate(BuyerRulesRoute) },
+            onOpenSellerRules = { navigate(ProtectionRoute(buyer = false)) },
+            onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
             onOpenVerifyUnit = { navigate(VerifyUnitRoute) },
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenSellTab = { openTab(TopLevelDestination.Sell) },
@@ -84,6 +85,7 @@ private fun NavGraphBuilder.details(
             onBack = back,
             links = listOf(
                 PlaceholderLink(R.string.screen_offers, OffersRoute),
+                PlaceholderLink(R.string.protection_title, ProtectionRoute()),
                 PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
                 PlaceholderLink(R.string.screen_settings, SettingsRoute),
                 PlaceholderLink(R.string.screen_terms, TermsRoute),
@@ -94,11 +96,13 @@ private fun NavGraphBuilder.details(
     composable<StatementRequestRoute> {
         PlaceholderScreen(R.string.screen_statement_request, navigate, onBack = back)
     }
-    composable<SellerRulesRoute> {
-        PlaceholderScreen(R.string.screen_seller_rules, navigate, onBack = back)
-    }
-    composable<BuyerRulesRoute> {
-        PlaceholderScreen(R.string.screen_buyer_rules, navigate, onBack = back)
+    composable<ProtectionRoute> {
+        ProtectionScreen(
+            onClose = back,
+            onOpenTerms = { navigate(TermsRoute) },
+            onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
+            onOpenBuy = { navController.navigateToTab(TopLevelDestination.Buy) }
+        )
     }
     composable<VerifyUnitRoute> {
         PlaceholderScreen(R.string.screen_verify_unit, navigate, onBack = back)

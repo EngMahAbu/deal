@@ -53,10 +53,8 @@ import kotlinx.serialization.Serializable
 // Home > Sell's "Free statement" / "Get my statement": the statement inquiry (placeholder until M7)
 @Serializable data object StatementRequestRoute
 
-// Opened from Home (placeholders: rules are not in a milestone yet, verify is M7)
-@Serializable data object SellerRulesRoute
-
-@Serializable data object BuyerRulesRoute
+// Home's Seller rules / Buyer rules open Your protection on that side; verify is a placeholder until M7
+@Serializable data class ProtectionRoute(val buyer: Boolean = false)
 
 @Serializable data object VerifyUnitRoute
 
