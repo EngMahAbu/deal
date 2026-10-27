@@ -74,6 +74,60 @@
     <string name="home_buy_card3_title">Straight from the owner</string>
     <string name="home_buy_card3_text">No brokers, no over-price</string>
 
+    <!-- Home > Buy: quick search -->
+    <string name="home_search_placeholder">Search by compound or developer</string>
+    <string name="home_all_areas">All areas</string>
+    <string name="home_all_activities">All activities</string>
+    <string name="home_max_monthly">Max monthly</string>
+    <string name="home_search">Search</string>
+    <string name="home_quick">Quick:</string>
+    <string name="home_chip_top_deals">Top deals</string>
+    <string name="home_chip_ready_now">Ready now</string>
+    <string name="home_chip_low_monthly">Low monthly</string>
+    <string name="home_stat_zero">Zero</string>
+    <string name="home_stat_seller_fee">seller fee</string>
+    <string name="home_stat_overprice">overprice</string>
+    <string name="home_stat_bank_cheque">Bank cheque</string>
+    <string name="home_stat_at_developer">at the developer</string>
+
+    <!-- Home > Buy: regions -->
+    <string name="home_regions_title">Where are the deals now?</string>
+    <string name="home_regions_subtitle">Tap a region to see its units</string>
+    <plurals name="home_region_units">
+        <item quantity="one">%1$s unit</item>
+        <item quantity="other">%1$s units</item>
+    </plurals>
+    <string name="home_region_cash_from">Cash from %1$s</string>
+    <string name="home_region_up_to">Up to %1$s</string>
+    <string name="compact_thousand">%1$sK</string>
+    <string name="compact_million">%1$sM</string>
+    <string name="currency_egp">EGP</string>
+
+    <!-- Home > Buy: budget picker -->
+    <string name="home_budget_kicker">Looking for a unit?</string>
+    <string name="home_budget_title">Pick your monthly, at old prices</string>
+    <string name="home_budget_cash">Cash you have</string>
+    <string name="home_budget_monthly">Monthly you can pay</string>
+    <string name="home_budget_matches">offers you shouldn\'t miss</string>
+    <string name="home_budget_none">Try a higher budget</string>
+    <string name="home_budget_show">Show units</string>
+
+    <!-- Home > Buy: offers you shouldn't miss -->
+    <string name="home_offers_title">Offers you shouldn\'t miss</string>
+    <string name="home_offers_subtitle">Verified before listing — owner discounts first</string>
+    <string name="home_offers_discounted">Below what was paid (%1$s)</string>
+    <string name="home_filter_area">Area</string>
+    <string name="home_filter_location">Location</string>
+    <string name="home_filter_activity">Activity</string>
+    <string name="home_filter_type">Type</string>
+    <string name="home_filter_all_areas">All areas (%1$s)</string>
+    <string name="home_filter_all">All (%1$s)</string>
+    <string name="home_filter_all_activities">All activities (%1$s)</string>
+    <string name="home_filter_all_types">All unit types (%1$s)</string>
+    <string name="home_filter_option">%1$s (%2$s)</string>
+    <string name="home_filter_option_unavailable">%1$s — not available</string>
+    <string name="home_see_all_units">See all units</string>
+
     <!-- Home > Buy: how it works -->
     <string name="home_steps_kicker">How it works</string>
     <string name="home_steps_title">Four steps, that’s it</string>

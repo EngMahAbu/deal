@@ -12,8 +12,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.EmptyState
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
@@ -29,7 +29,8 @@ fun HomeScreen(
     onOpenSellerRules: () -> Unit,
     onOpenBuyerRules: () -> Unit,
     onOpenVerifyUnit: () -> Unit,
-    viewModel: HomeViewModel = viewModel()
+    onOpenUnit: (String) -> Unit,
+    viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     CollectEffects(viewModel.effects) { effect ->
@@ -38,6 +39,7 @@ fun HomeScreen(
             HomeEffect.OpenSellerRules -> onOpenSellerRules()
             HomeEffect.OpenBuyerRules -> onOpenBuyerRules()
             HomeEffect.OpenVerifyUnit -> onOpenVerifyUnit()
+            is HomeEffect.OpenUnit -> onOpenUnit(effect.unitId)
         }
     }
     HomeContent(state, viewModel::onIntent)
@@ -57,7 +59,7 @@ fun HomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit, modifier: Modi
             modifier = Modifier.padding(horizontal = DealSpacing.lg, vertical = DealSpacing.sm)
         )
         when (state.tab) {
-            HomeTab.Buy -> BuyHomeContent(onIntent)
+            HomeTab.Buy -> BuyHomeContent(state.buy, onIntent)
 
             HomeTab.Sell, HomeTab.Swap -> EmptyState(
                 title = stringResource(
@@ -77,13 +79,27 @@ fun HomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit, modifier: Modi
 
 internal const val HOME_BUY_LIST_TAG = "home_buy_list"
 
-// Part 1 of Home > Buy: the static sections. Quick search, regions, budget picker and featured units land
-// between them in the next slice.
+// Home > Buy, in the iOS order. The data sections show a loader, or an error with retry, until units arrive.
 @Composable
-private fun BuyHomeContent(onIntent: (HomeIntent) -> Unit) {
+private fun BuyHomeContent(state: BuyHomeState, onIntent: (HomeIntent) -> Unit) {
+    val dataReady = !state.isLoading && state.error == null
     LazyColumn(Modifier.fillMaxSize().testTag(HOME_BUY_LIST_TAG)) {
         item(key = "hero") { BuyHero() }
+        item(key = "quick-search") { QuickSearchCard(state, onIntent) }
         item(key = "steps") { StepsSection(buySteps()) }
+        if (dataReady) {
+            item(key = "regions") {
+                RegionsSection(state.regionDeals, onRegionClick = {
+                    onIntent(HomeIntent.RegionClicked(it))
+                })
+            }
+            item(key = "budget") { BudgetSection(state, onIntent) }
+            item(key = "offers") { OffersSection(state, onIntent) }
+        } else {
+            item(key = "data-placeholder") {
+                BuyDataPlaceholder(state, onRetry = { onIntent(HomeIntent.Retry) })
+            }
+        }
         item(key = "safety") {
             SafetySection(
                 onSellerRules = { onIntent(HomeIntent.SellerRulesClicked) },

@@ -75,6 +75,64 @@
     <string name="home_buy_card3_title">من المالك على طول</string>
     <string name="home_buy_card3_text">من غير سماسرة ولا أوفر</string>
 
+    <!-- Home > Buy: quick search -->
+    <string name="home_search_placeholder">ابحث باسم الكمبوند أو المطور</string>
+    <string name="home_all_areas">كل المناطق</string>
+    <string name="home_all_activities">كل الأنشطة</string>
+    <string name="home_max_monthly">أقصى قسط شهري</string>
+    <string name="home_search">ابحث</string>
+    <string name="home_quick">سريع:</string>
+    <string name="home_chip_top_deals">فرص مميزة</string>
+    <string name="home_chip_ready_now">استلام فوري</string>
+    <string name="home_chip_low_monthly">أقل قسط</string>
+    <string name="home_stat_zero">صفر</string>
+    <string name="home_stat_seller_fee">عمولة على البايع</string>
+    <string name="home_stat_overprice">أوفر برايس</string>
+    <string name="home_stat_bank_cheque">شيك مصرفي</string>
+    <string name="home_stat_at_developer">في مقر المطور</string>
+
+    <!-- Home > Buy: regions -->
+    <string name="home_regions_title">فين الفرص دلوقتي؟</string>
+    <string name="home_regions_subtitle">دوس على المنطقة وشوف وحداتها</string>
+    <plurals name="home_region_units">
+        <item quantity="zero">مفيش وحدات</item>
+        <item quantity="one">وحدة واحدة</item>
+        <item quantity="two">وحدتين</item>
+        <item quantity="few">%1$s وحدات</item>
+        <item quantity="many">%1$s وحدة</item>
+        <item quantity="other">%1$s وحدة</item>
+    </plurals>
+    <string name="home_region_cash_from">كاش من %1$s</string>
+    <string name="home_region_up_to">خصم لحد %1$s</string>
+    <string name="compact_thousand">%1$s ألف</string>
+    <string name="compact_million">%1$s مليون</string>
+    <string name="currency_egp">ج.م</string>
+
+    <!-- Home > Buy: budget picker -->
+    <string name="home_budget_kicker">بتدوّر على وحدة؟</string>
+    <string name="home_budget_title">اختار القسط بسعر زمان</string>
+    <string name="home_budget_cash">معاك كاش قد إيه؟</string>
+    <string name="home_budget_monthly">تقدر تدفع كام في الشهر؟</string>
+    <string name="home_budget_matches">عرض متتفوتش</string>
+    <string name="home_budget_none">زوّد الميزانية شوية</string>
+    <string name="home_budget_show">عرض الوحدات</string>
+
+    <!-- Home > Buy: offers you shouldn't miss -->
+    <string name="home_offers_title">عروض متتفوتش</string>
+    <string name="home_offers_subtitle">موثّقة ومراجَعة قبل النشر — واللي عليها خصم من صاحبها الأول</string>
+    <string name="home_offers_discounted">أقل من المدفوع (%1$s)</string>
+    <string name="home_filter_area">المنطقة</string>
+    <string name="home_filter_location">الموقع</string>
+    <string name="home_filter_activity">الأنشطة</string>
+    <string name="home_filter_type">نوع الوحدة</string>
+    <string name="home_filter_all_areas">كل المناطق (%1$s)</string>
+    <string name="home_filter_all">كلها (%1$s)</string>
+    <string name="home_filter_all_activities">كل الأنشطة (%1$s)</string>
+    <string name="home_filter_all_types">كل أنواع الوحدات (%1$s)</string>
+    <string name="home_filter_option">%1$s (%2$s)</string>
+    <string name="home_filter_option_unavailable">%1$s — مش متاحة</string>
+    <string name="home_see_all_units">شوف كل الوحدات</string>
+
     <!-- Home > Buy: how it works -->
     <string name="home_steps_kicker">إزاي بنشتغل</string>
     <string name="home_steps_title">4 خطوات وبس</string>

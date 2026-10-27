@@ -31,7 +31,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 
-/** Navy pill with the three Home tabs; the selected one is an orange pill (iOS app). */
+/** Navy pill with the three Home tabs, each as wide as its label; the selected one is an orange pill (iOS app). */
 @Composable
 fun HomeTabs(selected: HomeTab, onSelect: (HomeTab) -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
@@ -42,7 +42,7 @@ fun HomeTabs(selected: HomeTab, onSelect: (HomeTab) -> Unit, modifier: Modifier 
             .background(colors.brandInk)
             .padding(DealSpacing.xs)
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
         HomeTab.entries.forEach { tab ->
             TabItem(
@@ -50,19 +50,11 @@ fun HomeTabs(selected: HomeTab, onSelect: (HomeTab) -> Unit, modifier: Modifier 
                 icon = tab.icon,
                 selected = tab == selected,
                 onClick = { onSelect(tab) },
-                modifier = Modifier.weight(tab.widthWeight)
+                modifier = Modifier
             )
         }
     }
 }
-
-// Relative widths: wider labels get more room, so "Swap my unit" is not cut while "Buy" stays compact.
-private val HomeTab.widthWeight: Float
-    get() = when (this) {
-        HomeTab.Buy -> 0.6f
-        HomeTab.Sell -> 1.12f
-        HomeTab.Swap -> 1.2f
-    }
 
 private val HomeTab.label: Int
     get() = when (this) {
@@ -92,7 +84,7 @@ private fun TabItem(
             .clip(CircleShape)
             .background(if (selected) colors.accent else Color.Transparent)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
-            .padding(horizontal = DealSpacing.xxs, vertical = DealSpacing.md),
+            .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.md),
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {

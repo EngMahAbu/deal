@@ -1,12 +1,84 @@
 package com.korashigroup.deal.feature.home.ui
 
+import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.model.Category
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.feature.home.domain.OffersFilter
+import com.korashigroup.deal.feature.home.domain.OffersView
+import com.korashigroup.deal.feature.home.domain.RegionDeals
+
 /** The top tabs on Home (iOS app): each one swaps the whole Home content. */
 enum class HomeTab { Buy, Sell, Swap }
 
-data class HomeState(val tab: HomeTab = HomeTab.Buy)
+data class HomeState(val tab: HomeTab = HomeTab.Buy, val buy: BuyHomeState = BuyHomeState())
+
+/** Home > Buy. The static sections need nothing here; the data sections read live units. */
+data class BuyHomeState(
+    val isLoading: Boolean = true,
+    val error: DataError? = null,
+    val regions: List<Region> = emptyList(),
+    val categories: List<Category> = emptyList(),
+    val quickSearch: QuickSearch = QuickSearch(),
+    val regionDeals: List<RegionDeals> = emptyList(),
+    val budget: Budget = Budget.Default,
+    val budgetMatches: Int = 0,
+    val discountedCount: Int = 0,
+    val offersFilter: OffersFilter = OffersFilter(),
+    val offers: OffersView = OffersView(),
+    /** Unit ids that fit [budget], for the cards' "In budget" tag. */
+    val inBudgetIds: Set<String> = emptySet()
+)
+
+/** Home's quick search card. [maxMonthly] is the raw text of the "Max monthly" field. */
+data class QuickSearch(
+    val query: String = "",
+    val regionId: Int? = null,
+    val category: String? = null,
+    val maxMonthly: String = ""
+)
+
+/** Shortcut chips under the quick search, as on the website. */
+enum class QuickChip { TopDeals, ReadyNow, LowMonthly }
 
 sealed interface HomeIntent {
     data class TabSelected(val tab: HomeTab) : HomeIntent
+
+    data object Retry : HomeIntent
+
+    data class QueryChanged(val query: String) : HomeIntent
+
+    data class QuickRegionPicked(val regionId: Int?) : HomeIntent
+
+    data class QuickCategoryPicked(val category: String?) : HomeIntent
+
+    data class MaxMonthlyChanged(val text: String) : HomeIntent
+
+    data object SearchClicked : HomeIntent
+
+    data class QuickChipClicked(val chip: QuickChip) : HomeIntent
+
+    data class RegionClicked(val regionId: Int) : HomeIntent
+
+    data class CashChanged(val cash: Long) : HomeIntent
+
+    data class MonthlyChanged(val monthly: Long) : HomeIntent
+
+    data object ShowBudgetUnitsClicked : HomeIntent
+
+    data object DiscountedClicked : HomeIntent
+
+    data class OffersRegionPicked(val region: String?) : HomeIntent
+
+    data class OffersSubAreaPicked(val subArea: String?) : HomeIntent
+
+    data class OffersCategoryPicked(val category: String?) : HomeIntent
+
+    data class OffersTypePicked(val type: String?) : HomeIntent
+
+    data object SeeAllUnitsClicked : HomeIntent
+
+    data class UnitClicked(val unitId: String) : HomeIntent
 
     data object SeeAllDealsClicked : HomeIntent
 
@@ -18,7 +90,10 @@ sealed interface HomeIntent {
 }
 
 sealed interface HomeEffect {
+    /** Switch to the Buy tab; any search is already left in `BuySearchRequests`. */
     data object OpenBuy : HomeEffect
+
+    data class OpenUnit(val unitId: String) : HomeEffect
 
     data object OpenSellerRules : HomeEffect
 

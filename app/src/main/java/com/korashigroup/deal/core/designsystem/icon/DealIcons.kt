@@ -71,4 +71,12 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_percent)
     val Newspaper: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_newspaper)
+    val ChevronsUpDown: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevrons_up_down)
+    val Key: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_key)
+    val ArrowForward: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_forward)
+    val CalendarClock: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar_clock)
 }

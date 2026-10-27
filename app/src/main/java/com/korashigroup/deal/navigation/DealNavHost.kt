@@ -31,7 +31,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openBuy: () -> Unit) {
             onOpenBuy = openBuy,
             onOpenSellerRules = { navigate(SellerRulesRoute) },
             onOpenBuyerRules = { navigate(BuyerRulesRoute) },
-            onOpenVerifyUnit = { navigate(VerifyUnitRoute) }
+            onOpenVerifyUnit = { navigate(VerifyUnitRoute) },
+            onOpenUnit = { navigate(UnitDetailRoute(it)) }
         )
     }
     composable<SellRoute> {

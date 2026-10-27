@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card`, `feature/home-part1` and `feature/unit-filters`.
+> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card`, `feature/home-part1`, `feature/unit-filters` and `feature/home-part2`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -37,6 +37,7 @@ app/
     │   ├── assets/licenses/      Third-party licences (IBM Plex Sans Arabic OFL)
     │   ├── java/com/korashigroup/deal/   All Kotlin code (section 3)
     │   └── res/                  Resources (section 4)
+    ├── debug/                    Debug-only: HiltTestActivity + its manifest entry, the host for Hilt Robolectric UI tests
     ├── test/                     JVM unit tests + Robolectric (section 5)
     └── androidTest/              Instrumented tests (only the template test so far)
 ```
@@ -53,15 +54,15 @@ com.korashigroup.deal
 ├── core/                         Shared by every feature. No feature code imports another feature
 │   ├── designsystem/
 │   │   ├── theme/                Tokens from doc 01: Color, DealColors, Type, Shape, DealSpacing, DealSize, DealMotion, Theme (DealTheme)
-│   │   ├── component/            Shared composables from doc 02: DealButton, DealTextField, DealFilterChip, DealBadge, DealTopBar, Loading, States (Empty/Error)
+│   │   ├── component/            Shared composables from doc 02: DealButton, DealTextField, DealSelectField, DealFilterChip, DealBadge, DealTopBar, Loading, States (Empty/Error)
 │   │   ├── icon/                 DealIcons (vector drawables in res/drawable)
 │   │   └── preview/              @DealPreviews (LTR/RTL × light/dark) and DealPreviewSurface
 │   ├── network/                  ApiResult, DataError, safeApiCall, PagedDto, interceptors (Accept-Language, auth), RedactingLogger, TokenStore
 │   │   └── di/                   NetworkModule: Json, OkHttpClient, Retrofit
 │   ├── data/                     Repositories that several features use, one folder each
 │   │   ├── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
-│   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule. Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
-│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitFilters (website client-side filters, sorts and Budget), UnitsQuery (+ UnitSort)
+│   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule, BuySearchRequests (hands a search from Home to the Buy tab). Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
+│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitFilters (website client-side filters, sorts and Budget), BuySearch, UnitsQuery (+ UnitSort)
 │   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
 │   │   └── unit/                 UnitCard (iOS photo card, used by Home, Buy, similar units, favourites) + preview units
 │   └── util/                     formatNumber (Latin digits), SupportContacts (hotline, WhatsApp)
@@ -80,7 +81,7 @@ com.korashigroup.deal
 | Package | Holds | Milestone |
 |---|---|---|
 | `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
-| `feature/home/ui` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content; Buy hero, steps, safety rules, closing card | M2 |
+| `feature/home` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content. `ui/`: Buy hero, quick search, steps, regions, budget picker, offers, safety rules, closing card. `domain/`: region, budget and offers figures (website rules) | M2 |
 | `feature/units` | Buy (search), unit detail, similar units (UI only; data in `core/data/units`, card in `core/ui/unit`) | M2 |
 | `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
@@ -116,7 +117,7 @@ com.korashigroup.deal
 ```
 app/src/test/
 ├── java/com/korashigroup/deal/   Mirrors the main package: a test sits in the same package as the class it tests
-│   ├── core/testing/             Shared test helpers (MainDispatcherRule)
+│   ├── core/testing/             Shared test helpers: MainDispatcherRule, Fixtures, fake repositories, FakeDataModule (Hilt: replaces the real repositories in every Hilt test)
 │   ├── core/network/             safeApiCall, interceptors, redaction
 │   ├── core/model/, core/ui/     IntEnum, LocalizedText, MviViewModel
 │   ├── core/data/lookups/, units/  Mappers and repositories (MockWebServer)
@@ -126,6 +127,7 @@ app/src/test/
 ```
 
 - Robolectric tests pin `@Config(sdk = [35])` and a phone-sized screen.
+- A UI test that shows a screen with a Hilt ViewModel runs under Hilt: `@HiltAndroidTest`, `@Config(application = HiltTestApplication::class)`, `HiltAndroidRule` (order 0) and `createAndroidComposeRule<HiltTestActivity>()` (order 1). `FakeDataModule` swaps in fake repositories, so no test calls the API.
 - `androidTest/` is not used in v1 (AGENTS.md section 5).
 
 ## 6. Generated and local-only folders

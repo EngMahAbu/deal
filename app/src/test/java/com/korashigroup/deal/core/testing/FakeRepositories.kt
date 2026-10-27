@@ -1,0 +1,74 @@
+package com.korashigroup.deal.core.testing
+
+import com.korashigroup.deal.core.data.lookups.LookupsRepository
+import com.korashigroup.deal.core.data.units.UnitsRepository
+import com.korashigroup.deal.core.model.District
+import com.korashigroup.deal.core.model.Lookups
+import com.korashigroup.deal.core.model.Paged
+import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
+import com.korashigroup.deal.core.model.UnitListing
+import com.korashigroup.deal.core.model.UnitsQuery
+import com.korashigroup.deal.core.network.ApiResult
+import com.korashigroup.deal.core.network.DataError
+
+/** Serves [Fixtures] instead of the API; set [failure] to make every call fail with it. */
+class FakeUnitsRepository(
+    private val units: List<UnitListing> = Fixtures.units,
+    var failure: DataError? = null
+) : UnitsRepository {
+    var allUnitsCalls = 0
+        private set
+
+    private fun <T> result(data: () -> T): ApiResult<T> =
+        failure?.let { ApiResult.Failure(it) } ?: ApiResult.Success(data())
+
+    override suspend fun getUnits(
+        query: UnitsQuery,
+        page: Int,
+        pageSize: Int
+    ): ApiResult<Paged<UnitListing>> = result {
+        val pages = units.chunked(pageSize)
+        Paged(
+            pages.getOrElse(page - 1) { emptyList() },
+            page,
+            pageSize,
+            units.size,
+            pages.size,
+            page < pages.size
+        )
+    }
+
+    override suspend fun getAllUnits(forceRefresh: Boolean): ApiResult<List<UnitListing>> {
+        allUnitsCalls++
+        return result { units }
+    }
+
+    override suspend fun getUnit(idOrCode: String): ApiResult<UnitListing> =
+        units.firstOrNull { it.id == idOrCode || it.publicCode == idOrCode }
+            ?.let { result { it } } ?: ApiResult.Failure(DataError.NotFound())
+
+    override suspend fun getSimilarUnits(id: String, take: Int): ApiResult<List<UnitListing>> =
+        result { units.filter { it.id != id }.take(take) }
+}
+
+class FakeLookupsRepository(
+    private val lookups: Lookups = Fixtures.lookups,
+    private val subAreas: Map<Int, List<SubArea>> = emptyMap(),
+    var failure: DataError? = null
+) : LookupsRepository {
+    private fun <T> result(data: () -> T): ApiResult<T> =
+        failure?.let { ApiResult.Failure(it) } ?: ApiResult.Success(data())
+
+    override suspend fun getLookups(forceRefresh: Boolean): ApiResult<Lookups> = result { lookups }
+
+    override suspend fun getRegions(): ApiResult<List<Region>> = result { lookups.regions }
+
+    override suspend fun getSubAreas(regionId: Int): ApiResult<List<SubArea>> = result {
+        subAreas[regionId].orEmpty()
+    }
+
+    override suspend fun getDistricts(subAreaId: Int): ApiResult<List<District>> = result {
+        emptyList()
+    }
+}
