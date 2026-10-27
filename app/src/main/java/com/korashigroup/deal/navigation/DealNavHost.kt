@@ -31,15 +31,9 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit) {
             onNavigate = navigate,
             links = listOf(
                 PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")),
+                PlaceholderLink(R.string.screen_offers, OffersRoute),
                 PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
             )
-        )
-    }
-    composable<SearchRoute> {
-        PlaceholderScreen(
-            title = R.string.tab_search,
-            onNavigate = navigate,
-            links = listOf(PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")))
         )
     }
     composable<SellRoute> {
@@ -49,19 +43,17 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit) {
             links = listOf(PlaceholderLink(R.string.screen_sell_request, SellRequestRoute))
         )
     }
-    composable<OffersRoute> {
+    composable<SwapRoute> { PlaceholderScreen(title = R.string.tab_swap, onNavigate = navigate) }
+    composable<BuyRoute> {
         PlaceholderScreen(
-            title = R.string.tab_offers,
+            title = R.string.tab_buy,
             onNavigate = navigate,
-            links = listOf(
-                PlaceholderLink(R.string.screen_offer_detail, OfferDetailRoute("sample")),
-                PlaceholderLink(R.string.screen_received_offers, ReceivedOffersRoute)
-            )
+            links = listOf(PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")))
         )
     }
-    composable<ProfileRoute> {
+    composable<AccountRoute> {
         PlaceholderScreen(
-            title = R.string.tab_profile,
+            title = R.string.tab_account,
             onNavigate = navigate,
             links = listOf(
                 PlaceholderLink(R.string.screen_login, AuthGraph),
@@ -76,6 +68,30 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit) {
 }
 
 private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
+    composable<MenuRoute> {
+        PlaceholderScreen(
+            title = R.string.screen_menu,
+            onNavigate = navigate,
+            onBack = back,
+            links = listOf(
+                PlaceholderLink(R.string.screen_offers, OffersRoute),
+                PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
+                PlaceholderLink(R.string.screen_settings, SettingsRoute),
+                PlaceholderLink(R.string.screen_terms, TermsRoute)
+            )
+        )
+    }
+    composable<OffersRoute> {
+        PlaceholderScreen(
+            title = R.string.screen_offers,
+            onNavigate = navigate,
+            onBack = back,
+            links = listOf(
+                PlaceholderLink(R.string.screen_offer_detail, OfferDetailRoute("sample")),
+                PlaceholderLink(R.string.screen_received_offers, ReceivedOffersRoute)
+            )
+        )
+    }
     composable<UnitDetailRoute> {
         PlaceholderScreen(R.string.screen_unit_detail, navigate, onBack = back)
     }

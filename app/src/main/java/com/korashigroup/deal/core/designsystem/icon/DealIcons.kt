@@ -23,4 +23,20 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_message_square)
     val User: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_user)
+    val Tag: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_tag)
+    val Repeat: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_repeat)
+    val ClipboardList: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_clipboard_list)
+    val Bell: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_bell)
+    val Menu: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_menu)
+    val MessageCircle: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_message_circle)
+    val Headphones: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_headphones)
+    val Phone: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_phone)
 }

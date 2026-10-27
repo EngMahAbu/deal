@@ -4,6 +4,7 @@
     <!-- Common actions -->
     <string name="action_retry">إعادة المحاولة</string>
     <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
     <string name="loading">جارٍ التحميل…</string>
 
     <!-- Errors -->
@@ -20,12 +21,25 @@
 
     <!-- Bottom navigation -->
     <string name="tab_home">الرئيسية</string>
-    <string name="tab_search">بحث</string>
     <string name="tab_sell">بيع</string>
-    <string name="tab_offers">العروض</string>
-    <string name="tab_profile">حسابي</string>
+    <string name="tab_swap">بدّل</string>
+    <string name="tab_buy">اشتري</string>
+    <string name="tab_account">حسابي</string>
+
+    <!-- App header and support buttons -->
+    <string name="header_logo">ديل</string>
+    <string name="header_notifications">الإشعارات</string>
+    <string name="header_account">حسابي</string>
+    <string name="header_menu">القائمة</string>
+    <string name="support_whatsapp">كلمنا على واتساب</string>
+    <string name="support_call">اتصل بخدمة العملاء</string>
+    <string name="support_dialog_title">خدمة العملاء</string>
+    <string name="support_dialog_body">الخط الساخن: %1$s\nكل يوم من 10 الصبح لـ 10 بالليل</string>
+    <string name="support_dialog_call">اتصل الآن</string>
 
     <!-- Screens (placeholders until each feature lands) -->
+    <string name="screen_offers">العروض</string>
+    <string name="screen_menu">القائمة</string>
     <string name="screen_login">تسجيل الدخول</string>
     <string name="screen_register">إنشاء حساب</string>
     <string name="screen_verify_otp">تأكيد رقم الهاتف</string>

@@ -1,8 +1,8 @@
 # 07 — App structure (screens and navigation)
 
-> Status: **2026-10-26**, matches `development` after slice 1.4 (`feature/mvi-and-navigation`) plus the lookups debug screen from slice 1.5.
-> Source: the code in `navigation/` (`DealRoutes.kt`, `DealNavHost.kt`, `DealApp.kt`, `TopLevelDestination.kt`) and `03_features_and_navigation.md`.
-> When you add, rename or rewire a screen, update this file in the same slice.
+> Status: **2026-10-27**, matches `development` after M2 slice `feature/main-layout` (iOS layout: Home, Sell, Swap, Buy, Account tabs, app header, support buttons).
+> Source: the code in `navigation/` (`DealRoutes.kt`, `DealNavHost.kt`, `DealApp.kt`, `TopLevelDestination.kt`, `DealHeader.kt`, `SupportButtons.kt`) and `03_features_and_navigation.md`.
+> The owner's iOS app screenshots are the visual reference for every screen (owner rule, 2026-10-27). When you add, rename or rewire a screen, update this file in the same slice.
 
 ## 1. How the UI is put together
 
@@ -10,46 +10,60 @@
 MainActivity (@AndroidEntryPoint, edge to edge)
 └── DealTheme
     └── DealApp                     Scaffold: paper background, bottom inset only
-        ├── DealBottomBar           shown only while a tab screen is on top
+        ├── DealHeader              on tab screens only: logo, bell, account avatar, menu
+        ├── DealBottomBar           on tab screens only
+        ├── SupportButtons          on tab screens only: WhatsApp (start), support call dialog (end)
         └── DealNavHost             one NavHost, start = HomeRoute
             ├── 5 tab screens
-            ├── detail screens      (unit, offer, received offers, sell request, lookups debug)
-            ├── profile sub-screens (favourites, notifications, settings, terms, my sell requests)
+            ├── detail screens      (menu, offers, unit, offer, received offers, sell request, lookups debug)
+            ├── account sub-screens (favourites, notifications, settings, terms, my sell requests)
             └── AuthGraph           nested graph, start = LoginRoute
 ```
 
 - There is one activity and one `NavHost`. No fragments, no second activity.
 - Routes are type-safe `@Serializable` objects in `navigation/DealRoutes.kt`. Doc 03 still shows the older string routes (`"unit/{unitId}"`). The code is the reference for names. Doc 03's paths are kept only as the meaning of each screen.
-- Every screen draws its own top bar (`DealTopBar`), which also handles the status bar inset. `DealApp` passes only the navigation bar inset to the content.
-- The bottom bar appears when the current destination is one of the five tabs (`topLevelDestination()` in `DealApp.kt`). Any screen pushed on top of a tab hides it.
+- On tab screens `DealHeader` draws the status bar inset and `DealApp` consumes it, so a tab screen's own `DealTopBar` (its page title, e.g. "Buy") sits right under the header. Pushed screens get the whole screen and their `DealTopBar` handles the status bar.
+- The header, bottom bar and support buttons appear when the current destination is one of the five tabs (`topLevelDestination()` in `DealApp.kt`). Any screen pushed on top of a tab hides them.
+- Header actions: bell → `NotificationsRoute`, avatar → Account tab, menu → `MenuRoute` (full-screen app drawer, placeholder until its screenshots arrive). The logo is a temporary word mark until the owner sends the logo file.
+- Support buttons: chat opens `https://wa.me/<number>`, headset opens a dialog with the hotline and a call button (`tel:`). Numbers live in `core/util/SupportContacts.kt`.
 
 ## 2. Navigation map
 
 ```mermaid
 graph TD
     APP["DealApp"] --> HOME
+    APP --> HEADER["DealHeader"]
 
     subgraph Tabs["Bottom bar tabs"]
         HOME["Home<br/>HomeRoute"]
-        SEARCH["Search<br/>SearchRoute"]
         SELL["Sell<br/>SellRoute"]
-        OFFERS["Offers<br/>OffersRoute"]
-        PROFILE["Profile<br/>ProfileRoute"]
+        SWAP["Swap<br/>SwapRoute"]
+        BUY["Buy (search)<br/>BuyRoute"]
+        ACCOUNT["Account<br/>AccountRoute"]
     end
 
+    HEADER --> MENU["Menu (app drawer)<br/>MenuRoute"]
+    HEADER --> NOTIF
+    HEADER --> ACCOUNT
+
     HOME --> UNIT["Unit detail<br/>UnitDetailRoute(unitId)"]
+    HOME --> OFFERS["Offers<br/>OffersRoute"]
     HOME -. "M1 only" .-> LOOKUPS["Lookups debug<br/>LookupsDebugRoute"]
-    SEARCH --> UNIT
+    BUY --> UNIT
     SELL --> SELLREQ["Sell request<br/>SellRequestRoute"]
+    MENU --> OFFERS
+    MENU --> FAV
+    MENU --> SETTINGS
+    MENU --> TERMS
     OFFERS --> OFFER["Offer detail<br/>OfferDetailRoute(offerId)"]
     OFFERS --> RECEIVED["Received offers<br/>ReceivedOffersRoute"]
 
-    PROFILE --> AUTH
-    PROFILE --> FAV["Favourites<br/>FavouritesRoute"]
-    PROFILE --> NOTIF["Notifications<br/>NotificationsRoute"]
-    PROFILE --> MYSELL["My sell requests<br/>MySellRequestsRoute"]
-    PROFILE --> SETTINGS["Settings<br/>SettingsRoute"]
-    PROFILE --> TERMS["Terms<br/>TermsRoute"]
+    ACCOUNT --> AUTH
+    ACCOUNT --> FAV["Favourites<br/>FavouritesRoute"]
+    ACCOUNT --> NOTIF["Notifications<br/>NotificationsRoute"]
+    ACCOUNT --> MYSELL["My sell requests<br/>MySellRequestsRoute"]
+    ACCOUNT --> SETTINGS["Settings<br/>SettingsRoute"]
+    ACCOUNT --> TERMS["Terms<br/>TermsRoute"]
 
     subgraph AUTH["AuthGraph (nested)"]
         LOGIN["Login<br/>LoginRoute"]
@@ -72,25 +86,27 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Tab | Route | Label (ar / en) | Icon | Leads to today | Doc 03 | Built in |
 |---|---|---|---|---|---|---|
-| Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Unit detail, Lookups debug | 3.1 | M2 |
-| Search | `SearchRoute` | بحث / Search | `DealIcons.Search` | Unit detail | 3.2 | M2 |
-| Sell | `SellRoute` | بيع / Sell | `DealIcons.PlusCircle` | Sell request | 3.4 | M6 |
-| Offers | `OffersRoute` | العروض / Offers | `DealIcons.MessageSquare` | Offer detail, Received offers | 3.5 | M5 |
-| Profile | `ProfileRoute` | حسابي / Profile | `DealIcons.User` | Login, Favourites, Notifications, My sell requests, Settings, Terms | 3.8 | M4 |
+| Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Unit detail, Offers, Lookups debug | 3.1 | M2 |
+| Sell | `SellRoute` | بيع / Sell | `DealIcons.Tag` | Sell request | 3.4 | M6 |
+| Swap | `SwapRoute` | بدّل / Swap | `DealIcons.Repeat` | — (swap inquiry) | 3.3 | M7 |
+| Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail | 3.2 | M2 |
+| Account | `AccountRoute` | حسابي / Account | `DealIcons.ClipboardList` | Login, Favourites, Notifications, My sell requests, Settings, Terms | 3.8 | M4 |
 
 ### 3.2 Pushed screens (no bottom bar, back arrow in the top bar)
 
 | Screen | Route (arguments) | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
-| Unit detail | `UnitDetailRoute(unitId: String)` | Home, Search (later: favourites, deep links) | 3.3 | M2 |
+| Menu (full-screen app drawer) | `MenuRoute` | Header menu button | — | M2 placeholder; real drawer when its screenshots arrive |
+| Offers | `OffersRoute` | Home, Menu (no longer a tab) | 3.5 | M5 |
+| Unit detail | `UnitDetailRoute(unitId: String)` | Home, Buy (later: favourites, deep links) | 3.3 | M2 |
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
-| Favourites | `FavouritesRoute` | Profile | 3.10 | M4 |
-| Notifications | `NotificationsRoute` | Profile | 3.9 | M4 |
-| My sell requests | `MySellRequestsRoute` | Profile | 3.8 (`profile/my-units`) | M4 |
-| Settings | `SettingsRoute` | Profile | 3.8 | M4 |
-| Terms and privacy | `TermsRoute` | Profile | 3.8 | M4 |
+| Favourites | `FavouritesRoute` | Account, Menu | 3.10 | M4 |
+| Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
+| My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
+| Settings | `SettingsRoute` | Account, Menu | 3.8 | M4 |
+| Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
 | Lookups debug (temporary) | `LookupsDebugRoute` | Home | — | M1, removed when Home is built in M2 |
 
 `unitId` is a `String` because the API accepts a numeric id or a public code (`GET /api/units/{idOrCode}`).
@@ -99,12 +115,12 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Screen | Route | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
-| Login | `LoginRoute` | Profile (later: auth guard on any protected action) | 3.7 | M3 |
+| Login | `LoginRoute` | Account (later: auth guard on any protected action) | 3.7 | M3 |
 | Register | `RegisterRoute` | Login | 3.7 | M3 |
 | Verify OTP | `VerifyOtpRoute(phone: String)` | Register / OTP login, once a phone is entered | 3.7 | M3 |
 | Reset password | `ResetPasswordRoute` | Login | 3.7 | M3 |
 
-Profile navigates to `AuthGraph`, not to `LoginRoute` directly, so the auth flow can be popped as one unit after a successful login.
+Account navigates to `AuthGraph`, not to `LoginRoute` directly, so the auth flow can be popped as one unit after a successful login.
 
 ## 4. Navigation behaviour
 
@@ -130,5 +146,5 @@ These are in doc 03 but have no route or code yet. Add them to `DealRoutes.kt` a
 | Inquiry / contact / swap sheets | 3.3 | M7, bottom sheets (not routes) |
 | Document upload step | 1, 3.4 | M6, a step inside the sell request form |
 | Deep links `deal://unit/{id}`, `deal://offers`, `deal://sell`, web unit links | 5.4 | M2 (unit), later for offers and sell; declared with `deepLinks` on the composable plus intent filters in the manifest |
-| Language toggle, contact us, logout | 3.8 | M4, actions on Profile (not routes) |
+| Language toggle, contact us, logout | 3.8 | M4, actions on Account (not routes) |
 | Public "verify a unit" screen | — (06 M7) | M7 |

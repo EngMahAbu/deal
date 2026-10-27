@@ -1,11 +1,14 @@
 package com.korashigroup.deal.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -16,7 +19,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 
-/** Root of the UI: the nav host, with the bottom bar shown only on the five tab screens. */
+/**
+ * Root of the UI. On the five tab screens it adds the app header, the bottom bar and the floating support buttons
+ * (iOS layout, 2026-10-27); pushed screens get the whole screen and draw their own top bar.
+ */
 @Composable
 fun DealApp(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -24,15 +30,34 @@ fun DealApp(navController: NavHostController = rememberNavController()) {
 
     Scaffold(
         containerColor = DealTheme.colors.paper,
-        // Screens draw their own top bars, which handle the status bar; only the bottom inset is left here.
+        // The header handles the status bar itself; pushed screens' top bars do the same.
         contentWindowInsets = WindowInsets.navigationBars,
+        topBar = {
+            if (currentTab != null) {
+                DealHeader(
+                    onNotificationsClick = { navController.navigate(NotificationsRoute) },
+                    onAccountClick = { navController.navigateToTab(TopLevelDestination.Account) },
+                    onMenuClick = { navController.navigate(MenuRoute) }
+                )
+            }
+        },
         bottomBar = {
             if (currentTab != null) {
                 DealBottomBar(selected = currentTab, onSelect = navController::navigateToTab)
             }
         }
     ) { padding ->
-        DealNavHost(navController, Modifier.padding(padding))
+        Box(
+            Modifier
+                .padding(padding)
+                // Under the header the status bar is already taken, so tab screens' own top bars skip it.
+                .consumeWindowInsets(padding)
+        ) {
+            DealNavHost(navController)
+            if (currentTab != null) {
+                SupportButtons(Modifier.align(Alignment.BottomCenter))
+            }
+        }
     }
 }
 

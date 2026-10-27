@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-27**, matches `development` after M1, plus the `core/data/units` layer from M2 slice `feature/units-data`.
+> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data` and `feature/main-layout`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -62,7 +62,8 @@ com.korashigroup.deal
 │   │   ├── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
 │   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule. Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
 │   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitsQuery (+ UnitSort)
-│   └── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
+│   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
+│   └── util/                     formatNumber (Latin digits), SupportContacts (hotline, WhatsApp)
 │
 ├── feature/                      One package per feature, added as milestones land
 │   └── <feature>/
@@ -70,7 +71,7 @@ com.korashigroup.deal
 │       ├── domain/               Domain models, XxxRepository interface, use cases with real logic only
 │       └── ui/                   XxxContract (State/Intent/Effect), XxxViewModel, XxxScreen, XxxContent (+ previews)
 │
-└── navigation/                   DealApp (Scaffold + bottom bar), DealNavHost, DealRoutes, TopLevelDestination, DealBottomBar, PlaceholderScreen
+└── navigation/                   DealApp (Scaffold: header, bottom bar, support buttons on tabs), DealHeader, SupportButtons, DealNavHost, DealRoutes, TopLevelDestination, DealBottomBar, PlaceholderScreen
 ```
 
 ### Features: today and planned

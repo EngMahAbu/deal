@@ -8,13 +8,14 @@ import kotlinx.serialization.Serializable
 // Bottom-bar tabs
 @Serializable data object HomeRoute
 
-@Serializable data object SearchRoute
-
 @Serializable data object SellRoute
 
-@Serializable data object OffersRoute
+@Serializable data object SwapRoute
 
-@Serializable data object ProfileRoute
+// Buy is the units search screen
+@Serializable data object BuyRoute
+
+@Serializable data object AccountRoute
 
 // Auth (nested graph)
 @Serializable data object AuthGraph
@@ -27,7 +28,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ResetPasswordRoute
 
-// Details
+// Details (Offers lost its tab: it is reached from Home and the menu)
+@Serializable data object OffersRoute
+
 @Serializable data class UnitDetailRoute(val unitId: String)
 
 @Serializable data class OfferDetailRoute(val offerId: String)
@@ -46,6 +49,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object TermsRoute
 
 @Serializable data object MySellRequestsRoute
+
+// Full-screen app drawer opened from the header menu (placeholder until its screenshots arrive)
+@Serializable data object MenuRoute
 
 // Temporary (M1): live reference data, reached from the Home placeholder
 @Serializable data object LookupsDebugRoute

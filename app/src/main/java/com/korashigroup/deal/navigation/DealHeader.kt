@@ -1,0 +1,111 @@
+package com.korashigroup.deal.navigation
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.icon.DealIcons
+import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
+import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealSize
+import com.korashigroup.deal.core.designsystem.theme.DealSpacing
+import com.korashigroup.deal.core.designsystem.theme.DealTheme
+
+/**
+ * App header shown above every tab, after the iOS app: logo at the start, then bell, account avatar and menu at
+ * the end. It draws the status bar inset itself.
+ */
+@Composable
+fun DealHeader(
+    onNotificationsClick: () -> Unit,
+    onAccountClick: () -> Unit,
+    onMenuClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = DealTheme.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(colors.paper)
+            .statusBarsPadding()
+            .padding(horizontal = DealSpacing.pageHorizontal, vertical = DealSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        DealLogo()
+        Spacer(Modifier.weight(1f))
+        IconButton(onClick = onNotificationsClick) {
+            Icon(
+                DealIcons.Bell,
+                contentDescription = stringResource(R.string.header_notifications),
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconLarge)
+            )
+        }
+        IconButton(
+            onClick = onAccountClick,
+            modifier = Modifier
+                .size(DealSize.headerButton)
+                .clip(CircleShape)
+                .background(colors.brand)
+        ) {
+            Icon(
+                DealIcons.User,
+                contentDescription = stringResource(R.string.header_account),
+                tint = colors.onBrand,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+        }
+        IconButton(
+            onClick = onMenuClick,
+            modifier = Modifier
+                .size(DealSize.headerButton)
+                .clip(MaterialTheme.shapes.large)
+                .background(colors.surface)
+                .border(DealSize.border, colors.line, MaterialTheme.shapes.large)
+        ) {
+            Icon(
+                DealIcons.Menu,
+                contentDescription = stringResource(R.string.header_menu),
+                tint = colors.ink,
+                modifier = Modifier.size(DealSize.iconLarge)
+            )
+        }
+    }
+}
+
+/** The owner's logo badge (res/drawable/logo_deal.xml); brand art, so it is not mirrored in RTL. */
+@Composable
+private fun DealLogo() {
+    Image(
+        painter = painterResource(R.drawable.logo_deal),
+        contentDescription = stringResource(R.string.header_logo),
+        modifier = Modifier.height(DealSize.headerLogoHeight)
+    )
+}
+
+@DealPreviews
+@Composable
+private fun DealHeaderPreview() {
+    DealPreviewSurface {
+        DealHeader(onNotificationsClick = {}, onAccountClick = {}, onMenuClick = {})
+    }
+}

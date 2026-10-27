@@ -17,4 +17,12 @@ object DealSize {
     val spinner = 20.dp
     val spinnerStroke = 2.dp
     val border = 1.dp
+
+    /** Round and square buttons in the app header (avatar, menu), after the iOS app. */
+    val headerButton = 44.dp
+    val headerLogoHeight = 44.dp
+
+    /** Floating WhatsApp and support buttons above the bottom bar. */
+    val floatingButton = 52.dp
+    val floatingElevation = 6.dp
 }

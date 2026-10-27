@@ -7,25 +7,25 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import kotlin.reflect.KClass
 
-/** The five bottom-bar tabs (doc 02 section 7), in reading order; the bar mirrors itself in RTL. */
+/** The five bottom-bar tabs, in the iOS app's order (2026-10-27); the bar mirrors itself in RTL. */
 enum class TopLevelDestination(
     val route: Any,
     val routeClass: KClass<*>,
     @StringRes val label: Int
 ) {
     Home(HomeRoute, HomeRoute::class, R.string.tab_home),
-    Search(SearchRoute, SearchRoute::class, R.string.tab_search),
     Sell(SellRoute, SellRoute::class, R.string.tab_sell),
-    Offers(OffersRoute, OffersRoute::class, R.string.tab_offers),
-    Profile(ProfileRoute, ProfileRoute::class, R.string.tab_profile)
+    Swap(SwapRoute, SwapRoute::class, R.string.tab_swap),
+    Buy(BuyRoute, BuyRoute::class, R.string.tab_buy),
+    Account(AccountRoute, AccountRoute::class, R.string.tab_account)
     ;
 
     val icon: ImageVector
         @Composable get() = when (this) {
             Home -> DealIcons.Home
-            Search -> DealIcons.Search
-            Sell -> DealIcons.PlusCircle
-            Offers -> DealIcons.MessageSquare
-            Profile -> DealIcons.User
+            Sell -> DealIcons.Tag
+            Swap -> DealIcons.Repeat
+            Buy -> DealIcons.Search
+            Account -> DealIcons.ClipboardList
         }
 }

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
@@ -11,8 +12,10 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
@@ -44,7 +47,7 @@ class DealAppNavigationTest {
         setContent()
 
         tab(TopLevelDestination.Home).assertIsSelected()
-        tab(TopLevelDestination.Offers).assertIsNotSelected()
+        tab(TopLevelDestination.Buy).assertIsNotSelected()
     }
 
     @Test
@@ -75,18 +78,57 @@ class DealAppNavigationTest {
     fun `selected tab and its back stack survive recreation`() {
         val restoration = StateRestorationTester(rule)
         setContent(restoration)
-        tab(TopLevelDestination.Offers).performClick()
-        rule.onNode(
-            hasText(text(R.string.screen_received_offers)) and hasClickAction()
-        ).performClick()
+        tab(TopLevelDestination.Sell).performClick()
+        rule.onNode(hasText(text(R.string.screen_sell_request)) and hasClickAction()).performClick()
 
-        rule.onAllNodesWithText(text(R.string.screen_received_offers)).assertCountEquals(2)
+        rule.onAllNodesWithText(text(R.string.screen_sell_request)).assertCountEquals(2)
 
         restoration.emulateSavedInstanceStateRestore()
 
-        // Still on the detail opened from Offers; back lands on Offers, not Home.
-        rule.onAllNodesWithText(text(R.string.screen_received_offers)).assertCountEquals(2)
+        // Still on the screen opened from Sell; back lands on Sell, not Home.
+        rule.onAllNodesWithText(text(R.string.screen_sell_request)).assertCountEquals(2)
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
-        tab(TopLevelDestination.Offers).assertIsSelected()
+        tab(TopLevelDestination.Sell).assertIsSelected()
+    }
+
+    @Test
+    fun `header and support buttons show on tabs only`() {
+        setContent()
+        rule.onNodeWithContentDescription(text(R.string.header_menu)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(text(R.string.support_whatsapp)).assertIsDisplayed()
+
+        rule.onNode(hasText(text(R.string.screen_unit_detail)) and hasClickAction()).performClick()
+
+        rule.onAllNodesWithContentDescription(text(R.string.header_menu)).assertCountEquals(0)
+        rule.onAllNodesWithContentDescription(text(R.string.support_whatsapp)).assertCountEquals(0)
+    }
+
+    @Test
+    fun `header opens notifications, menu and the account tab`() {
+        setContent()
+
+        rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
+        rule.onAllNodesWithText(text(R.string.screen_notifications)).assertCountEquals(2)
+        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+
+        rule.onNodeWithContentDescription(text(R.string.header_menu)).performClick()
+        rule.onNode(hasText(text(R.string.screen_offers)) and hasClickAction()).performClick()
+        rule.onAllNodesWithText(text(R.string.screen_offers)).assertCountEquals(2)
+        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+
+        rule.onNodeWithContentDescription(text(R.string.header_account)).performClick()
+        tab(TopLevelDestination.Account).assertIsSelected()
+    }
+
+    @Test
+    fun `support button shows the call dialog and cancel closes it`() {
+        setContent()
+
+        rule.onNodeWithContentDescription(text(R.string.support_call)).performClick()
+        rule.onNodeWithText(text(R.string.support_dialog_title)).assertIsDisplayed()
+
+        rule.onNodeWithText(text(R.string.action_cancel)).performClick()
+        rule.onAllNodesWithText(text(R.string.support_dialog_title)).assertCountEquals(0)
     }
 }
