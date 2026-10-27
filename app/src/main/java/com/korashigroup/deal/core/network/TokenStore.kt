@@ -8,7 +8,7 @@ interface TokenStore {
     fun accessToken(): String?
 }
 
-/** Stand-in until M3 adds the encrypted, persisted store; it never holds a token yet. */
+/** For tests. The app binds the encrypted, persisted `SessionStore` (core/data/session). */
 @Singleton
 class InMemoryTokenStore @Inject constructor() : TokenStore {
     @Volatile

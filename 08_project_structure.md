@@ -57,12 +57,13 @@ com.korashigroup.deal
 │   │   ├── component/            Shared composables from doc 02: DealButton, DealTextField, DealSelectField, DealFilterChip, DealBadge, DealTopBar, Loading, States (Empty/Error)
 │   │   ├── icon/                 DealIcons (vector drawables in res/drawable)
 │   │   └── preview/              @DealPreviews (LTR/RTL × light/dark) and DealPreviewSurface
-│   ├── network/                  ApiResult, DataError, safeApiCall, PagedDto, interceptors (Accept-Language, auth), RedactingLogger, TokenStore
-│   │   └── di/                   NetworkModule: Json, OkHttpClient, Retrofit
+│   ├── network/                  ApiResult, DataError, safeApiCall, PagedDto, interceptors (Accept-Language, auth), RedactingLogger, TokenStore, TokenAuthenticator (single-flight refresh on 401) + TokenRefresher
+│   │   └── di/                   NetworkModule: Json, OkHttpClient (with the authenticator), Retrofit, and a bare @RefreshClient Retrofit used only for /api/auth/refresh
 │   ├── data/                     Repositories that several features use, one folder each
 │   │   ├── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
+│   │   ├── session/              The signed-in session: AuthApi (login, logout, me) + RefreshApi, AuthDto, StoredSession (+ mappers), SessionStore (Tink-encrypted DataStore, the app's TokenStore; excluded from backup), SessionTokenRefresher, SessionRepository (currentUser, login, refreshCurrentUser, logout) + Impl, SessionModule. Register, OTP and reset calls join AuthApi with their screens
 │   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule, BuySearchRequests (hands a search from Home to the Buy tab). Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
-│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitFilters (website client-side filters, sorts and Budget), BuySearch, UnitsQuery (+ UnitSort)
+│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, User (signed-in user; role kept as a bare code until the names are known), LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitFilters (website client-side filters, sorts and Budget), BuySearch, UnitsQuery (+ UnitSort)
 │   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, compactAmount, small UI helpers shared by screens
 │   │   └── unit/                 UnitCard (iOS photo card, used by Home, Buy, similar units, favourites) + preview units
 │   └── util/                     formatNumber (Latin digits), SupportContacts (hotline, WhatsApp)
@@ -84,7 +85,7 @@ com.korashigroup.deal
 | `feature/home` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content. `ui/`: shared hero (`HomeHero`), Buy (quick search, steps, regions, budget picker, offers, safety rules, closing card), Sell (pitch, benefits, cancellation calculator, why sell, comparison, closing card) and Swap (pitch, steps, "Only on DEAL" example, swappable units, closing card). `domain/`: region, budget and offers figures and the cancellation estimate (website rules) | M2 |
 | `feature/protection` | `ui/`: Your protection (ضمان حقك): promise cards, the Home safety tiles, selling/buying rules switch, Not allowed, transfer day, contact card. Static copy, no data layer | M2 |
 | `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time) and BuyFilterSheet (budget, area, location, category, type, developer). `domain/`: ActiveFilters (pills). `ui/detail`: unit detail (gallery, price card, savings, figures, checks and payment plan, dues, similar units). Data in `core/data/units`, card in `core/ui/unit` | M2 |
-| `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
+| `feature/auth` | Login, register, OTP, reset password screens. The session itself (token storage, refresh, current user) is in `core/data/session`, since every feature reads it | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
 | `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |
 | `feature/notifications` | Notifications list, unread count | M4 |
