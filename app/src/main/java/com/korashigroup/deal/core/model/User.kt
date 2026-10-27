@@ -11,5 +11,7 @@ data class User(
     val email: String?,
     val roleCode: Int,
     val isPhoneVerified: Boolean,
-    val avatarUrl: String?
+    val avatarUrl: String?,
+    /** When the account was created, ISO-8601 as the server sends it; shown as "Member since". */
+    val createdAt: String? = null
 )

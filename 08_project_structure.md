@@ -86,7 +86,7 @@ com.korashigroup.deal
 | `feature/protection` | `ui/`: Your protection (ضمان حقك): promise cards, the Home safety tiles, selling/buying rules switch, Not allowed, transfer day, contact card. Static copy, no data layer | M2 |
 | `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time) and BuyFilterSheet (budget, area, location, category, type, developer). `domain/`: ActiveFilters (pills). `ui/detail`: unit detail (gallery, price card, savings, figures, checks and payment plan, dues, similar units). Data in `core/data/units`, card in `core/ui/unit` | M2 |
 | `feature/auth` | `ui/`: Login (iOS IMG_1078), AuthTopBar (title + close X, optional back), AuthLink; register, OTP and reset password to come. `domain/`: MobileNumber (Egyptian mobile check, Arabic-Indic digits to Latin). The session itself (token storage, refresh, current user) is in `core/data/session`, since every feature reads it | M3 |
-| `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
+| `feature/profile` | `ui/`: My account on the Account tab (iOS IMG_0993-0995): user card with Log out, sell requests / saved / comparisons tiles (comparisons static until the API has it), Offers card, sell requests section, signed-out card. `data/`: AccountApi (/api/me/sell-requests, favorites), AccountRepository. Later: settings, terms, edit profile | M4 |
 | `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |
 | `feature/notifications` | Notifications list, unread count | M4 |
 | `feature/offers` | Sent/received offers, negotiation | M5 |

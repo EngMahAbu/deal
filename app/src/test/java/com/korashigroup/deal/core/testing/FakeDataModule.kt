@@ -2,8 +2,13 @@ package com.korashigroup.deal.core.testing
 
 import com.korashigroup.deal.core.data.lookups.LookupsModule
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
+import com.korashigroup.deal.core.data.session.SessionModule
+import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.data.units.UnitsModule
 import com.korashigroup.deal.core.data.units.UnitsRepository
+import com.korashigroup.deal.core.network.InMemoryTokenStore
+import com.korashigroup.deal.core.network.TokenRefresher
+import com.korashigroup.deal.core.network.TokenStore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
@@ -14,7 +19,7 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [UnitsModule::class, LookupsModule::class]
+    replaces = [UnitsModule::class, LookupsModule::class, SessionModule::class]
 )
 object FakeDataModule {
     @Provides
@@ -24,4 +29,15 @@ object FakeDataModule {
     @Provides
     @Singleton
     fun provideLookupsRepository(): LookupsRepository = FakeLookupsRepository()
+
+    @Provides
+    @Singleton
+    fun provideSessionRepository(): SessionRepository = FakeSessionRepository()
+
+    @Provides
+    @Singleton
+    fun provideTokenStore(): TokenStore = InMemoryTokenStore()
+
+    @Provides
+    fun provideTokenRefresher(): TokenRefresher = TokenRefresher { null }
 }

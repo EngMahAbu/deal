@@ -30,6 +30,7 @@
     <string name="header_logo">ديل</string>
     <string name="header_notifications">الإشعارات</string>
     <string name="header_account">حسابي</string>
+    <string name="header_sign_in">تسجيل الدخول</string>
     <string name="header_menu">القائمة</string>
     <string name="support_whatsapp">كلمنا على واتساب</string>
     <string name="support_call">اتصل بخدمة العملاء</string>
@@ -548,4 +549,24 @@
     <string name="login_error_wrong_credentials">رقم الموبايل أو كلمة المرور غير صحيحة.</string>
     <string name="action_show_password">إظهار كلمة المرور</string>
     <string name="action_hide_password">إخفاء كلمة المرور</string>
+    <!-- My account (iOS IMG_0993-0995) -->
+    <string name="account_title">حسابي</string>
+    <string name="account_member_since">عضو منذ %1$s</string>
+    <string name="account_logout">تسجيل الخروج</string>
+    <string name="account_tile_sell_requests">طلبات البيع</string>
+    <string name="account_tile_saved">المحفوظة</string>
+    <string name="account_tile_comparisons">مقارنات السوق</string>
+    <string name="account_offers_title">العروض والتفاوض</string>
+    <string name="account_offers_text">عروضك على الوحدات، والعروض على وحداتك</string>
+    <string name="account_sell_requests_title">طلبات البيع</string>
+    <string name="account_sell_requests_text">تابع مراجعة وحدتك ونشرها خطوة بخطوة</string>
+    <string name="account_list_a_unit">اعرض وحدة</string>
+    <string name="account_request_code_placeholder">اكتب كود الطلب، مثلاً WH…</string>
+    <string name="account_request_code_search">ابحث بكود الطلب</string>
+    <string name="account_no_requests_title">لسه مقدمتش طلبات وحدات</string>
+    <string name="account_no_requests_text">اعرض وحدتك في دقيقة وتابع كل خطوات المراجعة والمشترين من هنا</string>
+    <string name="account_list_your_unit">اعرض وحدتك</string>
+    <string name="account_signed_out_title">سجّل الدخول برقم موبايلك</string>
+    <string name="account_signed_out_text">شوف طلباتك والوحدات المحفوظة من أي جهاز.</string>
+    <string name="account_sign_in">تسجيل الدخول</string>
 </resources>

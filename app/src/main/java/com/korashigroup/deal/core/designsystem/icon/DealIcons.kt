@@ -87,6 +87,12 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_down)
     val ChevronUp: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_up)
+
+    /** Lucide log-out (door with an arrow); iOS uses this shape for its signed-out "Sign in" header button. */
+    val LogOut: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_log_out)
+    val CircleUser: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_user)
     val Eye: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_eye)
     val EyeOff: ImageVector

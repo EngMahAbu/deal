@@ -97,7 +97,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Sell | `SellRoute` | بيع / Sell | `DealIcons.Tag` | Sell request | 3.4 | M6 |
 | Swap | `SwapRoute` | بدّل / Swap | `DealIcons.Repeat` | — (swap inquiry) | 3.3 | M7 |
 | Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail, Sell tab ("Have a unit to sell?"). Real screen (`feature/units/ui/buy`); takes searches from Home through `BuySearchRequests`. The Filter button opens a bottom sheet (`BuyFilterSheet`, no route) | 3.2 | M2 (list and filter sheet built) |
-| Account | `AccountRoute` | حسابي / Account | `DealIcons.ClipboardList` | Login, Favourites, Notifications, My sell requests, Settings, Terms | 3.8 | M4 |
+| Account | `AccountRoute` | حسابي / Account | `DealIcons.ClipboardList` | My account (`AccountScreen`). Signed out: Log in (AuthGraph). Signed in: My sell requests (tile, request code, rows), Favourites (Saved), `ComparisonsRoute` (placeholder), Offers, Sell tab (List a unit). Signed out it shows the sign-in card above the same tiles and sections (iOS IMG_1081). Header: the user's initial when signed in, a sign-in button (opens AuthGraph) when signed out | 3.8 | M3 (built) |
 
 ### 3.2 Pushed screens (no bottom bar, back arrow in the top bar)
 
@@ -109,6 +109,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
+| Market comparisons | `ComparisonsRoute` | Account tile | — | Placeholder; the count is a static 6 (TODO in AccountSections.kt) until the backend has a source |
 | Favourites | `FavouritesRoute` | Account, Menu | 3.10 | M4 |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |

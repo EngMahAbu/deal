@@ -13,6 +13,7 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
+import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
@@ -59,17 +60,15 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
         )
     }
     composable<AccountRoute> {
-        PlaceholderScreen(
-            title = R.string.tab_account,
-            onNavigate = navigate,
-            links = listOf(
-                PlaceholderLink(R.string.screen_login, AuthGraph),
-                PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
-                PlaceholderLink(R.string.screen_notifications, NotificationsRoute),
-                PlaceholderLink(R.string.screen_my_sell_requests, MySellRequestsRoute),
-                PlaceholderLink(R.string.screen_settings, SettingsRoute),
-                PlaceholderLink(R.string.screen_terms, TermsRoute)
-            )
+        AccountScreen(
+            onOpenLogin = { navigate(AuthGraph) },
+            onOpenSellRequests = { navigate(MySellRequestsRoute) },
+            onOpenFavourites = { navigate(FavouritesRoute) },
+            onOpenComparisons = { navigate(ComparisonsRoute) },
+            onOpenOffers = { navigate(OffersRoute) },
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
+            // The request tracker comes with the sell flow (M6); until then the list placeholder stands in.
+            onOpenSellRequest = { navigate(MySellRequestsRoute) }
         )
     }
 }
@@ -156,6 +155,9 @@ private fun NavGraphBuilder.profileScreens(navigate: (Any) -> Unit, back: () -> 
         PlaceholderScreen(R.string.screen_settings, navigate, onBack = back)
     }
     composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
+    composable<ComparisonsRoute> {
+        PlaceholderScreen(R.string.account_tile_comparisons, navigate, onBack = back)
+    }
     composable<MySellRequestsRoute> {
         PlaceholderScreen(R.string.screen_my_sell_requests, navigate, onBack = back)
     }

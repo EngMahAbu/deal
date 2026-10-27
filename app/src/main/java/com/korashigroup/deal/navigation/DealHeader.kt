@@ -15,12 +15,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
@@ -35,8 +39,11 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
  */
 @Composable
 fun DealHeader(
+    /** The signed-in user's initial for the avatar; null (signed out) shows the sign-in button. */
+    userInitial: String?,
     onNotificationsClick: () -> Unit,
     onAccountClick: () -> Unit,
+    onSignInClick: () -> Unit,
     onMenuClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -60,19 +67,33 @@ fun DealHeader(
                 modifier = Modifier.size(DealSize.iconLarge)
             )
         }
-        IconButton(
-            onClick = onAccountClick,
-            modifier = Modifier
-                .size(DealSize.headerButton)
-                .clip(CircleShape)
-                .background(colors.brand)
-        ) {
-            Icon(
-                DealIcons.User,
-                contentDescription = stringResource(R.string.header_account),
-                tint = colors.onBrand,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
+        if (userInitial == null) {
+            // Signed out, iOS shows a plain sign-in icon here instead of the avatar.
+            IconButton(onClick = onSignInClick) {
+                Icon(
+                    DealIcons.LogOut,
+                    contentDescription = stringResource(R.string.header_sign_in),
+                    tint = colors.brand,
+                    modifier = Modifier.size(DealSize.iconLarge)
+                )
+            }
+        } else {
+            val accountLabel = stringResource(R.string.header_account)
+            IconButton(
+                onClick = onAccountClick,
+                modifier = Modifier
+                    .size(DealSize.headerButton)
+                    .clip(CircleShape)
+                    .background(colors.brand)
+                    .semantics { contentDescription = accountLabel }
+            ) {
+                Text(
+                    text = userInitial,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onBrand
+                )
+            }
         }
         IconButton(
             onClick = onMenuClick,
@@ -106,6 +127,7 @@ private fun DealLogo() {
 @Composable
 private fun DealHeaderPreview() {
     DealPreviewSurface {
-        DealHeader(onNotificationsClick = {}, onAccountClick = {}, onMenuClick = {})
+        DealHeader(userInitial = "H", onNotificationsClick = {
+        }, onAccountClick = {}, onSignInClick = {}, onMenuClick = {})
     }
 }

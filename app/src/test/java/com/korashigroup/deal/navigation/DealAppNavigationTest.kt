@@ -93,6 +93,11 @@ class DealAppNavigationTest {
                     text(R.string.buy_title)
                 ).assertIsDisplayed()
 
+                // The real Account screen, signed out in tests (FakeSessionRepository).
+                TopLevelDestination.Account -> rule.onNodeWithText(
+                    text(R.string.account_signed_out_title)
+                ).assertIsDisplayed()
+
                 else ->
                     // Top bar title, placeholder title and the tab label.
                     rule.onAllNodesWithText(text(destination.label)).assertCountEquals(3)
@@ -165,7 +170,7 @@ class DealAppNavigationTest {
     }
 
     @Test
-    fun `header opens notifications, menu and the account tab`() {
+    fun `header opens notifications, menu and sign-in`() {
         setContent()
 
         rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
@@ -178,8 +183,9 @@ class DealAppNavigationTest {
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
 
-        rule.onNodeWithContentDescription(text(R.string.header_account)).performClick()
-        tab(TopLevelDestination.Account).assertIsSelected()
+        // Signed out (FakeSessionRepository), the account button is the sign-in button.
+        rule.onNodeWithContentDescription(text(R.string.header_sign_in)).performClick()
+        rule.onNodeWithText(text(R.string.login_forgot_password)).assertIsDisplayed()
     }
 
     @Test

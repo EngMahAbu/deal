@@ -30,6 +30,7 @@
     <string name="header_logo">DEAL</string>
     <string name="header_notifications">Notifications</string>
     <string name="header_account">Account</string>
+    <string name="header_sign_in">Sign in</string>
     <string name="header_menu">Menu</string>
     <string name="support_whatsapp">Chat with us on WhatsApp</string>
     <string name="support_call">Call customer support</string>
@@ -542,4 +543,24 @@
     <string name="login_error_wrong_credentials">Wrong mobile number or password.</string>
     <string name="action_show_password">Show password</string>
     <string name="action_hide_password">Hide password</string>
+    <!-- My account (iOS IMG_0993-0995) -->
+    <string name="account_title">My account</string>
+    <string name="account_member_since">Member since %1$s</string>
+    <string name="account_logout">Log out</string>
+    <string name="account_tile_sell_requests">Sell requests</string>
+    <string name="account_tile_saved">Saved</string>
+    <string name="account_tile_comparisons">Market comparisons</string>
+    <string name="account_offers_title">Offers &amp; negotiation</string>
+    <string name="account_offers_text">Your offers on units, and the offers on your units</string>
+    <string name="account_sell_requests_title">Sell requests</string>
+    <string name="account_sell_requests_text">Follow your unit review and listing step by step</string>
+    <string name="account_list_a_unit">List a unit</string>
+    <string name="account_request_code_placeholder">Enter request code, e.g. WH…</string>
+    <string name="account_request_code_search">Search by request code</string>
+    <string name="account_no_requests_title">No unit requests submitted yet</string>
+    <string name="account_no_requests_text">List your unit in a minute and track all review and buyer steps from here</string>
+    <string name="account_list_your_unit">List your unit</string>
+    <string name="account_signed_out_title">Sign in with your mobile</string>
+    <string name="account_signed_out_text">See your requests and saved units on any device.</string>
+    <string name="account_sign_in">Sign in</string>
 </resources>

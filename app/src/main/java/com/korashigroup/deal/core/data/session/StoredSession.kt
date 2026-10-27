@@ -27,5 +27,6 @@ fun UserDto.toUser(): User = User(
     email = email?.takeIf { it.isNotBlank() },
     roleCode = role,
     isPhoneVerified = isPhoneVerified,
-    avatarUrl = avatarUrl?.takeIf { it.isNotBlank() }
+    avatarUrl = avatarUrl?.takeIf { it.isNotBlank() },
+    createdAt = createdAt
 )

@@ -14,6 +14,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -22,14 +24,19 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.feature.profile.ui.userInitial
 
 /**
  * Root of the UI. On the five tab screens it adds the app header, the bottom bar and the floating support buttons
  * (iOS layout, 2026-10-27); pushed screens get the whole screen and draw their own top bar.
  */
 @Composable
-fun DealApp(navController: NavHostController = rememberNavController()) {
+fun DealApp(
+    navController: NavHostController = rememberNavController(),
+    sessionViewModel: AppSessionViewModel = hiltViewModel()
+) {
     val backStackEntry by navController.currentBackStackEntryAsState()
+    val user by sessionViewModel.user.collectAsStateWithLifecycle()
     // Unit detail keeps the tab chrome, as on iOS, with the last tab shown still selected. A unit is only
     // reached from a tab (or another unit), so the last tab is the one it was opened from.
     var lastTab by rememberSaveable { mutableStateOf(TopLevelDestination.Home) }
@@ -45,8 +52,10 @@ fun DealApp(navController: NavHostController = rememberNavController()) {
         topBar = {
             if (currentTab != null) {
                 DealHeader(
+                    userInitial = user?.let(::userInitial),
                     onNotificationsClick = { navController.navigate(NotificationsRoute) },
                     onAccountClick = { navController.navigateToTab(TopLevelDestination.Account) },
+                    onSignInClick = { navController.navigate(AuthGraph) },
                     onMenuClick = { navController.navigate(MenuRoute) }
                 )
             }
