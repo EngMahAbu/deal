@@ -1,7 +1,9 @@
 package com.korashigroup.deal.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -11,6 +13,7 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
+import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
 
 /** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
 @Composable
@@ -20,7 +23,7 @@ fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier)
 
     NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
         tabs(navigate, openTab = { navController.navigateToTab(it) })
-        details(navigate, back)
+        details(navController, navigate, back)
         profileScreens(navigate, back)
         authGraph(navigate, back)
     }
@@ -69,7 +72,11 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     }
 }
 
-private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
+private fun NavGraphBuilder.details(
+    navController: NavHostController,
+    navigate: (Any) -> Unit,
+    back: () -> Unit
+) {
     composable<MenuRoute> {
         PlaceholderScreen(
             title = R.string.screen_menu,
@@ -107,8 +114,19 @@ private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
             )
         )
     }
-    composable<UnitDetailRoute> {
-        PlaceholderScreen(R.string.screen_unit_detail, navigate, onBack = back)
+    composable<UnitDetailRoute> { entry ->
+        // Fixed when the screen opens, so pushing a similar unit on top does not relabel this one.
+        val backTab = remember(entry) {
+            navController.previousBackStackEntry?.destination?.topLevelDestination()
+        }
+        UnitDetailScreen(
+            backLabel = backTab?.let { stringResource(it.label) },
+            onBack = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenVerify = { navigate(VerifyUnitRoute) },
+            onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
+            onOpenOffers = { navigate(OffersRoute) }
+        )
     }
     composable<OfferDetailRoute> {
         PlaceholderScreen(R.string.screen_offer_detail, navigate, onBack = back)

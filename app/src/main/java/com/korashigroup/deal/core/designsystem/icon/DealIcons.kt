@@ -105,4 +105,20 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_building)
     val ArrowLeftRight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_left_right)
+    val Images: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_images)
+    val CalendarPlus: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar_plus)
+    val Calendar: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar)
+    val BedDouble: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_bed_double)
+    val Bath: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_bath)
+    val SquareDashed: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_dashed)
+    val Paintbrush: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_paintbrush)
+    val ChevronRight: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_right)
 }

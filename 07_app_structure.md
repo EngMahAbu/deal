@@ -1,6 +1,6 @@
 # 07 — App structure (screens and navigation)
 
-> Status: **2026-10-27**, matches `development` after M2 slice `feature/buy-list` (iOS layout: Home, Sell, Swap, Buy, Account tabs, app header, support buttons).
+> Status: **2026-10-27**, matches `development` after M2 slice `feature/unit-detail` (iOS layout: Home, Sell, Swap, Buy, Account tabs, app header, support buttons).
 > Source: the code in `navigation/` (`DealRoutes.kt`, `DealNavHost.kt`, `DealApp.kt`, `TopLevelDestination.kt`, `DealHeader.kt`, `SupportButtons.kt`) and `03_features_and_navigation.md`.
 > The owner's iOS app screenshots are the visual reference for every screen (owner rule, 2026-10-27). When you add, rename or rewire a screen, update this file in the same slice.
 
@@ -23,7 +23,7 @@ MainActivity (@AndroidEntryPoint, edge to edge)
 - There is one activity and one `NavHost`. No fragments, no second activity.
 - Routes are type-safe `@Serializable` objects in `navigation/DealRoutes.kt`. Doc 03 still shows the older string routes (`"unit/{unitId}"`). The code is the reference for names. Doc 03's paths are kept only as the meaning of each screen.
 - On tab screens `DealHeader` draws the status bar inset and `DealApp` consumes it, so a tab screen's own `DealTopBar` (its page title, e.g. "Buy") sits right under the header. Pushed screens get the whole screen and their `DealTopBar` handles the status bar.
-- The header, bottom bar and support buttons appear when the current destination is one of the five tabs (`topLevelDestination()` in `DealApp.kt`). Any screen pushed on top of a tab hides them.
+- The header, bottom bar and support buttons appear when the current destination is one of the five tabs (`topLevelDestination()` in `DealApp.kt`). Any screen pushed on top of a tab hides them, except Unit detail: as on iOS it keeps them, with the tab it was opened from still selected (`DealApp` remembers the last tab shown). Its own top bar reads "‹ <that tab>".
 - Header actions: bell → `NotificationsRoute`, avatar → Account tab, menu → `MenuRoute` (full-screen app drawer, placeholder until its screenshots arrive). The logo is a temporary word mark until the owner sends the logo file.
 - Support buttons: chat opens `https://wa.me/<number>`, headset opens a dialog with the hotline and a call button (`tel:`). Numbers live in `core/util/SupportContacts.kt`.
 
@@ -47,6 +47,10 @@ graph TD
     HEADER --> ACCOUNT
 
     BUY --> UNIT["Unit detail<br/>UnitDetailRoute(unitId)"]
+    HOME --> UNIT
+    UNIT --> VERIFY
+    UNIT --> OFFERS
+    UNIT --> SELL
     BUY --> SELL
     HOME --> RULES["Seller / Buyer rules<br/>SellerRulesRoute, BuyerRulesRoute"]
     HOME --> VERIFY["Verify a unit<br/>VerifyUnitRoute"]
@@ -101,7 +105,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 |---|---|---|---|---|
 | Menu (full-screen app drawer) | `MenuRoute` | Header menu button | — | M2 placeholder; real drawer when its screenshots arrive |
 | Offers | `OffersRoute` | Menu (no longer a tab; Home links it once its offers section is built) | 3.5 | M5 |
-| Unit detail | `UnitDetailRoute(unitId: String)` | Buy (later: favourites, deep links) | 3.3 | M2 |
+| Unit detail | `UnitDetailRoute(unitId: String)` | Buy, Home, similar units (later: favourites, deep links). Real screen (`feature/units/ui/detail`). Leads to: Verify a unit, Sell tab ("Own a unit and can't keep up?"), Offers, another unit; Book a free viewing and Ask on WhatsApp open WhatsApp | 3.3 | M2 (built) |
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |

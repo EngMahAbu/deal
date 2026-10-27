@@ -7,7 +7,11 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination
@@ -26,7 +30,13 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 @Composable
 fun DealApp(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentTab = backStackEntry?.destination?.topLevelDestination()
+    // Unit detail keeps the tab chrome, as on iOS, with the last tab shown still selected. A unit is only
+    // reached from a tab (or another unit), so the last tab is the one it was opened from.
+    var lastTab by rememberSaveable { mutableStateOf(TopLevelDestination.Home) }
+    val destination = backStackEntry?.destination
+    val tab = destination?.topLevelDestination()
+    LaunchedEffect(tab) { tab?.let { lastTab = it } }
+    val currentTab = tab ?: lastTab.takeIf { destination?.hasRoute(UnitDetailRoute::class) == true }
 
     Scaffold(
         containerColor = DealTheme.colors.paper,
@@ -61,7 +71,7 @@ fun DealApp(navController: NavHostController = rememberNavController()) {
     }
 }
 
-private fun NavDestination.topLevelDestination(): TopLevelDestination? =
+internal fun NavDestination.topLevelDestination(): TopLevelDestination? =
     TopLevelDestination.entries.firstOrNull { tab -> hierarchy.any { it.hasRoute(tab.routeClass) } }
 
 /** Switches tabs keeping one back stack per tab: state is saved on leave and restored on return. */
