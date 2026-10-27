@@ -160,7 +160,44 @@
     <string name="home_buy_cta_button">See all deals</string>
     <string name="home_tab_coming_soon">This content is coming soon.</string>
 
+    <!-- Buy (units for sale); English as in the iOS app -->
+    <string name="buy_title">Units for sale</string>
+    <string name="buy_subtitle">Pay only what the owner paid, and carry on the instalments with the developer.</string>
+    <string name="buy_have_unit">Have a unit to sell?</string>
+    <string name="buy_search_hint">Compound, developer, area or code</string>
+    <string name="buy_filter">Filter</string>
+    <string name="buy_deals">Deals</string>
+    <string name="buy_count">%1$s units</string>
+    <string name="buy_showing">showing %1$s–%2$s</string>
+    <string name="buy_savings_note">Savings are calculated against today\'s developer market price and are an estimate.</string>
+    <string name="buy_clear_all">Clear all</string>
+    <string name="buy_remove_filter">Remove %1$s</string>
+    <string name="buy_empty_title">Nothing matches this search today</string>
+    <string name="buy_empty_text">New units go up every day.</string>
+    <string name="sort_newest">Newest</string>
+    <string name="sort_deals">Biggest discount</string>
+    <string name="sort_savings">Biggest savings</string>
+    <string name="sort_cash">Lowest cash</string>
+    <string name="sort_monthly">Lowest monthly</string>
+    <string name="sort_delivery">Soonest delivery</string>
+    <string name="sort_popular">Most viewed</string>
+    <string name="sort_area">Largest</string>
+    <string name="pill_district">District %1$s</string>
+    <string name="pill_bedrooms">%1$s beds</string>
+    <string name="pill_area_range">%1$s–%2$s m²</string>
+    <string name="pill_area_min">From %1$s m²</string>
+    <string name="pill_area_max">Up to %1$s m²</string>
+    <string name="pill_price_range">EGP %1$s–%2$s</string>
+    <string name="pill_price_min">From EGP %1$s</string>
+    <string name="pill_price_max">Up to EGP %1$s</string>
+    <string name="pill_swap">Swap</string>
+    <string name="pill_no_fee">No transfer fee</string>
+    <string name="pill_no_penalties">No penalties</string>
+    <string name="pill_max_monthly">Monthly ≤ %1$s</string>
+    <string name="pill_budget">Cash ≤ %1$s · Monthly ≤ %2$s</string>
+
     <!-- Screens (placeholders until each feature lands) -->
+    <string name="screen_filters">Filters</string>
     <string name="screen_seller_rules">Seller rules</string>
     <string name="screen_buyer_rules">Buyer rules</string>
     <string name="screen_verify_unit">Verify a unit</string>

@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card`, `feature/home-part1`, `feature/unit-filters` and `feature/home-part2`.
+> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card`, `feature/home-part1`, `feature/unit-filters`, `feature/home-part2` and `feature/buy-list`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -63,7 +63,7 @@ com.korashigroup.deal
 │   │   ├── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
 │   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule, BuySearchRequests (hands a search from Home to the Buy tab). Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
 │   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitFilters (website client-side filters, sorts and Budget), BuySearch, UnitsQuery (+ UnitSort)
-│   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
+│   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, compactAmount, small UI helpers shared by screens
 │   │   └── unit/                 UnitCard (iOS photo card, used by Home, Buy, similar units, favourites) + preview units
 │   └── util/                     formatNumber (Latin digits), SupportContacts (hotline, WhatsApp)
 │
@@ -82,7 +82,7 @@ com.korashigroup.deal
 |---|---|---|
 | `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
 | `feature/home` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content. `ui/`: Buy hero, quick search, steps, regions, budget picker, offers, safety rules, closing card. `domain/`: region, budget and offers figures (website rules) | M2 |
-| `feature/units` | Buy (search), unit detail, similar units (UI only; data in `core/data/units`, card in `core/ui/unit`) | M2 |
+| `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time). `domain/`: ActiveFilters (pills). Later: filter sheet, unit detail, similar units. Data in `core/data/units`, card in `core/ui/unit` | M2 |
 | `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
 | `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |

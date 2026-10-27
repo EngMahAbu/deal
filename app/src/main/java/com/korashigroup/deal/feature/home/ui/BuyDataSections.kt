@@ -60,10 +60,9 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.ui.appLanguage
+import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.ui.unit.UnitCard
-import com.korashigroup.deal.core.util.CompactUnit
-import com.korashigroup.deal.core.util.compactNumber
 import com.korashigroup.deal.core.util.formatNumber
 import com.korashigroup.deal.feature.home.domain.FilterChoices
 import com.korashigroup.deal.feature.home.domain.RegionDeals
@@ -84,17 +83,6 @@ private val regionPhotos = mapOf(
     "العين السخنة" to "1519046904884-53103b34b206"
 ).mapValues { (_, id) ->
     "https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=320&h=320&q=70"
-}
-
-/** "2.13M" / "2.13 مليون", as the website shortens amounts. */
-@Composable
-internal fun compactAmount(value: Long): String {
-    val compact = compactNumber(value)
-    return when (compact.unit) {
-        CompactUnit.Million -> stringResource(R.string.compact_million, compact.number)
-        CompactUnit.Thousand -> stringResource(R.string.compact_thousand, compact.number)
-        CompactUnit.None -> compact.number
-    }
 }
 
 /** White card under the hero: text search, area, activity, max monthly, Search, quick chips and the promise strip. */

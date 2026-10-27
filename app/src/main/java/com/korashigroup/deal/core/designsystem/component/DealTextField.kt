@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
@@ -68,7 +69,10 @@ fun DealTextField(
                     Text(
                         text = it,
                         style = MaterialTheme.typography.labelMedium,
-                        color = colors.ink.copy(alpha = PLACEHOLDER_ALPHA)
+                        color = colors.ink.copy(alpha = PLACEHOLDER_ALPHA),
+                        // One line with an ellipsis, like iOS ("Compound, devel…"), so a long hint never grows the field.
+                        maxLines = if (singleLine) 1 else Int.MAX_VALUE,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             },

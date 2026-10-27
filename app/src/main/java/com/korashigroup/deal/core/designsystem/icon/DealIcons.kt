@@ -79,4 +79,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_forward)
     val CalendarClock: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar_clock)
+    val SlidersHorizontal: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_sliders_horizontal)
+    val Close: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_close)
 }

@@ -81,15 +81,21 @@ class DealAppNavigationTest {
             tab(destination).performClick()
 
             tab(destination).assertIsSelected()
-            if (destination == TopLevelDestination.Home) {
+            when (destination) {
                 // The real Home screen: its own top tabs instead of a placeholder title.
-                rule.onNode(
+                TopLevelDestination.Home -> rule.onNode(
                     isSelectable() and hasText(text(R.string.home_tab_buy)) and
                         !hasAnyAncestor(hasTestTag(BOTTOM_BAR_TAG))
                 ).assertIsSelected()
-            } else {
-                // Top bar title, placeholder title and the tab label.
-                rule.onAllNodesWithText(text(destination.label)).assertCountEquals(3)
+
+                // The real Buy screen.
+                TopLevelDestination.Buy -> rule.onNodeWithText(
+                    text(R.string.buy_title)
+                ).assertIsDisplayed()
+
+                else ->
+                    // Top bar title, placeholder title and the tab label.
+                    rule.onAllNodesWithText(text(destination.label)).assertCountEquals(3)
             }
         }
     }
@@ -97,22 +103,29 @@ class DealAppNavigationTest {
     @Test
     fun `detail screen hides the bottom bar and back returns to the tab`() {
         setContent()
-        tab(TopLevelDestination.Buy).performClick()
+        tab(TopLevelDestination.Sell).performClick()
 
-        rule.onNode(hasText(text(R.string.screen_unit_detail)) and hasClickAction()).performClick()
+        rule.onNode(hasText(text(R.string.screen_sell_request)) and hasClickAction()).performClick()
         rule.onAllNodesWithText(text(R.string.tab_home)).assertCountEquals(0)
 
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
-        tab(TopLevelDestination.Buy).assertIsSelected()
+        tab(TopLevelDestination.Sell).assertIsSelected()
     }
 
     @Test
-    fun `home closing card opens the Buy tab and rules open their screens`() {
+    fun `home closing card opens Buy with all units, Buy opens Sell, rules open their screen`() {
         setContent()
 
         scrollHomeTo(R.string.home_buy_cta_button)
         rule.onNode(hasText(text(R.string.home_buy_cta_button)) and hasClickAction()).performClick()
         tab(TopLevelDestination.Buy).assertIsSelected()
+        rule.onNodeWithText(
+            RuntimeEnvironment.getApplication().getString(R.string.buy_count, "55"),
+            substring = true
+        )
+            .assertExists()
+        rule.onNode(hasText(text(R.string.buy_have_unit)) and hasClickAction()).performClick()
+        tab(TopLevelDestination.Sell).assertIsSelected()
 
         tab(TopLevelDestination.Home).performClick()
         scrollHomeTo(R.string.home_seller_rules)
@@ -143,8 +156,8 @@ class DealAppNavigationTest {
         rule.onNodeWithContentDescription(text(R.string.header_menu)).assertIsDisplayed()
         rule.onNodeWithContentDescription(text(R.string.support_whatsapp)).assertIsDisplayed()
 
-        tab(TopLevelDestination.Buy).performClick()
-        rule.onNode(hasText(text(R.string.screen_unit_detail)) and hasClickAction()).performClick()
+        tab(TopLevelDestination.Sell).performClick()
+        rule.onNode(hasText(text(R.string.screen_sell_request)) and hasClickAction()).performClick()
 
         rule.onAllNodesWithContentDescription(text(R.string.header_menu)).assertCountEquals(0)
         rule.onAllNodesWithContentDescription(text(R.string.support_whatsapp)).assertCountEquals(0)

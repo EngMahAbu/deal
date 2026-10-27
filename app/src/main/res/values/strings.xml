@@ -165,7 +165,44 @@
     <string name="home_buy_cta_button">شوف كل الفرص</string>
     <string name="home_tab_coming_soon">المحتوى ده جاي قريب.</string>
 
+    <!-- Buy (units for sale); Arabic from the website -->
+    <string name="buy_title">وحدات للبيع</string>
+    <string name="buy_subtitle">ادفع اللي صاحبها دفعه بس، وكمّل الأقساط مع المطور.</string>
+    <string name="buy_have_unit">عندك وحدة للبيع؟</string>
+    <string name="buy_search_hint">ابحث بكمبوند، مطور، منطقة أو كود</string>
+    <string name="buy_filter">فلتر</string>
+    <string name="buy_deals">لقطات</string>
+    <string name="buy_count">%1$s وحدة</string>
+    <string name="buy_showing">عرض %1$s–%2$s</string>
+    <string name="buy_savings_note">التوفير محسوب على سعر المطور النهارده، وهو تقديري.</string>
+    <string name="buy_clear_all">امسح الكل</string>
+    <string name="buy_remove_filter">شيل %1$s</string>
+    <string name="buy_empty_title">مفيش وحدة بالمواصفات دي النهارده</string>
+    <string name="buy_empty_text">بس فيه وحدات جديدة بتنزل كل يوم.</string>
+    <string name="sort_newest">الأحدث</string>
+    <string name="sort_deals">أكبر خصم</string>
+    <string name="sort_savings">الأكبر توفير</string>
+    <string name="sort_cash">الأقل كاش</string>
+    <string name="sort_monthly">أقل قسط</string>
+    <string name="sort_delivery">الأقرب للاستلام</string>
+    <string name="sort_popular">الأكثر مشاهدة</string>
+    <string name="sort_area">الأكبر مساحة</string>
+    <string name="pill_district">حي %1$s</string>
+    <string name="pill_bedrooms">%1$s غرف</string>
+    <string name="pill_area_range">%1$s–%2$s م²</string>
+    <string name="pill_area_min">من %1$s م²</string>
+    <string name="pill_area_max">لحد %1$s م²</string>
+    <string name="pill_price_range">%1$s–%2$s ج.م</string>
+    <string name="pill_price_min">من %1$s ج.م</string>
+    <string name="pill_price_max">لحد %1$s ج.م</string>
+    <string name="pill_swap">تقبل مبادلة</string>
+    <string name="pill_no_fee">بدون رسوم تنازل</string>
+    <string name="pill_no_penalties">بدون غرامات</string>
+    <string name="pill_max_monthly">قسط ≤ %1$s</string>
+    <string name="pill_budget">كاش ≤ %1$s · قسط ≤ %2$s</string>
+
     <!-- Screens (placeholders until each feature lands) -->
+    <string name="screen_filters">الفلاتر</string>
     <string name="screen_seller_rules">قواعد البايع</string>
     <string name="screen_buyer_rules">قواعد المشتري</string>
     <string name="screen_verify_unit">اتأكد من وحدة</string>

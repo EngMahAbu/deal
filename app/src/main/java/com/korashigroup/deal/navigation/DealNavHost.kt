@@ -10,6 +10,7 @@ import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
+import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 
 /** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
 @Composable
@@ -18,17 +19,17 @@ fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier)
     val back: () -> Unit = { navController.navigateUp() }
 
     NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
-        tabs(navigate, openBuy = { navController.navigateToTab(TopLevelDestination.Buy) })
+        tabs(navigate, openTab = { navController.navigateToTab(it) })
         details(navigate, back)
         profileScreens(navigate, back)
         authGraph(navigate, back)
     }
 }
 
-private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openBuy: () -> Unit) {
+private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDestination) -> Unit) {
     composable<HomeRoute> {
         HomeScreen(
-            onOpenBuy = openBuy,
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
             onOpenSellerRules = { navigate(SellerRulesRoute) },
             onOpenBuyerRules = { navigate(BuyerRulesRoute) },
             onOpenVerifyUnit = { navigate(VerifyUnitRoute) },
@@ -44,10 +45,10 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openBuy: () -> Unit) {
     }
     composable<SwapRoute> { PlaceholderScreen(title = R.string.tab_swap, onNavigate = navigate) }
     composable<BuyRoute> {
-        PlaceholderScreen(
-            title = R.string.tab_buy,
-            onNavigate = navigate,
-            links = listOf(PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")))
+        BuyScreen(
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
+            onOpenFilters = { navigate(BuyFiltersRoute) }
         )
     }
     composable<AccountRoute> {
@@ -80,6 +81,9 @@ private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
                 PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
             )
         )
+    }
+    composable<BuyFiltersRoute> {
+        PlaceholderScreen(R.string.screen_filters, navigate, onBack = back)
     }
     composable<SellerRulesRoute> {
         PlaceholderScreen(R.string.screen_seller_rules, navigate, onBack = back)
