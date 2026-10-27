@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -299,6 +300,43 @@ private fun VerifyCard(onClick: () -> Unit) {
 @Composable
 fun BuyClosingCard(onSeeAll: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
+    PhotoCtaCard(
+        title = stringResource(R.string.home_buy_cta_title),
+        text = stringResource(R.string.home_buy_cta_text),
+        modifier = modifier
+    ) {
+        Button(
+            onClick = onSeeAll,
+            shape = RoundedCornerShape(DealRadius.xxl),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = colors.surface,
+                contentColor = colors.brand
+            ),
+            modifier = Modifier.fillMaxWidth().height(DealSize.buttonHeight)
+        ) {
+            Icon(
+                DealIcons.Search,
+                contentDescription = null,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+            Text(
+                stringResource(R.string.home_buy_cta_button),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = DealSpacing.sm)
+            )
+        }
+    }
+}
+
+/** A dark card over the house-and-keys photo: title, text and the tab's buttons (every Home tab ends with one). */
+@Composable
+internal fun PhotoCtaCard(
+    title: String,
+    text: String,
+    modifier: Modifier = Modifier,
+    buttons: @Composable ColumnScope.() -> Unit
+) {
+    val colors = DealTheme.colors
     Box(
         modifier
             .fillMaxWidth()
@@ -317,36 +355,13 @@ fun BuyClosingCard(onSeeAll: () -> Unit, modifier: Modifier = Modifier) {
             Modifier.padding(DealSpacing.xxl),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
+            Text(title, style = MaterialTheme.typography.headlineSmall, color = colors.onBrand)
             Text(
-                stringResource(R.string.home_buy_cta_title),
-                style = MaterialTheme.typography.headlineSmall,
-                color = colors.onBrand
-            )
-            Text(
-                stringResource(R.string.home_buy_cta_text),
+                text,
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.onBrand.copy(alpha = 0.85f)
             )
-            Button(
-                onClick = onSeeAll,
-                shape = RoundedCornerShape(DealRadius.xxl),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.surface,
-                    contentColor = colors.brand
-                ),
-                modifier = Modifier.fillMaxWidth().height(DealSize.buttonHeight)
-            ) {
-                Icon(
-                    DealIcons.Search,
-                    contentDescription = null,
-                    modifier = Modifier.size(DealSize.iconMedium)
-                )
-                Text(
-                    stringResource(R.string.home_buy_cta_button),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = DealSpacing.sm)
-                )
-            }
+            buttons()
         }
     }
 }

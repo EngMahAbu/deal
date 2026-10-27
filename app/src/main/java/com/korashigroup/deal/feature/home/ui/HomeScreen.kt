@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.home.ui
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -22,6 +25,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.CollectEffects
+import com.korashigroup.deal.core.util.SupportContacts
 
 @Composable
 fun HomeScreen(
@@ -30,16 +34,42 @@ fun HomeScreen(
     onOpenBuyerRules: () -> Unit,
     onOpenVerifyUnit: () -> Unit,
     onOpenUnit: (String) -> Unit,
+    onOpenSellTab: () -> Unit,
+    onOpenStatementRequest: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             HomeEffect.OpenBuy -> onOpenBuy()
+
             HomeEffect.OpenSellerRules -> onOpenSellerRules()
+
             HomeEffect.OpenBuyerRules -> onOpenBuyerRules()
+
             HomeEffect.OpenVerifyUnit -> onOpenVerifyUnit()
+
             is HomeEffect.OpenUnit -> onOpenUnit(effect.unitId)
+
+            HomeEffect.OpenSellTab -> onOpenSellTab()
+
+            HomeEffect.OpenStatementRequest -> onOpenStatementRequest()
+
+            HomeEffect.DialHotline -> uriHandler.openUri(SupportContacts.HOTLINE_DIAL_URI)
+
+            HomeEffect.OpenWhatsApp -> uriHandler.openUri(SupportContacts.WHATSAPP_URL)
+
+            is HomeEffect.ShareEstimate -> {
+                val send = Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(
+                        Intent.EXTRA_TEXT,
+                        estimateShareText(context.resources, effect.estimate)
+                    )
+                context.startActivity(Intent.createChooser(send, null))
+            }
         }
     }
     HomeContent(state, viewModel::onIntent)
@@ -61,16 +91,10 @@ fun HomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit, modifier: Modi
         when (state.tab) {
             HomeTab.Buy -> BuyHomeContent(state.buy, onIntent)
 
-            HomeTab.Sell, HomeTab.Swap -> EmptyState(
-                title = stringResource(
-                    if (state.tab ==
-                        HomeTab.Sell
-                    ) {
-                        R.string.home_tab_sell
-                    } else {
-                        R.string.home_tab_swap
-                    }
-                ),
+            HomeTab.Sell -> SellHomeContent(state.sell, onIntent)
+
+            HomeTab.Swap -> EmptyState(
+                title = stringResource(R.string.home_tab_swap),
                 subtitle = stringResource(R.string.home_tab_coming_soon)
             )
         }

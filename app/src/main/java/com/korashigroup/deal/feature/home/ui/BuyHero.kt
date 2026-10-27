@@ -48,9 +48,58 @@ private const val GLASS_BORDER_ALPHA = 0.25f
 
 internal data class HeroTile(val icon: ImageVector, val title: Int, val text: Int)
 
+/** The copy of a Home tab's hero: badge, two-part headline, lead and body, check points and glass tiles. */
+internal data class HeroContent(
+    val badge: Int,
+    val line1: Int,
+    val line2: Int,
+    val lead: Int,
+    val body: Int,
+    val points: List<Int>,
+    val tiles: List<HeroTile>
+)
+
 /** Top of Home > Buy: photo, badge, headline, lead text, check points and three tiles. */
 @Composable
 fun BuyHero(modifier: Modifier = Modifier) {
+    HomeHero(
+        HeroContent(
+            badge = R.string.home_buy_badge,
+            line1 = R.string.home_buy_line1,
+            line2 = R.string.home_buy_line2,
+            lead = R.string.home_buy_lead,
+            body = R.string.home_buy_body,
+            points = listOf(
+                R.string.home_buy_point1,
+                R.string.home_buy_point2,
+                R.string.home_buy_point3,
+                R.string.home_buy_point4
+            ),
+            tiles = listOf(
+                HeroTile(
+                    DealIcons.ClipboardList,
+                    R.string.home_buy_card1_title,
+                    R.string.home_buy_card1_text
+                ),
+                HeroTile(
+                    DealIcons.ShieldCheck,
+                    R.string.home_buy_card2_title,
+                    R.string.home_buy_card2_text
+                ),
+                HeroTile(
+                    DealIcons.UserCheck,
+                    R.string.home_buy_card3_title,
+                    R.string.home_buy_card3_text
+                )
+            )
+        ),
+        modifier
+    )
+}
+
+/** The hero every Home tab opens with (Buy, Sell, Swap share the layout, only the copy changes). */
+@Composable
+internal fun HomeHero(content: HeroContent, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val onPhoto = colors.onBrand
     Box(modifier.fillMaxWidth()) {
@@ -75,10 +124,10 @@ fun BuyHero(modifier: Modifier = Modifier) {
                 .padding(DealSpacing.xl),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
         ) {
-            HeroBadge()
+            HeroBadge(stringResource(content.badge))
             Text(
                 buildAnnotatedString {
-                    append(stringResource(R.string.home_buy_line1))
+                    append(stringResource(content.line1))
                     append(" ")
                     withStyle(
                         SpanStyle(
@@ -86,7 +135,7 @@ fun BuyHero(modifier: Modifier = Modifier) {
                             textDecoration = TextDecoration.Underline
                         )
                     ) {
-                        append(stringResource(R.string.home_buy_line2))
+                        append(stringResource(content.line2))
                     }
                 },
                 style = MaterialTheme.typography.headlineLarge,
@@ -95,43 +144,22 @@ fun BuyHero(modifier: Modifier = Modifier) {
             Text(
                 buildAnnotatedString {
                     withStyle(SpanStyle(color = colors.accentLight, fontWeight = FontWeight.Bold)) {
-                        append(stringResource(R.string.home_buy_lead))
+                        append(stringResource(content.lead))
                     }
                     append(" ")
-                    append(stringResource(R.string.home_buy_body))
+                    append(stringResource(content.body))
                 },
                 style = MaterialTheme.typography.bodyLarge,
                 color = onPhoto
             )
-            listOf(
-                R.string.home_buy_point1,
-                R.string.home_buy_point2,
-                R.string.home_buy_point3,
-                R.string.home_buy_point4
-            ).forEach { CheckPoint(stringResource(it)) }
-            listOf(
-                HeroTile(
-                    DealIcons.ClipboardList,
-                    R.string.home_buy_card1_title,
-                    R.string.home_buy_card1_text
-                ),
-                HeroTile(
-                    DealIcons.ShieldCheck,
-                    R.string.home_buy_card2_title,
-                    R.string.home_buy_card2_text
-                ),
-                HeroTile(
-                    DealIcons.UserCheck,
-                    R.string.home_buy_card3_title,
-                    R.string.home_buy_card3_text
-                )
-            ).forEach { GlassTile(it) }
+            content.points.forEach { CheckPoint(stringResource(it)) }
+            content.tiles.forEach { GlassTile(it) }
         }
     }
 }
 
 @Composable
-private fun HeroBadge() {
+private fun HeroBadge(text: String) {
     val colors = DealTheme.colors
     Row(
         Modifier
@@ -147,7 +175,7 @@ private fun HeroBadge() {
     ) {
         Icon(DealIcons.ShieldCheck, contentDescription = null, tint = colors.accentLight)
         Text(
-            stringResource(R.string.home_buy_badge),
+            text,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = colors.onBrand

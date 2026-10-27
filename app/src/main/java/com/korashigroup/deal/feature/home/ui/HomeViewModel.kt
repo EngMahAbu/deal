@@ -15,6 +15,7 @@ import com.korashigroup.deal.core.model.UnitSort
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
+import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 import com.korashigroup.deal.feature.home.domain.OffersFilter
 import com.korashigroup.deal.feature.home.domain.budgetMatches
 import com.korashigroup.deal.feature.home.domain.discountedUnits
@@ -119,6 +120,32 @@ class HomeViewModel @Inject constructor(
             HomeIntent.BuyerRulesClicked -> sendEffect(HomeEffect.OpenBuyerRules)
 
             HomeIntent.VerifyUnitClicked -> sendEffect(HomeEffect.OpenVerifyUnit)
+
+            // Paid can't exceed the contract, as on the website (its slider max is the contract price).
+            is HomeIntent.SellContractChanged -> setState {
+                copy(
+                    sell = CancellationEstimate(
+                        intent.contract,
+                        sell.paid.coerceAtMost(intent.contract)
+                    )
+                )
+            }
+
+            is HomeIntent.SellPaidChanged -> setState {
+                copy(sell = sell.copy(paid = intent.paid.coerceAtMost(sell.contract)))
+            }
+
+            HomeIntent.ListUnitClicked -> sendEffect(HomeEffect.OpenSellTab)
+
+            HomeIntent.StatementClicked -> sendEffect(HomeEffect.OpenStatementRequest)
+
+            HomeIntent.HotlineClicked -> sendEffect(HomeEffect.DialHotline)
+
+            HomeIntent.WhatsAppClicked -> sendEffect(HomeEffect.OpenWhatsApp)
+
+            HomeIntent.ShareEstimateClicked -> sendEffect(
+                HomeEffect.ShareEstimate(currentState.sell)
+            )
         }
     }
 

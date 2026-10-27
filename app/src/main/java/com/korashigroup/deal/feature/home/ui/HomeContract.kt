@@ -4,6 +4,7 @@ import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 import com.korashigroup.deal.feature.home.domain.OffersFilter
 import com.korashigroup.deal.feature.home.domain.OffersView
 import com.korashigroup.deal.feature.home.domain.RegionDeals
@@ -11,7 +12,12 @@ import com.korashigroup.deal.feature.home.domain.RegionDeals
 /** The top tabs on Home (iOS app): each one swaps the whole Home content. */
 enum class HomeTab { Buy, Sell, Swap }
 
-data class HomeState(val tab: HomeTab = HomeTab.Buy, val buy: BuyHomeState = BuyHomeState())
+data class HomeState(
+    val tab: HomeTab = HomeTab.Buy,
+    val buy: BuyHomeState = BuyHomeState(),
+    /** Home > Sell: the cancellation calculator; the rest of the tab is static. */
+    val sell: CancellationEstimate = CancellationEstimate.Default
+)
 
 /** Home > Buy. The static sections need nothing here; the data sections read live units. */
 data class BuyHomeState(
@@ -87,6 +93,21 @@ sealed interface HomeIntent {
     data object BuyerRulesClicked : HomeIntent
 
     data object VerifyUnitClicked : HomeIntent
+
+    // Home > Sell
+    data class SellContractChanged(val contract: Long) : HomeIntent
+
+    data class SellPaidChanged(val paid: Long) : HomeIntent
+
+    data object ListUnitClicked : HomeIntent
+
+    data object StatementClicked : HomeIntent
+
+    data object HotlineClicked : HomeIntent
+
+    data object WhatsAppClicked : HomeIntent
+
+    data object ShareEstimateClicked : HomeIntent
 }
 
 sealed interface HomeEffect {
@@ -100,4 +121,17 @@ sealed interface HomeEffect {
     data object OpenBuyerRules : HomeEffect
 
     data object OpenVerifyUnit : HomeEffect
+
+    /** "List your unit" opens the bottom-nav Sell tab. */
+    data object OpenSellTab : HomeEffect
+
+    /** "Free statement": the statement inquiry (M7), a placeholder for now. */
+    data object OpenStatementRequest : HomeEffect
+
+    data object DialHotline : HomeEffect
+
+    data object OpenWhatsApp : HomeEffect
+
+    /** "Send this to someone you trust": share the calculator's figures as text. */
+    data class ShareEstimate(val estimate: CancellationEstimate) : HomeEffect
 }

@@ -50,6 +50,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object MySellRequestsRoute
 
+// Home > Sell's "Free statement" / "Get my statement": the statement inquiry (placeholder until M7)
+@Serializable data object StatementRequestRoute
+
 // Opened from Home (placeholders: rules are not in a milestone yet, verify is M7)
 @Serializable data object SellerRulesRoute
 

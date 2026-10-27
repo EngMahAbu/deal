@@ -87,4 +87,18 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_down)
     val ChevronUp: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_up)
+    val EyeOff: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_eye_off)
+    val Receipt: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_receipt)
+    val SquareDollar: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_dollar)
+    val Share: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_share)
+    val Weight: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_weight)
+    val ArrowDownRight: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_down_right)
+    val Star: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_star)
 }

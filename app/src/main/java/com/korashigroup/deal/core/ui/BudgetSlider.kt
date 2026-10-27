@@ -32,13 +32,13 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 private const val DISABLED_ALPHA = 0.45f
 
 /**
- * A labelled amount slider (icon, label, "2.5M EGP"), iOS style. Used by Home's budget picker and the Buy filter
- * sheet. Values snap to [step] within [range].
+ * A labelled amount slider (optional icon, label, "2.5M EGP"), iOS style. Used by Home's budget picker, the Buy
+ * filter sheet and the Sell cancellation calculator. Values snap to [step] within [range].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetSlider(
-    icon: ImageVector,
+    icon: ImageVector?,
     label: String,
     value: Long,
     range: LongRange,
@@ -56,12 +56,14 @@ fun BudgetSlider(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
         ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = colors.ink,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
+            if (icon != null) {
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = colors.ink,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+            }
             Text(
                 label,
                 style = MaterialTheme.typography.bodyLarge,
