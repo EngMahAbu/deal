@@ -39,4 +39,14 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_headphones)
     val Phone: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_phone)
+    val Flame: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_flame)
+    val Heart: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_heart)
+    val BadgeCheck: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_badge_check)
+    val MapPin: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_map_pin)
+    val TrendingDown: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_trending_down)
 }

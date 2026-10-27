@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data` and `feature/main-layout`.
+> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` and `feature/unit-card`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -61,8 +61,9 @@ com.korashigroup.deal
 │   ├── data/                     Repositories that several features use, one folder each
 │   │   ├── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
 │   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule. Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
-│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitsQuery (+ UnitSort)
+│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitsQuery (+ UnitSort)
 │   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
+│   │   └── unit/                 UnitCard (iOS photo card, used by Home, Buy, similar units, favourites) + preview units
 │   └── util/                     formatNumber (Latin digits), SupportContacts (hotline, WhatsApp)
 │
 ├── feature/                      One package per feature, added as milestones land
@@ -99,6 +100,7 @@ com.korashigroup.deal
 | A domain model shared across features | `core/model/` | Same rule |
 | A backend integer enum | Kotlin enum implementing `IntEnum` (`core/model/IntEnum.kt`) with an `UNKNOWN` entry, parsed with `intEnumOf(code, UNKNOWN)` | Lives with the model that uses it |
 | A reusable composable (used by 2+ features, or listed in doc 02) | `core/designsystem/component/` | Needs `@DealPreviews` |
+| A shared composable that renders a domain model (e.g. `UnitCard`) | `core/ui/<name>/` | Keeps `core/designsystem` free of domain models; needs `@DealPreviews` |
 | A composable used by one screen | Same file as the screen, or `feature/<name>/ui/component/` if it grows | — |
 | A color, size, spacing, radius, motion value | `core/designsystem/theme/` | Ask the owner before changing tokens (AGENTS.md section 11) |
 | An icon | Vector in `res/drawable/ic_*.xml`, exposed through `DealIcons` | Directional icons use `autoMirrored` |

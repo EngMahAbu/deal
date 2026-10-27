@@ -37,6 +37,21 @@
     <string name="support_dialog_body">Hotline: %1$s\nEvery day, 10am–10pm</string>
     <string name="support_dialog_call">Call now</string>
 
+    <!-- Money and units -->
+    <string name="price_egp">EGP %1$s</string>
+
+    <!-- Unit card -->
+    <string name="unit_card_deal_off">Deal · %1$s%% off</string>
+    <string name="unit_card_negotiable">Negotiable</string>
+    <string name="unit_card_verified">Verified</string>
+    <string name="unit_card_in_budget">In budget</string>
+    <string name="unit_card_cash_required">Cash required now</string>
+    <string name="unit_card_beds">%1$s beds</string>
+    <string name="unit_card_area">%1$s m²</string>
+    <string name="unit_card_savings">−%1$s%%</string>
+    <string name="unit_card_more_details">More details</string>
+    <string name="unit_card_save">Save</string>
+
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_offers">Offers</string>
     <string name="screen_menu">Menu</string>

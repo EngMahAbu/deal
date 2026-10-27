@@ -37,6 +37,22 @@
     <string name="support_dialog_body">الخط الساخن: %1$s\nكل يوم من 10 الصبح لـ 10 بالليل</string>
     <string name="support_dialog_call">اتصل الآن</string>
 
+    <!-- Money and units -->
+    <string name="price_egp">%1$s ج.م</string>
+
+    <!-- Unit card -->
+    <!-- Percent runs are wrapped in LTR isolates (U+2066/U+2069) so they read "8%" and "−49%" inside Arabic text. -->
+    <string name="unit_card_deal_off">خصم &#x2066;%1$s%%&#x2069;</string>
+    <string name="unit_card_negotiable">قابل للتفاوض</string>
+    <string name="unit_card_verified">موثّقة</string>
+    <string name="unit_card_in_budget">في ميزانيتك</string>
+    <string name="unit_card_cash_required">المطلوب كاش دلوقتي</string>
+    <string name="unit_card_beds">%1$s غرف</string>
+    <string name="unit_card_area">%1$s م²</string>
+    <string name="unit_card_savings">&#x2066;−%1$s%%&#x2069;</string>
+    <string name="unit_card_more_details">تفاصيل أكتر</string>
+    <string name="unit_card_save">حفظ</string>
+
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_offers">العروض</string>
     <string name="screen_menu">القائمة</string>
