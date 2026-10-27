@@ -199,6 +199,24 @@ internal fun IconButtonFilled(
 /** "Sell your unit for what you paid": List your unit, then Zero fee · Zero overprice · Bank cheque. */
 @Composable
 private fun SellPitchCard(onListUnit: () -> Unit) {
+    PitchCard(
+        title = stringResource(R.string.home_sell_pitch_title),
+        text = stringResource(R.string.home_sell_pitch_text),
+        button = stringResource(R.string.home_sell_list_unit),
+        icon = DealIcons.Tag,
+        onClick = onListUnit
+    )
+}
+
+/** The Sell and Swap tabs' first card: a title, a line, one action, and the three promises underneath. */
+@Composable
+internal fun PitchCard(
+    title: String,
+    text: String,
+    button: String,
+    icon: ImageVector,
+    onClick: () -> Unit
+) {
     val colors = DealTheme.colors
     HomeCard {
         Column {
@@ -206,22 +224,14 @@ private fun SellPitchCard(onListUnit: () -> Unit) {
                 Modifier.padding(DealSpacing.xl),
                 verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
             ) {
-                Text(
-                    stringResource(R.string.home_sell_pitch_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = colors.ink
-                )
-                Text(
-                    stringResource(R.string.home_sell_pitch_text),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.inkSoft
-                )
+                Text(title, style = MaterialTheme.typography.titleLarge, color = colors.ink)
+                Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
                 IconButtonFilled(
-                    text = stringResource(R.string.home_sell_list_unit),
-                    icon = DealIcons.Tag,
+                    text = button,
+                    icon = icon,
                     container = colors.brand,
                     content = colors.onBrand,
-                    onClick = onListUnit,
+                    onClick = onClick,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

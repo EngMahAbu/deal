@@ -146,6 +146,8 @@ class HomeViewModel @Inject constructor(
             HomeIntent.ShareEstimateClicked -> sendEffect(
                 HomeEffect.ShareEstimate(currentState.sell)
             )
+
+            HomeIntent.SwapClicked -> sendEffect(HomeEffect.OpenSwapTab)
         }
     }
 
@@ -173,7 +175,8 @@ class HomeViewModel @Inject constructor(
                                 categories = lookups.data.categories,
                                 regionDeals = regionDeals(units, lookups.data.regions),
                                 discountedCount = discountedUnits(units).size
-                            )
+                            ),
+                            swapUnits = units.filter { it.terms.eligibleForSwap }
                         )
                     }
                     recompute()

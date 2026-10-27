@@ -89,7 +89,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Tab | Route | Label (ar / en) | Icon | Leads to today | Doc 03 | Built in |
 |---|---|---|---|---|---|---|
-| Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Buy tab (closing card), Seller rules, Buyer rules, Verify a unit. Real screen (`feature/home`), with top tabs Buy / Sell my unit / Swap my unit | 3.1 | M2 (Buy and Sell tabs built) |
+| Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Buy tab (closing card), Seller rules, Buyer rules, Verify a unit. Real screen (`feature/home`), with top tabs Buy / Sell my unit / Swap my unit | 3.1 | M2 (Buy, Sell and Swap tabs built) |
 | Sell | `SellRoute` | بيع / Sell | `DealIcons.Tag` | Sell request | 3.4 | M6 |
 | Swap | `SwapRoute` | بدّل / Swap | `DealIcons.Repeat` | — (swap inquiry) | 3.3 | M7 |
 | Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail, Sell tab ("Have a unit to sell?"). Real screen (`feature/units/ui/buy`); takes searches from Home through `BuySearchRequests`. The Filter button opens a bottom sheet (`BuyFilterSheet`, no route) | 3.2 | M2 (list and filter sheet built) |

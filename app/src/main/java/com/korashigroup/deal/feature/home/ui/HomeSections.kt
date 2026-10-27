@@ -149,11 +149,18 @@ fun SafetySection(
     onSellerRules: () -> Unit,
     onBuyerRules: () -> Unit,
     onVerify: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    swap: Boolean = false
 ) {
     val colors = DealTheme.colors
+    // On Swap there is no buyer paying up front, so the first rule is the notarised transfer (iOS app).
+    val firstTile = if (swap) {
+        DealIcons.ShieldCheck to stringResource(R.string.home_safe_notarised)
+    } else {
+        DealIcons.Hand to stringResource(R.string.home_safe_no_money)
+    }
     val tiles = listOf(
-        DealIcons.Hand to stringResource(R.string.home_safe_no_money),
+        firstTile,
         DealIcons.Landmark to stringResource(R.string.home_safe_bank_cheque),
         DealIcons.Ban to stringResource(R.string.home_safe_zero_overprice),
         DealIcons.FileText to stringResource(R.string.home_safe_dues),

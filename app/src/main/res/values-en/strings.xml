@@ -144,6 +144,7 @@
     <string name="home_safe_title">Your money stays safe</string>
     <string name="home_safe_subtitle">Fixed rules on every transfer, protecting both sides</string>
     <string name="home_safe_no_money">No money before transfer</string>
+    <string name="home_safe_notarised">Notarised official transfer</string>
     <string name="home_safe_bank_cheque">Bank cheque at the developer</string>
     <string name="home_safe_zero_overprice">Zero overprice</string>
     <string name="home_safe_dues">Dues in writing</string>
@@ -158,7 +159,47 @@
     <string name="home_buy_cta_title">Found a unit you like?</string>
     <string name="home_buy_cta_text">Reserve it from its page. The paperwork is reviewed before you pay anything.</string>
     <string name="home_buy_cta_button">See all deals</string>
-    <string name="home_tab_coming_soon">This content is coming soon.</string>
+    <!-- Home > Swap my unit (iOS app wording) -->
+    <string name="home_swap_badge">Official swap at the developer\'s office · with both sides\' approval</string>
+    <string name="home_swap_line1">Swap your unit</string>
+    <string name="home_swap_line2">for one that suits you better.</string>
+    <string name="home_swap_lead">Want a different unit?</string>
+    <string name="home_swap_body">Pick a unit whose owner wants to swap, and see the difference and the new instalment before you decide. We get the other side\'s approval and review both contracts, and you swap the same day — whoever\'s unit is worth more takes the difference.</string>
+    <string name="home_swap_point1">Tell us your unit and what you want: the area, the type and the instalment that suits you</string>
+    <string name="home_swap_point2">We show you the difference in what\'s paid and the new instalment before you decide</string>
+    <string name="home_swap_point3">No swap happens without both owners\' approval, and we review both contracts</string>
+    <string name="home_swap_point4">Both transfers are done on the same day, and each of you carries on with the other\'s instalments</string>
+    <string name="home_swap_card1_title">A real swap</string>
+    <string name="home_swap_card1_text">Between agreeing owners</string>
+    <string name="home_swap_card2_title">Both contracts reviewed</string>
+    <string name="home_swap_card2_text">Before anyone signs</string>
+    <string name="home_swap_card3_title">Same day</string>
+    <string name="home_swap_card3_text">At the developer\'s office</string>
+    <string name="home_swap_pitch_title">Swap your unit for another</string>
+    <string name="home_swap_pitch_text">With another owner who wants your unit — whoever\'s unit is worth more receives the difference.</string>
+    <string name="home_swap_try">Try a swap</string>
+    <string name="home_swap_start">Start the swap</string>
+    <string name="home_swap_step1_title">Tell us your unit and what you want</string>
+    <string name="home_swap_step1_text">What you paid, your monthly, area and type</string>
+    <string name="home_swap_step2_title">Pick a unit whose owner wants to swap</string>
+    <string name="home_swap_step2_text">And see the difference and the new instalment before you decide</string>
+    <string name="home_swap_step3_title">We get the other owner\'s OK</string>
+    <string name="home_swap_step3_text">We show them your unit and check both contracts</string>
+    <string name="home_swap_step4_title">Swap on the same day</string>
+    <string name="home_swap_step4_text" formatted="false">Each carries on the other\'s plan; you settle the difference. 1.25% on the unit you take, after signing</string>
+    <string name="home_swap_only_on">Only on</string>
+    <string name="home_swap_title">Want a different unit? Swap it.</string>
+    <string name="home_swap_text">Find an owner who wants to swap with you: you take their unit, they take yours, and each of you carries on the other\'s plan. Only the difference in what was paid changes hands.</string>
+    <string name="home_swap_why1">A lower monthly if yours is too heavy — or bigger, or elsewhere</string>
+    <string name="home_swap_why2">The difference is on what\'s paid, not today\'s price</string>
+    <string name="home_swap_why3">Only units whose owners want to swap — and we get their OK on yours</string>
+    <string name="home_swap_yours">Your unit — paid</string>
+    <string name="home_swap_theirs">The other owner\'s unit — paid</string>
+    <string name="home_swap_difference">You pay only the difference</string>
+    <string name="home_swap_example_note">Illustrative. Theirs has more paid in, so you pay them the difference — the other way round, they pay you. The actual figure is set after both contracts are reviewed.</string>
+    <string name="home_swap_units_count">%1$s units whose owners want to swap</string>
+    <string name="home_swap_cta_title">Your unit isn\'t right for you?</string>
+    <string name="home_swap_cta_text">Tell us your unit and what you want, and we\'ll find who will swap with you.</string>
     <!-- Home > Sell my unit (iOS app wording) -->
     <string name="home_sell_badge">Official transfer at the developer\'s office · no fee for you</string>
     <string name="home_sell_line1">The seller gets back everything they paid,</string>

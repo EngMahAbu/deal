@@ -35,6 +35,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenVerifyUnit = { navigate(VerifyUnitRoute) },
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenSellTab = { openTab(TopLevelDestination.Sell) },
+            onOpenSwapTab = { openTab(TopLevelDestination.Swap) },
             onOpenStatementRequest = { navigate(StatementRequestRoute) }
         )
     }

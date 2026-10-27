@@ -3,6 +3,7 @@ package com.korashigroup.deal.feature.home.ui
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 import com.korashigroup.deal.feature.home.domain.OffersFilter
@@ -16,7 +17,9 @@ data class HomeState(
     val tab: HomeTab = HomeTab.Buy,
     val buy: BuyHomeState = BuyHomeState(),
     /** Home > Sell: the cancellation calculator; the rest of the tab is static. */
-    val sell: CancellationEstimate = CancellationEstimate.Default
+    val sell: CancellationEstimate = CancellationEstimate.Default,
+    /** Home > Swap: units whose owners accept a swap (loaded with Buy's units, so Buy's loading and error apply). */
+    val swapUnits: List<UnitListing> = emptyList()
 )
 
 /** Home > Buy. The static sections need nothing here; the data sections read live units. */
@@ -108,6 +111,9 @@ sealed interface HomeIntent {
     data object WhatsAppClicked : HomeIntent
 
     data object ShareEstimateClicked : HomeIntent
+
+    // Home > Swap: "Try a swap" and "Start the swap"
+    data object SwapClicked : HomeIntent
 }
 
 sealed interface HomeEffect {
@@ -124,6 +130,9 @@ sealed interface HomeEffect {
 
     /** "List your unit" opens the bottom-nav Sell tab. */
     data object OpenSellTab : HomeEffect
+
+    /** "Try a swap" / "Start the swap" open the bottom-nav Swap tab. */
+    data object OpenSwapTab : HomeEffect
 
     /** "Free statement": the statement inquiry (M7), a placeholder for now. */
     data object OpenStatementRequest : HomeEffect

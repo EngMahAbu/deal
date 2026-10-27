@@ -149,6 +149,7 @@
     <string name="home_safe_title">فلوسك في أمان</string>
     <string name="home_safe_subtitle">قواعد ثابتة على كل تنازل، بتحمي البايع والمشتري</string>
     <string name="home_safe_no_money">مفيش فلوس قبل التنازل</string>
+    <string name="home_safe_notarised">تنازل رسمي موثّق</string>
     <string name="home_safe_bank_cheque">شيك مصرفي في مقر المطور</string>
     <string name="home_safe_zero_overprice">صفر أوفر برايس</string>
     <string name="home_safe_dues">المديونية مكتوبة</string>
@@ -163,7 +164,47 @@
     <string name="home_buy_cta_title">لقيت وحدة عاجباك؟</string>
     <string name="home_buy_cta_text">احجزها من صفحتها، والورق متراجع قبل ما تدفع حاجة.</string>
     <string name="home_buy_cta_button">شوف كل الفرص</string>
-    <string name="home_tab_coming_soon">المحتوى ده جاي قريب.</string>
+    <!-- Home > Swap my unit (iOS app; Arabic from the website) -->
+    <string name="home_swap_badge">تبديل رسمي في مقر المطور · بموافقة الطرفين</string>
+    <string name="home_swap_line1">بدّل وحدتك</string>
+    <string name="home_swap_line2">بوحدة تناسبك أكتر.</string>
+    <string name="home_swap_lead">عايز وحدة غير اللي معاك؟</string>
+    <string name="home_swap_body">اختار وحدة صاحبها عايز يبدّل، وشوف الفرق والقسط الجديد قبل ما تقرر. بناخد موافقة الطرف التاني ونراجع العقدين، وتبدلوا في نفس اليوم — واللي وحدته أغلى ياخد الفرق.</string>
+    <string name="home_swap_point1">قولنا وحدتك وعاوز إيه: المنطقة والنوع والقسط اللي يريحك</string>
+    <string name="home_swap_point2">بنوريك الفرق في المدفوع والقسط الجديد قبل ما تقرر</string>
+    <string name="home_swap_point3">مفيش بدل غير بموافقة المالكين الاتنين، وبنراجع العقدين</string>
+    <string name="home_swap_point4">التنازلين بيتموا في نفس اليوم، وكل واحد يكمّل أقساط اللي خده</string>
+    <string name="home_swap_card1_title">تبديل حقيقي</string>
+    <string name="home_swap_card1_text">بين مالكين موافقين</string>
+    <string name="home_swap_card2_title">العقدين متراجعين</string>
+    <string name="home_swap_card2_text">قبل ما حد يمضي</string>
+    <string name="home_swap_card3_title">في نفس اليوم</string>
+    <string name="home_swap_card3_text">في مقر المطور</string>
+    <string name="home_swap_pitch_title">بدّل وحدتك بوحدة تانية</string>
+    <string name="home_swap_pitch_text">مع مالك تاني عايز وحدتك — واللي وحدته أغلى ياخد الفرق.</string>
+    <string name="home_swap_try">جرّب التبديل</string>
+    <string name="home_swap_start">ابدأ البدل</string>
+    <string name="home_swap_step1_title">قولنا وحدتك وعاوز إيه</string>
+    <string name="home_swap_step1_text">اللي دفعته وقسطك، والمنطقة والنوع</string>
+    <string name="home_swap_step2_title">اختار وحدة صاحبها عايز يبدل</string>
+    <string name="home_swap_step2_text">وشوف الفرق والقسط الجديد قبل ما تقرر</string>
+    <string name="home_swap_step3_title">ناخد موافقة الطرف التاني</string>
+    <string name="home_swap_step3_text">ونراجع العقدين الاتنين</string>
+    <string name="home_swap_step4_title">تبدلوا في نفس اليوم</string>
+    <string name="home_swap_step4_text" formatted="false">كل واحد يكمّل أقساط اللي خده، والفرق بيتسوّى بينكم. 1.25% على الوحدة اللي بتاخدها، بعد التوقيع</string>
+    <string name="home_swap_only_on">حصري على</string>
+    <string name="home_swap_title">عايز تغيّر وحدتك؟ بدّلها.</string>
+    <string name="home_swap_text">لاقي حد عايز يبدل معاك: انت تاخد وحدته وهو ياخد وحدتك، وكل واحد يكمّل أقساط اللي خده. اللي بيتدفع هو الفرق في المدفوع بس.</string>
+    <string name="home_swap_why1">وحدة قسطها أقل لو القسط تقل عليك — أو أكبر، أو في منطقة تانية</string>
+    <string name="home_swap_why2">الفرق بيتحسب على المدفوع، مش على سعر النهارده</string>
+    <string name="home_swap_why3">بنوريك بس الوحدات اللي أصحابها عايزين يبدلوا، وبناخد موافقتهم على وحدتك</string>
+    <string name="home_swap_yours">وحدتك — مدفوع فيها</string>
+    <string name="home_swap_theirs">وحدة اللي هيبدل معاك — مدفوع فيها</string>
+    <string name="home_swap_difference">تدفع الفرق بس</string>
+    <string name="home_swap_example_note">مثال توضيحي. وحدته مدفوع فيها أكتر، فانت اللي بتدفعله الفرق — ولو العكس هو اللي بيدفعلك. الفرق الفعلي بيتحدد بعد مراجعة العقدين.</string>
+    <string name="home_swap_units_count">%1$s وحدة أصحابها عايزين يبدّلوا</string>
+    <string name="home_swap_cta_title">وحدتك مش مناسبة ليك؟</string>
+    <string name="home_swap_cta_text">قولنا وحدتك وعاوز إيه، وإحنا ندوّرلك على اللي يبدّل معاك.</string>
     <!-- Home > Sell my unit (iOS app; Arabic from the website) -->
     <string name="home_sell_badge">تنازل رسمي في مقر المطور · من غير عمولة عليك</string>
     <string name="home_sell_line1">البايع ياخد كل اللي دفعه،</string>

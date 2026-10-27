@@ -18,7 +18,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
-import com.korashigroup.deal.core.designsystem.component.EmptyState
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
 import com.korashigroup.deal.core.designsystem.theme.DealSize
@@ -35,6 +34,7 @@ fun HomeScreen(
     onOpenVerifyUnit: () -> Unit,
     onOpenUnit: (String) -> Unit,
     onOpenSellTab: () -> Unit,
+    onOpenSwapTab: () -> Unit,
     onOpenStatementRequest: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -54,6 +54,8 @@ fun HomeScreen(
             is HomeEffect.OpenUnit -> onOpenUnit(effect.unitId)
 
             HomeEffect.OpenSellTab -> onOpenSellTab()
+
+            HomeEffect.OpenSwapTab -> onOpenSwapTab()
 
             HomeEffect.OpenStatementRequest -> onOpenStatementRequest()
 
@@ -90,13 +92,8 @@ fun HomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit, modifier: Modi
         )
         when (state.tab) {
             HomeTab.Buy -> BuyHomeContent(state.buy, onIntent)
-
             HomeTab.Sell -> SellHomeContent(state.sell, onIntent)
-
-            HomeTab.Swap -> EmptyState(
-                title = stringResource(R.string.home_tab_swap),
-                subtitle = stringResource(R.string.home_tab_coming_soon)
-            )
+            HomeTab.Swap -> SwapHomeContent(state, onIntent)
         }
     }
 }
