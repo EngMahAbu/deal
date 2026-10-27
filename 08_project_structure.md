@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-26**, matches `development` after slice 1.4, with the `core/data/lookups` layout that slice 1.5 (`feature/lookups`) introduces.
+> Status: **2026-10-27**, matches `development` after M1, plus the `core/data/units` layer from M2 slice `feature/units-data`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -59,8 +59,9 @@ com.korashigroup.deal
 │   ├── network/                  ApiResult, DataError, safeApiCall, PagedDto, interceptors (Accept-Language, auth), RedactingLogger, TokenStore
 │   │   └── di/                   NetworkModule: Json, OkHttpClient, Retrofit
 │   ├── data/                     Repositories that several features use, one folder each
-│   │   └── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
-│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts)
+│   │   ├── lookups/              LookupsApi, LookupsDto, LookupsMappers, LookupsRepository (interface) + Impl, LookupsModule (Hilt). Covers /api/lookups and /api/locations/*
+│   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule. Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
+│   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitsQuery (+ UnitSort)
 │   └── ui/                       MviViewModel<S, I, E>, CollectEffects, small UI helpers shared by screens
 │
 ├── feature/                      One package per feature, added as milestones land
@@ -77,7 +78,7 @@ com.korashigroup.deal
 | Package | Holds | Milestone |
 |---|---|---|
 | `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
-| `feature/units` | Home, search, unit detail, similar units, unit card | M2 |
+| `feature/units` | Home, search, unit detail, similar units, unit card (UI only; data in `core/data/units`) | M2 |
 | `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
 | `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |
@@ -114,7 +115,7 @@ app/src/test/
 │   ├── core/testing/             Shared test helpers (MainDispatcherRule)
 │   ├── core/network/             safeApiCall, interceptors, redaction
 │   ├── core/model/, core/ui/     IntEnum, LocalizedText, MviViewModel
-│   ├── core/data/lookups/        Lookups mappers and repository (MockWebServer)
+│   ├── core/data/lookups/, units/  Mappers and repositories (MockWebServer)
 │   ├── feature/<name>/…          ViewModel, mapper, repository tests per feature
 │   └── navigation/               DealAppNavigationTest (Robolectric + Compose UI test)
 └── resources/fixtures/<area>/    JSON captured from Swagger examples or read-only live calls, personal data removed

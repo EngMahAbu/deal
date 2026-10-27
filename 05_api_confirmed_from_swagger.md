@@ -40,6 +40,12 @@ Lookups response shape (live, checked 2026-10-26; fixtures in `app/src/test/reso
 
 Paged<T> = `{items, page, pageSize, totalCount, totalPages, hasNext}` (offset pagination).
 
+Units response (live, checked 2026-10-27; fixtures in `app/src/test/resources/fixtures/units/`):
+- `id` is a **string** of digits (`"1"`), although `/units/{id}/similar` and `/units/by-ids` take an int.
+- `PageSize` defaults to 25 and is capped at 100. Public endpoints only return units with `status` 4.
+- `Sort` keys that work (the website's own keys): `newest` (default), `deals`, `savings`, `cash`, `monthly`, `delivery`, `popular`, `area`. Other values fall back to newest.
+- Unknown id or code: 404 with `{"message": "...", "errors": []}`.
+
 ## Offers (auth)
 | Method | Path | Notes |
 |---|---|---|
@@ -79,6 +85,8 @@ Found with read-only production calls during M1 (2026-10-26). The live API wins 
 | `typesByCategory` | — | Object keyed by the category's Arabic name | Mapper matches types to categories by Arabic name |
 | Bilingual lookups | All lookups bilingual | `frequencies` and `subAreas` in `/api/lookups` are Arabic-only strings; `developers` are strings like `"سوديك (SODIC)"` | Shown as sent; ask backend for English if needed |
 | Sub-areas | `{id, ar, en}` | Also carry `districtsCount` | Kept in `SubArea.districtsCount` |
+| Units text search | `Query` filters `GET /api/units` | `Query` is ignored (any value returns all units) and also makes the server ignore `PageSize` (always 25). The other filters work | The website does not use the server filters: it loads every unit (`page=N&pageSize=100&sort=newest`) and filters and sorts in the browser. `UnitsRepository.getAllUnits()` does the same; asking backend to fix `Query` |
+| Unit id | `UnitDto.id` | String of digits, while other unit endpoints take an int | Kept as `String` in `UnitListing.id` and routes |
 
 ## Gaps closed vs doc 04
 Unit endpoints, offer actions, reference data, uploads, token refresh, and pagination are all confirmed above.
