@@ -16,6 +16,8 @@ sealed interface ActiveFilter {
 
     data class SubArea(val id: Int, val name: LocalizedText) : ActiveFilter
 
+    data class SubAreaName(val name: String) : ActiveFilter
+
     data class District(val id: Int) : ActiveFilter
 
     data class Category(val key: String, val name: LocalizedText) : ActiveFilter
@@ -72,6 +74,7 @@ fun activeFilters(
         val name = units.firstOrNull { it.place.subAreaId == id }?.place?.subArea
         add(ActiveFilter.SubArea(id, name ?: idName(id)))
     }
+    filters.subAreas.forEach { add(ActiveFilter.SubAreaName(it)) }
     filters.districtIds.forEach { add(ActiveFilter.District(it)) }
     filters.categories.forEach { key ->
         add(
@@ -131,6 +134,7 @@ private fun idName(id: Int) = LocalizedText(id.toString(), "")
 fun UnitFilters.without(filter: ActiveFilter): UnitFilters = when (filter) {
     is ActiveFilter.Region -> copy(regionIds = regionIds - filter.id)
     is ActiveFilter.SubArea -> copy(subAreaIds = subAreaIds - filter.id)
+    is ActiveFilter.SubAreaName -> copy(subAreas = subAreas - filter.name)
     is ActiveFilter.District -> copy(districtIds = districtIds - filter.id)
     is ActiveFilter.Category -> copy(categories = categories - filter.key)
     is ActiveFilter.Type -> copy(types = types - filter.key)

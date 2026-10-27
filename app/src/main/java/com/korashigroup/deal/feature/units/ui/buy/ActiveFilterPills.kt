@@ -97,6 +97,8 @@ private fun ActiveFilter.label(): String {
 
         is ActiveFilter.SubArea -> name.get(language)
 
+        is ActiveFilter.SubAreaName -> name
+
         is ActiveFilter.District -> stringResource(R.string.pill_district, formatNumber(id))
 
         is ActiveFilter.Category -> name.get(language)

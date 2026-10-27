@@ -4,10 +4,12 @@ import androidx.lifecycle.viewModelScope
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.data.units.UnitsRepository
+import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.BuySearch
 import com.korashigroup.deal.core.model.Lookups
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitListing
+import com.korashigroup.deal.core.model.UnitSort
 import com.korashigroup.deal.core.model.filterAndSort
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.model.hasSellerDiscount
@@ -31,6 +33,9 @@ class BuyViewModel @Inject constructor(
 ) : MviViewModel<BuyState, BuyIntent, BuyEffect>(BuyState()) {
     private var units: List<UnitListing> = emptyList()
     private var lookups: Lookups? = null
+
+    // Last budget the user set in the sheet, so switching the budget off and on keeps it.
+    private var lastBudget: Budget = Budget.Default
 
     init {
         load()
@@ -72,9 +77,106 @@ class BuyViewModel @Inject constructor(
 
             BuyIntent.SellClicked -> sendEffect(BuyEffect.OpenSell)
 
-            BuyIntent.FilterClicked -> sendEffect(BuyEffect.OpenFilters)
+            BuyIntent.FilterClicked -> openSheet()
+
+            BuyIntent.SheetDismissed -> setState { copy(sheet = null) }
+
+            BuyIntent.SheetApplied -> applySheet()
+
+            BuyIntent.SheetCleared -> editSheet { copy(filters = UnitFilters(), budgetOn = false) }
+
+            is BuyIntent.SheetBudgetToggled -> editSheet { copy(budgetOn = intent.on) }
+
+            is BuyIntent.SheetCashChanged -> editSheet {
+                copy(budget = budget.copy(cash = intent.cash))
+            }
+
+            is BuyIntent.SheetMonthlyChanged -> editSheet {
+                copy(budget = budget.copy(monthly = intent.monthly))
+            }
+
+            is BuyIntent.SheetRegionToggled ->
+                editSheetFilters { copy(regionIds = regionIds.toggle(intent.regionId)) }
+
+            is BuyIntent.SheetSubAreaToggled ->
+                editSheetFilters { copy(subAreas = subAreas.toggle(intent.name)) }
+
+            is BuyIntent.SheetCategoryToggled ->
+                editSheetFilters { copy(categories = categories.toggle(intent.category)) }
+
+            is BuyIntent.SheetTypeToggled -> editSheetFilters {
+                copy(types = types.toggle(intent.type))
+            }
+
+            // The iOS Developer list is radio-style: one developer at a time, tap again to clear.
+            is BuyIntent.SheetDeveloperToggled -> editSheetFilters {
+                copy(
+                    developers = if (intent.developer in
+                        developers
+                    ) {
+                        emptyList()
+                    } else {
+                        listOf(intent.developer)
+                    }
+                )
+            }
+
+            is BuyIntent.SheetDeveloperQueryChanged -> setState {
+                copy(sheet = sheet?.copy(developerQuery = intent.query))
+            }
         }
     }
+
+    // The sheet starts from what the list shows now; the budget sliders keep their last values even when off.
+    private fun openSheet() {
+        val current = currentState
+        val draft = FilterSheet(
+            filters = current.filters,
+            budgetOn = current.budget != null,
+            budget = current.budget ?: lastBudget
+        )
+        setState { copy(sheet = draft.copy(matchCount = matchesFor(draft).size)) }
+    }
+
+    private fun applySheet() {
+        val draft = currentState.sheet ?: return
+        lastBudget = draft.budget
+        update {
+            copy(
+                filters = draft.filters,
+                budget = draft.budget.takeIf {
+                    draft.budgetOn
+                },
+                sheet = null
+            )
+        }
+    }
+
+    private fun editSheetFilters(change: UnitFilters.() -> UnitFilters) = editSheet {
+        copy(filters = filters.change())
+    }
+
+    private fun editSheet(change: FilterSheet.() -> FilterSheet) {
+        val draft = currentState.sheet?.change() ?: return
+        setState { copy(sheet = draft.copy(matchCount = matchesFor(draft).size)) }
+    }
+
+    private fun matchesFor(draft: FilterSheet): List<UnitListing> = matches(
+        draft.filters,
+        draft.budget.takeIf {
+            draft.budgetOn
+        },
+        currentState.query,
+        currentState.sort
+    )
+
+    private fun matches(
+        filters: UnitFilters,
+        budget: Budget?,
+        query: String,
+        sort: UnitSort
+    ): List<UnitListing> = units.filterAndSort(filters.copy(query = query), sort)
+        .let { list -> budget?.let { b -> list.filter { it.fitsBudget(b) } } ?: list }
 
     private fun load() {
         setState { copy(isLoading = true, error = null) }
@@ -90,6 +192,14 @@ class BuyViewModel @Inject constructor(
                     setState {
                         copy(
                             isLoading = false,
+                            options = lookups?.let {
+                                FilterOptions(
+                                    it.regions,
+                                    it.subAreaNames,
+                                    it.categories,
+                                    it.developers
+                                )
+                            } ?: FilterOptions(),
                             discountedCount = units.count {
                                 it.hasSellerDiscount
                             }
@@ -108,7 +218,7 @@ class BuyViewModel @Inject constructor(
                 query = search.filters.query,
                 sort = search.sort,
                 budget = search.budget
-            )
+            ).also { search.budget?.let { lastBudget = it } }
         }
     }
 
@@ -124,8 +234,7 @@ class BuyViewModel @Inject constructor(
     /** Re-runs the search and starts the list again at its first page. */
     private fun recompute() {
         setState {
-            val matches = units.filterAndSort(filters.copy(query = query), sort)
-                .let { list -> budget?.let { b -> list.filter { it.fitsBudget(b) } } ?: list }
+            val matches = matches(filters, budget, query, sort)
             copy(
                 results = matches,
                 shown = matches.size.coerceAtMost(BUY_PAGE_SIZE),
@@ -134,3 +243,6 @@ class BuyViewModel @Inject constructor(
         }
     }
 }
+
+/** Adds [item] when absent, removes it when present (multi-select chips). */
+private fun <T> List<T>.toggle(item: T): List<T> = if (item in this) this - item else this + item

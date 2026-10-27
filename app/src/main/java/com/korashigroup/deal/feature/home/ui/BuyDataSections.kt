@@ -59,6 +59,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.ui.BudgetSlider
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.messageRes
@@ -438,82 +439,6 @@ internal fun BudgetSection(
         }
     }
 }
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun BudgetSlider(
-    icon: ImageVector,
-    label: String,
-    value: Long,
-    range: LongRange,
-    step: Long,
-    onChange: (Long) -> Unit
-) {
-    val colors = DealTheme.colors
-    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-        ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = colors.ink,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
-            Text(
-                label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.ink,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                compactAmount(value),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
-            Text(
-                stringResource(R.string.currency_egp),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted
-            )
-        }
-        val sliderColors = SliderDefaults.colors(
-            thumbColor = colors.surface,
-            activeTrackColor = colors.brand,
-            inactiveTrackColor = colors.line
-        )
-        // iOS-style slider: one continuous track and a round white thumb (no Material gap or stop dot).
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { raw -> onChange(snap(raw, range, step)) },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            colors = sliderColors,
-            thumb = {
-                Box(
-                    Modifier
-                        .size(DealSize.iconLarge + DealSpacing.xxs)
-                        .shadow(DealSpacing.xxs, CircleShape)
-                        .background(colors.surface, CircleShape)
-                )
-            },
-            track = { sliderState ->
-                SliderDefaults.Track(
-                    sliderState = sliderState,
-                    colors = sliderColors,
-                    drawStopIndicator = null,
-                    thumbTrackGapSize = 0.dp,
-                    modifier = Modifier.height(DealSpacing.xs)
-                )
-            }
-        )
-    }
-}
-
-// Rounds a slider position to the website's step (50K for cash, 1K for monthly).
-private fun snap(raw: Float, range: LongRange, step: Long): Long =
-    (Math.round((raw - range.first) / step) * step + range.first).coerceIn(range)
 
 /** "Offers you shouldn't miss": discount chip, four cascading dropdowns, a row of unit cards and See all units. */
 @Composable

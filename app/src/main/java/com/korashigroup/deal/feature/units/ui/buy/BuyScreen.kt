@@ -78,7 +78,6 @@ internal const val BUY_CARDS_TAG = "buy_cards"
 fun BuyScreen(
     onOpenUnit: (String) -> Unit,
     onOpenSell: () -> Unit,
-    onOpenFilters: () -> Unit,
     viewModel: BuyViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -86,10 +85,10 @@ fun BuyScreen(
         when (effect) {
             is BuyEffect.OpenUnit -> onOpenUnit(effect.unitId)
             BuyEffect.OpenSell -> onOpenSell()
-            BuyEffect.OpenFilters -> onOpenFilters()
         }
     }
     BuyContent(state, viewModel::onIntent)
+    state.sheet?.let { sheet -> BuyFilterSheet(sheet, state.options, viewModel::onIntent) }
 }
 
 @Composable
@@ -313,7 +312,10 @@ private fun SortRow(state: BuyState, onIntent: (BuyIntent) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        val options = UnitSort.entries.map { SelectOption(it, stringResource(it.label)) }
+        // The iOS menu has no "biggest discount"; it only appears while Home's Top deals chip set it.
+        val options = UnitSort.entries
+            .filter { it != UnitSort.DEALS || it == state.sort }
+            .map { SelectOption(it, stringResource(it.label)) }
         DealSelectField(
             selectedLabel = stringResource(state.sort.label),
             options = options,

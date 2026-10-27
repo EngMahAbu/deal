@@ -147,11 +147,9 @@ class BuyViewModelTest {
         viewModel.effects.test {
             viewModel.onIntent(BuyIntent.UnitClicked("1"))
             viewModel.onIntent(BuyIntent.SellClicked)
-            viewModel.onIntent(BuyIntent.FilterClicked)
 
             assertEquals(BuyEffect.OpenUnit("1"), awaitItem())
             assertEquals(BuyEffect.OpenSell, awaitItem())
-            assertEquals(BuyEffect.OpenFilters, awaitItem())
         }
     }
 }

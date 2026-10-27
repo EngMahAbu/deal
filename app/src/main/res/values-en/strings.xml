@@ -174,14 +174,29 @@
     <string name="buy_remove_filter">Remove %1$s</string>
     <string name="buy_empty_title">Nothing matches this search today</string>
     <string name="buy_empty_text">New units go up every day.</string>
+    <string name="filters_title">Filters</string>
+    <string name="filters_close">Close</string>
+    <string name="filters_budget">Search by your budget</string>
+    <string name="filters_budget_toggle">Show me only what fits me</string>
+    <string name="filters_cash">How much cash do you have?</string>
+    <string name="filters_monthly">How much can you pay per month?</string>
+    <string name="filters_area">Area</string>
+    <string name="filters_location">Location</string>
+    <string name="filters_category">Category</string>
+    <string name="filters_type">Type</string>
+    <string name="filters_more">More filters</string>
+    <string name="filters_fewer">Fewer filters</string>
+    <string name="filters_developer">Developer</string>
+    <string name="filters_developer_search">Search for a developer</string>
+    <string name="filters_show">Show %1$s units</string>
     <string name="sort_newest">Newest</string>
     <string name="sort_deals">Biggest discount</string>
-    <string name="sort_savings">Biggest savings</string>
+    <string name="sort_savings">Biggest saving</string>
     <string name="sort_cash">Lowest cash</string>
-    <string name="sort_monthly">Lowest monthly</string>
-    <string name="sort_delivery">Soonest delivery</string>
+    <string name="sort_monthly">Lowest installment</string>
+    <string name="sort_delivery">Nearest delivery</string>
     <string name="sort_popular">Most viewed</string>
-    <string name="sort_area">Largest</string>
+    <string name="sort_area">Largest area</string>
     <string name="pill_district">District %1$s</string>
     <string name="pill_bedrooms">%1$s beds</string>
     <string name="pill_area_range">%1$s–%2$s m²</string>
@@ -197,7 +212,6 @@
     <string name="pill_budget">Cash ≤ %1$s · Monthly ≤ %2$s</string>
 
     <!-- Screens (placeholders until each feature lands) -->
-    <string name="screen_filters">Filters</string>
     <string name="screen_seller_rules">Seller rules</string>
     <string name="screen_buyer_rules">Buyer rules</string>
     <string name="screen_verify_unit">Verify a unit</string>

@@ -9,6 +9,8 @@ data class UnitFilters(
     val query: String = "",
     val regionIds: List<Int> = emptyList(),
     val subAreaIds: List<Int> = emptyList(),
+    /** Sub-areas by their Arabic name, as the filter sheet lists them (lookups `subAreas`). */
+    val subAreas: List<String> = emptyList(),
     val districtIds: List<Int> = emptyList(),
     val categories: List<String> = emptyList(),
     val types: List<String> = emptyList(),
@@ -59,6 +61,7 @@ fun UnitListing.matches(f: UnitFilters): Boolean {
     val text = f.query.trim().lowercase()
     return (f.regionIds.isEmpty() || (place.regionId ?: 0) in f.regionIds) &&
         (f.subAreaIds.isEmpty() || (place.subAreaId ?: 0) in f.subAreaIds) &&
+        (f.subAreas.isEmpty() || place.subArea.ar in f.subAreas) &&
         (f.districtIds.isEmpty() || (place.districtId ?: 0) in f.districtIds) &&
         (f.categories.isEmpty() || category in f.categories) &&
         (f.types.isEmpty() || type.ar in f.types) &&

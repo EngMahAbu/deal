@@ -47,8 +47,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     composable<BuyRoute> {
         BuyScreen(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenSell = { openTab(TopLevelDestination.Sell) },
-            onOpenFilters = { navigate(BuyFiltersRoute) }
+            onOpenSell = { openTab(TopLevelDestination.Sell) }
         )
     }
     composable<AccountRoute> {
@@ -81,9 +80,6 @@ private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
                 PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
             )
         )
-    }
-    composable<BuyFiltersRoute> {
-        PlaceholderScreen(R.string.screen_filters, navigate, onBack = back)
     }
     composable<SellerRulesRoute> {
         PlaceholderScreen(R.string.screen_seller_rules, navigate, onBack = back)

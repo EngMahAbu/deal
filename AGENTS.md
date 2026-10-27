@@ -107,6 +107,8 @@ Dependency rule: `ui → domain ← data`. Domain has no Android, Retrofit or se
 | Composables | Key screens only | Compose UI test (`createComposeRule`), Robolectric where practical |
 | End-to-end on device | Not required in v1 | — |
 
+**Owner decision, 2026-10-27:** until the owner says otherwise, slices skip writing new tests to save time. Each slice instead adds a row to `09_testing_gaps.md` saying what to test and how. The rules below still apply to the tests that exist.
+
 Rules:
 - `./gradlew testDebugUnitTest` must pass before any PR. Never skip, disable or `@Ignore` a test to get green.
 - A bug fix comes with a test that fails without the fix.

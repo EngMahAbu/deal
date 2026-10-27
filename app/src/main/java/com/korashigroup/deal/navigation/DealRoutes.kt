@@ -50,9 +50,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object MySellRequestsRoute
 
-// Buy's filter sheet (placeholder until slice 8)
-@Serializable data object BuyFiltersRoute
-
 // Opened from Home (placeholders: rules are not in a milestone yet, verify is M7)
 @Serializable data object SellerRulesRoute
 

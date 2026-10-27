@@ -82,7 +82,7 @@ com.korashigroup.deal
 |---|---|---|
 | `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
 | `feature/home` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content. `ui/`: Buy hero, quick search, steps, regions, budget picker, offers, safety rules, closing card. `domain/`: region, budget and offers figures (website rules) | M2 |
-| `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time). `domain/`: ActiveFilters (pills). Later: filter sheet, unit detail, similar units. Data in `core/data/units`, card in `core/ui/unit` | M2 |
+| `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time) and BuyFilterSheet (budget, area, location, category, type, developer). `domain/`: ActiveFilters (pills). Later: unit detail, similar units. Data in `core/data/units`, card in `core/ui/unit` | M2 |
 | `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
 | `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |

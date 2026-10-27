@@ -83,4 +83,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_sliders_horizontal)
     val Close: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_close)
+    val ChevronDown: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_down)
+    val ChevronUp: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_up)
 }

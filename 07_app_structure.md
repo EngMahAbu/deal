@@ -47,7 +47,6 @@ graph TD
     HEADER --> ACCOUNT
 
     BUY --> UNIT["Unit detail<br/>UnitDetailRoute(unitId)"]
-    BUY --> FILTERS["Filters<br/>BuyFiltersRoute"]
     BUY --> SELL
     HOME --> RULES["Seller / Buyer rules<br/>SellerRulesRoute, BuyerRulesRoute"]
     HOME --> VERIFY["Verify a unit<br/>VerifyUnitRoute"]
@@ -93,7 +92,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Buy tab (closing card), Seller rules, Buyer rules, Verify a unit. Real screen (`feature/home`), with top tabs Buy / Sell my unit / Swap my unit | 3.1 | M2 (part 1 built) |
 | Sell | `SellRoute` | بيع / Sell | `DealIcons.Tag` | Sell request | 3.4 | M6 |
 | Swap | `SwapRoute` | بدّل / Swap | `DealIcons.Repeat` | — (swap inquiry) | 3.3 | M7 |
-| Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail, Sell tab ("Have a unit to sell?"), Filters. Real screen (`feature/units/ui/buy`); takes searches from Home through `BuySearchRequests` | 3.2 | M2 (list built) |
+| Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail, Sell tab ("Have a unit to sell?"). Real screen (`feature/units/ui/buy`); takes searches from Home through `BuySearchRequests`. The Filter button opens a bottom sheet (`BuyFilterSheet`, no route) | 3.2 | M2 (list and filter sheet built) |
 | Account | `AccountRoute` | حسابي / Account | `DealIcons.ClipboardList` | Login, Favourites, Notifications, My sell requests, Settings, Terms | 3.8 | M4 |
 
 ### 3.2 Pushed screens (no bottom bar, back arrow in the top bar)
@@ -111,7 +110,6 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
 | Settings | `SettingsRoute` | Account, Menu | 3.8 | M4 |
 | Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
-| Filters | `BuyFiltersRoute` | Buy (Filter button) | 3.2 | Placeholder; becomes the filter sheet in the next slice |
 | Seller rules / Buyer rules | `SellerRulesRoute`, `BuyerRulesRoute` | Home (safety section) | — | Placeholder; both become the "Your Protection" page (owner, 2026-10-27), also opened from the menu |
 | Verify a unit | `VerifyUnitRoute` | Home (safety section) | — | Placeholder; M7 |
 | Lookups debug (temporary) | `LookupsDebugRoute` | Menu | — | M1; remove before release |

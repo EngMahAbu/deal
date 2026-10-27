@@ -1,0 +1,34 @@
+# 09 — Testing gaps (tests to write later)
+
+> Owner decision, 2026-10-27: to finish the remaining milestones faster, new slices **skip writing new tests**. Every slice adds a row here instead, so the tests can be written later. Existing tests must still pass: the pre-commit hook runs `testDebugUnitTest` and is never bypassed.
+> When you write the tests for a row, delete the row in the same commit.
+
+## How to write the tests (what a later agent needs)
+
+**Test doubles and data** (`app/src/test/java/com/korashigroup/deal/core/testing/`)
+- `Fixtures.units`: the 55 live units (2026-10-27) from `fixtures/units/units_all.json`, newest first. `Fixtures.lookups`: `fixtures/lookups/lookups.json`.
+- `FakeUnitsRepository(units, failure)` and `FakeLookupsRepository(lookups, subAreas, failure)`: set `failure` to make every call fail with that `DataError`.
+- `FakeDataModule.kt`: a Hilt test module for UI tests that need the whole app (see `DealAppNavigationTest`).
+- `MainDispatcherRule`: puts `Dispatchers.Main` on a test dispatcher. Create the ViewModel **inside the test or `by lazy`**, never in a property initializer. A property runs before the rule, so `init { load() }` finds no units (bug fixed in `BuyFilterSheetTest`).
+
+**Known fixture counts** (useful in assertions)
+- 55 units. 13 have a seller discount (Deals chip), 18 are negotiable, and 4 are both.
+- Region ids: 1 has 35 units, 2 has 13, 3 has 7. `Budget.Default` (2.5M cash, 55K monthly) fits 17 units.
+- Region 1 + category سكني + type شقة + negotiable = 4.
+
+**Patterns to copy**
+- ViewModel: `BuyViewModelTest`, `BuyFilterSheetTest`, `HomeViewModelTest`. Send intents, assert `state.value`, and use Turbine `effects.test { }` for effects.
+- Pure logic: `UnitFiltersTest`, `ActiveFiltersTest`, `UnitPricingTest`.
+- API parsing: `UnitsRepositoryImplTest`, `LookupsRepositoryImplTest` (MockWebServer + fixture JSON).
+- Compose UI: `UnitCardTest`, which uses `@RunWith(RobolectricTestRunner::class)`, `@Config(sdk = [35], qualifiers = "en-w400dp-h900dp")` and `createComposeRule()`. Use `ar-...` qualifiers for RTL.
+- Screenshots without a device: the same Robolectric setup plus `@GraphicsMode(NATIVE)` and `onRoot().captureToImage()`. Keep these throwaway and don't commit them.
+
+**Rules that still apply:** no real backend calls, fixtures without personal data, and no `@Ignore`.
+
+## Gaps
+
+| Area | Code | What to test | Notes |
+|---|---|---|---|
+| Buy screen UI | `feature/units/ui/buy/BuyScreen.kt` | Filter badge shows the active-filter count; sort menu hides "Biggest discount" unless the current sort is DEALS; cards load more near the end (LazyRow); empty state's Clear all | Robolectric compose test with `BuyContent(state, onIntent)` and a recording `onIntent` |
+| Filter sheet UI | `feature/units/ui/buy/BuyFilterSheet.kt` | Type and More filters start folded; More filters ↔ Fewer filters label; budget sliders disabled when the switch is off; Show button text uses `formatNumber`; RTL layout | Logic is already covered by `BuyFilterSheetTest`; only the composable is missing |
+| Sort label mapping | `BuyScreen.kt` `UnitSort.label` | Every `UnitSort` has a string in both `values` and `values-en` | A plain test over `UnitSort.entries` |

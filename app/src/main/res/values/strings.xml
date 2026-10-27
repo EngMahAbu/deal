@@ -179,6 +179,21 @@
     <string name="buy_remove_filter">شيل %1$s</string>
     <string name="buy_empty_title">مفيش وحدة بالمواصفات دي النهارده</string>
     <string name="buy_empty_text">بس فيه وحدات جديدة بتنزل كل يوم.</string>
+    <string name="filters_title">الفلاتر</string>
+    <string name="filters_close">إغلاق</string>
+    <string name="filters_budget">دوّر بميزانيتك</string>
+    <string name="filters_budget_toggle">وريني اللي يناسبني بس</string>
+    <string name="filters_cash">معاك كاش قد إيه؟</string>
+    <string name="filters_monthly">تقدر تدفع كام في الشهر؟</string>
+    <string name="filters_area">المنطقة</string>
+    <string name="filters_location">الموقع</string>
+    <string name="filters_category">التصنيف</string>
+    <string name="filters_type">نوع الوحدة</string>
+    <string name="filters_more">فلاتر أكتر</string>
+    <string name="filters_fewer">فلاتر أقل</string>
+    <string name="filters_developer">المطور</string>
+    <string name="filters_developer_search">دوّر على مطور</string>
+    <string name="filters_show">اعرض %1$s وحدة</string>
     <string name="sort_newest">الأحدث</string>
     <string name="sort_deals">أكبر خصم</string>
     <string name="sort_savings">الأكبر توفير</string>
@@ -202,7 +217,6 @@
     <string name="pill_budget">كاش ≤ %1$s · قسط ≤ %2$s</string>
 
     <!-- Screens (placeholders until each feature lands) -->
-    <string name="screen_filters">الفلاتر</string>
     <string name="screen_seller_rules">قواعد البايع</string>
     <string name="screen_buyer_rules">قواعد المشتري</string>
     <string name="screen_verify_unit">اتأكد من وحدة</string>

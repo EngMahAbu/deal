@@ -1,6 +1,9 @@
 package com.korashigroup.deal.feature.units.ui.buy
 
 import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.model.Category
+import com.korashigroup.deal.core.model.LocalizedText
+import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.UnitSort
@@ -23,7 +26,11 @@ data class BuyState(
     val results: List<UnitListing> = emptyList(),
     val shown: Int = 0,
     /** The "Deals 13" chip count: discounted units among all units. */
-    val discountedCount: Int = 0
+    val discountedCount: Int = 0,
+    /** Choices the filter sheet offers, from lookups. */
+    val options: FilterOptions = FilterOptions(),
+    /** The open filter sheet, or null when closed. */
+    val sheet: FilterSheet? = null
 ) {
     val visibleUnits: List<UnitListing> get() = results.take(shown)
 }
@@ -51,6 +58,31 @@ sealed interface BuyIntent {
     data object SellClicked : BuyIntent
 
     data object FilterClicked : BuyIntent
+
+    // Filter sheet: changes edit a draft; Apply copies it to the list, Dismiss drops it.
+    data object SheetDismissed : BuyIntent
+
+    data object SheetApplied : BuyIntent
+
+    data object SheetCleared : BuyIntent
+
+    data class SheetBudgetToggled(val on: Boolean) : BuyIntent
+
+    data class SheetCashChanged(val cash: Long) : BuyIntent
+
+    data class SheetMonthlyChanged(val monthly: Long) : BuyIntent
+
+    data class SheetRegionToggled(val regionId: Int) : BuyIntent
+
+    data class SheetSubAreaToggled(val name: String) : BuyIntent
+
+    data class SheetCategoryToggled(val category: String) : BuyIntent
+
+    data class SheetTypeToggled(val type: String) : BuyIntent
+
+    data class SheetDeveloperToggled(val developer: String) : BuyIntent
+
+    data class SheetDeveloperQueryChanged(val query: String) : BuyIntent
 }
 
 sealed interface BuyEffect {
@@ -58,6 +90,32 @@ sealed interface BuyEffect {
 
     /** "Have a unit to sell?" opens the Sell tab. */
     data object OpenSell : BuyEffect
-
-    data object OpenFilters : BuyEffect
 }
+
+/** The filter sheet's choices: regions, sub-area names, categories with their types, and developers. */
+data class FilterOptions(
+    val regions: List<Region> = emptyList(),
+    val subAreas: List<String> = emptyList(),
+    val categories: List<Category> = emptyList(),
+    val developers: List<String> = emptyList()
+) {
+    /** Types of the picked categories, or of every category when none is picked (iOS app). */
+    fun typesFor(picked: List<String>): List<LocalizedText> = categories
+        .filter { picked.isEmpty() || it.name.ar in picked }
+        .flatMap { it.types }
+        .distinctBy { it.ar }
+
+    /** Developer names hold Arabic and English, so a search in either language finds them. */
+    fun developersMatching(query: String): List<String> = query.trim().let { q ->
+        if (q.isEmpty()) developers else developers.filter { it.contains(q, ignoreCase = true) }
+    }
+}
+
+/** The sheet's draft, applied only by "Show N units". [matchCount] is what the button would show. */
+data class FilterSheet(
+    val filters: UnitFilters,
+    val budgetOn: Boolean,
+    val budget: Budget,
+    val developerQuery: String = "",
+    val matchCount: Int = 0
+)
