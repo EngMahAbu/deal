@@ -12,11 +12,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+
+internal const val BOTTOM_BAR_TAG = "bottom_bar"
 
 /**
  * Bottom bar from doc 02 section 7: surface background, top hairline, brand tint for the selected tab. The tint is
@@ -29,7 +32,7 @@ fun DealBottomBar(
     modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
-    Column(modifier) {
+    Column(modifier.testTag(BOTTOM_BAR_TAG)) {
         HorizontalDivider(thickness = DealSize.border, color = colors.line)
         NavigationBar(containerColor = colors.surface) {
             TopLevelDestination.entries.forEach { destination ->

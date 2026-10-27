@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
+import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 
 /** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
@@ -17,23 +18,20 @@ fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier)
     val back: () -> Unit = { navController.navigateUp() }
 
     NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
-        tabs(navigate)
+        tabs(navigate, openBuy = { navController.navigateToTab(TopLevelDestination.Buy) })
         details(navigate, back)
         profileScreens(navigate, back)
         authGraph(navigate, back)
     }
 }
 
-private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit) {
+private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openBuy: () -> Unit) {
     composable<HomeRoute> {
-        PlaceholderScreen(
-            title = R.string.tab_home,
-            onNavigate = navigate,
-            links = listOf(
-                PlaceholderLink(R.string.screen_unit_detail, UnitDetailRoute("sample")),
-                PlaceholderLink(R.string.screen_offers, OffersRoute),
-                PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
-            )
+        HomeScreen(
+            onOpenBuy = openBuy,
+            onOpenSellerRules = { navigate(SellerRulesRoute) },
+            onOpenBuyerRules = { navigate(BuyerRulesRoute) },
+            onOpenVerifyUnit = { navigate(VerifyUnitRoute) }
         )
     }
     composable<SellRoute> {
@@ -77,9 +75,19 @@ private fun NavGraphBuilder.details(navigate: (Any) -> Unit, back: () -> Unit) {
                 PlaceholderLink(R.string.screen_offers, OffersRoute),
                 PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
                 PlaceholderLink(R.string.screen_settings, SettingsRoute),
-                PlaceholderLink(R.string.screen_terms, TermsRoute)
+                PlaceholderLink(R.string.screen_terms, TermsRoute),
+                PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
             )
         )
+    }
+    composable<SellerRulesRoute> {
+        PlaceholderScreen(R.string.screen_seller_rules, navigate, onBack = back)
+    }
+    composable<BuyerRulesRoute> {
+        PlaceholderScreen(R.string.screen_buyer_rules, navigate, onBack = back)
+    }
+    composable<VerifyUnitRoute> {
+        PlaceholderScreen(R.string.screen_verify_unit, navigate, onBack = back)
     }
     composable<OffersRoute> {
         PlaceholderScreen(

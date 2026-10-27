@@ -7,7 +7,9 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -15,10 +17,13 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.feature.home.ui.HOME_BUY_LIST_TAG
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,7 +40,15 @@ class DealAppNavigationTest {
     private fun text(@StringRes id: Int) = RuntimeEnvironment.getApplication().getString(id)
 
     private fun tab(destination: TopLevelDestination): SemanticsNodeInteraction =
-        rule.onNode(isSelectable() and hasText(text(destination.label)))
+        // Only the bottom bar: in English, Home's top tab "Buy" has the same label as the Buy tab.
+        rule.onNode(
+            isSelectable() and hasText(text(destination.label)) and
+                hasAnyAncestor(hasTestTag(BOTTOM_BAR_TAG))
+        )
+
+    private fun scrollHomeTo(@StringRes id: Int) {
+        rule.onNodeWithTag(HOME_BUY_LIST_TAG).performScrollToNode(hasText(text(id)))
+    }
 
     private fun setContent(restoration: StateRestorationTester? = null) {
         val content: @Composable () -> Unit = { DealTheme { DealApp() } }
@@ -58,20 +71,43 @@ class DealAppNavigationTest {
             tab(destination).performClick()
 
             tab(destination).assertIsSelected()
-            // Top bar title, placeholder title and the tab label.
-            rule.onAllNodesWithText(text(destination.label)).assertCountEquals(3)
+            if (destination == TopLevelDestination.Home) {
+                // The real Home screen: its own top tabs instead of a placeholder title.
+                rule.onNode(
+                    isSelectable() and hasText(text(R.string.home_tab_buy)) and
+                        !hasAnyAncestor(hasTestTag(BOTTOM_BAR_TAG))
+                ).assertIsSelected()
+            } else {
+                // Top bar title, placeholder title and the tab label.
+                rule.onAllNodesWithText(text(destination.label)).assertCountEquals(3)
+            }
         }
     }
 
     @Test
     fun `detail screen hides the bottom bar and back returns to the tab`() {
         setContent()
+        tab(TopLevelDestination.Buy).performClick()
 
         rule.onNode(hasText(text(R.string.screen_unit_detail)) and hasClickAction()).performClick()
         rule.onAllNodesWithText(text(R.string.tab_home)).assertCountEquals(0)
 
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
-        tab(TopLevelDestination.Home).assertIsSelected()
+        tab(TopLevelDestination.Buy).assertIsSelected()
+    }
+
+    @Test
+    fun `home closing card opens the Buy tab and rules open their screens`() {
+        setContent()
+
+        scrollHomeTo(R.string.home_buy_cta_button)
+        rule.onNode(hasText(text(R.string.home_buy_cta_button)) and hasClickAction()).performClick()
+        tab(TopLevelDestination.Buy).assertIsSelected()
+
+        tab(TopLevelDestination.Home).performClick()
+        scrollHomeTo(R.string.home_seller_rules)
+        rule.onNode(hasText(text(R.string.home_seller_rules)) and hasClickAction()).performClick()
+        rule.onAllNodesWithText(text(R.string.screen_seller_rules)).assertCountEquals(2)
     }
 
     @Test
@@ -97,6 +133,7 @@ class DealAppNavigationTest {
         rule.onNodeWithContentDescription(text(R.string.header_menu)).assertIsDisplayed()
         rule.onNodeWithContentDescription(text(R.string.support_whatsapp)).assertIsDisplayed()
 
+        tab(TopLevelDestination.Buy).performClick()
         rule.onNode(hasText(text(R.string.screen_unit_detail)) and hasClickAction()).performClick()
 
         rule.onAllNodesWithContentDescription(text(R.string.header_menu)).assertCountEquals(0)

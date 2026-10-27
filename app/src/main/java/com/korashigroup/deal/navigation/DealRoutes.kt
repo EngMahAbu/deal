@@ -50,6 +50,13 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object MySellRequestsRoute
 
+// Opened from Home (placeholders: rules are not in a milestone yet, verify is M7)
+@Serializable data object SellerRulesRoute
+
+@Serializable data object BuyerRulesRoute
+
+@Serializable data object VerifyUnitRoute
+
 // Full-screen app drawer opened from the header menu (placeholder until its screenshots arrive)
 @Serializable data object MenuRoute
 

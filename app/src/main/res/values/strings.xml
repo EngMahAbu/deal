@@ -53,7 +53,64 @@
     <string name="unit_card_more_details">تفاصيل أكتر</string>
     <string name="unit_card_save">حفظ</string>
 
+    <!-- Home: top tabs -->
+    <string name="home_tab_buy">اشتري</string>
+    <string name="home_tab_sell">أبيع وحدتي</string>
+    <string name="home_tab_swap">أبدّل وحدتي</string>
+
+    <!-- Home > Buy: hero (Arabic from the website and the iOS app) -->
+    <string name="home_buy_badge">تنازل رسمي في مقر المطور · من غير أوفر</string>
+    <string name="home_buy_line1">اشتري بسعر يوم التعاقد،</string>
+    <string name="home_buy_line2">أرخص من سعر السوق.</string>
+    <string name="home_buy_lead">بتدوّر على وحدة؟</string>
+    <string name="home_buy_body">اشتري بسعر يوم التعاقد — أرخص من سعر السوق — وكمّل نفس الأقساط. كل الأرقام متحققة من العقد والإيصالات، وإحنا معاك في إجراءات التنازل خطوة بخطوة.</string>
+    <string name="home_buy_point1">كل وحدة مراجعة: العقد وإيصالات الدفع وكشف حساب المطور</string>
+    <string name="home_buy_point2">بتشوف المطلوب كاش والقسط والمتبقي قبل ما تكلّم حد</string>
+    <string name="home_buy_point3">المعاينة مجانية، وإحنا بنرتبها مع المالك</string>
+    <string name="home_buy_point4">العمولة بتتدفع بس لما التنازل يتم في مقر المطور</string>
+    <string name="home_buy_card1_title">بسعر زمان</string>
+    <string name="home_buy_card1_text">أرخص من سعر المطور النهارده</string>
+    <string name="home_buy_card2_title">ورق متراجع</string>
+    <string name="home_buy_card2_text">العقد والمديونية متأكدين</string>
+    <string name="home_buy_card3_title">من المالك على طول</string>
+    <string name="home_buy_card3_text">من غير سماسرة ولا أوفر</string>
+
+    <!-- Home > Buy: how it works -->
+    <string name="home_steps_kicker">إزاي بنشتغل</string>
+    <string name="home_steps_title">4 خطوات وبس</string>
+    <string name="home_buy_step1_title">حدد ميزانيتك</string>
+    <string name="home_buy_step1_text">الكاش اللي معاك والقسط اللي يريحك</string>
+    <string name="home_buy_step2_title">احجز الوحدة</string>
+    <string name="home_buy_step2_text">باسمك ورقمك، وإحنا نكلّمك</string>
+    <string name="home_buy_step3_title">اطمن على الورق</string>
+    <string name="home_buy_step3_text">العقد والمديونية متراجعين</string>
+    <string name="home_buy_step4_title">استلم باسمك</string>
+    <string name="home_buy_step4_text">تنازل رسمي وتكمّل الأقساط</string>
+
+    <!-- Home: your money stays safe -->
+    <string name="home_safe_title">فلوسك في أمان</string>
+    <string name="home_safe_subtitle">قواعد ثابتة على كل تنازل، بتحمي البايع والمشتري</string>
+    <string name="home_safe_no_money">مفيش فلوس قبل التنازل</string>
+    <string name="home_safe_bank_cheque">شيك مصرفي في مقر المطور</string>
+    <string name="home_safe_zero_overprice">صفر أوفر برايس</string>
+    <string name="home_safe_dues">المديونية مكتوبة</string>
+    <string name="home_safe_owners">ملّاك بس</string>
+    <string name="home_safe_buyer_fee">المشتري &#x2066;%1$s%%&#x2069; عمولة بس</string>
+    <string name="home_seller_rules">قواعد البايع</string>
+    <string name="home_buyer_rules">قواعد المشتري</string>
+    <string name="home_verify_title">حد بعتلك وحدة باسمنا؟ اتأكد منها</string>
+    <string name="home_verify_text">اكتب الكود اللي عليها وشوف إنها عندنا فعلاً</string>
+
+    <!-- Home > Buy: closing card -->
+    <string name="home_buy_cta_title">لقيت وحدة عاجباك؟</string>
+    <string name="home_buy_cta_text">احجزها من صفحتها، والورق متراجع قبل ما تدفع حاجة.</string>
+    <string name="home_buy_cta_button">شوف كل الفرص</string>
+    <string name="home_tab_coming_soon">المحتوى ده جاي قريب.</string>
+
     <!-- Screens (placeholders until each feature lands) -->
+    <string name="screen_seller_rules">قواعد البايع</string>
+    <string name="screen_buyer_rules">قواعد المشتري</string>
+    <string name="screen_verify_unit">اتأكد من وحدة</string>
     <string name="screen_offers">العروض</string>
     <string name="screen_menu">القائمة</string>
     <string name="screen_login">تسجيل الدخول</string>

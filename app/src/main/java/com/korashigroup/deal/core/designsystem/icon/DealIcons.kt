@@ -49,4 +49,26 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_map_pin)
     val TrendingDown: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_trending_down)
+    val ShieldCheck: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_shield_check)
+    val Check: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_check)
+    val UserCheck: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_user_check)
+    val FileText: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_text)
+    val Users: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_users)
+    val FileSearch: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_search)
+    val Hand: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_hand)
+    val Landmark: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_landmark)
+    val Ban: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_ban)
+    val Percent: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_percent)
+    val Newspaper: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_newspaper)
 }

@@ -1,0 +1,222 @@
+package com.korashigroup.deal.feature.home.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import coil3.compose.AsyncImage
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.icon.DealIcons
+import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
+import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
+import com.korashigroup.deal.core.designsystem.theme.DealSize
+import com.korashigroup.deal.core.designsystem.theme.DealSpacing
+import com.korashigroup.deal.core.designsystem.theme.DealTheme
+
+/** Hero photo the website uses on Home (its settings' heroImage). */
+internal const val HOME_HERO_IMAGE =
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+
+// The glass card over the hero photo: white at low alpha, as in the iOS app.
+private const val GLASS_ALPHA = 0.1f
+private const val GLASS_BORDER_ALPHA = 0.25f
+
+internal data class HeroTile(val icon: ImageVector, val title: Int, val text: Int)
+
+/** Top of Home > Buy: photo, badge, headline, lead text, check points and three tiles. */
+@Composable
+fun BuyHero(modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val onPhoto = colors.onBrand
+    Box(modifier.fillMaxWidth()) {
+        AsyncImage(
+            model = HOME_HERO_IMAGE,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .matchParentSize()
+                .background(colors.brand)
+        )
+        Box(Modifier.matchParentSize().background(colors.brandInk.copy(alpha = 0.55f)))
+        Column(
+            Modifier
+                .padding(DealSpacing.lg)
+                .clip(RoundedCornerShape(DealRadius.xxxl))
+                .background(onPhoto.copy(alpha = GLASS_ALPHA))
+                .border(
+                    BorderStroke(DealSize.border, onPhoto.copy(alpha = GLASS_BORDER_ALPHA)),
+                    RoundedCornerShape(DealRadius.xxxl)
+                )
+                .padding(DealSpacing.xl),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+        ) {
+            HeroBadge()
+            Text(
+                buildAnnotatedString {
+                    append(stringResource(R.string.home_buy_line1))
+                    append(" ")
+                    withStyle(
+                        SpanStyle(
+                            color = colors.accentLight,
+                            textDecoration = TextDecoration.Underline
+                        )
+                    ) {
+                        append(stringResource(R.string.home_buy_line2))
+                    }
+                },
+                style = MaterialTheme.typography.headlineLarge,
+                color = onPhoto
+            )
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(color = colors.accentLight, fontWeight = FontWeight.Bold)) {
+                        append(stringResource(R.string.home_buy_lead))
+                    }
+                    append(" ")
+                    append(stringResource(R.string.home_buy_body))
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = onPhoto
+            )
+            listOf(
+                R.string.home_buy_point1,
+                R.string.home_buy_point2,
+                R.string.home_buy_point3,
+                R.string.home_buy_point4
+            ).forEach { CheckPoint(stringResource(it)) }
+            listOf(
+                HeroTile(
+                    DealIcons.ClipboardList,
+                    R.string.home_buy_card1_title,
+                    R.string.home_buy_card1_text
+                ),
+                HeroTile(
+                    DealIcons.ShieldCheck,
+                    R.string.home_buy_card2_title,
+                    R.string.home_buy_card2_text
+                ),
+                HeroTile(
+                    DealIcons.UserCheck,
+                    R.string.home_buy_card3_title,
+                    R.string.home_buy_card3_text
+                )
+            ).forEach { GlassTile(it) }
+        }
+    }
+}
+
+@Composable
+private fun HeroBadge() {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xxxl))
+            .border(
+                BorderStroke(DealSize.border, colors.onBrand.copy(alpha = GLASS_BORDER_ALPHA)),
+                RoundedCornerShape(DealRadius.xxxl)
+            )
+            .padding(DealSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(DealIcons.ShieldCheck, contentDescription = null, tint = colors.accentLight)
+        Text(
+            stringResource(R.string.home_buy_badge),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.onBrand
+        )
+    }
+}
+
+@Composable
+private fun CheckPoint(text: String) {
+    val colors = DealTheme.colors
+    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        Surface(shape = CircleShape, color = colors.accentLight, contentColor = colors.onBrand) {
+            Icon(
+                DealIcons.Check,
+                contentDescription = null,
+                modifier = Modifier.padding(DealSpacing.xs).size(DealSize.iconSmall)
+            )
+        }
+        Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.onBrand)
+    }
+}
+
+@Composable
+private fun GlassTile(tile: HeroTile) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xxl))
+            .background(colors.onBrand.copy(alpha = GLASS_ALPHA))
+            .border(
+                BorderStroke(DealSize.border, colors.onBrand.copy(alpha = GLASS_BORDER_ALPHA)),
+                RoundedCornerShape(DealRadius.xxl)
+            )
+            .padding(DealSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            tile.icon,
+            contentDescription = null,
+            tint = colors.accentLight,
+            modifier = Modifier
+                .clip(RoundedCornerShape(DealRadius.xl))
+                .border(
+                    BorderStroke(DealSize.border, colors.accentLight),
+                    RoundedCornerShape(DealRadius.xl)
+                )
+                .background(colors.accentLight.copy(alpha = 0.15f))
+                .padding(DealSpacing.md)
+        )
+        Column {
+            Text(
+                stringResource(tile.title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.onBrand
+            )
+            Text(
+                stringResource(tile.text),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onBrand.copy(alpha = 0.75f)
+            )
+        }
+    }
+}
+
+@DealPreviews
+@Composable
+private fun BuyHeroPreview() {
+    DealPreviewSurface { BuyHero() }
+}

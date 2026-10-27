@@ -65,7 +65,7 @@ private fun NavDestination.topLevelDestination(): TopLevelDestination? =
     TopLevelDestination.entries.firstOrNull { tab -> hierarchy.any { it.hasRoute(tab.routeClass) } }
 
 /** Switches tabs keeping one back stack per tab: state is saved on leave and restored on return. */
-private fun NavHostController.navigateToTab(tab: TopLevelDestination) {
+internal fun NavHostController.navigateToTab(tab: TopLevelDestination) {
     navigate(tab.route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true

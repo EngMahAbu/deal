@@ -52,7 +52,64 @@
     <string name="unit_card_more_details">More details</string>
     <string name="unit_card_save">Save</string>
 
+    <!-- Home: top tabs -->
+    <string name="home_tab_buy">Buy</string>
+    <string name="home_tab_sell">Sell my unit</string>
+    <string name="home_tab_swap">Swap my unit</string>
+
+    <!-- Home > Buy: hero (English as in the iOS app) -->
+    <string name="home_buy_badge">Official transfer at the developer\'s office · no over-price</string>
+    <string name="home_buy_line1">Buy at the contract-day price,</string>
+    <string name="home_buy_line2">cheaper than the market price.</string>
+    <string name="home_buy_lead">Looking for a unit?</string>
+    <string name="home_buy_body">Buy at the contract-day price — cheaper than the market — and carry on with the same instalments. Every figure is verified from the contract and receipts, and we\'re with you through the transfer, step by step.</string>
+    <string name="home_buy_point1">Every unit is reviewed: the contract, payment receipts and the developer\'s account statement</string>
+    <string name="home_buy_point2">You see the cash required, the instalment and the remainder before you talk to anyone</string>
+    <string name="home_buy_point3">Viewings are free, and we arrange them with the owner</string>
+    <string name="home_buy_point4">The fee is only paid when the transfer is completed at the developer\'s office</string>
+    <string name="home_buy_card1_title">Old-time price</string>
+    <string name="home_buy_card1_text">Cheaper than today\'s developer price</string>
+    <string name="home_buy_card2_title">Paperwork reviewed</string>
+    <string name="home_buy_card2_text">Contract and debt are verified</string>
+    <string name="home_buy_card3_title">Straight from the owner</string>
+    <string name="home_buy_card3_text">No brokers, no over-price</string>
+
+    <!-- Home > Buy: how it works -->
+    <string name="home_steps_kicker">How it works</string>
+    <string name="home_steps_title">Four steps, that’s it</string>
+    <string name="home_buy_step1_title">Set your budget</string>
+    <string name="home_buy_step1_text">The cash you have and the instalment that suits you</string>
+    <string name="home_buy_step2_title">Reserve the unit</string>
+    <string name="home_buy_step2_text">Your name and number, and we call you</string>
+    <string name="home_buy_step3_title">Be sure of the paperwork</string>
+    <string name="home_buy_step3_text">The contract and the debt are reviewed</string>
+    <string name="home_buy_step4_title">Take over in your name</string>
+    <string name="home_buy_step4_text">Official transfer, and you carry on the instalments</string>
+
+    <!-- Home: your money stays safe -->
+    <string name="home_safe_title">Your money stays safe</string>
+    <string name="home_safe_subtitle">Fixed rules on every transfer, protecting both sides</string>
+    <string name="home_safe_no_money">No money before transfer</string>
+    <string name="home_safe_bank_cheque">Bank cheque at the developer</string>
+    <string name="home_safe_zero_overprice">Zero overprice</string>
+    <string name="home_safe_dues">Dues in writing</string>
+    <string name="home_safe_owners">Owners only</string>
+    <string name="home_safe_buyer_fee">Buyers pay %1$s%% only</string>
+    <string name="home_seller_rules">Seller rules</string>
+    <string name="home_buyer_rules">Buyer rules</string>
+    <string name="home_verify_title">Sent a unit in our name? Verify it</string>
+    <string name="home_verify_text">Enter its code and see it is really ours</string>
+
+    <!-- Home > Buy: closing card -->
+    <string name="home_buy_cta_title">Found a unit you like?</string>
+    <string name="home_buy_cta_text">Reserve it from its page. The paperwork is reviewed before you pay anything.</string>
+    <string name="home_buy_cta_button">See all deals</string>
+    <string name="home_tab_coming_soon">This content is coming soon.</string>
+
     <!-- Screens (placeholders until each feature lands) -->
+    <string name="screen_seller_rules">Seller rules</string>
+    <string name="screen_buyer_rules">Buyer rules</string>
+    <string name="screen_verify_unit">Verify a unit</string>
     <string name="screen_offers">Offers</string>
     <string name="screen_menu">Menu</string>
     <string name="screen_login">Sign in</string>

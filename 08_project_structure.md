@@ -1,6 +1,6 @@
 # 08 — Project structure (files and folders)
 
-> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` and `feature/unit-card`.
+> Status: **2026-10-27**, matches `development` after M2 slices `feature/units-data`, `feature/main-layout` , `feature/unit-card` and `feature/home-part1`.
 > The rules behind this layout are in `AGENTS.md` sections 3 and 4. This file is the map: where each thing lives today and where new things go.
 > When you add a folder or move a file, update this file in the same slice.
 
@@ -80,7 +80,8 @@ com.korashigroup.deal
 | Package | Holds | Milestone |
 |---|---|---|
 | `feature/lookups/ui` | Temporary debug screen listing live lookups and regions. Only `ui/`; its data is in `core/data/lookups` | M1 (removed in M2) |
-| `feature/units` | Home, search, unit detail, similar units, unit card (UI only; data in `core/data/units`) | M2 |
+| `feature/home/ui` | Home: top tabs (Buy, Sell my unit, Swap my unit), each swapping the whole content; Buy hero, steps, safety rules, closing card | M2 |
+| `feature/units` | Buy (search), unit detail, similar units (UI only; data in `core/data/units`, card in `core/ui/unit`) | M2 |
 | `feature/auth` | Login, register, OTP, reset password, session (real `TokenStore`, refresh `Authenticator`) | M3 |
 | `feature/profile` | Profile, settings, terms, my sell requests list | M4 |
 | `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |

@@ -1,6 +1,6 @@
 # 07 — App structure (screens and navigation)
 
-> Status: **2026-10-27**, matches `development` after M2 slice `feature/main-layout` (iOS layout: Home, Sell, Swap, Buy, Account tabs, app header, support buttons).
+> Status: **2026-10-27**, matches `development` after M2 slice `feature/home-part1` (iOS layout: Home, Sell, Swap, Buy, Account tabs, app header, support buttons).
 > Source: the code in `navigation/` (`DealRoutes.kt`, `DealNavHost.kt`, `DealApp.kt`, `TopLevelDestination.kt`, `DealHeader.kt`, `SupportButtons.kt`) and `03_features_and_navigation.md`.
 > The owner's iOS app screenshots are the visual reference for every screen (owner rule, 2026-10-27). When you add, rename or rewire a screen, update this file in the same slice.
 
@@ -46,12 +46,14 @@ graph TD
     HEADER --> NOTIF
     HEADER --> ACCOUNT
 
-    HOME --> UNIT["Unit detail<br/>UnitDetailRoute(unitId)"]
-    HOME --> OFFERS["Offers<br/>OffersRoute"]
-    HOME -. "M1 only" .-> LOOKUPS["Lookups debug<br/>LookupsDebugRoute"]
-    BUY --> UNIT
+    BUY --> UNIT["Unit detail<br/>UnitDetailRoute(unitId)"]
+    HOME --> RULES["Seller / Buyer rules<br/>SellerRulesRoute, BuyerRulesRoute"]
+    HOME --> VERIFY["Verify a unit<br/>VerifyUnitRoute"]
+    HOME --> BUY
+    MENU --> OFFERS["Offers<br/>OffersRoute"]
+    MENU -. "M1 only" .-> LOOKUPS["Lookups debug<br/>LookupsDebugRoute"]
     SELL --> SELLREQ["Sell request<br/>SellRequestRoute"]
-    MENU --> OFFERS
+
     MENU --> FAV
     MENU --> SETTINGS
     MENU --> TERMS
@@ -86,7 +88,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Tab | Route | Label (ar / en) | Icon | Leads to today | Doc 03 | Built in |
 |---|---|---|---|---|---|---|
-| Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Unit detail, Offers, Lookups debug | 3.1 | M2 |
+| Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Buy tab (closing card), Seller rules, Buyer rules, Verify a unit. Real screen (`feature/home`), with top tabs Buy / Sell my unit / Swap my unit | 3.1 | M2 (part 1 built) |
 | Sell | `SellRoute` | بيع / Sell | `DealIcons.Tag` | Sell request | 3.4 | M6 |
 | Swap | `SwapRoute` | بدّل / Swap | `DealIcons.Repeat` | — (swap inquiry) | 3.3 | M7 |
 | Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail | 3.2 | M2 |
@@ -97,8 +99,8 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Screen | Route (arguments) | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
 | Menu (full-screen app drawer) | `MenuRoute` | Header menu button | — | M2 placeholder; real drawer when its screenshots arrive |
-| Offers | `OffersRoute` | Home, Menu (no longer a tab) | 3.5 | M5 |
-| Unit detail | `UnitDetailRoute(unitId: String)` | Home, Buy (later: favourites, deep links) | 3.3 | M2 |
+| Offers | `OffersRoute` | Menu (no longer a tab; Home links it once its offers section is built) | 3.5 | M5 |
+| Unit detail | `UnitDetailRoute(unitId: String)` | Buy (later: favourites, deep links) | 3.3 | M2 |
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
@@ -107,7 +109,9 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
 | Settings | `SettingsRoute` | Account, Menu | 3.8 | M4 |
 | Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
-| Lookups debug (temporary) | `LookupsDebugRoute` | Home | — | M1, removed when Home is built in M2 |
+| Seller rules / Buyer rules | `SellerRulesRoute`, `BuyerRulesRoute` | Home (safety section) | — | Placeholder; not in a milestone yet (asked the owner) |
+| Verify a unit | `VerifyUnitRoute` | Home (safety section) | — | Placeholder; M7 |
+| Lookups debug (temporary) | `LookupsDebugRoute` | Menu | — | M1; remove before release |
 
 `unitId` is a `String` because the API accepts a numeric id or a public code (`GET /api/units/{idOrCode}`).
 
