@@ -125,7 +125,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Screen | Route | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
-| Login | `LoginRoute` | Account (later: auth guard on any protected action) | 3.7 | M3 |
+| Login | `LoginRoute` | Account (later: auth guard on any protected action). Close X and a successful sign-in pop the whole `AuthGraph`; "Forgot password?" opens Reset password, "Create one" opens Register | 3.7 | M3 (built, iOS IMG_1078) |
 | Register | `RegisterRoute` | Login | 3.7 | M3 |
 | Verify OTP | `VerifyOtpRoute(phone: String)` | Register / OTP login, once a phone is entered | 3.7 | M3 |
 | Reset password | `ResetPasswordRoute` | Login | 3.7 | M3 |

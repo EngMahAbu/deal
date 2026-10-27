@@ -87,6 +87,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_down)
     val ChevronUp: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_chevron_up)
+    val Eye: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_eye)
     val EyeOff: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_eye_off)
     val Receipt: ImageVector

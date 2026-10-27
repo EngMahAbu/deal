@@ -533,4 +533,19 @@
     <string name="protection_contact_text">كلمنا على %1$s أو واتساب</string>
     <string name="protection_browse_units">تصفح الوحدات</string>
     <string name="protection_whatsapp_text">عندي سؤال عن القواعد</string>
+    <!-- Auth: Login (iOS IMG_1078) -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="auth_mobile_label">رقم الموبايل</string>
+    <string name="auth_mobile_placeholder">01xxxxxxxxx</string>
+    <string name="auth_password_label">كلمة المرور</string>
+    <string name="login_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="login_submit">دخول</string>
+    <string name="login_no_account">معندكش حساب؟</string>
+    <string name="login_create_account">اعمل حساب جديد</string>
+    <string name="auth_error_mobile_required">اكتب رقم الموبايل.</string>
+    <string name="auth_error_mobile_invalid">اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 01.</string>
+    <string name="auth_error_password_required">اكتب كلمة المرور.</string>
+    <string name="login_error_wrong_credentials">رقم الموبايل أو كلمة المرور غير صحيحة.</string>
+    <string name="action_show_password">إظهار كلمة المرور</string>
+    <string name="action_hide_password">إخفاء كلمة المرور</string>
 </resources>

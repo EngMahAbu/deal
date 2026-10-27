@@ -527,4 +527,19 @@
     <string name="protection_contact_text">Call us on %1$s or WhatsApp</string>
     <string name="protection_browse_units">Browse units</string>
     <string name="protection_whatsapp_text">I have a question about the rules</string>
+    <!-- Auth: Login (iOS IMG_1078) -->
+    <string name="login_title">Log in</string>
+    <string name="auth_mobile_label">Mobile</string>
+    <string name="auth_mobile_placeholder">01xxxxxxxxx</string>
+    <string name="auth_password_label">Password</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_submit">Log in</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_create_account">Create one</string>
+    <string name="auth_error_mobile_required">Enter your mobile number.</string>
+    <string name="auth_error_mobile_invalid">Enter a valid 11-digit Egyptian mobile number starting with 01.</string>
+    <string name="auth_error_password_required">Enter your password.</string>
+    <string name="login_error_wrong_credentials">Wrong mobile number or password.</string>
+    <string name="action_show_password">Show password</string>
+    <string name="action_hide_password">Hide password</string>
 </resources>

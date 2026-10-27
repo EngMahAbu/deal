@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
+import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
@@ -26,7 +27,7 @@ fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier)
         tabs(navigate, openTab = { navController.navigateToTab(it) })
         details(navController, navigate, back)
         profileScreens(navigate, back)
-        authGraph(navigate, back)
+        authGraph(navController, navigate, back)
     }
 }
 
@@ -160,17 +161,20 @@ private fun NavGraphBuilder.profileScreens(navigate: (Any) -> Unit, back: () -> 
     }
 }
 
-private fun NavGraphBuilder.authGraph(navigate: (Any) -> Unit, back: () -> Unit) {
+private fun NavGraphBuilder.authGraph(
+    navController: NavHostController,
+    navigate: (Any) -> Unit,
+    back: () -> Unit
+) {
+    // Closing or finishing sign-in leaves the whole flow at once, back to the screen that opened it.
+    val leaveAuth: () -> Unit = { navController.popBackStack<AuthGraph>(inclusive = true) }
     navigation<AuthGraph>(startDestination = LoginRoute) {
         composable<LoginRoute> {
-            PlaceholderScreen(
-                title = R.string.screen_login,
-                onNavigate = navigate,
-                onBack = back,
-                links = listOf(
-                    PlaceholderLink(R.string.screen_register, RegisterRoute),
-                    PlaceholderLink(R.string.screen_reset_password, ResetPasswordRoute)
-                )
+            LoginScreen(
+                onLoggedIn = leaveAuth,
+                onClose = leaveAuth,
+                onOpenForgotPassword = { navigate(ResetPasswordRoute) },
+                onOpenRegister = { navigate(RegisterRoute) }
             )
         }
         composable<RegisterRoute> {

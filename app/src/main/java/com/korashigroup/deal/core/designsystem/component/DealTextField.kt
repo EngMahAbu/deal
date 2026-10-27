@@ -6,17 +6,28 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
@@ -42,9 +53,38 @@ fun DealTextField(
     errorMessage: String? = null,
     enabled: Boolean = true,
     singleLine: Boolean = true,
-    keyboardType: KeyboardType = KeyboardType.Text
+    keyboardType: KeyboardType = KeyboardType.Text,
+    imeAction: ImeAction = ImeAction.Default,
+    onImeAction: (() -> Unit)? = null,
+    isPassword: Boolean = false
 ) {
     val colors = DealTheme.colors
+    // A password field brings its own show/hide eye (iOS), which replaces any trailing icon.
+    var passwordVisible by rememberSaveable { mutableStateOf(false) }
+    val trailing: (@Composable () -> Unit)? = when {
+        isPassword -> {
+            {
+                val description = if (passwordVisible) {
+                    R.string.action_hide_password
+                } else {
+                    R.string.action_show_password
+                }
+                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    Icon(
+                        if (passwordVisible) DealIcons.EyeOff else DealIcons.Eye,
+                        contentDescription = stringResource(description),
+                        modifier = Modifier.size(DealSize.iconMedium)
+                    )
+                }
+            }
+        }
+
+        trailingIcon != null -> {
+            { Icon(trailingIcon, contentDescription = null, Modifier.size(DealSize.iconMedium)) }
+        }
+
+        else -> null
+    }
     Column(modifier = modifier) {
         if (label != null) {
             Text(
@@ -79,10 +119,20 @@ fun DealTextField(
             leadingIcon = leadingIcon?.let {
                 { Icon(it, contentDescription = null, Modifier.size(DealSize.iconMedium)) }
             },
-            trailingIcon = trailingIcon?.let {
-                { Icon(it, contentDescription = null, Modifier.size(DealSize.iconMedium)) }
+            trailingIcon = trailing,
+            visualTransformation = if (isPassword && !passwordVisible) {
+                PasswordVisualTransformation()
+            } else {
+                VisualTransformation.None
             },
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
+                imeAction = imeAction
+            ),
+            keyboardActions = KeyboardActions(onAny = {
+                onImeAction?.invoke()
+                    ?: defaultKeyboardAction(imeAction)
+            }),
             shape = MaterialTheme.shapes.medium,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.ink,
@@ -126,6 +176,7 @@ private fun DealTextFieldPreview() {
                 value = "123",
                 onValueChange = {},
                 label = "Password",
+                isPassword = true,
                 isError = true,
                 errorMessage = "At least 8 characters"
             )
