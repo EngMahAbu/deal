@@ -101,13 +101,15 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Screen | Route (arguments) | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
-| Menu (full-screen app drawer) | `MenuRoute` | Header menu button | iOS IMG_0928–0930, IMG_1143 | Built (`feature/menu/ui`): account card with Log out (or Sign in with your mobile), rows Home, List your unit, Swap, Buy (tabs), Your protection, Contact (support call dialog), Saved, My account (Account tab), WhatsApp us. The row of the tab it was opened from is highlighted; every row closes the drawer first. The language pill switches Arabic/English and restarts the screen. Not yet: Market comparisons, Offers & negotiation, FAQ, About us |
-| Offers | `OffersRoute` | Account Offers card, unit detail (no longer a tab; the drawer row comes when the screen is built) | 3.5 | M5 |
+| Menu (full-screen app drawer) | `MenuRoute` | Header menu button | iOS IMG_0928–0930, IMG_1143 | Built (`feature/menu/ui`): account card with Log out (or Sign in with your mobile), rows Home, List your unit, Swap, Buy (tabs), Your protection, Contact (support call dialog), Market comparisons, Offers & negotiation, Saved, My account (Account tab), FAQ, About us, then WhatsApp us. The row list is complete (owner, 2026-10-28); unbuilt rows open placeholders. The row of the tab it was opened from is highlighted; every row closes the drawer first. The language pill switches Arabic/English and restarts the screen. |
+| Offers | `OffersRoute` | Drawer (Offers & negotiation), Account Offers card, unit detail (no longer a tab) | 3.5 | M5 |
 | Unit detail | `UnitDetailRoute(unitId: String)` | Buy, Home, similar units (later: favourites, deep links). Real screen (`feature/units/ui/detail`). Leads to: Login (Save or a similar card's heart while signed out), Verify a unit, Sell tab ("Own a unit and can't keep up?"), Offers, another unit; Book a free viewing and Ask on WhatsApp open WhatsApp | 3.3 | M2 (built) |
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
-| Market comparisons | `ComparisonsRoute` | Account tile | — | Placeholder; the count is a static 6 (TODO in AccountSections.kt) until the backend has a source |
+| Market comparisons | `ComparisonsRoute` | Account tile, drawer | — | Placeholder; the count is a static 6 (TODO in AccountSections.kt) until the backend has a source |
+| FAQ | `FaqRoute` | Drawer | — | Placeholder until its content and screenshots arrive |
+| About us | `AboutRoute` | Drawer | — | Placeholder until its content and screenshots arrive |
 | Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), drawer Saved row. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |

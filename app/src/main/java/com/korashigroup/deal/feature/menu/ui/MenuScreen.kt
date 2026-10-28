@@ -334,8 +334,12 @@ private val MenuItem.label: Int
         MenuItem.Buy -> R.string.tab_buy
         MenuItem.Protection -> R.string.protection_title
         MenuItem.Contact -> R.string.menu_contact
+        MenuItem.Comparisons -> R.string.account_tile_comparisons
+        MenuItem.Offers -> R.string.menu_offers
         MenuItem.Saved -> R.string.account_tile_saved
         MenuItem.MyAccount -> R.string.menu_my_account
+        MenuItem.Faq -> R.string.menu_faq
+        MenuItem.About -> R.string.menu_about
     }
 
 private val MenuItem.icon: ImageVector
@@ -346,8 +350,12 @@ private val MenuItem.icon: ImageVector
         MenuItem.Buy -> DealIcons.Search
         MenuItem.Protection -> DealIcons.ShieldCheck
         MenuItem.Contact -> DealIcons.Phone
+        MenuItem.Comparisons -> DealIcons.Sparkles
+        MenuItem.Offers -> DealIcons.CircleArrows
         MenuItem.Saved -> DealIcons.Heart
         MenuItem.MyAccount -> DealIcons.ClipboardList
+        MenuItem.Faq -> DealIcons.CircleHelp
+        MenuItem.About -> DealIcons.Info
     }
 
 private val previewUser = User(

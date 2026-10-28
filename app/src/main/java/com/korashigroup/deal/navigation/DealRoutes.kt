@@ -62,6 +62,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object VerifyUnitRoute
 
+// Drawer's FAQ and About us (placeholders until their content and screenshots arrive)
+@Serializable data object FaqRoute
+
+@Serializable data object AboutRoute
+
 // Full-screen app drawer opened from the header menu (`MenuScreen`)
 @Serializable data object MenuRoute
 

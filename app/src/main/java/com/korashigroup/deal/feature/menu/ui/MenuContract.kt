@@ -3,10 +3,23 @@ package com.korashigroup.deal.feature.menu.ui
 import com.korashigroup.deal.core.model.User
 
 /**
- * The drawer's rows, in the iOS order (IMG_0928–0930). Market comparisons, Offers & negotiation, FAQ and About us
- * are left out until their screens exist, so no row looks tappable and does nothing.
+ * The drawer's rows, in the iOS order (IMG_0928–0930), complete so the drawer needs no later changes (owner,
+ * 2026-10-28). Rows whose screens are not built yet open placeholder pages.
  */
-enum class MenuItem { Home, ListUnit, Swap, Buy, Protection, Contact, Saved, MyAccount }
+enum class MenuItem {
+    Home,
+    ListUnit,
+    Swap,
+    Buy,
+    Protection,
+    Contact,
+    Comparisons,
+    Offers,
+    Saved,
+    MyAccount,
+    Faq,
+    About
+}
 
 /** [user] is null when signed out: the account card becomes "Sign in with your mobile". */
 data class MenuState(val user: User? = null, val showContactDialog: Boolean = false)

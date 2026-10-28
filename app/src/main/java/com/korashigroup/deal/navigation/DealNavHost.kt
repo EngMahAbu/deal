@@ -178,6 +178,8 @@ private fun NavGraphBuilder.profileScreens(
     composable<ComparisonsRoute> {
         PlaceholderScreen(R.string.account_tile_comparisons, navigate, onBack = back)
     }
+    composable<FaqRoute> { PlaceholderScreen(R.string.menu_faq, navigate, onBack = back) }
+    composable<AboutRoute> { PlaceholderScreen(R.string.menu_about, navigate, onBack = back) }
     composable<MySellRequestsRoute> {
         PlaceholderScreen(R.string.screen_my_sell_requests, navigate, onBack = back)
     }
@@ -237,6 +239,14 @@ private fun NavHostController.openMenuItem(item: MenuItem) {
         MenuItem.Protection -> navigate(ProtectionRoute())
 
         MenuItem.Saved -> navigate(FavouritesRoute)
+
+        MenuItem.Comparisons -> navigate(ComparisonsRoute)
+
+        MenuItem.Offers -> navigate(OffersRoute)
+
+        MenuItem.Faq -> navigate(FaqRoute)
+
+        MenuItem.About -> navigate(AboutRoute)
 
         // Contact stays in the drawer: it shows the support call dialog.
         MenuItem.Contact -> Unit

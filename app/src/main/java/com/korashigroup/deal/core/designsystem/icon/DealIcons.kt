@@ -96,6 +96,16 @@ object DealIcons {
     val LogOut: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_log_out)
 
+    /** Drawer rows: Market comparisons, Offers & negotiation, FAQ and About us. */
+    val Sparkles: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_sparkles)
+    val CircleArrows: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_arrows)
+    val CircleHelp: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_help)
+    val Info: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_info)
+
     /** Lucide globe, on the drawer's language switch. */
     val Globe: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_globe)

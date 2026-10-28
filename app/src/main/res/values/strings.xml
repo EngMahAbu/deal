@@ -901,6 +901,9 @@
     <string name="menu_my_account">حسابي</string>
     <string name="menu_whatsapp">كلّمنا واتساب</string>
     <string name="menu_sign_in">سجّل دخول برقم موبايلك</string>
+    <string name="menu_offers">العروض والتفاوض</string>
+    <string name="menu_faq">الأسئلة الشائعة</string>
+    <string name="menu_about">من نحن</string>
     <!-- The language the switch moves to, written in that language -->
     <string name="menu_language_switch">English</string>
     <string name="menu_language_switch_description">تغيير اللغة إلى الإنجليزية</string>

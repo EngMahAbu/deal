@@ -891,6 +891,9 @@
     <string name="menu_my_account">My account</string>
     <string name="menu_whatsapp">WhatsApp us</string>
     <string name="menu_sign_in">Sign in with your mobile</string>
+    <string name="menu_offers">Offers &amp; negotiation</string>
+    <string name="menu_faq">FAQ</string>
+    <string name="menu_about">About us</string>
     <string name="menu_language_switch">عربي</string>
     <string name="menu_language_switch_description">Switch the language to Arabic</string>
 </resources>
