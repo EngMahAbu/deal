@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -37,6 +38,11 @@ fun DealApp(
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val user by sessionViewModel.user.collectAsStateWithLifecycle()
+    val badgeCount by sessionViewModel.badgeCount.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(sessionViewModel) {
+        sessionViewModel.onForegroundChanged(true)
+        onPauseOrDispose { sessionViewModel.onForegroundChanged(false) }
+    }
     // Unit detail keeps the tab chrome, as on iOS, with the last tab shown still selected. A unit is only
     // reached from a tab (or another unit), so the last tab is the one it was opened from.
     var lastTab by rememberSaveable { mutableStateOf(TopLevelDestination.Home) }
@@ -53,6 +59,7 @@ fun DealApp(
             if (currentTab != null) {
                 DealHeader(
                     userInitial = user?.let(::userInitial),
+                    badgeCount = if (user != null) badgeCount else 0,
                     onNotificationsClick = { navController.navigate(NotificationsRoute) },
                     onAccountClick = { navController.navigateToTab(TopLevelDestination.Account) },
                     onSignInClick = { navController.navigate(AuthGraph) },

@@ -71,7 +71,7 @@ The server returns allowed `actions` and the valid amount range, so the app shou
 ## Inquiries, favourites, notifications
 - Inquiries: POST /api/inquiries (generic), /contact, /swap, /alert, /statement (multipart); GET /api/me/inquiries.
 - Favourites: GET /api/me/favorites (ids), GET /api/me/favorites/units, PUT/DELETE /api/me/favorites/{unitId}, POST /api/me/favorites/sync `{unitIds}`.
-- Notifications: GET /api/me/notifications?take= → `{items, unreadCount}`; POST /{id}/read; POST /read-all.
+- Notifications: GET /api/me/notifications?take= → `{items, unreadCount}`; POST /{id}/read; POST /read-all. `NotificationType` names, from the website's bundle (2026-10-28): 1 offerReceived, 2 offerCountered, 3 offerRaised, 4 offerAccepted, 5 offerRejected, 6 offerExpired, 7 offerWithdrawn, 8 unitReserved, 9 offerClosed, 10 offerExtended, 11 offerReopened, 12 staffCallParties. The website shows `title` (Arabic) and `body` in Arabic only; in English it shows its own label per type plus `unitCode`. Its bell badge is `unreadCount` plus the number of the user's sell requests, which it lists under the notifications with their stage.
 - Files: GET /api/files/{token}, GET /media/{path}.
 
 ## Differences found against the live API

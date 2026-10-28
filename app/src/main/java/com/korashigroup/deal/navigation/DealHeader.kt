@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +43,8 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 fun DealHeader(
     /** The signed-in user's initial for the avatar; null (signed out) shows the sign-in button. */
     userInitial: String?,
+    /** The bell's count; 0 hides the badge. */
+    badgeCount: Int,
     onNotificationsClick: () -> Unit,
     onAccountClick: () -> Unit,
     onSignInClick: () -> Unit,
@@ -60,12 +64,23 @@ fun DealHeader(
         DealLogo()
         Spacer(Modifier.weight(1f))
         IconButton(onClick = onNotificationsClick) {
-            Icon(
-                DealIcons.Bell,
-                contentDescription = stringResource(R.string.header_notifications),
-                tint = colors.brand,
-                modifier = Modifier.size(DealSize.iconLarge)
-            )
+            BadgedBox(
+                badge = {
+                    // iOS IMG_1150: the website's count (unread notifications plus sell requests) on the bell.
+                    if (badgeCount > 0) {
+                        Badge(containerColor = colors.accent, contentColor = colors.onBrand) {
+                            Text(badgeCount.toString())
+                        }
+                    }
+                }
+            ) {
+                Icon(
+                    DealIcons.Bell,
+                    contentDescription = stringResource(R.string.header_notifications),
+                    tint = colors.brand,
+                    modifier = Modifier.size(DealSize.iconLarge)
+                )
+            }
         }
         if (userInitial == null) {
             // Signed out, iOS shows a plain sign-in icon here instead of the avatar.
@@ -127,7 +142,7 @@ private fun DealLogo() {
 @Composable
 private fun DealHeaderPreview() {
     DealPreviewSurface {
-        DealHeader(userInitial = "H", onNotificationsClick = {
+        DealHeader(userInitial = "H", badgeCount = 2, onNotificationsClick = {
         }, onAccountClick = {}, onSignInClick = {}, onMenuClick = {})
     }
 }

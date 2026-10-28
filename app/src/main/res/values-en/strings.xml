@@ -1025,4 +1025,29 @@
     <string name="offers_received_empty_text">If your unit accepts negotiation, offers will reach you here and in the bell above.</string>
     <string name="offers_buyer_offer">Buyer\'s last offer</string>
     <string name="offers_agreed">Agreed price</string>
+
+    <!-- Notifications (iOS IMG_1149, IMG_1151; the website's bell panel) -->
+    <string name="notifications_mark_all_read">Mark all read</string>
+    <string name="notifications_empty">Nothing yet</string>
+    <string name="notifications_signed_out_title">Sign in to see your notifications</string>
+    <string name="notifications_sign_in">Sign in or create an account</string>
+    <string name="notifications_with_code">%1$s · %2$s</string>
+    <string name="notifications_stage_received">Request received</string>
+    <string name="notifications_stage_reviewing">Reviewing your contract</string>
+    <string name="notifications_stage_listed">Your unit is live</string>
+    <string name="notifications_stage_matched">A buyer is interested</string>
+    <string name="notifications_stage_transferred">Transfer complete</string>
+    <string name="notifications_type_offer_received">New offer on your unit</string>
+    <string name="notifications_type_offer_countered">The owner answered your offer</string>
+    <string name="notifications_type_offer_raised">A buyer raised their offer</string>
+    <string name="notifications_type_offer_accepted">Offer agreed — unit reserved</string>
+    <string name="notifications_type_offer_rejected">Your offer was rejected</string>
+    <string name="notifications_type_offer_expired">An offer expired</string>
+    <string name="notifications_type_offer_withdrawn">A buyer withdrew their offer</string>
+    <string name="notifications_type_unit_reserved">The unit was reserved — offer closed</string>
+    <string name="notifications_type_offer_closed">An offer was closed</string>
+    <string name="notifications_type_offer_extended">More time on an offer</string>
+    <string name="notifications_type_offer_reopened">You can make an offer again</string>
+    <string name="notifications_type_staff_call_parties">Offer agreed — call both sides</string>
+    <string name="notifications_type_update">Update</string>
 </resources>

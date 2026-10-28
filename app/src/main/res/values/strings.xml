@@ -1039,4 +1039,31 @@
     <string name="offers_buyer_offer">آخر عرض من المشتري</string>
     <string name="offers_agreed">السعر المتفق عليه</string>
 
+    <!-- Notifications (iOS IMG_1149, IMG_1151; the website's bell panel) -->
+    <string name="notifications_mark_all_read">علّم الكل مقروء</string>
+    <string name="notifications_empty">مفيش إشعارات لسه</string>
+    <string name="notifications_signed_out_title">سجّل دخولك عشان تشوف إشعاراتك</string>
+    <string name="notifications_sign_in">سجّل دخولك أو اعمل حساب</string>
+    <!-- "WHD-28510 · 28 أكتوبر", or a type label with its unit code -->
+    <string name="notifications_with_code">%1$s · %2$s</string>
+    <string name="notifications_stage_received">طلبك وصلنا</string>
+    <string name="notifications_stage_reviewing">بنراجع عقدك ومدفوعاتك</string>
+    <string name="notifications_stage_listed">وحدتك اتنشرت في السوق</string>
+    <string name="notifications_stage_matched">فيه مشتري مهتم بوحدتك</string>
+    <string name="notifications_stage_transferred">تم التنازل — مبروك</string>
+    <!-- Used only when the server sends no Arabic title -->
+    <string name="notifications_type_offer_received">عرض جديد على وحدتك</string>
+    <string name="notifications_type_offer_countered">صاحب الوحدة رد على عرضك</string>
+    <string name="notifications_type_offer_raised">مشتري زوّد عرضه</string>
+    <string name="notifications_type_offer_accepted">اتفقنا على السعر — الوحدة اتحجزت</string>
+    <string name="notifications_type_offer_rejected">عرضك اترفض</string>
+    <string name="notifications_type_offer_expired">مهلة عرض خلصت</string>
+    <string name="notifications_type_offer_withdrawn">مشتري سحب عرضه</string>
+    <string name="notifications_type_unit_reserved">الوحدة اتحجزت — العرض اتقفل</string>
+    <string name="notifications_type_offer_closed">عرض اتقفل</string>
+    <string name="notifications_type_offer_extended">وقت زيادة على عرض</string>
+    <string name="notifications_type_offer_reopened">تقدر تقدّم عرض تاني</string>
+    <string name="notifications_type_staff_call_parties">اتفقنا على السعر — كلّم الطرفين</string>
+    <string name="notifications_type_update">تحديث</string>
+
 </resources>

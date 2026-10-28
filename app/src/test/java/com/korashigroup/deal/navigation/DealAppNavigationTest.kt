@@ -119,7 +119,7 @@ class DealAppNavigationTest {
         rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
         rule.onAllNodesWithText(text(R.string.tab_home)).assertCountEquals(0)
 
-        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        rule.onNodeWithText(text(R.string.action_close)).performClick()
         tab(TopLevelDestination.Swap).assertIsSelected()
     }
 
@@ -152,13 +152,13 @@ class DealAppNavigationTest {
         tab(TopLevelDestination.Swap).performClick()
         rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
 
-        rule.onAllNodesWithText(text(R.string.screen_notifications)).assertCountEquals(2)
+        rule.onNodeWithText(text(R.string.notifications_signed_out_title)).assertIsDisplayed()
 
         restoration.emulateSavedInstanceStateRestore()
 
         // Still on the screen opened from Swap; back lands on Swap, not Home.
-        rule.onAllNodesWithText(text(R.string.screen_notifications)).assertCountEquals(2)
-        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        rule.onNodeWithText(text(R.string.notifications_signed_out_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.action_close)).performClick()
         tab(TopLevelDestination.Swap).assertIsSelected()
     }
 
@@ -180,8 +180,8 @@ class DealAppNavigationTest {
         setContent()
 
         rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
-        rule.onAllNodesWithText(text(R.string.screen_notifications)).assertCountEquals(2)
-        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        rule.onNodeWithText(text(R.string.notifications_signed_out_title)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.action_close)).performClick()
 
         rule.onNodeWithContentDescription(text(R.string.header_menu)).performClick()
         rule.onNode(hasText(text(R.string.protection_title)) and hasClickAction()).performClick()
