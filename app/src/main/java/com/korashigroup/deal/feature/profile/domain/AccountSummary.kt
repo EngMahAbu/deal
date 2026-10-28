@@ -1,12 +1,7 @@
 package com.korashigroup.deal.feature.profile.domain
 
+import com.korashigroup.deal.core.model.SellRequestStage
 import com.korashigroup.deal.core.network.ApiResult
-
-/**
- * Where a sell request is, as the website names its stages (`received` … `transferred`). [Closed] is the server's
- * own `closed`; anything else unknown reads as [Received], as on the website.
- */
-enum class SellRequestStage { Received, Reviewing, Listed, Matched, Transferred, Closed }
 
 data class SellRequestSummary(
     val code: String,

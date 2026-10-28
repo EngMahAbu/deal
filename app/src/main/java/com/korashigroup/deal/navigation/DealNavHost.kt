@@ -17,6 +17,7 @@ import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
+import com.korashigroup.deal.feature.sell.ui.request.SellRequestScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
 
@@ -72,8 +73,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenComparisons = { navigate(ComparisonsRoute) },
             onOpenOffers = { navigate(OffersRoute) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
-            // The request tracker comes with the sell flow (M6); until then the list placeholder stands in.
-            onOpenSellRequest = { navigate(MySellRequestsRoute) }
+            onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) }
         )
     }
 }
@@ -171,6 +171,7 @@ private fun NavGraphBuilder.profileScreens(
     composable<MySellRequestsRoute> {
         PlaceholderScreen(R.string.screen_my_sell_requests, navigate, onBack = back)
     }
+    composable<SellRequestDetailRoute> { SellRequestScreen(onClose = back) }
 }
 
 private fun NavGraphBuilder.authGraph(

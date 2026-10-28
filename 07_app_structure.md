@@ -112,6 +112,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), Menu. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
+| Sell request | `SellRequestDetailRoute(code)` | Account (a sell request row) | — | Real screen (`feature/sell/ui/request`, iOS IMG_1127–1131), read-only: header, details progress with the five parts, photos, documents, Where is my request?, You'll receive. Editing the parts, adding photos and deleting documents to come |
 | Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
 | Your protection (ضمان حقك) | `ProtectionRoute(buyer)` | Home safety section (Seller rules → seller side, Buyer rules → buyer side), Menu. Leads to Terms, Sell tab, Buy tab, WhatsApp | website `rules` page | M2 (built; full screen with a Close bar, a sheet on iOS) |
 | Free statement request | `StatementRequestRoute` | Home > Sell ("Free statement", "Get my statement") | — | Placeholder; the statement inquiry sheet comes in M7 |

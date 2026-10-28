@@ -41,13 +41,13 @@ import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.SellRequestStage
 import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.formatDate
 import com.korashigroup.deal.core.util.formatNumber
-import com.korashigroup.deal.feature.profile.domain.SellRequestStage
 import com.korashigroup.deal.feature.profile.domain.SellRequestSummary
 
 // TODO: the API has no market comparisons source yet; iOS shows a fixed 6. Replace when the backend adds one.

@@ -39,6 +39,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SellRequestRoute
 
+// One sent sell request, opened from My account (`SellRequestScreen`)
+@Serializable data class SellRequestDetailRoute(val code: String)
+
 // Profile sub-screens
 @Serializable data object FavouritesRoute
 

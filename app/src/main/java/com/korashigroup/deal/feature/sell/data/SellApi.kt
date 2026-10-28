@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
@@ -12,6 +13,10 @@ import retrofit2.http.Path
 
 /** Sell requests (doc 05, "Sell requests"). Uploads carry the request's own token, as the website sends them. */
 interface SellApi {
+    /** The signed-in user's requests, in full. */
+    @GET("api/me/sell-requests")
+    suspend fun mySellRequests(): List<SellRequestDto>
+
     @POST("api/sell-requests")
     suspend fun create(@Body form: SellFormDto): CreateSellRequestResponseDto
 

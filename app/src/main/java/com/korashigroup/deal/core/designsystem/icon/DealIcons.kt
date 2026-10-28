@@ -153,4 +153,10 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_send)
     val Copy: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_copy)
+    val Ruler: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_ruler)
+    val Zap: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_zap)
+    val Megaphone: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_megaphone)
 }
