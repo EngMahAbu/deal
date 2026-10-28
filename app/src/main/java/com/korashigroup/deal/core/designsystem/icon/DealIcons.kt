@@ -96,6 +96,10 @@ object DealIcons {
     val LogOut: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_log_out)
 
+    /** Lucide globe, on the drawer's language switch. */
+    val Globe: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_globe)
+
     /** Lucide log-in (arrow into a bracket), on the drawer's "Sign in with your mobile" card. */
     val LogIn: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_log_in)

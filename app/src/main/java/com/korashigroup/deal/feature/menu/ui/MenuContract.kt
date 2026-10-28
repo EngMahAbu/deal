@@ -25,6 +25,9 @@ sealed interface MenuIntent {
     data object CallClicked : MenuIntent
 
     data object ContactDialogDismissed : MenuIntent
+
+    /** The language pill; [current] is the app language now ("ar" or "en"), so the other one is chosen. */
+    data class LanguageClicked(val current: String) : MenuIntent
 }
 
 sealed interface MenuEffect {
@@ -38,4 +41,7 @@ sealed interface MenuEffect {
     data object OpenWhatsApp : MenuEffect
 
     data object DialHotline : MenuEffect
+
+    /** Restart the UI in [language] ("ar" or "en"). */
+    data class SwitchLanguage(val language: String) : MenuEffect
 }

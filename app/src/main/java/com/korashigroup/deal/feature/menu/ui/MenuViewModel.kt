@@ -41,6 +41,10 @@ class MenuViewModel @Inject constructor(private val sessionRepository: SessionRe
             }
 
             MenuIntent.ContactDialogDismissed -> setState { copy(showContactDialog = false) }
+
+            is MenuIntent.LanguageClicked -> sendEffect(
+                MenuEffect.SwitchLanguage(if (intent.current == "en") "ar" else "en")
+            )
         }
     }
 }

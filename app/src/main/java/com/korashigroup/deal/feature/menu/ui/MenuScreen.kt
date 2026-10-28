@@ -1,7 +1,9 @@
 package com.korashigroup.deal.feature.menu.ui
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +34,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,8 +48,10 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.User
+import com.korashigroup.deal.core.ui.AppLocale
 import com.korashigroup.deal.core.ui.CollectEffects
 import com.korashigroup.deal.core.ui.SupportCallDialog
+import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.util.SupportContacts
 import com.korashigroup.deal.feature.profile.ui.userInitial
 
@@ -64,13 +70,22 @@ fun MenuScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
+    val activity = LocalActivity.current
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             is MenuEffect.Open -> onOpen(effect.item)
+
             MenuEffect.Close -> onClose()
+
             MenuEffect.OpenLogin -> onOpenLogin()
+
             MenuEffect.OpenWhatsApp -> uriHandler.openUri(SupportContacts.WHATSAPP_URL)
+
             MenuEffect.DialHotline -> uriHandler.openUri(SupportContacts.HOTLINE_DIAL_URI)
+
+            is MenuEffect.SwitchLanguage -> activity?.let {
+                AppLocale.switchTo(it, effect.language)
+            }
         }
     }
     MenuContent(state, current, viewModel::onIntent)
@@ -90,7 +105,11 @@ fun MenuContent(
             .background(colors.paper)
             .statusBarsPadding()
     ) {
-        TopRow(onClose = { onIntent(MenuIntent.CloseClicked) })
+        val language = appLanguage()
+        TopRow(
+            onLanguage = { onIntent(MenuIntent.LanguageClicked(language)) },
+            onClose = { onIntent(MenuIntent.CloseClicked) }
+        )
         LazyColumn(
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(
@@ -136,15 +155,16 @@ fun MenuContent(
     }
 }
 
-/** Logo at the start and a round close button at the end; iOS also has a language switch between them. */
+/** Logo at the start, then the language pill and a round close button at the end. */
 @Composable
-private fun TopRow(onClose: () -> Unit) {
+private fun TopRow(onLanguage: () -> Unit, onClose: () -> Unit) {
     val colors = DealTheme.colors
     Row(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = DealSpacing.pageHorizontal, vertical = DealSpacing.sm),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
         Image(
             painter = painterResource(R.drawable.logo_deal),
@@ -152,6 +172,7 @@ private fun TopRow(onClose: () -> Unit) {
             modifier = Modifier.height(DealSize.headerLogoHeight)
         )
         Spacer(Modifier.weight(1f))
+        LanguagePill(onLanguage)
         IconButton(
             onClick = onClose,
             modifier = Modifier
@@ -166,6 +187,38 @@ private fun TopRow(onClose: () -> Unit) {
                 modifier = Modifier.size(DealSize.iconLarge)
             )
         }
+    }
+}
+
+/** The other language's name in that language (عربي in English, English in Arabic) with a globe, as on iOS. */
+@Composable
+private fun LanguagePill(onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    val description = stringResource(R.string.menu_language_switch_description)
+    Row(
+        Modifier
+            .height(DealSize.headerButton)
+            .clip(CircleShape)
+            .background(colors.sandSoft)
+            .border(DealSize.border, colors.sand, CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = description }
+            .padding(horizontal = DealSpacing.lg),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        Text(
+            stringResource(R.string.menu_language_switch),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.brand
+        )
+        Icon(
+            DealIcons.Globe,
+            contentDescription = null,
+            tint = colors.brand,
+            modifier = Modifier.size(DealSize.iconLarge)
+        )
     }
 }
 
