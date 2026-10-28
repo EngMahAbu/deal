@@ -195,7 +195,9 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
             when (state.step) {
                 SellStep.Details -> DetailsStep(state, onIntent)
 
-                // The unit, money and photos steps come in the next slices.
+                SellStep.Unit -> UnitStep(state, onIntent)
+
+                // The money and photos steps come in the next slices.
                 else -> Text(
                     stringResource(R.string.sell_step_coming),
                     style = MaterialTheme.typography.bodyLarge,
@@ -381,7 +383,7 @@ private fun DetailsStep(state: SellState, onIntent: (SellIntent) -> Unit) {
 
 /** A bold field label with the red required star, as on iOS (the shared field's label has no star). */
 @Composable
-private fun RequiredLabel(text: String) {
+internal fun RequiredLabel(text: String) {
     val colors = DealTheme.colors
     Text(
         buildAnnotatedString {

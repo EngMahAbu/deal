@@ -91,7 +91,7 @@ com.korashigroup.deal
 | `feature/favorites` | `ui/`: Saved (iOS IMG_1021, IMG_1082): big title with the count, saved unit cards with a red heart that removes the unit, the Nothing saved yet card with Browse units. Only `ui/`; its data is in `core/data/favorites`, shared with the hearts on Home, Buy and unit detail. Later: Room cache and offline sync | M4 |
 | `feature/notifications` | Notifications list, unread count | M4 |
 | `feature/offers` | Sent/received offers, negotiation | M5 |
-| `feature/sell` | `ui/`: the Sell tab (iOS IMG_0947–0950): intro, selling points, arrears note, the four-step form with its step strip and "Missing:" box (step 1 Your details so far), What you'll get back, What happens next. Later: the unit, money and photos steps, server drafts, uploads, tracker | M6 |
+| `feature/sell` | `ui/`: the Sell tab (iOS IMG_0947–0950): intro, selling points, arrears note, the four-step form with its step strip and "Missing:" box (Your details; The unit with drop-down menus for area, location, activity and type and sheets for neighbourhood, developer, compound and delivery date), What you'll get back, What happens next. `domain/`: SellDevelopers (the website's developer and compound list; the API has none). Later: the unit, money and photos steps, server drafts, uploads, tracker | M6 |
 | `feature/inquiries` | Contact, swap, alert, statement sheets; verify a unit | M7 |
 
 ## 4. What goes where

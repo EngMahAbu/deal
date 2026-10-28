@@ -104,6 +104,7 @@ fun SellContent(
             }
         }
     }
+    SellSheetHost(state, onIntent)
 }
 
 @DealPreviews

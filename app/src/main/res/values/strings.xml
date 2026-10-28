@@ -614,4 +614,81 @@
     <string name="sell_get_back_empty">اكتب سعر العقد والمدفوع وهنحسبلك</string>
     <string name="sell_next_steps_title">إيه اللي هيحصل بعد كده؟</string>
     <string name="sell_next_steps_text">هنكلمك خلال يوم عمل واحد. وتقدر تكمّل باقي البيانات من \"حسابي\" أو مع المستشار بتاعك على التليفون.</string>
+    <string name="sell_missing_area">المنطقة</string>
+    <string name="sell_missing_location">الموقع</string>
+    <string name="sell_missing_developer">المطور</string>
+    <string name="sell_missing_compound">الكمبوند</string>
+    <string name="sell_missing_activity">النشاط</string>
+    <string name="sell_missing_unit_type">نوع الوحدة</string>
+    <string name="sell_missing_delivery">الاستلام</string>
+    <string name="sell_area">المنطقة</string>
+    <string name="sell_area_choose">اختار المنطقة</string>
+    <string name="sell_area_failed">معرفناش نحمّل المناطق، دوس تاني</string>
+    <string name="sell_location">الموقع</string>
+    <string name="sell_location_choose">اختار الموقع</string>
+    <string name="sell_location_area_first">اختار المنطقة الأول</string>
+    <string name="sell_neighbourhood">المنطقة التفصيلية (اختياري)</string>
+    <string name="sell_neighbourhood_choose">اختار لو تعرفها</string>
+    <string name="sell_neighbourhood_none">من غير تحديد</string>
+    <string name="sell_developer">المطور العقاري</string>
+    <string name="sell_developer_choose">اختار المطور</string>
+    <string name="sell_compound">الكمبوند / المشروع</string>
+    <string name="sell_compound_choose">اختار الكمبوند / المشروع</string>
+    <string name="sell_compound_developer_first">اختار المطور الأول</string>
+    <string name="sell_compound_other">✏️ كمبوند تاني (اكتبه بنفسك)</string>
+    <string name="sell_compound_other_selected">كمبوند تاني</string>
+    <string name="sell_compound_type">اكتب اسم الكمبوند</string>
+    <string name="sell_activity">النشاط</string>
+    <string name="sell_activity_choose">اختار النشاط</string>
+    <string name="sell_unit_type">نوع الوحدة</string>
+    <string name="sell_unit_type_choose">اختار نوع الوحدة</string>
+    <string name="sell_unit_type_activity_first">اختار النشاط الأول</string>
+    <string name="sell_search">دوّر…</string>
+    <string name="sell_no_matches">مفيش نتايج</string>
+    <string name="sell_delivered_title">اتسلمت ولا لسه؟</string>
+    <string name="sell_delivered_text">وحدتك اتسلمت خلاص ولا لسه تحت الإنشاء؟</string>
+    <string name="sell_delivered_yes">أيوه (اتسلمت)</string>
+    <string name="sell_delivered_no">لأ (تحت الإنشاء)</string>
+    <string name="sell_delivered_note">الوحدة اتسلمت من المطور خلاص (استلام فوري).</string>
+    <string name="sell_delivery_pick">دوس هنا واختار ميعاد الاستلام المتوقع</string>
+    <string name="sell_delivery_picked">الاستلام المتوقع: %1$s · دوس للتغيير</string>
+    <string name="sell_date_title">ميعاد الاستلام المتوقع</string>
+    <string name="sell_date_text">اختار الشهر والسنة اللي متوقع تستلم فيهم</string>
+    <string name="sell_date_year">سنة الاستلام</string>
+    <string name="sell_date_month">شهر الاستلام</string>
+    <string name="sell_date_quarters">اختصارات الربع سنة:</string>
+    <string name="sell_date_quarter">الربع %1$s (%2$s)</string>
+    <string name="sell_date_selected">الميعاد اللي اخترته:</string>
+    <string name="sell_date_handover">استلام %1$s</string>
+    <string name="sell_date_none">اختار السنة والشهر</string>
+    <string name="sell_date_confirm">تأكيد الميعاد</string>
+    <string name="sell_date_value">%1$s %2$s</string>
+    <string-array name="sell_months">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
+    <string-array name="sell_months_short">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
 </resources>
