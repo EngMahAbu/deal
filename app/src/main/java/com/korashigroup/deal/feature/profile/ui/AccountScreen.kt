@@ -100,10 +100,13 @@ fun AccountContent(
                 NoSellRequestsCard(onList = { onIntent(AccountIntent.ListUnitClicked) })
             }
 
-            else -> items(requests, key = { it.code }) { request ->
-                SellRequestRow(request, onClick = {
-                    onIntent(AccountIntent.SellRequestClicked(request.code))
-                })
+            else -> {
+                items(requests, key = { it.code }) { request ->
+                    SellRequestRow(request, onClick = {
+                        onIntent(AccountIntent.SellRequestClicked(request.code))
+                    })
+                }
+                item { SellRequestsNote() }
             }
         }
     }

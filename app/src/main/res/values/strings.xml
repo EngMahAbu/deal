@@ -774,4 +774,14 @@
     <string name="sell_sent_transfer_text">في مقر المطور بشيك مصرفي</string>
     <string name="sell_sent_track">تابع طلبك</string>
     <string name="sell_sent_done">تمام</string>
+    <string name="account_stage_received">استلمنا طلبك</string>
+    <string name="account_stage_reviewing">بنراجعه</string>
+    <string name="account_stage_listed">منشورة</string>
+    <string name="account_stage_matched">لقينا مشتري</string>
+    <string name="account_stage_transferred">اتقبضت</string>
+    <string name="account_stage_closed">مقفول</string>
+    <string name="account_action_needed">محتاجين منك حاجة</string>
+    <string name="account_request_meta">%1$s · هتسترد %2$s</string>
+    <string name="account_request_details">البيانات %1$s%%</string>
+    <string name="account_requests_device_note">دي الطلبات اللي اتبعتت من الجهاز ده</string>
 </resources>

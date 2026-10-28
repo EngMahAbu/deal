@@ -52,7 +52,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
         SellScreen(
             onOpenRules = { navigate(ProtectionRoute(buyer = false)) },
             onOpenTerms = { navigate(TermsRoute) },
-            onOpenSellRequests = { navigate(MySellRequestsRoute) }
+            // iOS: "Track your request" opens My account, where the sell requests are listed.
+            onOpenSellRequests = { openTab(TopLevelDestination.Account) }
         )
     }
     composable<SwapRoute> { PlaceholderScreen(title = R.string.tab_swap, onNavigate = navigate) }

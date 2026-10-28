@@ -13,11 +13,35 @@ interface AccountApi {
     suspend fun myFavoriteIds(): List<Int>
 }
 
-/** The fields of `SellRequestDto` the account list needs; the full form arrives with the sell flow (M6). */
+/** The fields of Swagger's `SellRequestDto` the account list needs. `stage` is a word (`received`, …), not a number. */
 @Serializable
 data class SellRequestSummaryDto(
     val code: String = "",
     val createdAt: String? = null,
-    val stage: Int = 0,
-    val status: Int = 0
+    val stage: String? = null,
+    val needsInfoReason: String? = null,
+    val form: SellRequestFormDto? = null,
+    val documents: List<SellRequestDocumentDto> = emptyList()
 )
+
+/** The parts of `SellFormDto` behind "You'll get" and "Details %". */
+@Serializable
+data class SellRequestFormDto(
+    val compound: String? = null,
+    val contractPrice: Double = 0.0,
+    val paidAmount: Double = 0.0,
+    val hasLatePenalties: Boolean = false,
+    val latePenaltiesAmount: Double = 0.0,
+    val deductPenaltiesFromPrice: Boolean = true,
+    val willingToDiscount: Boolean = false,
+    val discountAmount: Double = 0.0,
+    val areaM2: Double = 0.0,
+    val finishing: String? = null,
+    val deliveryStatus: String? = null,
+    val installmentValue: Double = 0.0,
+    val installmentFrequency: String? = null,
+    val duesConfirmed: Boolean = false
+)
+
+@Serializable
+data class SellRequestDocumentDto(val docType: Int = 0)

@@ -764,4 +764,14 @@
     <string name="sell_sent_transfer_text">At the developer, by bank cheque</string>
     <string name="sell_sent_track">Track your request</string>
     <string name="sell_sent_done">Done</string>
+    <string name="account_stage_received">Received</string>
+    <string name="account_stage_reviewing">In review</string>
+    <string name="account_stage_listed">Listed</string>
+    <string name="account_stage_matched">Buyer found</string>
+    <string name="account_stage_transferred">Paid out</string>
+    <string name="account_stage_closed">Closed</string>
+    <string name="account_action_needed">Action needed</string>
+    <string name="account_request_meta">%1$s · You\'ll get %2$s</string>
+    <string name="account_request_details">Details %1$s%%</string>
+    <string name="account_requests_device_note">These are the requests sent from this device</string>
 </resources>

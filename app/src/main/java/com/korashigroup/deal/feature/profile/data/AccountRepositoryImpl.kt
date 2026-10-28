@@ -3,7 +3,6 @@ package com.korashigroup.deal.feature.profile.data
 import com.korashigroup.deal.core.network.safeApiCall
 import com.korashigroup.deal.feature.profile.domain.AccountRepository
 import com.korashigroup.deal.feature.profile.domain.AccountSummary
-import com.korashigroup.deal.feature.profile.domain.SellRequestSummary
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -26,7 +25,7 @@ class AccountRepositoryImpl @Inject constructor(
             val requests = async { api.mySellRequests() }
             val saved = async { api.myFavoriteIds() }
             AccountSummary(
-                sellRequests = requests.await().map { SellRequestSummary(it.code, it.createdAt) },
+                sellRequests = requests.await().map { it.toDomain() },
                 savedCount = saved.await().size
             )
         }
