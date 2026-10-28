@@ -18,6 +18,7 @@ import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
 import com.korashigroup.deal.feature.sell.ui.request.SellRequestScreen
+import com.korashigroup.deal.feature.swap.ui.SwapScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
 
@@ -57,7 +58,12 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenSellRequests = { openTab(TopLevelDestination.Account) }
         )
     }
-    composable<SwapRoute> { PlaceholderScreen(title = R.string.tab_swap, onNavigate = navigate) }
+    composable<SwapRoute> {
+        SwapScreen(
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenLogin = { navigate(AuthGraph) }
+        )
+    }
     composable<BuyRoute> {
         BuyScreen(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },

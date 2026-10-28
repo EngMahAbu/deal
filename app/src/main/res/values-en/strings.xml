@@ -822,4 +822,36 @@
     <string name="request_tag_negotiable">Negotiable</string>
     <string name="request_tag_swap">Open to swap</string>
     <string name="request_tag_private">Private listing</string>
+
+    <!-- Swap tab -->
+    <string name="swap_badge">Only here</string>
+    <string name="swap_title">Swap for a unit whose instalment you can manage</string>
+    <string name="swap_subtitle">Find an owner who wants to swap with you: you take their unit, they take yours, and each carries on the other\'s plan. Only units whose owners want to swap are shown, and only the difference changes hands.</string>
+    <string name="swap_your_unit">Your unit</string>
+    <string name="swap_paid">Paid so far</string>
+    <string name="swap_paid_hint">To work out the difference</string>
+    <string name="swap_monthly">Your monthly instalment now</string>
+    <string name="swap_monthly_hint">If you pay quarterly, divide by 3</string>
+    <string name="swap_arrears_title">Any arrears?</string>
+    <string name="swap_arrears_text">Settled from your unit’s money on transfer day</string>
+    <string name="swap_arrears_amount">Roughly how much?</string>
+    <string name="swap_want_title">What do you want instead?</string>
+    <string name="swap_lower_monthly">Lower monthly than mine</string>
+    <string name="swap_lower_monthly_sorted">Sorted from the lowest monthly</string>
+    <string name="swap_lower_monthly_enter">Enter your monthly first</string>
+    <string name="swap_any_area">Any area</string>
+    <string name="swap_any_home">Any home</string>
+    <string name="swap_any_type">Any type</string>
+    <string name="swap_units_label">units whose owners want to swap</string>
+    <string name="swap_units_lower">lower monthly than yours</string>
+    <string name="swap_owner_wants">Owner wants:</string>
+    <string name="swap_you_pay">You pay %1$s</string>
+    <string name="swap_you_get">You get %1$s</string>
+    <string name="swap_even">Even swap</string>
+    <string name="swap_monthly_drops">Your monthly drops by %1$s</string>
+    <string name="swap_monthly_rises">Your monthly rises by %1$s</string>
+    <string name="swap_empty_title">Nothing matches right now</string>
+    <string name="swap_empty_text">Try another area or type, or message us and we’ll look for you.</string>
+    <string name="swap_whatsapp">WhatsApp us</string>
+    <string name="swap_whatsapp_text">I want to swap my unit</string>
 </resources>

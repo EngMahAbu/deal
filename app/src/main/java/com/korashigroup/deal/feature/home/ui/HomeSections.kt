@@ -43,6 +43,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.BUYER_FEE_PERCENT
+import com.korashigroup.deal.core.ui.StepCard
 
 /** House-and-keys photo the website uses behind its closing card (its settings' keysImage). */
 internal const val HOME_CTA_IMAGE =
@@ -82,64 +83,15 @@ internal fun StepsSection(steps: List<Step>, modifier: Modifier = Modifier) {
             ) {
                 pair.forEachIndexed { column, step ->
                     StepCard(
+                        icon = step.icon,
+                        title = stringResource(step.title),
+                        text = stringResource(step.text),
                         number = row * 2 + column + 1,
-                        step = step,
                         modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun StepCard(number: Int, step: Step, modifier: Modifier) {
-    val colors = DealTheme.colors
-    Column(
-        modifier
-            .clip(RoundedCornerShape(DealRadius.xxxl))
-            .background(colors.sandSoft)
-            .border(BorderStroke(DealSize.border, colors.sand), RoundedCornerShape(DealRadius.xxxl))
-            .padding(DealSpacing.lg),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-    ) {
-        Box {
-            Icon(
-                step.icon,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier
-                    .padding(DealSpacing.xs)
-                    .clip(CircleShape)
-                    .background(colors.sand)
-                    .padding(DealSpacing.xl)
-            )
-            Text(
-                number.toString(),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = colors.onBrand,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .size(DealSize.iconLarge)
-                    .clip(CircleShape)
-                    .background(colors.accent)
-            )
-        }
-        Text(
-            stringResource(step.title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            stringResource(step.text),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.muted,
-            textAlign = TextAlign.Center
-        )
     }
 }
 

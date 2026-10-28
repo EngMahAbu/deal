@@ -103,9 +103,10 @@ class DealAppNavigationTest {
                     text(R.string.account_signed_out_title)
                 ).assertIsDisplayed()
 
-                else ->
-                    // Top bar title, placeholder title and the tab label.
-                    rule.onAllNodesWithText(text(destination.label)).assertCountEquals(3)
+                // The real Swap screen.
+                TopLevelDestination.Swap -> rule.onNodeWithText(
+                    text(R.string.swap_title)
+                ).assertIsDisplayed()
             }
         }
     }
