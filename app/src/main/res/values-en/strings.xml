@@ -854,4 +854,35 @@
     <string name="swap_empty_text">Try another area or type, or message us and we’ll look for you.</string>
     <string name="swap_whatsapp">WhatsApp us</string>
     <string name="swap_whatsapp_text">I want to swap my unit</string>
+    <string name="swap_request">Request this swap</string>
+    <string name="swap_request_title">Request the swap</string>
+    <string name="swap_request_new_unit">New unit</string>
+    <string name="swap_request_you_pay">You\'ll pay</string>
+    <string name="swap_request_you_get">You\'ll get</string>
+    <string name="swap_request_difference">Difference</string>
+    <string name="swap_request_fee_note" formatted="false">Includes the new unit\'s fee of %1$s (1.25% of the unit price)</string>
+    <string name="swap_request_arrears_note">and your %1$s arrears</string>
+    <string name="swap_request_new_monthly">New monthly, roughly</string>
+    <string name="swap_request_amount">%1$s %2$s</string>
+    <string name="swap_request_vs">vs %1$s</string>
+    <string name="swap_request_name">Your name</string>
+    <string name="swap_request_name_error">Enter your name</string>
+    <string name="swap_request_mobile">Mobile (WhatsApp)</string>
+    <string name="swap_request_mobile_error">A valid 11-digit Egyptian mobile</string>
+    <string name="swap_request_send">Send swap request</string>
+    <string name="swap_request_sending">Sending...</string>
+    <string name="swap_request_footnote">Figures are estimates until both contracts are reviewed. No commitment now.</string>
+    <string name="swap_sent_title">Swap request received.</string>
+    <string name="swap_sent_text">Your advisor will call within one business day to go over the numbers.</string>
+    <string name="swap_sent_next">What happens next</string>
+    <string name="swap_sent_call">A call from your advisor</string>
+    <string name="swap_sent_call_text">Within one business day</string>
+    <string name="swap_sent_contracts">We check both contracts</string>
+    <string name="swap_sent_contracts_text">Yours and the new one, and the real difference</string>
+    <string name="swap_sent_buyer">We find a buyer for yours</string>
+    <string name="swap_sent_buyer_text">At what you paid; your name and number stay hidden</string>
+    <string name="swap_sent_transfers">Two transfers, arranged together</string>
+    <string name="swap_sent_transfers_text">You just settle the difference</string>
+    <string name="swap_sent_keep_browsing">Keep browsing</string>
+    <string name="swap_sent_whatsapp">In a hurry? WhatsApp us</string>
 </resources>

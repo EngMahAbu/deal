@@ -337,15 +337,16 @@ private fun SwapUnit(match: SwapMatch, saved: Boolean, onIntent: (SwapIntent) ->
             onFavouriteClick = { onIntent(SwapIntent.FavouriteClicked(unit.id)) },
             saved = saved
         )
-        val wants = unit.terms.swapTarget.get(appLanguage())
-        if (wants.isNotBlank() || match.difference != null || match.monthlyChange != null) {
-            SwapFacts(wants, match)
-        }
+        SwapFacts(
+            wants = unit.terms.swapTarget.get(appLanguage()),
+            match = match,
+            onRequest = { onIntent(SwapIntent.RequestClicked(unit.id)) }
+        )
     }
 }
 
 @Composable
-private fun SwapFacts(wants: String, match: SwapMatch) {
+private fun SwapFacts(wants: String, match: SwapMatch, onRequest: () -> Unit) {
     val colors = DealTheme.colors
     val label = stringResource(R.string.swap_owner_wants)
     WhiteCard(padding = DealSpacing.lg, spacing = DealSpacing.sm) {
@@ -392,6 +393,12 @@ private fun SwapFacts(wants: String, match: SwapMatch) {
                 flipIcon = !drops
             )
         }
+        DealButton(
+            text = stringResource(R.string.swap_request),
+            onClick = onRequest,
+            leadingIcon = DealIcons.ArrowLeftRight,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -577,7 +584,16 @@ private fun WhiteCard(
 private fun SwapFactsPreview() {
     DealPreviewSurface {
         Box(Modifier.width(SwapCardWidth)) {
-            SwapFacts("شقة في التجمع 150-200 متر", SwapMatch(previewUnit, 250_000, -12_000))
+            SwapFacts(
+                "شقة في التجمع 150-200 متر",
+                SwapMatch(
+                    previewUnit,
+                    250_000,
+                    -12_000
+                ),
+                onRequest = {
+                }
+            )
         }
     }
 }

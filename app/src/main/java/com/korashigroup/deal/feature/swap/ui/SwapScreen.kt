@@ -84,6 +84,10 @@ fun SwapContent(state: SwapState, onIntent: (SwapIntent) -> Unit, modifier: Modi
                 .padding(vertical = DealSpacing.md)
         )
         HorizontalDivider(color = colors.line)
+        if (state.sent != null) {
+            SwapSentContent(state.sent, onIntent)
+            return@Column
+        }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(vertical = DealSpacing.xxl),
@@ -100,6 +104,7 @@ fun SwapContent(state: SwapState, onIntent: (SwapIntent) -> Unit, modifier: Modi
             }
         }
     }
+    SwapRequestSheetHost(state, onIntent)
 }
 
 @DealPreviews

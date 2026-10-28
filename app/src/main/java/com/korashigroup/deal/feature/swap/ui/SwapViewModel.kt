@@ -3,18 +3,23 @@ package com.korashigroup.deal.feature.swap.ui
 import androidx.lifecycle.viewModelScope
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
+import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.ui.MviViewModel
+import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.swap.domain.MyUnit
+import com.korashigroup.deal.feature.swap.domain.SwapRepository
+import com.korashigroup.deal.feature.swap.domain.SwapRequest
 import com.korashigroup.deal.feature.swap.domain.SwapWish
 import com.korashigroup.deal.feature.swap.domain.swapMatches
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** The lookups category whose types count as "Any home". */
@@ -27,7 +32,9 @@ private const val MAX_DIGITS = 12
 class SwapViewModel @Inject constructor(
     private val unitsRepository: UnitsRepository,
     private val lookupsRepository: LookupsRepository,
-    private val favoritesRepository: FavoritesRepository
+    private val favoritesRepository: FavoritesRepository,
+    private val sessionRepository: SessionRepository,
+    private val swapRepository: SwapRepository
 ) : MviViewModel<SwapState, SwapIntent, SwapEffect>(SwapState()) {
     private var units: List<UnitListing> = emptyList()
     private var residentialTypes: Set<String> = emptySet()
@@ -66,6 +73,67 @@ class SwapViewModel @Inject constructor(
             }
 
             SwapIntent.WhatsAppClicked -> sendEffect(SwapEffect.OpenWhatsApp)
+
+            is SwapIntent.RequestClicked -> openRequest(intent.unitId)
+
+            SwapIntent.RequestDismissed -> setState { copy(request = null) }
+
+            is SwapIntent.NameChanged -> updateRequest { copy(name = intent.value) }
+
+            is SwapIntent.MobileChanged ->
+                updateRequest { copy(mobile = MobileNumber.normalize(intent.value)) }
+
+            SwapIntent.SendClicked -> send()
+
+            SwapIntent.KeepBrowsingClicked -> setState { copy(sent = null) }
+        }
+    }
+
+    // The website asks for sign-in before the sheet opens, then fills in the user's name and number.
+    private fun openRequest(unitId: String) {
+        val match = currentState.matches.firstOrNull { it.unit.id == unitId } ?: return
+        viewModelScope.launch {
+            val user = sessionRepository.currentUser.first()
+            if (user == null) {
+                sendEffect(SwapEffect.OpenLogin)
+                return@launch
+            }
+            setState {
+                copy(
+                    request = SwapRequestForm(
+                        match = match,
+                        name = user.fullName,
+                        mobile = MobileNumber.normalize(user.phone)
+                    )
+                )
+            }
+        }
+    }
+
+    private fun updateRequest(change: SwapRequestForm.() -> SwapRequestForm) {
+        setState { copy(request = request?.change()) }
+    }
+
+    private fun send() {
+        val form = currentState.request ?: return
+        if (form.isSending) return
+        if (form.nameMissing || form.mobileInvalid) {
+            updateRequest { copy(showErrors = true) }
+            return
+        }
+        val unitId = form.match.unit.id.toIntOrNull() ?: return
+        updateRequest { copy(showErrors = true, isSending = true, sendError = null) }
+        viewModelScope.launch {
+            val result = swapRepository.requestSwap(
+                SwapRequest(unitId, form.name.trim(), form.mobile, currentState.mine)
+            )
+            when (result) {
+                is ApiResult.Success ->
+                    setState { copy(request = null, sent = form.match.unit) }
+
+                is ApiResult.Failure ->
+                    updateRequest { copy(isSending = false, sendError = result.error) }
+            }
         }
     }
 
