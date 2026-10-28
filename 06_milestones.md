@@ -137,6 +137,14 @@ Slices: `units-data` (DTOs, `UnitStatus` enum, mappers, repository, paging) → 
 
 **Done when:** form validation matches the website; a draft survives app restart; uploads resume-safe and show errors; one owner-approved real submission (then deleted or marked test by staff).
 
+**Status 2026-10-28:** built and merged locally: the Sell tab's four-step form (iOS layout), sending with document and photo uploads, "We got your request", the request rows on My account, and a read-only sell request page.
+
+**Deferred by the owner (2026-10-28), to pick up later:**
+- Editing a sent request from its page: the five parts (Unit specs, Remaining installments, Dues & fees, Sell faster, Contract photo), adding and removing photos, deleting documents. All are writes (`PUT /api/sell-requests/{code}`, photo and document POST/DELETE); ask the owner for the iOS screenshots of each part first.
+- Server drafts on every Next (`POST /api/sell-requests?draft=true`): the iOS app keeps answers only while the tab is open, so the app does the same for now.
+- An offline cache for the request page (iOS shows "Couldn't refresh right now" under cached data).
+- A Privacy policy page (the form's Terms and Privacy links both open the Terms placeholder).
+
 ---
 
 ## M7 — Inquiries & verify
