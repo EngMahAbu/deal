@@ -1,4 +1,4 @@
-package com.korashigroup.deal.feature.auth.domain
+package com.korashigroup.deal.core.util
 
 /** Egyptian mobile numbers as the backend expects them: 11 digits, `01` then 0, 1, 2 or 5 (Vodafone, Etisalat…). */
 object MobileNumber {

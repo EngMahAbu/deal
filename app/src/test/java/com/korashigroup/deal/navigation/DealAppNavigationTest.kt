@@ -93,6 +93,11 @@ class DealAppNavigationTest {
                     text(R.string.buy_title)
                 ).assertIsDisplayed()
 
+                // The real Sell screen.
+                TopLevelDestination.Sell -> rule.onNodeWithText(
+                    text(R.string.sell_title)
+                ).assertIsDisplayed()
+
                 // The real Account screen, signed out in tests (FakeSessionRepository).
                 TopLevelDestination.Account -> rule.onNodeWithText(
                     text(R.string.account_signed_out_title)
@@ -108,13 +113,13 @@ class DealAppNavigationTest {
     @Test
     fun `detail screen hides the bottom bar and back returns to the tab`() {
         setContent()
-        tab(TopLevelDestination.Sell).performClick()
+        tab(TopLevelDestination.Swap).performClick()
 
-        rule.onNode(hasText(text(R.string.screen_sell_request)) and hasClickAction()).performClick()
+        rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
         rule.onAllNodesWithText(text(R.string.tab_home)).assertCountEquals(0)
 
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
-        tab(TopLevelDestination.Sell).assertIsSelected()
+        tab(TopLevelDestination.Swap).assertIsSelected()
     }
 
     @Test
@@ -143,17 +148,17 @@ class DealAppNavigationTest {
     fun `selected tab and its back stack survive recreation`() {
         val restoration = StateRestorationTester(rule)
         setContent(restoration)
-        tab(TopLevelDestination.Sell).performClick()
-        rule.onNode(hasText(text(R.string.screen_sell_request)) and hasClickAction()).performClick()
+        tab(TopLevelDestination.Swap).performClick()
+        rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
 
-        rule.onAllNodesWithText(text(R.string.screen_sell_request)).assertCountEquals(2)
+        rule.onAllNodesWithText(text(R.string.screen_notifications)).assertCountEquals(2)
 
         restoration.emulateSavedInstanceStateRestore()
 
-        // Still on the screen opened from Sell; back lands on Sell, not Home.
-        rule.onAllNodesWithText(text(R.string.screen_sell_request)).assertCountEquals(2)
+        // Still on the screen opened from Swap; back lands on Swap, not Home.
+        rule.onAllNodesWithText(text(R.string.screen_notifications)).assertCountEquals(2)
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
-        tab(TopLevelDestination.Sell).assertIsSelected()
+        tab(TopLevelDestination.Swap).assertIsSelected()
     }
 
     @Test
@@ -162,8 +167,8 @@ class DealAppNavigationTest {
         rule.onNodeWithContentDescription(text(R.string.header_menu)).assertIsDisplayed()
         rule.onNodeWithContentDescription(text(R.string.support_whatsapp)).assertIsDisplayed()
 
-        tab(TopLevelDestination.Sell).performClick()
-        rule.onNode(hasText(text(R.string.screen_sell_request)) and hasClickAction()).performClick()
+        tab(TopLevelDestination.Swap).performClick()
+        rule.onNodeWithContentDescription(text(R.string.header_notifications)).performClick()
 
         rule.onAllNodesWithContentDescription(text(R.string.header_menu)).assertCountEquals(0)
         rule.onAllNodesWithContentDescription(text(R.string.support_whatsapp)).assertCountEquals(0)

@@ -7,7 +7,7 @@ import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.core.ui.messageRes
-import com.korashigroup.deal.feature.auth.domain.MobileNumber
+import com.korashigroup.deal.core.util.MobileNumber
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch

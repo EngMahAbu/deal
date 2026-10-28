@@ -573,4 +573,35 @@
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_text">Tap ❤️ on any unit to come back to it later</string>
     <string name="saved_unsave_failed">Couldn\'t remove the unit from Saved, try again</string>
+    <!-- Sell tab (iOS IMG_0947–0950, website sell page) -->
+    <string name="sell_badge">One minute · free · no fee for you</string>
+    <string name="sell_title">List your unit in a minute</string>
+    <string name="sell_subtitle">We know this is hard — many have been here before you. Fill in the basics; the rest comes later.</string>
+    <string name="sell_point_paid_title">What you paid</string>
+    <string name="sell_point_paid_text">Sell at your price, or swap it</string>
+    <string name="sell_point_faster_title">Sells faster</string>
+    <string name="sell_point_faster_text">Add a discount or accept offers</string>
+    <string name="sell_point_private_title">Private</string>
+    <string name="sell_point_private_text">Your name and number stay private</string>
+    <string name="sell_arrears_title">Behind on installments or have fines?</string>
+    <string name="sell_arrears_text">That\'s fine — we still sell it. Arrears come out of your payout on transfer day; nothing to pay now.</string>
+    <string name="sell_step_details">Your details</string>
+    <string name="sell_step_unit">The unit</string>
+    <string name="sell_step_money">The money</string>
+    <string name="sell_step_photos">Photos &amp; papers</string>
+    <string name="sell_step_coming">This step is coming soon.</string>
+    <string name="sell_missing">Missing: %1$s</string>
+    <string name="sell_missing_separator">, </string>
+    <string name="sell_missing_name">Your name</string>
+    <string name="sell_missing_mobile">Valid mobile (01xxxxxxxxx)</string>
+    <string name="sell_owner_name">Name as in contract</string>
+    <string name="sell_owner_mobile">Mobile (WhatsApp)</string>
+    <string name="sell_mobile_placeholder">01xxxxxxxxx</string>
+    <string name="sell_next">Next</string>
+    <string name="sell_whatsapp">Don\'t want to fill the form? Message us on WhatsApp</string>
+    <string name="sell_whatsapp_text">I\'d like to list my unit</string>
+    <string name="sell_get_back_title">What you\'ll get back</string>
+    <string name="sell_get_back_empty">Enter the contract price and amount paid</string>
+    <string name="sell_next_steps_title">What happens next?</string>
+    <string name="sell_next_steps_text">We\'ll call within one business day. Finish the details from \"My account\" or with your advisor on the phone.</string>
 </resources>

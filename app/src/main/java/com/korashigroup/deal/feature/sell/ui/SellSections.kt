@@ -1,0 +1,468 @@
+package com.korashigroup.deal.feature.sell.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.withStyle
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
+import com.korashigroup.deal.core.designsystem.component.DealTextField
+import com.korashigroup.deal.core.designsystem.icon.DealIcons
+import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
+import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
+import com.korashigroup.deal.core.designsystem.theme.DealSize
+import com.korashigroup.deal.core.designsystem.theme.DealSpacing
+import com.korashigroup.deal.core.designsystem.theme.DealTheme
+
+/** Orange "One minute · free · no fee for you" pill, big title and the reassuring subtitle. */
+@Composable
+internal fun SellIntro() {
+    val colors = DealTheme.colors
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)) {
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(DealRadius.pill))
+                .background(colors.accentSoft)
+                .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+        ) {
+            Icon(
+                DealIcons.Clock,
+                contentDescription = null,
+                tint = colors.accent,
+                modifier = Modifier.size(DealSize.iconSmall)
+            )
+            Text(
+                stringResource(R.string.sell_badge),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.accent
+            )
+        }
+        Text(
+            stringResource(R.string.sell_title),
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.ExtraBold,
+            color = colors.ink
+        )
+        Text(
+            stringResource(R.string.sell_subtitle),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Normal,
+            color = colors.inkSoft
+        )
+    }
+}
+
+/** What you paid · Sells faster · Private: three white cards with an icon tile. */
+@Composable
+internal fun SellPoints() {
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        PointCard(DealIcons.Banknote, R.string.sell_point_paid_title, R.string.sell_point_paid_text)
+        PointCard(
+            DealIcons.TrendingDown,
+            R.string.sell_point_faster_title,
+            R.string.sell_point_faster_text
+        )
+        PointCard(
+            DealIcons.EyeOff,
+            R.string.sell_point_private_title,
+            R.string.sell_point_private_text
+        )
+    }
+}
+
+@Composable
+private fun PointCard(icon: ImageVector, title: Int, text: Int) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xxxl))
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxxl))
+            .padding(DealSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = colors.brand,
+            modifier = Modifier
+                .clip(RoundedCornerShape(DealRadius.xl))
+                .background(colors.brandSoft)
+                .padding(DealSpacing.md)
+        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Text(
+                stringResource(text),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.inkSoft
+            )
+        }
+    }
+}
+
+/** The light-blue "Behind on installments or have fines?" note. */
+@Composable
+internal fun ArrearsNote() {
+    InfoNote(
+        title = stringResource(R.string.sell_arrears_title),
+        text = stringResource(R.string.sell_arrears_text)
+    )
+}
+
+/** The light-blue "What happens next?" note under the form. */
+@Composable
+internal fun NextStepsNote() {
+    InfoNote(
+        title = stringResource(R.string.sell_next_steps_title),
+        text = stringResource(R.string.sell_next_steps_text)
+    )
+}
+
+@Composable
+private fun InfoNote(title: String, text: String) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xxl))
+            .background(colors.brandSoft)
+            .padding(DealSpacing.xl),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+    ) {
+        Icon(DealIcons.ShieldCheck, contentDescription = null, tint = colors.brand)
+        Column(Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.brandInk)
+        }
+    }
+}
+
+/** The white form card: "Missing:" box, step strip, the current step, Back/Next and the WhatsApp way out. */
+@Composable
+internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
+    WhiteCard {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xxl)) {
+            if (state.missing.isNotEmpty()) MissingBox(state.missing)
+            StepStrip(state.step, onStepClick = { onIntent(SellIntent.StepClicked(it)) })
+            when (state.step) {
+                SellStep.Details -> DetailsStep(state, onIntent)
+
+                // The unit, money and photos steps come in the next slices.
+                else -> Text(
+                    stringResource(R.string.sell_step_coming),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = DealTheme.colors.muted
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                if (state.step != SellStep.Details) {
+                    DealButton(
+                        text = stringResource(R.string.action_back),
+                        onClick = { onIntent(SellIntent.BackClicked) },
+                        variant = DealButtonVariant.Ghost
+                    )
+                }
+                if (state.step != SellStep.Photos) {
+                    DealButton(
+                        text = stringResource(R.string.sell_next),
+                        onClick = { onIntent(SellIntent.NextClicked) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+            WhatsAppButton(onClick = { onIntent(SellIntent.WhatsAppClicked) })
+        }
+    }
+}
+
+@Composable
+private fun MissingBox(missing: List<SellMissing>) {
+    val colors = DealTheme.colors
+    val names = missing.map { stringResource(it.label) }
+        .joinToString(stringResource(R.string.sell_missing_separator))
+    val full = stringResource(R.string.sell_missing, names)
+    val prefixEnd = full.indexOf(names)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xl))
+            .background(colors.dangerSoft)
+            .padding(DealSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Icon(
+            DealIcons.AlertTriangle,
+            contentDescription = null,
+            tint = colors.danger,
+            modifier = Modifier.size(DealSize.iconMedium)
+        )
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(color = colors.danger, fontWeight = FontWeight.SemiBold)) {
+                    append(full.substring(0, prefixEnd))
+                }
+                append(names)
+                append(full.substring(prefixEnd + names.length))
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.inkSoft,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+/** Numbered pills joined by short lines; it scrolls sideways when the labels do not fit, as on iOS. */
+@Composable
+private fun StepStrip(current: SellStep, onStepClick: (SellStep) -> Unit) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        SellStep.entries.forEach { step ->
+            if (step.ordinal > 0) {
+                Box(
+                    Modifier
+                        .width(DealSpacing.lg)
+                        .height(DealSize.border)
+                        .background(colors.line)
+                )
+            }
+            StepPill(step, current, onClick = { onStepClick(step) })
+        }
+    }
+}
+
+@Composable
+private fun StepPill(step: SellStep, current: SellStep, onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    val isCurrent = step == current
+    val isDone = step < current
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(DealRadius.pill))
+            .background(if (isCurrent) colors.brand else colors.surface)
+            .selectable(
+                selected = isCurrent,
+                enabled = isDone,
+                role = Role.Tab,
+                onClick = onClick
+            )
+            .padding(
+                start = DealSpacing.xs,
+                end = DealSpacing.md,
+                top = DealSpacing.xs,
+                bottom = DealSpacing.xs
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        Box(
+            Modifier
+                .size(DealSize.badgeHeight + DealSpacing.xs)
+                .clip(CircleShape)
+                .background(
+                    when {
+                        isCurrent -> colors.surface
+                        isDone -> colors.brand
+                        else -> colors.line
+                    }
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            if (isDone) {
+                Icon(
+                    DealIcons.Check,
+                    contentDescription = null,
+                    tint = colors.onBrand,
+                    modifier = Modifier.size(DealSize.iconSmall)
+                )
+            } else {
+                Text(
+                    step.number.toString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isCurrent) colors.brand else colors.muted
+                )
+            }
+        }
+        Text(
+            stringResource(step.label),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            color = when {
+                isCurrent -> colors.onBrand
+                isDone -> colors.brand
+                else -> colors.muted
+            }
+        )
+    }
+}
+
+/** Step 1: the owner's name as in the contract and their WhatsApp number. */
+@Composable
+private fun DetailsStep(state: SellState, onIntent: (SellIntent) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)) {
+        Column {
+            RequiredLabel(stringResource(R.string.sell_owner_name))
+            DealTextField(
+                value = state.ownerName,
+                onValueChange = { onIntent(SellIntent.NameChanged(it)) },
+                isError = SellMissing.Name in state.missing,
+                imeAction = ImeAction.Next
+            )
+        }
+        Column {
+            RequiredLabel(stringResource(R.string.sell_owner_mobile))
+            DealTextField(
+                value = state.ownerMobile,
+                onValueChange = { onIntent(SellIntent.MobileChanged(it)) },
+                placeholder = stringResource(R.string.sell_mobile_placeholder),
+                isError = SellMissing.Mobile in state.missing,
+                keyboardType = KeyboardType.Phone,
+                imeAction = ImeAction.Done,
+                onImeAction = { onIntent(SellIntent.NextClicked) }
+            )
+        }
+    }
+}
+
+/** A bold field label with the red required star, as on iOS (the shared field's label has no star). */
+@Composable
+private fun RequiredLabel(text: String) {
+    val colors = DealTheme.colors
+    Text(
+        buildAnnotatedString {
+            append(text)
+            withStyle(SpanStyle(color = colors.danger)) { append(" *") }
+        },
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = colors.ink,
+        modifier = Modifier.padding(bottom = DealSpacing.sm)
+    )
+}
+
+@Composable
+private fun WhatsAppButton(onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    OutlinedButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(DealRadius.xl),
+        border = BorderStroke(DealSize.border, colors.line),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Icon(
+            DealIcons.MessageCircle,
+            contentDescription = null,
+            tint = colors.ink,
+            modifier = Modifier.size(DealSize.iconMedium)
+        )
+        Text(
+            stringResource(R.string.sell_whatsapp),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.ink,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = DealSpacing.sm)
+        )
+    }
+}
+
+/**
+ * "What you'll get back". It shows the payout once the money step has a contract price and amount paid; until
+ * that step lands it shows the website's prompt.
+ */
+@Composable
+internal fun GetBackCard() {
+    val colors = DealTheme.colors
+    WhiteCard {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+            Text(
+                stringResource(R.string.sell_get_back_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Text(
+                stringResource(R.string.sell_get_back_empty),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.muted
+            )
+        }
+    }
+}
+
+@Composable
+private fun WhiteCard(content: @Composable () -> Unit) {
+    val colors = DealTheme.colors
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xxxl))
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxxl))
+            .padding(DealSpacing.xl)
+    ) { content() }
+}
+
+@DealPreviews
+@Composable
+private fun SellFormCardPreview() {
+    DealPreviewSurface {
+        SellFormCard(SellState(step = SellStep.Money), onIntent = {})
+    }
+}

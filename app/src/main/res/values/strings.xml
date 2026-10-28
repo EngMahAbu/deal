@@ -583,4 +583,35 @@
     <string name="saved_empty_title">لسه محفظتش أي وحدة</string>
     <string name="saved_empty_text">دوس ❤️ على أي وحدة عشان ترجعلها بعدين</string>
     <string name="saved_unsave_failed">معرفناش نشيل الوحدة من المحفوظة، جرّب تاني</string>
+    <!-- Sell tab (iOS IMG_0947–0950, website sell page) -->
+    <string name="sell_badge">دقيقة واحدة · مجاناً · من غير عمولة عليك</string>
+    <string name="sell_title">اعرض وحدتك في دقيقة</string>
+    <string name="sell_subtitle">إحنا فاهمين إن الموقف صعب — وناس كتير قبلك عدّوا بيه. املا البيانات الأساسية بس، والباقي بعدين.</string>
+    <string name="sell_point_paid_title">اللي دفعته</string>
+    <string name="sell_point_paid_text">تبيع بسعرك، أو تبدّلها بوحدة تانية</string>
+    <string name="sell_point_faster_title">تتباع أسرع</string>
+    <string name="sell_point_faster_text">تقدر تعمل خصم أو تقبل التفاوض</string>
+    <string name="sell_point_private_title">في سرية</string>
+    <string name="sell_point_private_text">اسمك ورقمك مش بيتنشروا</string>
+    <string name="sell_arrears_title">اتأخرت في الأقساط أو عليك غرامات؟</string>
+    <string name="sell_arrears_text">عادي، بنبيعها برضه. المتأخرات بتتخصم من فلوسك يوم التنازل، ومش مطلوب منك تدفع حاجة دلوقتي.</string>
+    <string name="sell_step_details">بياناتك</string>
+    <string name="sell_step_unit">الوحدة</string>
+    <string name="sell_step_money">الفلوس</string>
+    <string name="sell_step_photos">الصور والمستندات</string>
+    <string name="sell_step_coming">الخطوة دي جاية قريب.</string>
+    <string name="sell_missing">ناقص: %1$s</string>
+    <string name="sell_missing_separator">، </string>
+    <string name="sell_missing_name">اسمك</string>
+    <string name="sell_missing_mobile">موبايل صحيح (01xxxxxxxxx)</string>
+    <string name="sell_owner_name">اسمك زي العقد</string>
+    <string name="sell_owner_mobile">موبايل (واتساب)</string>
+    <string name="sell_mobile_placeholder">01xxxxxxxxx</string>
+    <string name="sell_next">التالي</string>
+    <string name="sell_whatsapp">مش حابب تملا فورم؟ ابعتلنا على واتساب</string>
+    <string name="sell_whatsapp_text">عايز أعرض وحدتي</string>
+    <string name="sell_get_back_title">هتسترد كام؟</string>
+    <string name="sell_get_back_empty">اكتب سعر العقد والمدفوع وهنحسبلك</string>
+    <string name="sell_next_steps_title">إيه اللي هيحصل بعد كده؟</string>
+    <string name="sell_next_steps_text">هنكلمك خلال يوم عمل واحد. وتقدر تكمّل باقي البيانات من \"حسابي\" أو مع المستشار بتاعك على التليفون.</string>
 </resources>

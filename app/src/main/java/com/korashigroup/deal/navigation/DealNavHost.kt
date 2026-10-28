@@ -16,6 +16,7 @@ import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
+import com.korashigroup.deal.feature.sell.ui.SellScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
 
@@ -47,13 +48,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenLogin = { navigate(AuthGraph) }
         )
     }
-    composable<SellRoute> {
-        PlaceholderScreen(
-            title = R.string.tab_sell,
-            onNavigate = navigate,
-            links = listOf(PlaceholderLink(R.string.screen_sell_request, SellRequestRoute))
-        )
-    }
+    composable<SellRoute> { SellScreen() }
     composable<SwapRoute> { PlaceholderScreen(title = R.string.tab_swap, onNavigate = navigate) }
     composable<BuyRoute> {
         BuyScreen(
