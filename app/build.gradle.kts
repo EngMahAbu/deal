@@ -52,6 +52,13 @@ android {
         compose = true
         buildConfig = true
     }
+    // The drawer switches Arabic/English inside the app, so every Play install must carry both languages
+    // (owner, 2026-10-28). With the split on, a phone would only get the strings of its own system language.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 dependencies {
