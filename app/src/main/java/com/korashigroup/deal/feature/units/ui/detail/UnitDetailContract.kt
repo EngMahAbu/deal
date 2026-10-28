@@ -9,7 +9,9 @@ data class UnitDetailState(
     val unit: UnitListing? = null,
     /** Empty until loaded, and when the API has none; the section is then hidden. */
     val similar: List<UnitListing> = emptyList(),
-    val photoIndex: Int = 0
+    val photoIndex: Int = 0,
+    /** The user's saved unit ids, for the Save pill and the similar cards' hearts. */
+    val savedIds: Set<String> = emptySet()
 )
 
 sealed interface UnitDetailIntent {
@@ -32,6 +34,8 @@ sealed interface UnitDetailIntent {
     data object OffersClicked : UnitDetailIntent
 
     data class SimilarUnitClicked(val unitId: String) : UnitDetailIntent
+
+    data class SimilarFavouriteClicked(val unitId: String) : UnitDetailIntent
 }
 
 sealed interface UnitDetailEffect {
@@ -49,6 +53,6 @@ sealed interface UnitDetailEffect {
 
     data class ShareUnit(val unit: UnitListing) : UnitDetailEffect
 
-    /** Favourites need sign-in (M3/M4); until then Save explains that. */
-    data object SaveUnavailable : UnitDetailEffect
+    /** Saving needs an account: Save or a heart while signed out opens Login. */
+    data object OpenLogin : UnitDetailEffect
 }

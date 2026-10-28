@@ -19,7 +19,9 @@ data class HomeState(
     /** Home > Sell: the cancellation calculator; the rest of the tab is static. */
     val sell: CancellationEstimate = CancellationEstimate.Default,
     /** Home > Swap: units whose owners accept a swap (loaded with Buy's units, so Buy's loading and error apply). */
-    val swapUnits: List<UnitListing> = emptyList()
+    val swapUnits: List<UnitListing> = emptyList(),
+    /** The user's saved unit ids, for the hearts on the unit cards. */
+    val savedIds: Set<String> = emptySet()
 )
 
 /** Home > Buy. The static sections need nothing here; the data sections read live units. */
@@ -89,6 +91,8 @@ sealed interface HomeIntent {
 
     data class UnitClicked(val unitId: String) : HomeIntent
 
+    data class FavouriteClicked(val unitId: String) : HomeIntent
+
     data object SeeAllDealsClicked : HomeIntent
 
     data object SellerRulesClicked : HomeIntent
@@ -121,6 +125,9 @@ sealed interface HomeEffect {
     data object OpenBuy : HomeEffect
 
     data class OpenUnit(val unitId: String) : HomeEffect
+
+    /** A heart tapped while signed out. */
+    data object OpenLogin : HomeEffect
 
     data object OpenSellerRules : HomeEffect
 

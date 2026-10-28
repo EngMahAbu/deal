@@ -68,6 +68,7 @@ fun UnitDetailScreen(
     onOpenVerify: () -> Unit,
     onOpenSell: () -> Unit,
     onOpenOffers: () -> Unit,
+    onOpenLogin: () -> Unit,
     viewModel: UnitDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -76,7 +77,6 @@ fun UnitDetailScreen(
     val context = LocalContext.current
     val resources = LocalResources.current
     val language = appLanguage()
-    val saveLater = stringResource(R.string.unit_detail_save_later)
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             is UnitDetailEffect.OpenUnit -> onOpenUnit(effect.unitId)
@@ -117,7 +117,7 @@ fun UnitDetailScreen(
                 context.startActivity(Intent.createChooser(send, null))
             }
 
-            UnitDetailEffect.SaveUnavailable -> snackbarHostState.showSnackbar(saveLater)
+            UnitDetailEffect.OpenLogin -> onOpenLogin()
         }
     }
     Box(Modifier.fillMaxSize()) {
@@ -182,7 +182,7 @@ private fun UnitDetailBody(
     ) {
         val page = Modifier.padding(horizontal = DealSpacing.pageHorizontal)
         PhotoGallery(unit.images, state.photoIndex, onIntent, page)
-        UnitHeader(unit, onIntent, page)
+        UnitHeader(unit, saved = unit.id in state.savedIds, onIntent = onIntent, modifier = page)
         PriceCard(unit, onIntent, page)
         TrustCard(page)
         OwnUnitLink(onClick = { onIntent(UnitDetailIntent.OwnUnitClicked) }, modifier = page)
@@ -193,7 +193,7 @@ private fun UnitDetailBody(
         DuesCard(unit, page)
         AboutSection(unit, page)
         OffersRow(onClick = { onIntent(UnitDetailIntent.OffersClicked) }, modifier = page)
-        SimilarUnits(state.similar, onIntent)
+        SimilarUnits(state.similar, state.savedIds, onIntent)
         // Room for the floating support buttons over the last section.
         Spacer(Modifier.height(DealSize.floatingButton + DealSpacing.lg))
     }

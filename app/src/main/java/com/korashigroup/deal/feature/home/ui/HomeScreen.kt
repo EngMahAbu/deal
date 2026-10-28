@@ -36,6 +36,7 @@ fun HomeScreen(
     onOpenSellTab: () -> Unit,
     onOpenSwapTab: () -> Unit,
     onOpenStatementRequest: () -> Unit,
+    onOpenLogin: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -52,6 +53,8 @@ fun HomeScreen(
             HomeEffect.OpenVerifyUnit -> onOpenVerifyUnit()
 
             is HomeEffect.OpenUnit -> onOpenUnit(effect.unitId)
+
+            HomeEffect.OpenLogin -> onOpenLogin()
 
             HomeEffect.OpenSellTab -> onOpenSellTab()
 
@@ -91,7 +94,7 @@ fun HomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit, modifier: Modi
             modifier = Modifier.padding(horizontal = DealSpacing.lg, vertical = DealSpacing.sm)
         )
         when (state.tab) {
-            HomeTab.Buy -> BuyHomeContent(state.buy, onIntent)
+            HomeTab.Buy -> BuyHomeContent(state.buy, state.savedIds, onIntent)
             HomeTab.Sell -> SellHomeContent(state.sell, onIntent)
             HomeTab.Swap -> SwapHomeContent(state, onIntent)
         }
@@ -102,7 +105,11 @@ internal const val HOME_BUY_LIST_TAG = "home_buy_list"
 
 // Home > Buy, in the iOS order. The data sections show a loader, or an error with retry, until units arrive.
 @Composable
-private fun BuyHomeContent(state: BuyHomeState, onIntent: (HomeIntent) -> Unit) {
+private fun BuyHomeContent(
+    state: BuyHomeState,
+    savedIds: Set<String>,
+    onIntent: (HomeIntent) -> Unit
+) {
     val dataReady = !state.isLoading && state.error == null
     LazyColumn(Modifier.fillMaxSize().testTag(HOME_BUY_LIST_TAG)) {
         item(key = "hero") { BuyHero() }
@@ -115,7 +122,7 @@ private fun BuyHomeContent(state: BuyHomeState, onIntent: (HomeIntent) -> Unit) 
                 })
             }
             item(key = "budget") { BudgetSection(state, onIntent) }
-            item(key = "offers") { OffersSection(state, onIntent) }
+            item(key = "offers") { OffersSection(state, savedIds, onIntent) }
         } else {
             item(key = "data-placeholder") {
                 BuyDataPlaceholder(state, onRetry = { onIntent(HomeIntent.Retry) })

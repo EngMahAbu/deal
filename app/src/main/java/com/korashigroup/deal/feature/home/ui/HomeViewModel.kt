@@ -2,6 +2,7 @@ package com.korashigroup.deal.feature.home.ui
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.data.units.UnitsRepository
@@ -14,6 +15,8 @@ import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.UnitSort
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.network.ApiResult
+import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 import com.korashigroup.deal.feature.home.domain.OffersFilter
@@ -31,7 +34,8 @@ class HomeViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     private val unitsRepository: UnitsRepository,
     private val lookupsRepository: LookupsRepository,
-    private val buySearchRequests: BuySearchRequests
+    private val buySearchRequests: BuySearchRequests,
+    private val favoritesRepository: FavoritesRepository
 ) : MviViewModel<HomeState, HomeIntent, HomeEffect>(
     HomeState(tab = savedStateHandle.get<HomeTab>(KEY_TAB) ?: HomeTab.Buy)
 ) {
@@ -42,6 +46,9 @@ class HomeViewModel @Inject constructor(
 
     init {
         load()
+        viewModelScope.launch {
+            favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
     }
 
     override fun onIntent(intent: HomeIntent) {
@@ -114,6 +121,12 @@ class HomeViewModel @Inject constructor(
             HomeIntent.SeeAllUnitsClicked, HomeIntent.SeeAllDealsClicked -> openBuy(BuySearch())
 
             is HomeIntent.UnitClicked -> sendEffect(HomeEffect.OpenUnit(intent.unitId))
+
+            is HomeIntent.FavouriteClicked -> viewModelScope.launch {
+                favoritesRepository.toggle(intent.unitId).onFailure { error ->
+                    if (error == DataError.Unauthorized) sendEffect(HomeEffect.OpenLogin)
+                }
+            }
 
             HomeIntent.SellerRulesClicked -> sendEffect(HomeEffect.OpenSellerRules)
 

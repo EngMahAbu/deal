@@ -1,5 +1,7 @@
 package com.korashigroup.deal.core.testing
 
+import com.korashigroup.deal.core.data.favorites.FavoritesModule
+import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsModule
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.session.SessionModule
@@ -19,7 +21,12 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [UnitsModule::class, LookupsModule::class, SessionModule::class]
+    replaces = [
+        UnitsModule::class,
+        LookupsModule::class,
+        SessionModule::class,
+        FavoritesModule::class
+    ]
 )
 object FakeDataModule {
     @Provides
@@ -33,6 +40,10 @@ object FakeDataModule {
     @Provides
     @Singleton
     fun provideSessionRepository(): SessionRepository = FakeSessionRepository()
+
+    @Provides
+    @Singleton
+    fun provideFavoritesRepository(): FavoritesRepository = FakeFavoritesRepository()
 
     @Provides
     @Singleton

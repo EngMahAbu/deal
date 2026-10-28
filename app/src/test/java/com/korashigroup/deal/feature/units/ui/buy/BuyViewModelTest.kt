@@ -10,6 +10,7 @@ import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.model.monthlyInstallment
 import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.testing.FakeFavoritesRepository
 import com.korashigroup.deal.core.testing.FakeLookupsRepository
 import com.korashigroup.deal.core.testing.FakeUnitsRepository
 import com.korashigroup.deal.core.testing.MainDispatcherRule
@@ -28,7 +29,8 @@ class BuyViewModelTest {
     private val units = FakeUnitsRepository()
     private val requests = BuySearchRequests()
 
-    private fun viewModel() = BuyViewModel(units, FakeLookupsRepository(), requests)
+    private fun viewModel() =
+        BuyViewModel(units, FakeLookupsRepository(), requests, FakeFavoritesRepository())
 
     @Test
     fun `shows every unit, the first page of 20, and the deals count`() {

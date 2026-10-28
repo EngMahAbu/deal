@@ -78,12 +78,14 @@ internal const val BUY_CARDS_TAG = "buy_cards"
 fun BuyScreen(
     onOpenUnit: (String) -> Unit,
     onOpenSell: () -> Unit,
+    onOpenLogin: () -> Unit,
     viewModel: BuyViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             is BuyEffect.OpenUnit -> onOpenUnit(effect.unitId)
+            BuyEffect.OpenLogin -> onOpenLogin()
             BuyEffect.OpenSell -> onOpenSell()
         }
     }
@@ -380,6 +382,8 @@ private fun UnitCards(state: BuyState, onIntent: (BuyIntent) -> Unit) {
             UnitCard(
                 unit = unit,
                 onClick = { onIntent(BuyIntent.UnitClicked(unit.id)) },
+                onFavouriteClick = { onIntent(BuyIntent.FavouriteClicked(unit.id)) },
+                saved = unit.id in state.savedIds,
                 inBudget = state.budget != null,
                 modifier = Modifier.width(CardWidth)
             )

@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.units.ui.buy
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.data.units.UnitsRepository
@@ -14,6 +15,8 @@ import com.korashigroup.deal.core.model.filterAndSort
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.model.hasSellerDiscount
 import com.korashigroup.deal.core.network.ApiResult
+import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.feature.units.domain.ActiveFilter
 import com.korashigroup.deal.feature.units.domain.activeFilters
@@ -29,7 +32,8 @@ import kotlinx.coroutines.launch
 class BuyViewModel @Inject constructor(
     private val unitsRepository: UnitsRepository,
     private val lookupsRepository: LookupsRepository,
-    private val buySearchRequests: BuySearchRequests
+    private val buySearchRequests: BuySearchRequests,
+    private val favoritesRepository: FavoritesRepository
 ) : MviViewModel<BuyState, BuyIntent, BuyEffect>(BuyState()) {
     private var units: List<UnitListing> = emptyList()
     private var lookups: Lookups? = null
@@ -39,6 +43,9 @@ class BuyViewModel @Inject constructor(
 
     init {
         load()
+        viewModelScope.launch {
+            favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
         // Searches from Home (quick search, regions, budget, chips) replace the current one.
         viewModelScope.launch {
             buySearchRequests.pending.filterNotNull().collect {
@@ -74,6 +81,12 @@ class BuyViewModel @Inject constructor(
             }
 
             is BuyIntent.UnitClicked -> sendEffect(BuyEffect.OpenUnit(intent.unitId))
+
+            is BuyIntent.FavouriteClicked -> viewModelScope.launch {
+                favoritesRepository.toggle(intent.unitId).onFailure { error ->
+                    if (error == DataError.Unauthorized) sendEffect(BuyEffect.OpenLogin)
+                }
+            }
 
             BuyIntent.SellClicked -> sendEffect(BuyEffect.OpenSell)
 

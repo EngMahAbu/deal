@@ -444,6 +444,7 @@ internal fun BudgetSection(
 @Composable
 internal fun OffersSection(
     state: BuyHomeState,
+    savedIds: Set<String>,
     onIntent: (HomeIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -545,6 +546,8 @@ internal fun OffersSection(
                 UnitCard(
                     unit = unit,
                     onClick = { onIntent(HomeIntent.UnitClicked(unit.id)) },
+                    onFavouriteClick = { onIntent(HomeIntent.FavouriteClicked(unit.id)) },
+                    saved = unit.id in savedIds,
                     inBudget = unit.id in state.inBudgetIds,
                     modifier = Modifier.width(OfferCardWidth)
                 )

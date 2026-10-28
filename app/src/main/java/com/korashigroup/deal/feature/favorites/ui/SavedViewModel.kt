@@ -1,11 +1,11 @@
 package com.korashigroup.deal.feature.favorites.ui
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.network.onSuccess
 import com.korashigroup.deal.core.ui.MviViewModel
-import com.korashigroup.deal.feature.favorites.domain.FavoritesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -72,7 +72,7 @@ class SavedViewModel @Inject constructor(
     private fun unsave(id: String) {
         setState { copy(units = units.filterNot { it.id == id }) }
         viewModelScope.launch {
-            favoritesRepository.unsave(id).onFailure {
+            favoritesRepository.toggle(id).onFailure {
                 sendEffect(SavedEffect.UnsaveFailed)
                 load()
             }

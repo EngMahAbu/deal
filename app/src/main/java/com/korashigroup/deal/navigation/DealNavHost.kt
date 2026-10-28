@@ -43,7 +43,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenSellTab = { openTab(TopLevelDestination.Sell) },
             onOpenSwapTab = { openTab(TopLevelDestination.Swap) },
-            onOpenStatementRequest = { navigate(StatementRequestRoute) }
+            onOpenStatementRequest = { navigate(StatementRequestRoute) },
+            onOpenLogin = { navigate(AuthGraph) }
         )
     }
     composable<SellRoute> {
@@ -57,7 +58,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     composable<BuyRoute> {
         BuyScreen(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenSell = { openTab(TopLevelDestination.Sell) }
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
+            onOpenLogin = { navigate(AuthGraph) }
         )
     }
     composable<AccountRoute> {
@@ -88,7 +90,6 @@ private fun NavGraphBuilder.details(
                 PlaceholderLink(R.string.screen_offers, OffersRoute),
                 PlaceholderLink(R.string.protection_title, ProtectionRoute()),
                 PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
-                PlaceholderLink(R.string.screen_settings, SettingsRoute),
                 PlaceholderLink(R.string.screen_terms, TermsRoute),
                 PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
             )
@@ -130,7 +131,8 @@ private fun NavGraphBuilder.details(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenVerify = { navigate(VerifyUnitRoute) },
             onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
-            onOpenOffers = { navigate(OffersRoute) }
+            onOpenOffers = { navigate(OffersRoute) },
+            onOpenLogin = { navigate(AuthGraph) }
         )
     }
     composable<OfferDetailRoute> {
@@ -159,9 +161,6 @@ private fun NavGraphBuilder.profileScreens(
     }
     composable<NotificationsRoute> {
         PlaceholderScreen(R.string.screen_notifications, navigate, onBack = back)
-    }
-    composable<SettingsRoute> {
-        PlaceholderScreen(R.string.screen_settings, navigate, onBack = back)
     }
     composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
     composable<ComparisonsRoute> {

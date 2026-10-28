@@ -30,7 +30,9 @@ data class BuyState(
     /** Choices the filter sheet offers, from lookups. */
     val options: FilterOptions = FilterOptions(),
     /** The open filter sheet, or null when closed. */
-    val sheet: FilterSheet? = null
+    val sheet: FilterSheet? = null,
+    /** The user's saved unit ids, for the hearts on the cards. */
+    val savedIds: Set<String> = emptySet()
 ) {
     val visibleUnits: List<UnitListing> get() = results.take(shown)
 }
@@ -54,6 +56,8 @@ sealed interface BuyIntent {
     data object LoadMore : BuyIntent
 
     data class UnitClicked(val unitId: String) : BuyIntent
+
+    data class FavouriteClicked(val unitId: String) : BuyIntent
 
     data object SellClicked : BuyIntent
 
@@ -87,6 +91,9 @@ sealed interface BuyIntent {
 
 sealed interface BuyEffect {
     data class OpenUnit(val unitId: String) : BuyEffect
+
+    /** A heart tapped while signed out. */
+    data object OpenLogin : BuyEffect
 
     /** "Have a unit to sell?" opens the Sell tab. */
     data object OpenSell : BuyEffect

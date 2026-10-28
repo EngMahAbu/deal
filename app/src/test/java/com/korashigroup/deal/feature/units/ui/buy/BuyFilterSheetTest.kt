@@ -2,6 +2,7 @@ package com.korashigroup.deal.feature.units.ui.buy
 
 import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.testing.FakeFavoritesRepository
 import com.korashigroup.deal.core.testing.FakeLookupsRepository
 import com.korashigroup.deal.core.testing.FakeUnitsRepository
 import com.korashigroup.deal.core.testing.Fixtures
@@ -19,7 +20,12 @@ class BuyFilterSheetTest {
 
     // Lazy, so the ViewModel loads after the rule has set the test Main dispatcher.
     private val viewModel by lazy {
-        BuyViewModel(FakeUnitsRepository(), FakeLookupsRepository(), BuySearchRequests())
+        BuyViewModel(
+            FakeUnitsRepository(),
+            FakeLookupsRepository(),
+            BuySearchRequests(),
+            FakeFavoritesRepository()
+        )
     }
     private val state get() = viewModel.state.value
     private val sheet get() = requireNotNull(state.sheet)

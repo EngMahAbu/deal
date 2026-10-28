@@ -77,7 +77,7 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
         item(key = "only-on-deal") { OnlyOnDealSection(onSwap = swap) }
         if (!buy.isLoading && buy.error == null) {
             item(key = "units") {
-                SwapUnits(state, onUnitClick = { onIntent(HomeIntent.UnitClicked(it)) })
+                SwapUnits(state, onIntent)
             }
         } else {
             item(key = "units-placeholder") {
@@ -326,7 +326,7 @@ private fun RowScope.PaidBox(label: String, amount: String) {
 
 /** "26 units whose owners want to swap" and their cards, sideways as everywhere on Home. */
 @Composable
-private fun SwapUnits(state: HomeState, onUnitClick: (String) -> Unit) {
+private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
     val colors = DealTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
         Text(
@@ -342,7 +342,9 @@ private fun SwapUnits(state: HomeState, onUnitClick: (String) -> Unit) {
             items(state.swapUnits, key = { it.id }) { unit ->
                 UnitCard(
                     unit = unit,
-                    onClick = { onUnitClick(unit.id) },
+                    onClick = { onIntent(HomeIntent.UnitClicked(unit.id)) },
+                    onFavouriteClick = { onIntent(HomeIntent.FavouriteClicked(unit.id)) },
+                    saved = unit.id in state.savedIds,
                     inBudget = unit.id in state.buy.inBudgetIds,
                     modifier = Modifier.width(SwapCardWidth)
                 )

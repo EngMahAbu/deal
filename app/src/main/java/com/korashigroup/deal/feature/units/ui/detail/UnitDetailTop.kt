@@ -169,6 +169,7 @@ internal fun PhotoGallery(
 @Composable
 internal fun UnitHeader(
     unit: UnitListing,
+    saved: Boolean,
     onIntent: (UnitDetailIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -237,7 +238,13 @@ internal fun UnitHeader(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-            PillButton(DealIcons.Heart, stringResource(R.string.unit_detail_save)) {
+            PillButton(
+                icon = if (saved) DealIcons.HeartFilled else DealIcons.Heart,
+                text = stringResource(
+                    if (saved) R.string.unit_detail_saved else R.string.unit_detail_save
+                ),
+                contentColor = if (saved) colors.danger else colors.ink
+            ) {
                 onIntent(UnitDetailIntent.SaveClicked)
             }
             PillButton(DealIcons.Share, stringResource(R.string.unit_detail_share)) {
@@ -248,7 +255,12 @@ internal fun UnitHeader(
 }
 
 @Composable
-private fun PillButton(icon: ImageVector, text: String, onClick: () -> Unit) {
+private fun PillButton(
+    icon: ImageVector,
+    text: String,
+    contentColor: Color = DealTheme.colors.ink,
+    onClick: () -> Unit
+) {
     val colors = DealTheme.colors
     OutlinedButton(
         onClick = onClick,
@@ -256,7 +268,7 @@ private fun PillButton(icon: ImageVector, text: String, onClick: () -> Unit) {
         border = BorderStroke(DealSize.border, colors.lineStrong),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = colors.surface,
-            contentColor = colors.ink
+            contentColor = contentColor
         ),
         modifier = Modifier.height(DealSize.chipHeight + DealSpacing.xs)
     ) {

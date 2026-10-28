@@ -69,7 +69,6 @@ graph TD
     ACCOUNT --> FAV["Favourites<br/>FavouritesRoute"]
     ACCOUNT --> NOTIF["Notifications<br/>NotificationsRoute"]
     ACCOUNT --> MYSELL["My sell requests<br/>MySellRequestsRoute"]
-    ACCOUNT --> SETTINGS["Settings<br/>SettingsRoute"]
     ACCOUNT --> TERMS["Terms<br/>TermsRoute"]
 
     subgraph AUTH["AuthGraph (nested)"]
@@ -96,7 +95,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Home | `HomeRoute` | الرئيسية / Home | `DealIcons.Home` | Buy tab (closing card), Seller rules, Buyer rules, Verify a unit. Real screen (`feature/home`), with top tabs Buy / Sell my unit / Swap my unit | 3.1 | M2 (Buy, Sell and Swap tabs built) |
 | Sell | `SellRoute` | بيع / Sell | `DealIcons.Tag` | Sell request | 3.4 | M6 |
 | Swap | `SwapRoute` | بدّل / Swap | `DealIcons.Repeat` | — (swap inquiry) | 3.3 | M7 |
-| Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail, Sell tab ("Have a unit to sell?"). Real screen (`feature/units/ui/buy`); takes searches from Home through `BuySearchRequests`. The Filter button opens a bottom sheet (`BuyFilterSheet`, no route) | 3.2 | M2 (list and filter sheet built) |
+| Buy | `BuyRoute` | اشتري / Buy | `DealIcons.Search` | Unit detail, Sell tab ("Have a unit to sell?"), Login (a heart tapped while signed out; Home does the same). Real screen (`feature/units/ui/buy`); takes searches from Home through `BuySearchRequests`. The Filter button opens a bottom sheet (`BuyFilterSheet`, no route) | 3.2 | M2 (list and filter sheet built) |
 | Account | `AccountRoute` | حسابي / Account | `DealIcons.ClipboardList` | My account (`AccountScreen`). Signed out: Log in (AuthGraph). Signed in: My sell requests (tile, request code, rows), Favourites (Saved), `ComparisonsRoute` (placeholder), Offers, Sell tab (List a unit). Signed out it shows the sign-in card above the same tiles and sections (iOS IMG_1081). Header: the user's initial when signed in, a sign-in button (opens AuthGraph) when signed out | 3.8 | M3 (built) |
 
 ### 3.2 Pushed screens (no bottom bar, back arrow in the top bar)
@@ -105,7 +104,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 |---|---|---|---|---|
 | Menu (full-screen app drawer) | `MenuRoute` | Header menu button | — | M2 placeholder; real drawer when its screenshots arrive |
 | Offers | `OffersRoute` | Menu (no longer a tab; Home links it once its offers section is built) | 3.5 | M5 |
-| Unit detail | `UnitDetailRoute(unitId: String)` | Buy, Home, similar units (later: favourites, deep links). Real screen (`feature/units/ui/detail`). Leads to: Verify a unit, Sell tab ("Own a unit and can't keep up?"), Offers, another unit; Book a free viewing and Ask on WhatsApp open WhatsApp | 3.3 | M2 (built) |
+| Unit detail | `UnitDetailRoute(unitId: String)` | Buy, Home, similar units (later: favourites, deep links). Real screen (`feature/units/ui/detail`). Leads to: Login (Save or a similar card's heart while signed out), Verify a unit, Sell tab ("Own a unit and can't keep up?"), Offers, another unit; Book a free viewing and Ask on WhatsApp open WhatsApp | 3.3 | M2 (built) |
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
@@ -113,7 +112,6 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), Menu. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
-| Settings | `SettingsRoute` | Account, Menu | 3.8 | M4 |
 | Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
 | Your protection (ضمان حقك) | `ProtectionRoute(buyer)` | Home safety section (Seller rules → seller side, Buyer rules → buyer side), Menu. Leads to Terms, Sell tab, Buy tab, WhatsApp | website `rules` page | M2 (built; full screen with a Close bar, a sheet on iOS) |
 | Free statement request | `StatementRequestRoute` | Home > Sell ("Free statement", "Get my statement") | — | Placeholder; the statement inquiry sheet comes in M7 |

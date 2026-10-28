@@ -2,8 +2,11 @@ package com.korashigroup.deal.feature.units.ui.detail
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.network.ApiResult
+import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.ui.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -16,12 +19,16 @@ internal const val UNIT_ID_ARG = "unitId"
 @HiltViewModel
 class UnitDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val unitsRepository: UnitsRepository
+    private val unitsRepository: UnitsRepository,
+    private val favoritesRepository: FavoritesRepository
 ) : MviViewModel<UnitDetailState, UnitDetailIntent, UnitDetailEffect>(UnitDetailState()) {
     private val unitId: String = checkNotNull(savedStateHandle[UNIT_ID_ARG])
 
     init {
         load()
+        viewModelScope.launch {
+            favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
     }
 
     override fun onIntent(intent: UnitDetailIntent) {
@@ -31,7 +38,7 @@ class UnitDetailViewModel @Inject constructor(
 
             is UnitDetailIntent.PhotoSelected -> setState { copy(photoIndex = intent.index) }
 
-            UnitDetailIntent.SaveClicked -> sendEffect(UnitDetailEffect.SaveUnavailable)
+            UnitDetailIntent.SaveClicked -> unit?.let { toggleSaved(it.id) }
 
             UnitDetailIntent.ShareClicked -> unit?.let {
                 sendEffect(UnitDetailEffect.ShareUnit(it))
@@ -51,6 +58,17 @@ class UnitDetailViewModel @Inject constructor(
 
             is UnitDetailIntent.SimilarUnitClicked ->
                 sendEffect(UnitDetailEffect.OpenUnit(intent.unitId))
+
+            is UnitDetailIntent.SimilarFavouriteClicked -> toggleSaved(intent.unitId)
+        }
+    }
+
+    // The heart flips at once (the repository updates savedIds); signed out it opens Login instead.
+    private fun toggleSaved(id: String) {
+        viewModelScope.launch {
+            favoritesRepository.toggle(id).onFailure { error ->
+                if (error == DataError.Unauthorized) sendEffect(UnitDetailEffect.OpenLogin)
+            }
         }
     }
 

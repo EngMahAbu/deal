@@ -44,8 +44,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object NotificationsRoute
 
-@Serializable data object SettingsRoute
-
 @Serializable data object TermsRoute
 
 @Serializable data object MySellRequestsRoute

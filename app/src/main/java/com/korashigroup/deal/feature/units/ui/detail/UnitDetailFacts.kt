@@ -581,7 +581,11 @@ internal fun OffersRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun SimilarUnits(units: List<UnitListing>, onIntent: (UnitDetailIntent) -> Unit) {
+internal fun SimilarUnits(
+    units: List<UnitListing>,
+    savedIds: Set<String>,
+    onIntent: (UnitDetailIntent) -> Unit
+) {
     if (units.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
         Text(
@@ -598,6 +602,10 @@ internal fun SimilarUnits(units: List<UnitListing>, onIntent: (UnitDetailIntent)
                 UnitCard(
                     unit = unit,
                     onClick = { onIntent(UnitDetailIntent.SimilarUnitClicked(unit.id)) },
+                    onFavouriteClick = {
+                        onIntent(UnitDetailIntent.SimilarFavouriteClicked(unit.id))
+                    },
+                    saved = unit.id in savedIds,
                     modifier = Modifier.width(SimilarCardWidth)
                 )
             }

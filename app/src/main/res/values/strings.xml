@@ -372,8 +372,8 @@
     <string name="unit_detail_photo">صورة %1$s</string>
     <string name="unit_detail_verify">اتأكد منها</string>
     <string name="unit_detail_save">احفظ</string>
+    <string name="unit_detail_saved">محفوظة</string>
     <string name="unit_detail_share">شارك</string>
-    <string name="unit_detail_save_later">حفظ الوحدات هيشتغل لما تسجّل دخولك في تحديث قريب.</string>
     <string name="unit_detail_discount_banner">خصم خاص %1$s أقل من المدفوع!</string>
     <string name="unit_detail_hot_deal">صفقة حقيقية</string>
     <string name="unit_detail_cash_now">تدفع كاش دلوقتي</string>
@@ -459,7 +459,6 @@
     <string name="screen_sell_request">طلب بيع وحدة</string>
     <string name="screen_favourites">المفضلة</string>
     <string name="screen_notifications">الإشعارات</string>
-    <string name="screen_settings">الإعدادات</string>
     <string name="screen_terms">الشروط والخصوصية</string>
     <string name="screen_my_sell_requests">وحداتي المعروضة</string>
     <string name="placeholder_subtitle">هذه الشاشة قيد التطوير.</string>
