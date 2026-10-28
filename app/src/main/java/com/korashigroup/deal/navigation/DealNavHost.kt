@@ -48,7 +48,13 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenLogin = { navigate(AuthGraph) }
         )
     }
-    composable<SellRoute> { SellScreen() }
+    composable<SellRoute> {
+        SellScreen(
+            onOpenRules = { navigate(ProtectionRoute(buyer = false)) },
+            onOpenTerms = { navigate(TermsRoute) },
+            onOpenSellRequests = { navigate(MySellRequestsRoute) }
+        )
+    }
     composable<SwapRoute> { PlaceholderScreen(title = R.string.tab_swap, onNavigate = navigate) }
     composable<BuyRoute> {
         BuyScreen(

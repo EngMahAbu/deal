@@ -63,8 +63,8 @@ The server returns allowed `actions` and the valid amount range, so the app shou
 |---|---|---|
 | POST | /api/sell-requests?draft= | SellFormDto → `{code, accessToken, request}` |
 | GET/PUT/DELETE | /api/sell-requests/{code} | PUT supports `?draft=true` (server-side drafts) |
-| POST/DELETE | /api/sell-requests/{code}/documents[/{documentId}] | multipart upload, DocumentType enum |
-| POST/DELETE | /api/sell-requests/{code}/photos | multipart; delete by `?url=` |
+| POST/DELETE | /api/sell-requests/{code}/documents[/{documentId}] | multipart `docType` + `file`, with header `X-Request-Token: <accessToken>` from the create response (website). DocumentType values used by the website: contract 1, receipts 2, nationalId 3, statement 5, schedule 6, plan 7, location 8 |
+| POST/DELETE | /api/sell-requests/{code}/photos | multipart `file`, same `X-Request-Token` header; delete by `?url=` |
 | GET | /api/sell-requests/{code}/track | stage tracker |
 | GET | /api/me/sell-requests | [SellRequestDto] |
 

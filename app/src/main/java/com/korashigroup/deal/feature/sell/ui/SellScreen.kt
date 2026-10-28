@@ -1,5 +1,8 @@
 package com.korashigroup.deal.feature.sell.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -41,11 +45,17 @@ private const val FORM_INDEX = 3
  * three selling points, the arrears note, the four-step form, "What you'll get back" and "What happens next?".
  */
 @Composable
-fun SellScreen(viewModel: SellViewModel = hiltViewModel()) {
+fun SellScreen(
+    onOpenRules: () -> Unit,
+    onOpenTerms: () -> Unit,
+    onOpenSellRequests: () -> Unit,
+    viewModel: SellViewModel = hiltViewModel()
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val uriHandler = LocalUriHandler.current
     val resources = LocalResources.current
+    val context = LocalContext.current
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             SellEffect.ScrollToForm -> listState.animateScrollToItem(FORM_INDEX)
@@ -54,6 +64,18 @@ fun SellScreen(viewModel: SellViewModel = hiltViewModel()) {
                 uriHandler.openUri(
                     WebLinks.whatsApp(resources.getString(R.string.sell_whatsapp_text))
                 )
+
+            SellEffect.OpenRules -> onOpenRules()
+
+            SellEffect.OpenTerms -> onOpenTerms()
+
+            SellEffect.OpenSellRequests -> onOpenSellRequests()
+
+            is SellEffect.CopyCode -> {
+                val clipboard = context.getSystemService(ClipboardManager::class.java)
+                clipboard.setPrimaryClip(ClipData.newPlainText(effect.code, effect.code))
+                Toast.makeText(context, R.string.sell_sent_copied, Toast.LENGTH_SHORT).show()
+            }
         }
     }
     SellContent(state, viewModel::onIntent, listState = listState)
@@ -83,6 +105,10 @@ fun SellContent(
                 .padding(vertical = DealSpacing.md)
         )
         HorizontalDivider(color = colors.line)
+        if (state.sent != null) {
+            SellSentContent(state.sent, onIntent)
+            return@Column
+        }
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),

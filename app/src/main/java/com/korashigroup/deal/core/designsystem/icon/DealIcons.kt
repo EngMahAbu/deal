@@ -145,4 +145,12 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_clock)
     val CircleCheck: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_check)
+    val FileUp: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_up)
+    val Image: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_image)
+    val Send: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_send)
+    val Copy: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_copy)
 }

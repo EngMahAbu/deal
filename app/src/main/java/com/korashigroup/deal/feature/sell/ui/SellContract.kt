@@ -9,6 +9,7 @@ import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.feature.sell.domain.SellDeveloper
 import com.korashigroup.deal.feature.sell.domain.SellPayout
+import com.korashigroup.deal.feature.sell.domain.SellSent
 import java.time.YearMonth
 
 /** The four steps of the sell form, in order, as on the website and iOS. */
@@ -36,7 +37,55 @@ enum class SellMissing(@StringRes val label: Int) {
     Paid(R.string.sell_missing_paid),
     PaidOverContract(R.string.sell_missing_paid_over_contract),
     DiscountAmount(R.string.sell_missing_discount),
-    DiscountOverPaid(R.string.sell_missing_discount_over_paid)
+    DiscountOverPaid(R.string.sell_missing_discount_over_paid),
+    ContractPages(R.string.sell_missing_contract_pages),
+    PaymentSchedule(R.string.sell_missing_payment_schedule),
+    UnitPlan(R.string.sell_missing_unit_plan),
+    Rules(R.string.sell_missing_rules)
+}
+
+/** A file the seller picked on the phone: its content URI and the name shown in the card. */
+data class PickedFile(val uri: String, val name: String)
+
+/**
+ * The papers the review needs, as on iOS (the website also asks for a location screenshot). [docType] is the
+ * backend's DocumentType the upload will send; [max] is how many files the card takes.
+ */
+enum class SellDocument(
+    @StringRes val title: Int,
+    @StringRes val text: Int,
+    val max: Int,
+    val docType: Int
+) {
+    ContractPages(
+        R.string.sell_doc_contract,
+        R.string.sell_doc_contract_text,
+        max = 4,
+        docType = 1
+    ),
+    PaymentSchedule(R.string.sell_doc_schedule, R.string.sell_doc_annex_text, max = 1, docType = 6),
+    UnitPlan(R.string.sell_doc_plan, R.string.sell_doc_annex_text, max = 1, docType = 7)
+}
+
+/** The three rules the seller ticks before sending. */
+enum class SellRule(@StringRes val title: Int, @StringRes val text: Int) {
+    Owner(R.string.sell_rule_owner, R.string.sell_rule_owner_text),
+    NoOverprice(R.string.sell_rule_overprice, R.string.sell_rule_overprice_text),
+    DeclareDues(R.string.sell_rule_dues, R.string.sell_rule_dues_text)
+}
+
+/** Step 4's answers. */
+data class SellPapers(
+    /** Up to [MAX_PHOTOS]; the first is the cover. */
+    val photos: List<PickedFile> = emptyList(),
+    val documents: Map<SellDocument, List<PickedFile>> = emptyMap(),
+    val agreed: Set<SellRule> = emptySet()
+) {
+    fun files(document: SellDocument): List<PickedFile> = documents[document].orEmpty()
+
+    companion object {
+        const val MAX_PHOTOS = 10
+    }
 }
 
 /** A yes/no card of the money step; on, it may open more fields inside it. */
@@ -120,10 +169,17 @@ data class SellState(
     val ownerMobile: String = "",
     val unit: SellUnitAnswers = SellUnitAnswers(),
     val money: SellMoneyAnswers = SellMoneyAnswers(),
+    val papers: SellPapers = SellPapers(),
     val options: SellOptions = SellOptions(),
     val sheet: SellSheet? = null,
     /** Filled when Next finds gaps; cleared on any step change. */
-    val missing: List<SellMissing> = emptyList()
+    val missing: List<SellMissing> = emptyList(),
+    /** "Sending..." on the button while the request and its files go up. */
+    val sending: Boolean = false,
+    /** Why the last send failed, shown under the buttons. */
+    @StringRes val sendError: Int? = null,
+    /** Set once the request is in: the form gives way to "We got your request". */
+    val sent: SellSent? = null
 )
 
 sealed interface SellIntent {
@@ -175,6 +231,30 @@ sealed interface SellIntent {
     data class Toggled(val toggle: SellToggle, val on: Boolean) : SellIntent
 
     data class SwapTargetChanged(val value: String) : SellIntent
+
+    data class PhotosPicked(val files: List<PickedFile>) : SellIntent
+
+    data class PhotoRemoved(val index: Int) : SellIntent
+
+    data class DocumentPicked(val document: SellDocument, val files: List<PickedFile>) : SellIntent
+
+    data class DocumentFileRemoved(val document: SellDocument, val index: Int) : SellIntent
+
+    data class RuleToggled(val rule: SellRule) : SellIntent
+
+    /** "All rules": the seller side of Your protection. */
+    data object RulesClicked : SellIntent
+
+    data object TermsClicked : SellIntent
+
+    data object SendClicked : SellIntent
+
+    data object CopyCodeClicked : SellIntent
+
+    data object TrackClicked : SellIntent
+
+    /** "Done" on the success screen: back to an empty form. */
+    data object DoneClicked : SellIntent
 }
 
 sealed interface SellEffect {
@@ -182,4 +262,12 @@ sealed interface SellEffect {
     data object ScrollToForm : SellEffect
 
     data object OpenWhatsApp : SellEffect
+
+    data object OpenRules : SellEffect
+
+    data object OpenTerms : SellEffect
+
+    data class CopyCode(val code: String) : SellEffect
+
+    data object OpenSellRequests : SellEffect
 }

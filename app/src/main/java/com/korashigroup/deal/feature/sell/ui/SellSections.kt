@@ -28,7 +28,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -195,17 +197,9 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
             StepStrip(state.step, onStepClick = { onIntent(SellIntent.StepClicked(it)) })
             when (state.step) {
                 SellStep.Details -> DetailsStep(state, onIntent)
-
                 SellStep.Unit -> UnitStep(state, onIntent)
-
                 SellStep.Money -> MoneyStep(state, onIntent)
-
-                // The photos and papers step comes in the next slice.
-                else -> Text(
-                    stringResource(R.string.sell_step_coming),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = DealTheme.colors.muted
-                )
+                SellStep.Photos -> PapersStep(state, onIntent)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
                 if (state.step != SellStep.Details) {
@@ -221,11 +215,72 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                         onClick = { onIntent(SellIntent.NextClicked) },
                         modifier = Modifier.weight(1f)
                     )
+                } else {
+                    DealButton(
+                        text = stringResource(
+                            if (state.sending) R.string.sell_sending else R.string.sell_send
+                        ),
+                        onClick = { onIntent(SellIntent.SendClicked) },
+                        leadingIcon = DealIcons.Send,
+                        enabled = !state.sending,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
+            }
+            state.sendError?.let { SendError(stringResource(it)) }
+            if (state.step == SellStep.Photos) {
+                TermsLine(onTerms = { onIntent(SellIntent.TermsClicked) })
             }
             WhatsAppButton(onClick = { onIntent(SellIntent.WhatsAppClicked) })
         }
     }
+}
+
+/** Why the request did not go, in the website's red box under the buttons. */
+@Composable
+private fun SendError(text: String) {
+    val colors = DealTheme.colors
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = colors.danger,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xl))
+            .background(colors.dangerSoft)
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md)
+    )
+}
+
+/**
+ * "By sending you agree to the Terms and Privacy policy". The app has no privacy page yet, so both links open the
+ * terms placeholder for now.
+ */
+@Composable
+private fun TermsLine(onTerms: () -> Unit) {
+    val colors = DealTheme.colors
+    val terms = stringResource(R.string.sell_terms_link)
+    val privacy = stringResource(R.string.sell_privacy_link)
+    val line = stringResource(R.string.sell_terms_line, terms, privacy)
+    val linkStyle =
+        TextLinkStyles(SpanStyle(color = colors.brand, fontWeight = FontWeight.SemiBold))
+    Text(
+        buildAnnotatedString {
+            append(line)
+            listOf(terms, privacy).forEach { word ->
+                val start = line.indexOf(word)
+                if (start >= 0) {
+                    addLink(
+                        LinkAnnotation.Clickable(word, linkStyle) { onTerms() },
+                        start,
+                        start + word.length
+                    )
+                }
+            }
+        },
+        style = MaterialTheme.typography.bodyMedium,
+        color = colors.muted
+    )
 }
 
 @Composable

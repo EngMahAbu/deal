@@ -5,13 +5,17 @@ import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
+import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.MobileNumber
+import com.korashigroup.deal.feature.sell.domain.SellRepository
+import com.korashigroup.deal.feature.sell.domain.SellSubmission
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 private const val MAX_AMOUNT_DIGITS = 12
+private const val LAST_DELIVERY_YEAR = 2029
 
 /**
  * The Sell tab's form. The fields start empty even when signed in, as on iOS (the website prefills them). Steps
@@ -19,8 +23,10 @@ private const val MAX_AMOUNT_DIGITS = 12
  * which joins with the money and photos steps.
  */
 @HiltViewModel
-class SellViewModel @Inject constructor(private val lookupsRepository: LookupsRepository) :
-    MviViewModel<SellState, SellIntent, SellEffect>(SellState()) {
+class SellViewModel @Inject constructor(
+    private val lookupsRepository: LookupsRepository,
+    private val sellRepository: SellRepository
+) : MviViewModel<SellState, SellIntent, SellEffect>(SellState()) {
     private var lookupsJob: Job? = null
     private var subAreasJob: Job? = null
     private var districtsJob: Job? = null
@@ -131,7 +137,153 @@ class SellViewModel @Inject constructor(private val lookupsRepository: LookupsRe
             is SellIntent.SwapTargetChanged -> setState {
                 copy(money = money.copy(swapTarget = intent.value))
             }
+
+            is SellIntent.PhotosPicked -> setState {
+                copy(
+                    papers = papers.copy(
+                        photos = (papers.photos + intent.files).take(SellPapers.MAX_PHOTOS)
+                    )
+                )
+            }
+
+            is SellIntent.PhotoRemoved -> setState {
+                copy(
+                    papers = papers.copy(
+                        photos = papers.photos.filterIndexed { i, _ ->
+                            i !=
+                                intent.index
+                        }
+                    )
+                )
+            }
+
+            is SellIntent.DocumentPicked -> setState {
+                val files = (papers.files(intent.document) + intent.files).take(intent.document.max)
+                copy(
+                    papers = papers.copy(documents = papers.documents + (intent.document to files))
+                )
+            }
+
+            is SellIntent.DocumentFileRemoved -> setState {
+                val files = papers.files(intent.document).filterIndexed { i, _ ->
+                    i != intent.index
+                }
+                copy(
+                    papers = papers.copy(documents = papers.documents + (intent.document to files))
+                )
+            }
+
+            is SellIntent.RuleToggled -> setState {
+                val agreed = papers.agreed
+                copy(
+                    papers = papers.copy(
+                        agreed = if (intent.rule in
+                            agreed
+                        ) {
+                            agreed - intent.rule
+                        } else {
+                            agreed + intent.rule
+                        }
+                    )
+                )
+            }
+
+            SellIntent.RulesClicked -> sendEffect(SellEffect.OpenRules)
+
+            SellIntent.TermsClicked -> sendEffect(SellEffect.OpenTerms)
+
+            SellIntent.SendClicked -> send()
+
+            SellIntent.CopyCodeClicked -> currentState.sent?.let {
+                sendEffect(SellEffect.CopyCode(it.code))
+            }
+
+            SellIntent.TrackClicked -> sendEffect(SellEffect.OpenSellRequests)
+
+            // A fresh form for the next unit; the loaded areas and activities stay.
+            SellIntent.DoneClicked -> setState {
+                SellState(options = options.copy(subAreas = emptyList(), districts = emptyList()))
+            }
         }
+    }
+
+    /**
+     * The website checks every step again before sending and opens the first one with gaps; with none, the
+     * request is created and its papers uploaded.
+     */
+    private fun send() {
+        if (currentState.sending) return
+        val firstGap = SellStep.entries.firstNotNullOfOrNull { step ->
+            missingIn(currentState.copy(step = step)).takeIf { it.isNotEmpty() }?.let { step to it }
+        }
+        if (firstGap != null) {
+            val (step, missing) = firstGap
+            setState { copy(step = step, missing = missing) }
+            sendEffect(SellEffect.ScrollToForm)
+            return
+        }
+        val submission = currentState.toSubmission() ?: return
+        setState { copy(sending = true, sendError = null, missing = emptyList()) }
+        viewModelScope.launch {
+            when (val result = sellRepository.send(submission)) {
+                is ApiResult.Success -> setState { copy(sending = false, sent = result.data) }
+
+                is ApiResult.Failure -> setState {
+                    copy(sending = false, sendError = result.error.messageRes())
+                }
+            }
+        }
+    }
+
+    /** The form as the website sends it: Arabic names, delivery as the website's status words. */
+    private fun SellState.toSubmission(): SellSubmission? {
+        val developer = unit.developer ?: return null
+        val compound = unit.compound ?: return null
+        val category = unit.category ?: return null
+        val type = unit.type ?: return null
+        val delivered = unit.delivered ?: return null
+        val date = unit.deliveryDate
+        return SellSubmission(
+            ownerName = ownerName.trim(),
+            ownerPhone = ownerMobile,
+            regionId = unit.region?.id,
+            region = unit.region?.name?.ar,
+            subAreaId = unit.subArea?.id,
+            subArea = unit.subArea?.name?.ar,
+            districtId = unit.district?.id,
+            district = unit.district?.name?.ar,
+            developer = developer.name.ar,
+            compound = compound.ar.trim(),
+            category = category.name.ar,
+            type = type.ar,
+            alreadyDelivered = delivered,
+            deliveryStatus = deliveryStatus(delivered, date?.year),
+            deliveryDate = date?.takeUnless { delivered }?.toString(),
+            contractPrice = money.contractPrice ?: 0,
+            paid = money.paid ?: 0,
+            hasFines = money.hasFines,
+            fines = money.fines.takeIf { money.hasFines } ?: 0,
+            marketPrice = money.marketPrice ?: 0,
+            discount = money.discount,
+            discountAmount = money.discountAmount.takeIf { money.discount } ?: 0,
+            negotiable = money.negotiable,
+            swap = money.swap,
+            swapTarget = money.swapTarget.takeIf { money.swap }.orEmpty(),
+            documents = papers.documents.flatMap { (document, files) ->
+                files.map {
+                    document.docType to
+                        it.uri
+                }
+            },
+            photos = papers.photos.map { it.uri }
+        )
+    }
+
+    // The website's delivery words (its `kc` list): ready, a year up to 2028, then "2029+".
+    private fun deliveryStatus(delivered: Boolean, year: Int?): String = when {
+        delivered || year == null -> "استلام فوري"
+        year >= LAST_DELIVERY_YEAR -> "استلام $LAST_DELIVERY_YEAR+"
+        else -> "استلام $year"
     }
 
     // Digits only, with Arabic-Indic and Persian digits turned Latin; at most 12, well past any unit price.
@@ -270,6 +422,17 @@ class SellViewModel @Inject constructor(private val lookupsRepository: LookupsRe
             }
         }
 
-        else -> emptyList()
+        SellStep.Photos -> buildList {
+            val papers = state.papers
+            if (papers.files(SellDocument.ContractPages).isEmpty()) add(SellMissing.ContractPages)
+            if (papers.files(
+                    SellDocument.PaymentSchedule
+                ).isEmpty()
+            ) {
+                add(SellMissing.PaymentSchedule)
+            }
+            if (papers.files(SellDocument.UnitPlan).isEmpty()) add(SellMissing.UnitPlan)
+            if (papers.agreed.size < SellRule.entries.size) add(SellMissing.Rules)
+        }
     }
 }
