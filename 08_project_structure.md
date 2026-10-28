@@ -65,7 +65,7 @@ com.korashigroup.deal
 │   │   └── units/                UnitsApi, UnitDto, UnitsMappers, UnitsRepository (interface) + Impl, UnitsModule, BuySearchRequests (hands a search from Home to the Buy tab). Covers /api/units, /units/{idOrCode}, /units/{id}/similar. Shared: Home, Search, detail, later favourites and offers
 │   ├── model/                    Shared domain models: Paged<T>, IntEnum helper, User (signed-in user; role kept as a bare code until the names are known), LocalizedText, Lookups (categories, regions, sub-areas, districts), UnitListing (+ UnitStatus), UnitPricing (website price rules: cash required, discount %, savings, monthly), UnitFilters (website client-side filters, sorts and Budget), BuySearch, UnitsQuery (+ UnitSort)
 │   ├── ui/                       MviViewModel<S, I, E>, CollectEffects, compactAmount, small UI helpers shared by screens
-│   │   └── unit/                 UnitCard (iOS photo card, used by Home, Buy, similar units, favourites) + preview units
+│   │   └── unit/                 UnitCard (iOS photo card, used by Home, Buy, similar units, Saved; `saved` fills the heart) + preview units
 │   └── util/                     formatNumber (Latin digits), SupportContacts (hotline, WhatsApp)
 │
 ├── feature/                      One package per feature, added as milestones land
@@ -87,7 +87,7 @@ com.korashigroup.deal
 | `feature/units` | `ui/buy`: Buy (units for sale: search, Deals/Negotiable chips, sort, active-filter pills, sideways cards that load 20 at a time) and BuyFilterSheet (budget, area, location, category, type, developer). `domain/`: ActiveFilters (pills). `ui/detail`: unit detail (gallery, price card, savings, figures, checks and payment plan, dues, similar units). Data in `core/data/units`, card in `core/ui/unit` | M2 |
 | `feature/auth` | `ui/`: Login (iOS IMG_1078), AuthTopBar (title + close X, optional back), AuthLink; register, OTP and reset password to come. `domain/`: MobileNumber (Egyptian mobile check, Arabic-Indic digits to Latin). The session itself (token storage, refresh, current user) is in `core/data/session`, since every feature reads it | M3 |
 | `feature/profile` | `ui/`: My account on the Account tab (iOS IMG_0993-0995): user card with Log out, sell requests / saved / comparisons tiles (comparisons static until the API has it), Offers card, sell requests section, signed-out card. `data/`: AccountApi (/api/me/sell-requests, favorites), AccountRepository. Later: settings, terms, edit profile | M4 |
-| `feature/favorites` | Favourites list, heart toggle, Room cache and sync | M4 |
+| `feature/favorites` | `ui/`: Saved (iOS IMG_1021, IMG_1082): big title with the count, saved unit cards with a red heart that removes the unit, the Nothing saved yet card with Browse units. `data/`: FavoritesApi (`/api/me/favorites/units`, `DELETE /api/me/favorites/{unitId}`), FavoritesRepository. Later: heart toggle on other cards and unit detail, Room cache and sync | M4 |
 | `feature/notifications` | Notifications list, unread count | M4 |
 | `feature/offers` | Sent/received offers, negotiation | M5 |
 | `feature/sell` | Sell request form, uploads | M6 |

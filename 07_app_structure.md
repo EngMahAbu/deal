@@ -110,7 +110,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
 | Market comparisons | `ComparisonsRoute` | Account tile | — | Placeholder; the count is a static 6 (TODO in AccountSections.kt) until the backend has a source |
-| Favourites | `FavouritesRoute` | Account, Menu | 3.10 | M4 |
+| Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), Menu. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
 | Settings | `SettingsRoute` | Account, Menu | 3.8 | M4 |

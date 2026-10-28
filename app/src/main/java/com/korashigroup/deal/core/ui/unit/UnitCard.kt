@@ -69,7 +69,8 @@ private const val GLASS_ALPHA = 0.18f
  * the bottom. Used on Home, Buy, similar units and favourites. Numbers follow the website (`UnitPricing.kt`).
  *
  * @param inBudget shows the "In budget" tag, for lists filtered by the user's budget.
- * @param onFavouriteClick shows the heart when set (favourites arrive in M4).
+ * @param onFavouriteClick shows the heart when set.
+ * @param saved fills the heart in red, as on the iOS Saved screen.
  */
 @Composable
 fun UnitCard(
@@ -77,7 +78,8 @@ fun UnitCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     inBudget: Boolean = false,
-    onFavouriteClick: (() -> Unit)? = null
+    onFavouriteClick: (() -> Unit)? = null,
+    saved: Boolean = false
 ) {
     val colors = DealTheme.colors
     Box(
@@ -104,13 +106,18 @@ fun UnitCard(
                     )
                 )
         )
-        TopBadges(unit, onFavouriteClick, Modifier.align(Alignment.TopStart))
+        TopBadges(unit, onFavouriteClick, saved, Modifier.align(Alignment.TopStart))
         CardFacts(unit, inBudget, onClick, Modifier.align(Alignment.BottomStart))
     }
 }
 
 @Composable
-private fun TopBadges(unit: UnitListing, onFavouriteClick: (() -> Unit)?, modifier: Modifier) {
+private fun TopBadges(
+    unit: UnitListing,
+    onFavouriteClick: (() -> Unit)?,
+    saved: Boolean,
+    modifier: Modifier
+) {
     val colors = DealTheme.colors
     Row(
         modifier
@@ -140,12 +147,14 @@ private fun TopBadges(unit: UnitListing, onFavouriteClick: (() -> Unit)?, modifi
                 onClick = onFavouriteClick,
                 shape = CircleShape,
                 color = colors.surface,
-                contentColor = colors.ink,
+                contentColor = if (saved) colors.danger else colors.ink,
                 modifier = Modifier.size(DealSize.headerButton)
             ) {
                 Icon(
-                    DealIcons.Heart,
-                    contentDescription = stringResource(R.string.unit_card_save),
+                    if (saved) DealIcons.HeartFilled else DealIcons.Heart,
+                    contentDescription = stringResource(
+                        if (saved) R.string.unit_card_unsave else R.string.unit_card_save
+                    ),
                     modifier = Modifier.padding(DealSpacing.md)
                 )
             }

@@ -52,6 +52,7 @@
     <string name="unit_card_savings">−%1$s%%</string>
     <string name="unit_card_more_details">More details</string>
     <string name="unit_card_save">Save</string>
+    <string name="unit_card_unsave">Remove from saved</string>
 
     <!-- Home: top tabs -->
     <string name="home_tab_buy">Buy</string>
@@ -563,4 +564,14 @@
     <string name="account_signed_out_title">Sign in with your mobile</string>
     <string name="account_signed_out_text">See your requests and saved units on any device.</string>
     <string name="account_sign_in">Sign in</string>
+
+    <string name="saved_title">Saved</string>
+    <string name="saved_subtitle">Units you ❤️ collect here</string>
+    <plurals name="saved_count">
+        <item quantity="one">%1$s saved unit</item>
+        <item quantity="other">%1$s saved units</item>
+    </plurals>
+    <string name="saved_empty_title">Nothing saved yet</string>
+    <string name="saved_empty_text">Tap ❤️ on any unit to come back to it later</string>
+    <string name="saved_unsave_failed">Couldn\'t remove the unit from Saved, try again</string>
 </resources>

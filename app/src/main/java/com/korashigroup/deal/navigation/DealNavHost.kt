@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
+import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
@@ -27,7 +28,7 @@ fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier)
     NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
         tabs(navigate, openTab = { navController.navigateToTab(it) })
         details(navController, navigate, back)
-        profileScreens(navigate, back)
+        profileScreens(navigate, back, openTab = { navController.navigateToTab(it) })
         authGraph(navController, navigate, back)
     }
 }
@@ -144,9 +145,17 @@ private fun NavGraphBuilder.details(
     }
 }
 
-private fun NavGraphBuilder.profileScreens(navigate: (Any) -> Unit, back: () -> Unit) {
+private fun NavGraphBuilder.profileScreens(
+    navigate: (Any) -> Unit,
+    back: () -> Unit,
+    openTab: (TopLevelDestination) -> Unit
+) {
     composable<FavouritesRoute> {
-        PlaceholderScreen(R.string.screen_favourites, navigate, onBack = back)
+        SavedScreen(
+            onClose = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+        )
     }
     composable<NotificationsRoute> {
         PlaceholderScreen(R.string.screen_notifications, navigate, onBack = back)

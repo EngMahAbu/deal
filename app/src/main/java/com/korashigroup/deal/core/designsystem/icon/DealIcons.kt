@@ -43,6 +43,10 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_flame)
     val Heart: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_heart)
+    val HeartFilled: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_heart_filled)
+    val Package: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_package)
     val BadgeCheck: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_badge_check)
     val MapPin: ImageVector

@@ -53,6 +53,7 @@
     <string name="unit_card_savings">&#x2066;−%1$s%%&#x2069;</string>
     <string name="unit_card_more_details">تفاصيل أكتر</string>
     <string name="unit_card_save">حفظ</string>
+    <string name="unit_card_unsave">إزالة من المحفوظة</string>
 
     <!-- Home: top tabs -->
     <string name="home_tab_buy">اشتري</string>
@@ -569,4 +570,18 @@
     <string name="account_signed_out_title">سجّل الدخول برقم موبايلك</string>
     <string name="account_signed_out_text">شوف طلباتك والوحدات المحفوظة من أي جهاز.</string>
     <string name="account_sign_in">تسجيل الدخول</string>
+
+    <string name="saved_title">المحفوظة</string>
+    <string name="saved_subtitle">الوحدات اللي بتحبها ❤️ بتتجمع هنا</string>
+    <plurals name="saved_count">
+        <item quantity="zero">%1$s وحدة محفوظة</item>
+        <item quantity="one">وحدة محفوظة واحدة</item>
+        <item quantity="two">وحدتين محفوظتين</item>
+        <item quantity="few">%1$s وحدات محفوظة</item>
+        <item quantity="many">%1$s وحدة محفوظة</item>
+        <item quantity="other">%1$s وحدة محفوظة</item>
+    </plurals>
+    <string name="saved_empty_title">لسه محفظتش أي وحدة</string>
+    <string name="saved_empty_text">دوس ❤️ على أي وحدة عشان ترجعلها بعدين</string>
+    <string name="saved_unsave_failed">معرفناش نشيل الوحدة من المحفوظة، جرّب تاني</string>
 </resources>
