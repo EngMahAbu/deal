@@ -22,8 +22,28 @@ class SessionRepositoryImpl @Inject constructor(
     override val currentUser: Flow<User?> =
         store.session.map { it?.user?.toUser() }.distinctUntilChanged()
 
-    override suspend fun login(phone: String, password: String): ApiResult<User> {
-        val result = safeApiCall(json) { api.login(LoginRequestDto(phone, password)) }
+    override suspend fun login(phone: String, password: String): ApiResult<User> =
+        signIn { api.login(LoginRequestDto(phone, password)) }
+
+    override suspend fun startRegistration(
+        fullName: String,
+        phone: String,
+        password: String
+    ): ApiResult<Unit> = safeApiCall(json) {
+        api.startRegistration(RegisterStartRequestDto(fullName, phone, password))
+    }
+
+    override suspend fun register(
+        fullName: String,
+        phone: String,
+        password: String,
+        code: String
+    ): ApiResult<User> =
+        signIn { api.register(RegisterRequestDto(fullName, phone, password, code)) }
+
+    /** Runs a call that answers with tokens and keeps the session it returns. */
+    private suspend fun signIn(call: suspend () -> AuthResponseDto): ApiResult<User> {
+        val result = safeApiCall(json) { call() }
         if (result is ApiResult.Failure) return result
         val session = (result as ApiResult.Success).data.toStoredSession()
             ?: return ApiResult.Failure(DataError.Unknown)

@@ -449,7 +449,6 @@
     <string name="screen_verify_unit">اتأكد من وحدة</string>
     <string name="screen_offers">العروض</string>
     <string name="screen_login">تسجيل الدخول</string>
-    <string name="screen_register">إنشاء حساب</string>
     <string name="screen_verify_otp">تأكيد رقم الهاتف</string>
     <string name="screen_reset_password">إعادة تعيين كلمة المرور</string>
     <string name="screen_unit_detail">تفاصيل الوحدة</string>
@@ -546,6 +545,25 @@
     <string name="auth_error_mobile_invalid">اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 01.</string>
     <string name="auth_error_password_required">اكتب كلمة المرور.</string>
     <string name="login_error_wrong_credentials">رقم الموبايل أو كلمة المرور غير صحيحة.</string>
+    <!-- Create account and Confirm your number (iOS IMG_1080, IMG_1144-1148; Arabic from the website) -->
+    <string name="register_title">حساب جديد</string>
+    <string name="register_name_label">الاسم</string>
+    <string name="register_confirm_password_label">تأكيد كلمة المرور</string>
+    <string name="register_password_hint">8 حروف على الأقل. هنبعتلك كود مرة واحدة نتأكد بيه من رقمك.</string>
+    <string name="register_continue">كمّل</string>
+    <string name="register_have_account">عندك حساب؟</string>
+    <string name="register_log_in">ادخل</string>
+    <string name="register_error_name">اكتب اسمك.</string>
+    <string name="register_error_password_short">كلمة المرور لازم تكون 8 حروف على الأقل.</string>
+    <string name="register_error_password_mismatch">كلمة المرور وتأكيدها مش زي بعض.</string>
+    <string name="register_error_code">اكتب الكود اللي وصلك.</string>
+    <string name="verify_title">أكّد رقمك</string>
+    <string name="verify_sent_to">بعتنا كود للرقم</string>
+    <string name="verify_code_label">الكود</string>
+    <string name="verify_code_placeholder" translatable="false">••••</string>
+    <string name="verify_resend_in">ابعت كود تاني بعد %1$s ثانية</string>
+    <string name="verify_resend">ابعت كود تاني</string>
+    <string name="verify_submit">اعمل الحساب</string>
     <string name="action_show_password">إظهار كلمة المرور</string>
     <string name="action_hide_password">إخفاء كلمة المرور</string>
     <!-- My account (iOS IMG_0993-0995) -->

@@ -443,7 +443,6 @@
     <string name="screen_verify_unit">Verify a unit</string>
     <string name="screen_offers">Offers</string>
     <string name="screen_login">Sign in</string>
-    <string name="screen_register">Create account</string>
     <string name="screen_verify_otp">Verify phone number</string>
     <string name="screen_reset_password">Reset password</string>
     <string name="screen_unit_detail">Unit details</string>
@@ -540,6 +539,24 @@
     <string name="auth_error_mobile_invalid">Enter a valid 11-digit Egyptian mobile number starting with 01.</string>
     <string name="auth_error_password_required">Enter your password.</string>
     <string name="login_error_wrong_credentials">Wrong mobile number or password.</string>
+    <!-- Create account and Confirm your number (iOS IMG_1080, IMG_1144-1148) -->
+    <string name="register_title">Create account</string>
+    <string name="register_name_label">Name</string>
+    <string name="register_confirm_password_label">Confirm password</string>
+    <string name="register_password_hint">At least 8 characters. We\'ll send one code to confirm your number.</string>
+    <string name="register_continue">Continue</string>
+    <string name="register_have_account">Have an account?</string>
+    <string name="register_log_in">Log in</string>
+    <string name="register_error_name">Enter your name.</string>
+    <string name="register_error_password_short">Password must be at least 8 characters.</string>
+    <string name="register_error_password_mismatch">Passwords don\'t match.</string>
+    <string name="register_error_code">Enter the code you received.</string>
+    <string name="verify_title">Confirm your number</string>
+    <string name="verify_sent_to">We sent a code to</string>
+    <string name="verify_code_label">Code</string>
+    <string name="verify_resend_in">Resend in %1$ss</string>
+    <string name="verify_resend">Resend code</string>
+    <string name="verify_submit">Create account</string>
     <string name="action_show_password">Show password</string>
     <string name="action_hide_password">Hide password</string>
     <!-- My account (iOS IMG_0993-0995) -->

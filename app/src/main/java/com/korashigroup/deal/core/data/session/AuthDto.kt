@@ -30,3 +30,14 @@ data class UserDto(
     val avatarUrl: String? = null,
     val createdAt: String? = null
 )
+
+@Serializable
+data class RegisterStartRequestDto(val fullName: String, val phone: String, val password: String)
+
+@Serializable
+data class RegisterRequestDto(
+    val fullName: String,
+    val phone: String,
+    val password: String,
+    val code: String
+)

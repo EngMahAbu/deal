@@ -77,7 +77,7 @@ graph TD
         RESET["Reset password<br/>ResetPasswordRoute"]
         LOGIN --> REGISTER
         LOGIN --> RESET
-        REGISTER -. "M3" .-> OTP
+        LOGIN -. "M3" .-> OTP
     end
 ```
 
@@ -127,8 +127,8 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Screen | Route | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
 | Login | `LoginRoute` | Account (later: auth guard on any protected action). Close X and a successful sign-in pop the whole `AuthGraph`; "Forgot password?" opens Reset password, "Create one" opens Register | 3.7 | M3 (built, iOS IMG_1078) |
-| Register | `RegisterRoute` | Login | 3.7 | M3 |
-| Verify OTP | `VerifyOtpRoute(phone: String)` | Register / OTP login, once a phone is entered | 3.7 | M3 |
+| Register | `RegisterRoute` | Login ("Create one"). Two steps in one screen: Create account (name, mobile, password twice) then Confirm your number (texted code, 60s resend). Back arrow or system back on the code step returns to the details; "Log in" goes back to Login; Close X and a successful sign-up pop the whole `AuthGraph` | 3.7 | M3 (built, iOS IMG_1080, IMG_1144–1148) |
+| Verify OTP | `VerifyOtpRoute(phone: String)` | OTP login, once a phone is entered (sign-up keeps its code step inside Register) | 3.7 | M3 |
 | Reset password | `ResetPasswordRoute` | Login | 3.7 | M3 |
 
 Account navigates to `AuthGraph`, not to `LoginRoute` directly, so the auth flow can be popped as one unit after a successful login.

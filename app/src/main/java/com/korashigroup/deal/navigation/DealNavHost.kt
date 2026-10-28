@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
+import com.korashigroup.deal.feature.auth.ui.RegisterScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
@@ -202,8 +203,9 @@ private fun NavGraphBuilder.authGraph(
                 onOpenRegister = { navigate(RegisterRoute) }
             )
         }
+        // Register is only opened from Login, so "Log in" just goes back to it.
         composable<RegisterRoute> {
-            PlaceholderScreen(R.string.screen_register, navigate, onBack = back)
+            RegisterScreen(onRegistered = leaveAuth, onOpenLogin = back, onClose = leaveAuth)
         }
         composable<VerifyOtpRoute> {
             PlaceholderScreen(R.string.screen_verify_otp, navigate, onBack = back)

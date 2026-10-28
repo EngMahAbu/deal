@@ -11,6 +11,21 @@ interface SessionRepository {
 
     suspend fun login(phone: String, password: String): ApiResult<User>
 
+    /** Texts the sign-up code. Calling it again resends the code; the server answers 429 when that is too soon. */
+    suspend fun startRegistration(
+        fullName: String,
+        phone: String,
+        password: String
+    ): ApiResult<Unit>
+
+    /** Creates the account with the texted code and signs in. */
+    suspend fun register(
+        fullName: String,
+        phone: String,
+        password: String,
+        code: String
+    ): ApiResult<User>
+
     /** Reloads the user from `GET /api/auth/me` and keeps the stored copy current. */
     suspend fun refreshCurrentUser(): ApiResult<User>
 

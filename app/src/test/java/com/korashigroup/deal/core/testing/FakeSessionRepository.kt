@@ -15,6 +15,19 @@ class FakeSessionRepository(initialUser: User? = null) : SessionRepository {
     override suspend fun login(phone: String, password: String): ApiResult<User> =
         ApiResult.Failure(DataError.Unauthorized)
 
+    override suspend fun startRegistration(
+        fullName: String,
+        phone: String,
+        password: String
+    ): ApiResult<Unit> = ApiResult.Failure(DataError.Network)
+
+    override suspend fun register(
+        fullName: String,
+        phone: String,
+        password: String,
+        code: String
+    ): ApiResult<User> = ApiResult.Failure(DataError.Network)
+
     override suspend fun refreshCurrentUser(): ApiResult<User> =
         user.value?.let { ApiResult.Success(it) } ?: ApiResult.Failure(DataError.Unauthorized)
 
