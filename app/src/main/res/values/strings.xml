@@ -447,7 +447,6 @@
 
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_verify_unit">اتأكد من وحدة</string>
-    <string name="screen_offers">العروض</string>
     <string name="screen_login">تسجيل الدخول</string>
     <string name="screen_verify_otp">تأكيد رقم الهاتف</string>
     <string name="screen_reset_password">إعادة تعيين كلمة المرور</string>
@@ -1028,5 +1027,16 @@
     <string name="about_contact_title">عندك سؤال؟ كلمنا</string>
     <string name="about_contact_text">فريقنا بيرد كل يوم</string>
     <string name="about_whatsapp_text">مرحباً، عندي سؤال</string>
+
+    <!-- Offers & negotiation -->
+    <string name="offers_intro">كل عرض محادثة بالأرقام بس: عرض، رد، اتفاق. الطرفين مش بيشوفوا بيانات بعض — فريقنا بيتواصل معاكم انتوا الاتنين لما تتفقوا.</string>
+    <string name="offers_tab_mine">عروضي</string>
+    <string name="offers_tab_received">عروض على وحدتي</string>
+    <string name="offers_mine_empty_title">لسه مفيش عروض</string>
+    <string name="offers_mine_empty_text">لما تقدّم عرض على وحدة بتقبل التفاوض، هيظهر هنا.</string>
+    <string name="offers_received_empty_title">مفيش عروض على وحدتك</string>
+    <string name="offers_received_empty_text">لو وحدتك بتقبل التفاوض، العروض هتوصلك هنا وفي الجرس اللي فوق.</string>
+    <string name="offers_buyer_offer">آخر عرض من المشتري</string>
+    <string name="offers_agreed">السعر المتفق عليه</string>
 
 </resources>

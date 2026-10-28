@@ -20,6 +20,7 @@ import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.menu.ui.MenuItem
 import com.korashigroup.deal.feature.menu.ui.MenuScreen
+import com.korashigroup.deal.feature.offers.ui.OffersScreen
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
@@ -125,17 +126,7 @@ private fun NavGraphBuilder.details(
     composable<VerifyUnitRoute> {
         PlaceholderScreen(R.string.screen_verify_unit, navigate, onBack = back)
     }
-    composable<OffersRoute> {
-        PlaceholderScreen(
-            title = R.string.screen_offers,
-            onNavigate = navigate,
-            onBack = back,
-            links = listOf(
-                PlaceholderLink(R.string.screen_offer_detail, OfferDetailRoute("sample")),
-                PlaceholderLink(R.string.screen_received_offers, ReceivedOffersRoute)
-            )
-        )
-    }
+    composable<OffersRoute> { OffersScreen(onClose = back) }
     composable<UnitDetailRoute> { entry ->
         // Fixed when the screen opens, so pushing a similar unit on top does not relabel this one.
         val backTab = remember(entry) {
