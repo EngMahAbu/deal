@@ -175,6 +175,10 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_ruler)
     val Zap: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_zap)
+    val Lock: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_lock)
+    val Crosshair: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_crosshair)
     val Megaphone: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_megaphone)
 }

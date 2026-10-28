@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
+import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
@@ -186,7 +187,15 @@ private fun NavGraphBuilder.profileScreens(
         )
     }
     composable<FaqRoute> { FaqScreen(onClose = back) }
-    composable<AboutRoute> { PlaceholderScreen(R.string.menu_about, navigate, onBack = back) }
+    composable<AboutRoute> {
+        AboutScreen(
+            onClose = back,
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenSwap = { openTab(TopLevelDestination.Swap) },
+            onOpenRules = { navigate(ProtectionRoute()) }
+        )
+    }
     composable<MySellRequestsRoute> {
         PlaceholderScreen(R.string.screen_my_sell_requests, navigate, onBack = back)
     }

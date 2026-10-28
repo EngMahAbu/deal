@@ -988,4 +988,45 @@
     <string name="faq_protected_q">إيه اللي يضمن حقي؟</string>
     <!-- iOS wording; the website's answer also mentions a promise of sale, which iOS leaves out -->
     <string name="faq_protected_a">التنازل بيتم رسمي في مقر المطور، والفلوس بشيك مصرفي، ومفيش فلوس بتتدفع قبله.</string>
+
+    <!-- About us (iOS IMG_1029–1035; Arabic from the website page "احنا مين") -->
+    <string name="about_we_are">احنا</string>
+    <string name="about_intro">بنساعد اللي مش قادر يكمّل أقساط وحدته يخرج بفلوسه كاملة، وبنوصّله بحد نفسه يشتري بسعر زمان.</string>
+    <string name="about_problem_title">المشكلة</string>
+    <string name="about_problem_penalty_value" formatted="false">10–15%</string>
+    <string name="about_problem_penalty_text">غرامة لو لغيت مع المطور</string>
+    <string name="about_problem_wait_value">لحد سنة</string>
+    <string name="about_problem_wait_text">عشان فلوسك ترجعلك</string>
+    <string name="about_problem_warning_value">إنذار</string>
+    <string name="about_problem_warning_text">وبعده إلغاء لو اتأخرت في القسط</string>
+    <string name="about_what_title">بنعمل إيه؟</string>
+    <string name="about_sellers_title">للبايع</string>
+    <string name="about_sellers_text">مش قادر تكمّل؟ تخرج من وحدتك وتاخد اللي دفعته — حتى لو عليك متأخرات — من غير عمولة.</string>
+    <string name="about_buyers_title">للمشتري</string>
+    <string name="about_buyers_text">تشتري بسعر العقد القديم وتكمّل الأقساط.</string>
+    <string name="about_swappers_title">للي عاوز يغيّر</string>
+    <string name="about_swappers_text">تبدّل وحدتك بوحدة قسطها يريحك، وتدفع أو تاخد الفرق.</string>
+    <string name="about_apart_title">إيه اللي يميّزنا؟</string>
+    <string name="about_apart_monthly_title">دوّر بقسطك</string>
+    <string name="about_apart_monthly_text">قولنا معاك كام وتقدر تدفع كام في الشهر</string>
+    <string name="about_apart_swap_title">مبادلة وحدة بوحدة</string>
+    <string name="about_apart_swap_text">من غير ما تبيع الأول</string>
+    <string name="about_apart_track_title">تابع طلبك</string>
+    <string name="about_apart_track_text">تعرف طلبك فين خطوة بخطوة</string>
+    <string name="about_apart_review_title">مراجعة قبل النشر</string>
+    <string name="about_apart_review_text">العقد والمديونية متراجعين مع المطور</string>
+    <string name="about_promise_title">وعدنا ليك</string>
+    <string name="about_promise_clarity_title">وضوح</string>
+    <string name="about_promise_clarity_text">كل رقم قدامك: المدفوع، الباقي، المديونية، والرسوم.</string>
+    <string name="about_promise_safety_title">أمان</string>
+    <string name="about_promise_safety_text">مفيش فلوس بتتحرك غير في مقر المطور يوم التنازل.</string>
+    <string name="about_promise_speed_title">سرعة</string>
+    <string name="about_promise_speed_text">مراجعة خلال 24 ساعة، ومتابعة لحد ما تقبض.</string>
+    <string name="about_promise_fairness_title">عدل</string>
+    <string name="about_promise_fairness_text">البايع ما بيدفعش حاجة، والمشتري %1$s%% بس.</string>
+    <string name="about_full_rules">اقرا القواعد كاملة</string>
+    <string name="about_contact_title">عندك سؤال؟ كلمنا</string>
+    <string name="about_contact_text">فريقنا بيرد كل يوم</string>
+    <string name="about_whatsapp_text">مرحباً، عندي سؤال</string>
+
 </resources>

@@ -975,4 +975,44 @@
     <string name="faq_swap_a">Pick any listed unit. We sell yours at what you paid, buy the new one for you, and arrange both transfers together. You just pay or receive the difference.</string>
     <string name="faq_protected_q">How am I protected?</string>
     <string name="faq_protected_a">Transfer is signed at the developer, paid by bank cheque, and no money changes hands before.</string>
+
+    <!-- About us (iOS IMG_1029–1035) -->
+    <string name="about_we_are">We are</string>
+    <string name="about_intro">We help people who can\'t keep up their instalments leave with all their money, and we match them with someone who wants to buy at the old price.</string>
+    <string name="about_problem_title">The problem</string>
+    <string name="about_problem_penalty_value" formatted="false">10–15%</string>
+    <string name="about_problem_penalty_text">Penalty if you cancel with the developer</string>
+    <string name="about_problem_wait_value">Up to a year</string>
+    <string name="about_problem_wait_text">Before your money comes back</string>
+    <string name="about_problem_warning_value">A warning</string>
+    <string name="about_problem_warning_text">Then cancellation if you fall behind on an instalment</string>
+    <string name="about_what_title">What do we do?</string>
+    <string name="about_sellers_title">For sellers</string>
+    <string name="about_sellers_text">Can\'t keep up? Leave your unit and take what you paid — even with arrears — with no commission.</string>
+    <string name="about_buyers_title">For buyers</string>
+    <string name="about_buyers_text">Buy at the old contract price and carry on the instalments.</string>
+    <string name="about_swappers_title">For those who want a change</string>
+    <string name="about_swappers_text">Swap your unit for one with an instalment that suits you, and pay or receive the difference.</string>
+    <string name="about_apart_title">What sets us apart?</string>
+    <string name="about_apart_monthly_title">Search by your instalment</string>
+    <string name="about_apart_monthly_text">Tell us what you have and what you can pay per month</string>
+    <string name="about_apart_swap_title">Unit-for-unit swaps</string>
+    <string name="about_apart_swap_text">Without selling first</string>
+    <string name="about_apart_track_title">Track your request</string>
+    <string name="about_apart_track_text">See where your request is, step by step</string>
+    <string name="about_apart_review_title">Reviewed before publishing</string>
+    <string name="about_apart_review_text">The contract and the debt are reviewed with the developer</string>
+    <string name="about_promise_title">Our promise to you</string>
+    <string name="about_promise_clarity_title">Clarity</string>
+    <string name="about_promise_clarity_text">Every number in front of you: paid, remaining, debt and fees.</string>
+    <string name="about_promise_safety_title">Safety</string>
+    <string name="about_promise_safety_text">No money moves except at the developer\'s office on transfer day.</string>
+    <string name="about_promise_speed_title">Speed</string>
+    <string name="about_promise_speed_text">A review within 24 hours, and follow-up until you get paid.</string>
+    <string name="about_promise_fairness_title">Fairness</string>
+    <string name="about_promise_fairness_text">The seller pays nothing, and the buyer only %1$s%%.</string>
+    <string name="about_full_rules">Read the full rules</string>
+    <string name="about_contact_title">Got a question? Talk to us</string>
+    <string name="about_contact_text">Our team replies every day</string>
+    <string name="about_whatsapp_text">Hi, I have a question</string>
 </resources>
