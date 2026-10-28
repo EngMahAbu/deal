@@ -12,6 +12,7 @@ import androidx.navigation.compose.navigation
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
+import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
@@ -177,7 +178,11 @@ private fun NavGraphBuilder.profileScreens(
     }
     composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
     composable<ComparisonsRoute> {
-        PlaceholderScreen(R.string.account_tile_comparisons, navigate, onBack = back)
+        ComparisonsScreen(
+            onClose = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+        )
     }
     composable<FaqRoute> { PlaceholderScreen(R.string.menu_faq, navigate, onBack = back) }
     composable<AboutRoute> { PlaceholderScreen(R.string.menu_about, navigate, onBack = back) }

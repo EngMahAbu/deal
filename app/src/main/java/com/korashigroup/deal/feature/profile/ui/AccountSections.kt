@@ -48,10 +48,11 @@ import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.formatDate
 import com.korashigroup.deal.core.util.formatNumber
+import com.korashigroup.deal.feature.comparisons.domain.MarketComparison
 import com.korashigroup.deal.feature.profile.domain.SellRequestSummary
 
-// TODO: the API has no market comparisons source yet; iOS shows a fixed 6. Replace when the backend adds one.
-private const val MARKET_COMPARISONS_COUNT = 6
+// The ready-made comparisons the page offers (iOS shows 6).
+private val MARKET_COMPARISONS_COUNT = MarketComparison.entries.size
 private const val AVATAR_RING_ALPHA = 0.15f
 private const val SOFT_TEXT_ALPHA = 0.7f
 private val avatarSize = 56.dp
