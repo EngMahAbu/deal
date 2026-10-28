@@ -62,7 +62,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object VerifyUnitRoute
 
-// Full-screen app drawer opened from the header menu (placeholder until its screenshots arrive)
+// Full-screen app drawer opened from the header menu (`MenuScreen`)
 @Serializable data object MenuRoute
 
 // Temporary (M1): live reference data, reached from the Home placeholder

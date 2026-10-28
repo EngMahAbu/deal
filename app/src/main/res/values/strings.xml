@@ -448,7 +448,6 @@
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_verify_unit">اتأكد من وحدة</string>
     <string name="screen_offers">العروض</string>
-    <string name="screen_menu">القائمة</string>
     <string name="screen_login">تسجيل الدخول</string>
     <string name="screen_register">إنشاء حساب</string>
     <string name="screen_verify_otp">تأكيد رقم الهاتف</string>
@@ -895,4 +894,11 @@
     <string name="swap_sent_transfers_text">تدفع أو تاخد الفرق بس</string>
     <string name="swap_sent_keep_browsing">كمّل تصفح الوحدات</string>
     <string name="swap_sent_whatsapp">مستعجل؟ كلمنا واتساب</string>
+
+    <!-- App drawer -->
+    <string name="menu_list_unit">اعرض وحدتك</string>
+    <string name="menu_contact">تواصل معنا</string>
+    <string name="menu_my_account">حسابي</string>
+    <string name="menu_whatsapp">كلّمنا واتساب</string>
+    <string name="menu_sign_in">سجّل دخول برقم موبايلك</string>
 </resources>

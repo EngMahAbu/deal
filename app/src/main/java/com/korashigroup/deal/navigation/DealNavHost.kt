@@ -14,6 +14,8 @@ import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
+import com.korashigroup.deal.feature.menu.ui.MenuItem
+import com.korashigroup.deal.feature.menu.ui.MenuScreen
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
@@ -89,18 +91,20 @@ private fun NavGraphBuilder.details(
     navigate: (Any) -> Unit,
     back: () -> Unit
 ) {
-    composable<MenuRoute> {
-        PlaceholderScreen(
-            title = R.string.screen_menu,
-            onNavigate = navigate,
-            onBack = back,
-            links = listOf(
-                PlaceholderLink(R.string.screen_offers, OffersRoute),
-                PlaceholderLink(R.string.protection_title, ProtectionRoute()),
-                PlaceholderLink(R.string.screen_favourites, FavouritesRoute),
-                PlaceholderLink(R.string.screen_terms, TermsRoute),
-                PlaceholderLink(R.string.screen_lookups, LookupsDebugRoute)
-            )
+    composable<MenuRoute> { entry ->
+        val fromTab = remember(entry) {
+            navController.previousBackStackEntry?.destination?.topLevelDestination()
+        }
+        // Every row leaves the drawer first, as on iOS, so Back from the opened screen skips it.
+        val leaveMenu: (() -> Unit) -> Unit = { open ->
+            navController.popBackStack()
+            open()
+        }
+        MenuScreen(
+            current = fromTab?.menuItem,
+            onClose = back,
+            onOpen = { item -> leaveMenu { navController.openMenuItem(item) } },
+            onOpenLogin = { leaveMenu { navigate(AuthGraph) } }
         )
     }
     composable<StatementRequestRoute> {
@@ -205,5 +209,36 @@ private fun NavGraphBuilder.authGraph(
         composable<ResetPasswordRoute> {
             PlaceholderScreen(R.string.screen_reset_password, navigate, onBack = back)
         }
+    }
+}
+
+/** The drawer row for the tab the drawer was opened from, highlighted like iOS does for Home. */
+private val TopLevelDestination.menuItem: MenuItem
+    get() = when (this) {
+        TopLevelDestination.Home -> MenuItem.Home
+        TopLevelDestination.Sell -> MenuItem.ListUnit
+        TopLevelDestination.Swap -> MenuItem.Swap
+        TopLevelDestination.Buy -> MenuItem.Buy
+        TopLevelDestination.Account -> MenuItem.MyAccount
+    }
+
+private fun NavHostController.openMenuItem(item: MenuItem) {
+    when (item) {
+        MenuItem.Home -> navigateToTab(TopLevelDestination.Home)
+
+        MenuItem.ListUnit -> navigateToTab(TopLevelDestination.Sell)
+
+        MenuItem.Swap -> navigateToTab(TopLevelDestination.Swap)
+
+        MenuItem.Buy -> navigateToTab(TopLevelDestination.Buy)
+
+        MenuItem.MyAccount -> navigateToTab(TopLevelDestination.Account)
+
+        MenuItem.Protection -> navigate(ProtectionRoute())
+
+        MenuItem.Saved -> navigate(FavouritesRoute)
+
+        // Contact stays in the drawer: it shows the support call dialog.
+        MenuItem.Contact -> Unit
     }
 }

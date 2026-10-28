@@ -24,7 +24,7 @@ MainActivity (@AndroidEntryPoint, edge to edge)
 - Routes are type-safe `@Serializable` objects in `navigation/DealRoutes.kt`. Doc 03 still shows the older string routes (`"unit/{unitId}"`). The code is the reference for names. Doc 03's paths are kept only as the meaning of each screen.
 - On tab screens `DealHeader` draws the status bar inset and `DealApp` consumes it, so a tab screen's own `DealTopBar` (its page title, e.g. "Buy") sits right under the header. Pushed screens get the whole screen and their `DealTopBar` handles the status bar.
 - The header, bottom bar and support buttons appear when the current destination is one of the five tabs (`topLevelDestination()` in `DealApp.kt`). Any screen pushed on top of a tab hides them, except Unit detail: as on iOS it keeps them, with the tab it was opened from still selected (`DealApp` remembers the last tab shown). Its own top bar reads "‹ <that tab>".
-- Header actions: bell → `NotificationsRoute`, avatar → Account tab, menu → `MenuRoute` (full-screen app drawer, placeholder until its screenshots arrive). The logo is a temporary word mark until the owner sends the logo file.
+- Header actions: bell → `NotificationsRoute`, avatar → Account tab, menu → `MenuRoute` (full-screen app drawer, `feature/menu`). The logo is a temporary word mark until the owner sends the logo file.
 - Support buttons: chat opens `https://wa.me/<number>`, headset opens a dialog with the hotline and a call button (`tel:`). Numbers live in `core/util/SupportContacts.kt`.
 
 ## 2. Navigation map
@@ -55,13 +55,12 @@ graph TD
     HOME --> RULES["Your protection (Seller / Buyer rules)<br/>ProtectionRoute(buyer)"]
     HOME --> VERIFY["Verify a unit<br/>VerifyUnitRoute"]
     HOME --> BUY
-    MENU --> OFFERS["Offers<br/>OffersRoute"]
-    MENU -. "M1 only" .-> LOOKUPS["Lookups debug<br/>LookupsDebugRoute"]
+    ACCOUNT --> OFFERS["Offers<br/>OffersRoute"]
     SELL --> SELLREQ["Sell request<br/>SellRequestRoute"]
 
     MENU --> FAV
-    MENU --> SETTINGS
-    MENU --> TERMS
+    MENU --> RULES
+    MENU --> AUTH
     OFFERS --> OFFER["Offer detail<br/>OfferDetailRoute(offerId)"]
     OFFERS --> RECEIVED["Received offers<br/>ReceivedOffersRoute"]
 
@@ -102,22 +101,22 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 
 | Screen | Route (arguments) | Opened from | Doc 03 | Built in |
 |---|---|---|---|---|
-| Menu (full-screen app drawer) | `MenuRoute` | Header menu button | — | M2 placeholder; real drawer when its screenshots arrive |
-| Offers | `OffersRoute` | Menu (no longer a tab; Home links it once its offers section is built) | 3.5 | M5 |
+| Menu (full-screen app drawer) | `MenuRoute` | Header menu button | iOS IMG_0928–0930, IMG_1143 | Built (`feature/menu/ui`): account card with Log out (or Sign in with your mobile), rows Home, List your unit, Swap, Buy (tabs), Your protection, Contact (support call dialog), Saved, My account (Account tab), WhatsApp us. The row of the tab it was opened from is highlighted; every row closes the drawer first. Not yet: language switch, Market comparisons, Offers & negotiation, FAQ, About us |
+| Offers | `OffersRoute` | Account Offers card, unit detail (no longer a tab; the drawer row comes when the screen is built) | 3.5 | M5 |
 | Unit detail | `UnitDetailRoute(unitId: String)` | Buy, Home, similar units (later: favourites, deep links). Real screen (`feature/units/ui/detail`). Leads to: Login (Save or a similar card's heart while signed out), Verify a unit, Sell tab ("Own a unit and can't keep up?"), Offers, another unit; Book a free viewing and Ask on WhatsApp open WhatsApp | 3.3 | M2 (built) |
 | Offer detail / negotiation | `OfferDetailRoute(offerId: String)` | Offers | 3.6 | M5 |
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
 | Market comparisons | `ComparisonsRoute` | Account tile | — | Placeholder; the count is a static 6 (TODO in AccountSections.kt) until the backend has a source |
-| Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), Menu. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
+| Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), drawer Saved row. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
 | Sell request | `SellRequestDetailRoute(code)` | Account (a sell request row) | — | Real screen (`feature/sell/ui/request`, iOS IMG_1127–1131), read-only: header, details progress with the five parts, photos, documents, Where is my request?, You'll receive. Editing the parts, adding photos and deleting documents to come |
-| Terms and privacy | `TermsRoute` | Account, Menu | 3.8 | M4 |
+| Terms and privacy | `TermsRoute` | Account, Sell tab, Your protection | 3.8 | M4 |
 | Your protection (ضمان حقك) | `ProtectionRoute(buyer)` | Home safety section (Seller rules → seller side, Buyer rules → buyer side), Menu. Leads to Terms, Sell tab, Buy tab, WhatsApp | website `rules` page | M2 (built; full screen with a Close bar, a sheet on iOS) |
 | Free statement request | `StatementRequestRoute` | Home > Sell ("Free statement", "Get my statement") | — | Placeholder; the statement inquiry sheet comes in M7 |
 | Verify a unit | `VerifyUnitRoute` | Home (safety section) | — | Placeholder; M7 |
-| Lookups debug (temporary) | `LookupsDebugRoute` | Menu | — | M1; remove before release |
+| Lookups debug (temporary) | `LookupsDebugRoute` | Nothing since the real drawer (2026-10-28) | — | M1; remove before release |
 
 `unitId` is a `String` because the API accepts a numeric id or a public code (`GET /api/units/{idOrCode}`).
 

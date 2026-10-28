@@ -25,4 +25,9 @@ object DealSize {
     /** Floating WhatsApp and support buttons above the bottom bar. */
     val floatingButton = 52.dp
     val floatingElevation = 6.dp
+
+    /** App drawer (iOS menu): the round close button, the user's avatar and the height of each menu row. */
+    val drawerCloseButton = 52.dp
+    val drawerAvatar = 48.dp
+    val drawerRowHeight = 60.dp
 }

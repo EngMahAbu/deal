@@ -184,10 +184,11 @@ class DealAppNavigationTest {
         rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
 
         rule.onNodeWithContentDescription(text(R.string.header_menu)).performClick()
-        rule.onNode(hasText(text(R.string.screen_offers)) and hasClickAction()).performClick()
-        rule.onAllNodesWithText(text(R.string.screen_offers)).assertCountEquals(2)
-        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
-        rule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        rule.onNode(hasText(text(R.string.protection_title)) and hasClickAction()).performClick()
+        rule.onAllNodesWithText(text(R.string.protection_title)).assertCountEquals(2)
+        // The drawer closed when the row opened, so Close goes straight back to Home.
+        rule.onNodeWithText(text(R.string.action_close)).performClick()
+        rule.onNodeWithContentDescription(text(R.string.header_menu)).assertIsDisplayed()
 
         // Signed out (FakeSessionRepository), the account button is the sign-in button.
         rule.onNodeWithContentDescription(text(R.string.header_sign_in)).performClick()

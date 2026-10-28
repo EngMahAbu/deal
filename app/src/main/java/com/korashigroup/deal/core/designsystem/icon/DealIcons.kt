@@ -95,6 +95,10 @@ object DealIcons {
     /** Lucide log-out (door with an arrow); iOS uses this shape for its signed-out "Sign in" header button. */
     val LogOut: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_log_out)
+
+    /** Lucide log-in (arrow into a bracket), on the drawer's "Sign in with your mobile" card. */
+    val LogIn: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_log_in)
     val CircleUser: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_user)
     val Eye: ImageVector

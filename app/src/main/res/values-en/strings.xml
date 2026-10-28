@@ -442,7 +442,6 @@
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_verify_unit">Verify a unit</string>
     <string name="screen_offers">Offers</string>
-    <string name="screen_menu">Menu</string>
     <string name="screen_login">Sign in</string>
     <string name="screen_register">Create account</string>
     <string name="screen_verify_otp">Verify phone number</string>
@@ -885,4 +884,11 @@
     <string name="swap_sent_transfers_text">You just settle the difference</string>
     <string name="swap_sent_keep_browsing">Keep browsing</string>
     <string name="swap_sent_whatsapp">In a hurry? WhatsApp us</string>
+
+    <!-- App drawer -->
+    <string name="menu_list_unit">List your unit</string>
+    <string name="menu_contact">Contact</string>
+    <string name="menu_my_account">My account</string>
+    <string name="menu_whatsapp">WhatsApp us</string>
+    <string name="menu_sign_in">Sign in with your mobile</string>
 </resources>
