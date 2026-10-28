@@ -45,6 +45,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.feature.sell.domain.SellPayout
 
 /** Orange "One minute · free · no fee for you" pill, big title and the reassuring subtitle. */
 @Composable
@@ -197,7 +198,9 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
 
                 SellStep.Unit -> UnitStep(state, onIntent)
 
-                // The money and photos steps come in the next slices.
+                SellStep.Money -> MoneyStep(state, onIntent)
+
+                // The photos and papers step comes in the next slice.
                 else -> Text(
                     stringResource(R.string.sell_step_coming),
                     style = MaterialTheme.typography.bodyLarge,
@@ -424,28 +427,10 @@ private fun WhatsAppButton(onClick: () -> Unit) {
     }
 }
 
-/**
- * "What you'll get back". It shows the payout once the money step has a contract price and amount paid; until
- * that step lands it shows the website's prompt.
- */
+/** "What you'll get back" under the form: the payout once the money step has a contract price and amount paid. */
 @Composable
-internal fun GetBackCard() {
-    val colors = DealTheme.colors
-    WhiteCard {
-        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-            Text(
-                stringResource(R.string.sell_get_back_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
-            Text(
-                stringResource(R.string.sell_get_back_empty),
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.muted
-            )
-        }
-    }
+internal fun GetBackCard(payout: SellPayout?) {
+    WhiteCard { GetBackContent(payout) }
 }
 
 @Composable

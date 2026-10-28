@@ -11,6 +11,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
+private const val MAX_AMOUNT_DIGITS = 12
+
 /**
  * The Sell tab's form. The fields start empty even when signed in, as on iOS (the website prefills them). Steps
  * move locally for now: the website saves a server draft on every Next (`POST /api/sell-requests?draft=true`),
@@ -117,7 +119,48 @@ class SellViewModel @Inject constructor(private val lookupsRepository: LookupsRe
             is SellIntent.StepClicked -> if (intent.step < currentState.step) goTo(intent.step)
 
             SellIntent.WhatsAppClicked -> sendEffect(SellEffect.OpenWhatsApp)
+
+            is SellIntent.AmountChanged -> setState {
+                copy(money = money.withAmount(intent.field, parseAmount(intent.value)))
+            }
+
+            is SellIntent.Toggled -> setState {
+                copy(money = money.withToggle(intent.toggle, intent.on))
+            }
+
+            is SellIntent.SwapTargetChanged -> setState {
+                copy(money = money.copy(swapTarget = intent.value))
+            }
         }
+    }
+
+    // Digits only, with Arabic-Indic and Persian digits turned Latin; at most 12, well past any unit price.
+    private fun parseAmount(value: String): Long? = value
+        .map { c ->
+            when (c) {
+                in '٠'..'٩' -> '0' + (c - '٠')
+                in '۰'..'۹' -> '0' + (c - '۰')
+                else -> c
+            }
+        }
+        .filter { it in '0'..'9' }
+        .joinToString("")
+        .take(MAX_AMOUNT_DIGITS)
+        .toLongOrNull()
+
+    private fun SellMoneyAnswers.withAmount(field: SellAmount, amount: Long?) = when (field) {
+        SellAmount.ContractPrice -> copy(contractPrice = amount)
+        SellAmount.Paid -> copy(paid = amount)
+        SellAmount.Fines -> copy(fines = amount)
+        SellAmount.MarketPrice -> copy(marketPrice = amount)
+        SellAmount.Discount -> copy(discountAmount = amount)
+    }
+
+    private fun SellMoneyAnswers.withToggle(toggle: SellToggle, on: Boolean) = when (toggle) {
+        SellToggle.Fines -> copy(hasFines = on)
+        SellToggle.Discount -> copy(discount = on)
+        SellToggle.Negotiable -> copy(negotiable = on)
+        SellToggle.Swap -> copy(swap = on)
     }
 
     private fun loadLookups() {
@@ -210,6 +253,20 @@ class SellViewModel @Inject constructor(private val lookupsRepository: LookupsRe
             if (unit.category != null && unit.type == null) add(SellMissing.UnitType)
             if (unit.delivered == null || (!unit.delivered && unit.deliveryDate == null)) {
                 add(SellMissing.Delivery)
+            }
+        }
+
+        SellStep.Money -> buildList {
+            val money = state.money
+            val contract = money.contractPrice ?: 0
+            val paid = money.paid ?: 0
+            if (contract == 0L) add(SellMissing.ContractPrice)
+            if (paid == 0L) add(SellMissing.Paid)
+            if (contract > 0 && paid > contract) add(SellMissing.PaidOverContract)
+            if (money.discount) {
+                val discount = money.discountAmount ?: 0
+                if (discount == 0L) add(SellMissing.DiscountAmount)
+                if (paid > 0 && discount >= paid) add(SellMissing.DiscountOverPaid)
             }
         }
 

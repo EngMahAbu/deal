@@ -96,7 +96,7 @@ fun SellContent(
             item(key = "points") { SellPoints() }
             item(key = "arrears") { ArrearsNote() }
             item(key = "form") { SellFormCard(state, onIntent) }
-            item(key = "get-back") { GetBackCard() }
+            item(key = "get-back") { GetBackCard(state.money.payout) }
             item(key = "next-steps") { NextStepsNote() }
             // Room for the floating support buttons over the last card.
             item(key = "bottom-space") {

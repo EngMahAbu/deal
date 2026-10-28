@@ -8,6 +8,7 @@ import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.BuySearch
+import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.model.DELIVERY_READY_NOW
 import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.UnitFilters
@@ -18,7 +19,6 @@ import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.ui.MviViewModel
-import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 import com.korashigroup.deal.feature.home.domain.OffersFilter
 import com.korashigroup.deal.feature.home.domain.budgetMatches
 import com.korashigroup.deal.feature.home.domain.discountedUnits

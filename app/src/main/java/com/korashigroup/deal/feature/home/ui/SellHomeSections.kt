@@ -52,8 +52,8 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.util.SupportContacts
-import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 
 /** Advisor photo the website uses in "Why sell through DEAL" (its settings' peopleImage). */
 private const val SELL_PEOPLE_IMAGE =

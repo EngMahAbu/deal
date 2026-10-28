@@ -56,7 +56,10 @@ fun DealTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     imeAction: ImeAction = ImeAction.Default,
     onImeAction: (() -> Unit)? = null,
-    isPassword: Boolean = false
+    isPassword: Boolean = false,
+    /** Muted text at the end of the field, such as a currency ("EGP"). */
+    suffix: String? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None
 ) {
     val colors = DealTheme.colors
     // A password field brings its own show/hide eye (iOS), which replaces any trailing icon.
@@ -81,6 +84,17 @@ fun DealTextField(
 
         trailingIcon != null -> {
             { Icon(trailingIcon, contentDescription = null, Modifier.size(DealSize.iconMedium)) }
+        }
+
+        suffix != null -> {
+            {
+                Text(
+                    suffix,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.muted,
+                    modifier = Modifier.padding(end = DealSpacing.lg)
+                )
+            }
         }
 
         else -> null
@@ -123,7 +137,7 @@ fun DealTextField(
             visualTransformation = if (isPassword && !passwordVisible) {
                 PasswordVisualTransformation()
             } else {
-                VisualTransformation.None
+                visualTransformation
             },
             keyboardOptions = KeyboardOptions(
                 keyboardType = if (isPassword) KeyboardType.Password else keyboardType,

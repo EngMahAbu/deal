@@ -39,10 +39,10 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.ui.BudgetSlider
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.util.formatNumber
-import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 
 /** "See what cancelling would cost you": the website's seller calculator. */
 @Composable

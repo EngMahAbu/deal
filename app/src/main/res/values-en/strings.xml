@@ -681,4 +681,41 @@
         <item>Nov</item>
         <item>Dec</item>
     </string-array>
+    <string name="sell_missing_contract_price">Contract price</string>
+    <string name="sell_missing_paid">Amount paid</string>
+    <string name="sell_missing_paid_over_contract">Paid is more than contract price</string>
+    <string name="sell_missing_discount">Discount amount</string>
+    <string name="sell_missing_discount_over_paid">Discount is more than what you paid</string>
+    <string name="sell_egp">EGP</string>
+    <string name="sell_example">e.g. %1$s</string>
+    <string name="sell_contract_price">Contract price</string>
+    <string name="sell_paid">Paid so far</string>
+    <string name="sell_paid_hint">Down payment + paid installments</string>
+    <string name="sell_paid_small">That is very small next to the unit price — double-check it</string>
+    <string name="sell_fines_title">Any overdue installments or fines?</string>
+    <string name="sell_fines_text">Be upfront — it won\'t stop the sale, and keeps the maths honest</string>
+    <string name="sell_fines_amount">Roughly how much? (if you know)</string>
+    <string name="sell_market_price">Developer\'s price for the same unit today (optional)</string>
+    <string name="sell_market_price_hint">It shows buyers how much they save. Don\'t know it? Leave it — we\'ll find out.</string>
+    <string name="sell_faster_title">Want to sell faster?</string>
+    <string name="sell_optional">(optional)</string>
+    <string name="sell_discount_title">Take a discount off what I paid</string>
+    <string name="sell_discount_text">Your unit gets the discount badge and shows on the home page</string>
+    <string name="sell_discount_amount">Discount amount</string>
+    <string name="sell_negotiable_title">Open to offers</string>
+    <string name="sell_negotiable_text">Buyers can offer a little less — you decide</string>
+    <string name="sell_swap_title">Open to swapping it</string>
+    <string name="sell_swap_text">Trade with another owner who wants yours — the pricier side gets the difference</string>
+    <string name="sell_swap_target">What would you swap into?</string>
+    <string name="sell_swap_target_placeholder">e.g. a smaller flat with a lower monthly in October</string>
+    <string name="sell_swap_target_hint">Optional — in your words: type, area, or the monthly you want</string>
+    <string name="sell_get_back_no_fee">no fee</string>
+    <string name="sell_get_back_after_discount">after your %1$s discount</string>
+    <string name="sell_get_back_after_fines">after %1$s arrears</string>
+    <string name="sell_get_back_separator">" · "</string>
+    <string name="sell_cancel_all">Cancelling could cost you &lt;b&gt;everything you paid (%1$s)&lt;/b&gt;</string>
+    <string name="sell_cancel_from_all">Cancelling could cost you from &lt;b&gt;%1$s&lt;/b&gt; up to &lt;b&gt;everything you paid&lt;/b&gt;</string>
+    <string name="sell_cancel_range">Cancelling could cost you &lt;b&gt;%1$s – %2$s&lt;/b&gt;</string>
+    <string name="sell_cancel_note">(10–15% of the unit price)</string>
+    <string name="sell_cancel_note_over">The penalty is 10–15%% of the unit price (%1$s – %2$s) — more than you paid</string>
 </resources>

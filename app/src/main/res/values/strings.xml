@@ -691,4 +691,41 @@
         <item>نوفمبر</item>
         <item>ديسمبر</item>
     </string-array>
+    <string name="sell_missing_contract_price">سعر العقد</string>
+    <string name="sell_missing_paid">المدفوع</string>
+    <string name="sell_missing_paid_over_contract">المدفوع أكبر من سعر العقد</string>
+    <string name="sell_missing_discount">قيمة الخصم</string>
+    <string name="sell_missing_discount_over_paid">الخصم أكبر من المدفوع</string>
+    <string name="sell_egp">ج.م</string>
+    <string name="sell_example">مثلاً %1$s</string>
+    <string name="sell_contract_price">سعر الوحدة في العقد</string>
+    <string name="sell_paid">دفعت كام لحد النهارده؟</string>
+    <string name="sell_paid_hint">المقدم + الأقساط اللي اتدفعت</string>
+    <string name="sell_paid_small">الرقم ده صغير أوي مقارنة بسعر الوحدة — اتأكد إنك كاتبه صح</string>
+    <string name="sell_fines_title">عليك أقساط متأخرة أو غرامات؟</string>
+    <string name="sell_fines_text">قول بصراحة — ده مش هيوقف البيع، وبيخلّي الحسبة أدق</string>
+    <string name="sell_fines_amount">حوالي كام؟</string>
+    <string name="sell_market_price">سعر نفس الوحدة من المطور النهارده (اختياري)</string>
+    <string name="sell_market_price_hint">ده اللي بيبيّن للمشتري هيوفّر قد إيه. مش عارفه؟ سيبه، واحنا هنجيبه.</string>
+    <string name="sell_faster_title">عايز تبيع أسرع؟</string>
+    <string name="sell_optional">(اختياري)</string>
+    <string name="sell_discount_title">أعمل خصم من اللي دفعته</string>
+    <string name="sell_discount_text">وحدتك هتظهر بعلامة الخصم وفي الرئيسية</string>
+    <string name="sell_discount_amount">قيمة الخصم</string>
+    <string name="sell_negotiable_title">السعر قابل للتفاوض</string>
+    <string name="sell_negotiable_text">المشتري يقدر يعرض سعر أقل شوية، والقرار في الآخر ليك</string>
+    <string name="sell_swap_title">أقبل أبدّلها بوحدة تانية</string>
+    <string name="sell_swap_text">تتبادل مع مالك تاني عايز وحدتك — واللي وحدته أغلى ياخد الفرق</string>
+    <string name="sell_swap_target">عايز تبدّلها بإيه؟</string>
+    <string name="sell_swap_target_placeholder">مثلاً: شقة أصغر بقسط أقل في أكتوبر</string>
+    <string name="sell_swap_target_hint">اختياري — اكتبها بكلامك: نوع الوحدة أو المنطقة أو قد إيه القسط</string>
+    <string name="sell_get_back_no_fee">من غير عمولة</string>
+    <string name="sell_get_back_after_discount">بعد خصمك %1$s</string>
+    <string name="sell_get_back_after_fines">بعد المتأخرات %1$s</string>
+    <string name="sell_get_back_separator">" · "</string>
+    <string name="sell_cancel_all">لو لغيت مع المطور ممكن تخسر &lt;b&gt;كل اللي دفعته (%1$s)&lt;/b&gt;</string>
+    <string name="sell_cancel_from_all">لو لغيت مع المطور ممكن تخسر من &lt;b&gt;%1$s&lt;/b&gt; لحد &lt;b&gt;كل اللي دفعته&lt;/b&gt;</string>
+    <string name="sell_cancel_range">لو لغيت مع المطور ممكن تخسر من &lt;b&gt;%1$s لحد %2$s&lt;/b&gt;</string>
+    <string name="sell_cancel_note">(10% – 15% من سعر الوحدة)</string>
+    <string name="sell_cancel_note_over">الغرامة 10–15%% من سعر الوحدة (%1$s – %2$s) — أكبر من اللي دفعته</string>
 </resources>

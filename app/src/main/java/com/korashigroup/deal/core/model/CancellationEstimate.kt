@@ -1,4 +1,4 @@
-package com.korashigroup.deal.feature.home.domain
+package com.korashigroup.deal.core.model
 
 import kotlin.math.roundToLong
 

@@ -1,11 +1,11 @@
 package com.korashigroup.deal.feature.home.ui
 
 import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.network.DataError
-import com.korashigroup.deal.feature.home.domain.CancellationEstimate
 import com.korashigroup.deal.feature.home.domain.OffersFilter
 import com.korashigroup.deal.feature.home.domain.OffersView
 import com.korashigroup.deal.feature.home.domain.RegionDeals
