@@ -108,7 +108,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | Received offers | `ReceivedOffersRoute` | Offers | 3.5 | M5 (may become a tab inside Offers) |
 | Sell request (multi-step form) | `SellRequestRoute` | Sell | 3.4 | M6 |
 | Market comparisons | `ComparisonsRoute` | Account tile, drawer. Leads to Unit detail, Buy tab | iOS IMG_1010–1018 | Built (`feature/comparisons`): six ready-made comparisons of four live units each (website rules, picked on the phone from all units), unit cards, one card per fact with "Best", Browse units opens the Buy tab. Full screen with a Close bar (a sheet on iOS). The Account tile count is the number of comparisons (6) |
-| FAQ | `FaqRoute` | Drawer | — | Placeholder until its content and screenshots arrive |
+| FAQ | `FaqRoute` | Drawer | iOS IMG_1022–1028 | Built (`feature/faq/ui`): Close bar, "Common questions" and the seven iOS questions as cards that open one at a time. Fixed text from the website (no backend endpoint); the website's fee and backing-out questions are left out, like iOS |
 | About us | `AboutRoute` | Drawer | — | Placeholder until its content and screenshots arrive |
 | Favourites (Saved) | `FavouritesRoute` | Account (Saved tile), drawer Saved row. Real screen (`feature/favorites/ui`). Leads to: Unit detail, Buy tab (Browse units); Close goes back | 3.10 | M4 (built) |
 | Notifications | `NotificationsRoute` | Header bell, Account | 3.9 | M4 |

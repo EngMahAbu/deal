@@ -13,6 +13,7 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
+import com.korashigroup.deal.feature.faq.ui.FaqScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
@@ -184,7 +185,7 @@ private fun NavGraphBuilder.profileScreens(
             onOpenBuy = { openTab(TopLevelDestination.Buy) }
         )
     }
-    composable<FaqRoute> { PlaceholderScreen(R.string.menu_faq, navigate, onBack = back) }
+    composable<FaqRoute> { FaqScreen(onClose = back) }
     composable<AboutRoute> { PlaceholderScreen(R.string.menu_about, navigate, onBack = back) }
     composable<MySellRequestsRoute> {
         PlaceholderScreen(R.string.screen_my_sell_requests, navigate, onBack = back)

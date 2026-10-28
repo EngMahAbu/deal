@@ -959,4 +959,20 @@
     <string name="menu_about">About us</string>
     <string name="menu_language_switch">عربي</string>
     <string name="menu_language_switch_description">Switch the language to Arabic</string>
+    <!-- FAQ (drawer): iOS IMG_1022–1028 -->
+    <string name="faq_title">Common questions</string>
+    <string name="faq_old_price_q">What does buying at the old contract price mean?</string>
+    <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the original schedule. No overprice.</string>
+    <string name="faq_arrears_q">I\'m behind and have fines — can I still sell?</string>
+    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer settles them with the developer. Nothing to pay before.</string>
+    <string name="faq_money_back_q">Do I really get all my money back?</string>
+    <string name="faq_money_back_a">Yes. The buyer pays you everything you paid the developer — no deductions, no fee for you.</string>
+    <string name="faq_keep_q">If I\'m better off keeping my unit, will you say so?</string>
+    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will tell you — no commitment.</string>
+    <string name="faq_privacy_q">Will people know I\'m selling?</string>
+    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and buyers contact us first.</string>
+    <string name="faq_swap_q">How does a swap work?</string>
+    <string name="faq_swap_a">Pick any listed unit. We sell yours at what you paid, buy the new one for you, and arrange both transfers together. You just pay or receive the difference.</string>
+    <string name="faq_protected_q">How am I protected?</string>
+    <string name="faq_protected_a">Transfer is signed at the developer, paid by bank cheque, and no money changes hands before.</string>
 </resources>

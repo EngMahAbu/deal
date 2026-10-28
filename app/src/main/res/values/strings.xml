@@ -971,4 +971,21 @@
     <!-- The language the switch moves to, written in that language -->
     <string name="menu_language_switch">English</string>
     <string name="menu_language_switch_description">تغيير اللغة إلى الإنجليزية</string>
+    <!-- FAQ (drawer): the website's "Common questions", the seven iOS shows (IMG_1022–1028) -->
+    <string name="faq_title">أسئلة بتتسأل كتير</string>
+    <string name="faq_old_price_q">يعني إيه أشتري بسعر العقد القديم؟</string>
+    <string name="faq_old_price_a">بتدفع للبايع اللي هو دفعه للمطور بالظبط، وتكمّل باقي الأقساط بنفس جدول العقد. من غير أي أوفر.</string>
+    <string name="faq_arrears_q">عليا أقساط متأخرة وغرامات، ينفع أبيع؟</string>
+    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يسددها للمطور. مش محتاج تدفع حاجة قبلها.</string>
+    <string name="faq_money_back_q">هسترد فلوسي كلها فعلاً؟</string>
+    <string name="faq_money_back_a">أيوه. المشتري بيدفعلك كل اللي دفعته للمطور، من غير خصم ومن غير عمولة عليك.</string>
+    <string name="faq_keep_q">لو الأحسن إني أكمّل أقساطي، هتقولولي؟</string>
+    <string name="faq_keep_a">أيوه. كشف الحساب بيقارن كل الاختيارات، ولو الاستمرار أحسن ليك هنقولك ده، ومن غير أي التزام.</string>
+    <string name="faq_privacy_q">حد هيعرف إني ببيع وحدتي؟</string>
+    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا الأول.</string>
+    <string name="faq_swap_q">إزاي التبديل بيشتغل؟</string>
+    <string name="faq_swap_a">بتختار أي وحدة معروضة. إحنا بنبيع وحدتك باللي دفعته، وبنشتريلك الجديدة، ونرتّب التنازلين مع بعض. إنت بتدفع أو بتاخد الفرق بس.</string>
+    <string name="faq_protected_q">إيه اللي يضمن حقي؟</string>
+    <!-- iOS wording; the website's answer also mentions a promise of sale, which iOS leaves out -->
+    <string name="faq_protected_a">التنازل بيتم رسمي في مقر المطور، والفلوس بشيك مصرفي، ومفيش فلوس بتتدفع قبله.</string>
 </resources>
