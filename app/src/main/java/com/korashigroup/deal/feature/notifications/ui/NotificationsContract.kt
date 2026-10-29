@@ -32,8 +32,8 @@ sealed interface NotificationsIntent {
 sealed interface NotificationsEffect {
     data object OpenLogin : NotificationsEffect
 
-    /** Every notification is about an offer; the offer page is not built yet, so it opens the offers list. */
-    data object OpenOffers : NotificationsEffect
+    /** Every notification is about an offer: Offers opens with that offer's card open, when the server names it. */
+    data class OpenOffers(val offerId: Int?) : NotificationsEffect
 
     data class OpenSellRequest(val code: String) : NotificationsEffect
 }

@@ -67,7 +67,7 @@ private val emptyIconSize = 44.dp
 fun NotificationsScreen(
     onClose: () -> Unit,
     onOpenLogin: () -> Unit,
-    onOpenOffers: () -> Unit,
+    onOpenOffers: (offerId: Int?) -> Unit,
     onOpenSellRequest: (String) -> Unit,
     viewModel: NotificationsViewModel = hiltViewModel()
 ) {
@@ -78,7 +78,7 @@ fun NotificationsScreen(
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             NotificationsEffect.OpenLogin -> onOpenLogin()
-            NotificationsEffect.OpenOffers -> onOpenOffers()
+            is NotificationsEffect.OpenOffers -> onOpenOffers(effect.offerId)
             is NotificationsEffect.OpenSellRequest -> onOpenSellRequest(effect.code)
         }
     }

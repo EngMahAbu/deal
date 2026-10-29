@@ -1,7 +1,14 @@
 package com.korashigroup.deal.feature.offers.data
 
+import com.korashigroup.deal.BuildConfig
 import com.korashigroup.deal.core.network.safeApiCall
-import com.korashigroup.deal.feature.offers.domain.OfferSummary
+import com.korashigroup.deal.core.util.parseServerInstant
+import com.korashigroup.deal.feature.offers.domain.OfferAction
+import com.korashigroup.deal.feature.offers.domain.OfferActor
+import com.korashigroup.deal.feature.offers.domain.OfferMove
+import com.korashigroup.deal.feature.offers.domain.OfferMoveType
+import com.korashigroup.deal.feature.offers.domain.OfferStatus
+import com.korashigroup.deal.feature.offers.domain.OfferThread
 import com.korashigroup.deal.feature.offers.domain.OffersRepository
 import dagger.Binds
 import dagger.Module
@@ -20,15 +27,59 @@ class OffersRepositoryImpl @Inject constructor(private val api: OffersApi, priva
 
     override suspend fun getReceivedOffers() =
         safeApiCall(json) { api.receivedOffers().map { it.toDomain() } }
+
+    override suspend fun act(thread: OfferThread, action: OfferAction, amount: Long?) =
+        safeApiCall(json) {
+            val dto = if (amount == null) {
+                api.act(thread.id, action.wire)
+            } else {
+                api.actWithAmount(
+                    thread.id,
+                    action.wire,
+                    OfferAmountRequest(amount.toDouble(), thread.cashPlan)
+                )
+            }
+            dto.toDomain()
+        }
 }
 
-internal fun OfferThreadDto.toDomain() = OfferSummary(
+internal fun OfferThreadDto.toDomain() = OfferThread(
     id = id,
-    unitTitle = unitTitle.orEmpty(),
+    unitId = unitId,
     unitCode = unitCode.orEmpty(),
-    agreedAmount = agreedPrice?.roundToLong(),
-    buyerOffer = lastBuyerOffer.roundToLong()
+    unitTitle = unitTitle.orEmpty(),
+    unitImage = unitImage?.takeIf { it.isNotBlank() }?.let(::absoluteUrl),
+    isBuyer = role == "buyer",
+    buyerLabel = buyerLabel.orEmpty(),
+    status = OfferStatus.from(status),
+    askingPrice = askingPrice.roundToLong(),
+    lastBuyerOffer = lastBuyerOffer.roundToLong(),
+    lastSellerCounter = lastSellerCounter?.roundToLong(),
+    agreedPrice = agreedPrice?.roundToLong(),
+    buyerFee = buyerFee.roundToLong(),
+    buyerMovesLeft = buyerMovesLeft,
+    sellerMovesLeft = sellerMovesLeft,
+    deadlineAt = parseServerInstant(deadlineAt),
+    closeReason = closeReason?.takeIf { it.isNotBlank() },
+    actions = actions.orEmpty().mapNotNull(OfferAction::from).toSet(),
+    nextMin = nextMin?.roundToLong(),
+    nextMax = nextMax?.roundToLong(),
+    cashPlan = cashPlan,
+    moves = moves.orEmpty().map {
+        OfferMove(
+            type = OfferMoveType.from(it.type),
+            actor = OfferActor.from(it.actor),
+            amount = it.amount?.roundToLong(),
+            note = it.note?.takeIf { note -> note.isNotBlank() },
+            at = parseServerInstant(it.at)
+        )
+    },
+    updatedAt = parseServerInstant(updatedAt) ?: parseServerInstant(createdAt)
 )
+
+// Unit images come as site paths ("/uploads/…"), as the website loads them from its own host.
+private fun absoluteUrl(path: String): String =
+    if (path.startsWith("/")) BuildConfig.API_BASE_URL.trimEnd('/') + path else path
 
 @Module
 @InstallIn(SingletonComponent::class)

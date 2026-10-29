@@ -71,7 +71,7 @@ private fun PlaceholderScreenPreview() {
             title = R.string.screen_unit_detail,
             onNavigate = {},
             onBack = {},
-            links = listOf(PlaceholderLink(R.string.screen_offer_detail, OfferDetailRoute("1")))
+            links = listOf(PlaceholderLink(R.string.menu_offers, OffersRoute()))
         )
     }
 }

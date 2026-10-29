@@ -85,7 +85,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenSellRequests = { navigate(MySellRequestsRoute) },
             onOpenFavourites = { navigate(FavouritesRoute) },
             onOpenComparisons = { navigate(ComparisonsRoute) },
-            onOpenOffers = { navigate(OffersRoute) },
+            onOpenOffers = { navigate(OffersRoute()) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) }
         )
@@ -127,7 +127,9 @@ private fun NavGraphBuilder.details(
     composable<VerifyUnitRoute> {
         PlaceholderScreen(R.string.screen_verify_unit, navigate, onBack = back)
     }
-    composable<OffersRoute> { OffersScreen(onClose = back) }
+    composable<OffersRoute> {
+        OffersScreen(onClose = back, onOpenUnit = { navigate(UnitDetailRoute(it)) })
+    }
     composable<UnitDetailRoute> { entry ->
         // Fixed when the screen opens, so pushing a similar unit on top does not relabel this one.
         val backTab = remember(entry) {
@@ -139,15 +141,9 @@ private fun NavGraphBuilder.details(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenVerify = { navigate(VerifyUnitRoute) },
             onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
-            onOpenOffers = { navigate(OffersRoute) },
+            onOpenOffers = { navigate(OffersRoute()) },
             onOpenLogin = { navigate(AuthGraph) }
         )
-    }
-    composable<OfferDetailRoute> {
-        PlaceholderScreen(R.string.screen_offer_detail, navigate, onBack = back)
-    }
-    composable<ReceivedOffersRoute> {
-        PlaceholderScreen(R.string.screen_received_offers, navigate, onBack = back)
     }
     composable<LookupsDebugRoute> { LookupsScreen(onBack = back) }
     composable<SellRequestRoute> {
@@ -171,7 +167,7 @@ private fun NavGraphBuilder.profileScreens(
         NotificationsScreen(
             onClose = back,
             onOpenLogin = { navigate(AuthGraph) },
-            onOpenOffers = { navigate(OffersRoute) },
+            onOpenOffers = { navigate(OffersRoute(it?.toString())) },
             onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) }
         )
     }
@@ -256,7 +252,7 @@ private fun NavHostController.openMenuItem(item: MenuItem) {
 
         MenuItem.Comparisons -> navigate(ComparisonsRoute)
 
-        MenuItem.Offers -> navigate(OffersRoute)
+        MenuItem.Offers -> navigate(OffersRoute())
 
         MenuItem.Faq -> navigate(FaqRoute)
 

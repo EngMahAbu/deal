@@ -56,7 +56,7 @@ class NotificationsViewModel @Inject constructor(
 
             is NotificationsIntent.NotificationClicked -> {
                 viewModelScope.launch { notificationsRepository.markRead(intent.notification.id) }
-                sendEffect(NotificationsEffect.OpenOffers)
+                sendEffect(NotificationsEffect.OpenOffers(intent.notification.offerThreadId))
             }
 
             is NotificationsIntent.RequestClicked ->

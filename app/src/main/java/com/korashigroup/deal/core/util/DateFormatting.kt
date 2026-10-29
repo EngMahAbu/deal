@@ -1,6 +1,11 @@
 package com.korashigroup.deal.core.util
 
+import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
 import java.util.Locale
@@ -32,6 +37,24 @@ fun formatDayMonth(iso: String?, language: String): String? {
         DateTimeFormatter.ofPattern("d MMMM", Locale.forLanguageTag("ar-EG"))
     }
     return date.format(formatter.withDecimalStyle(DecimalStyle.STANDARD))
+}
+
+/** A server date-time as an instant. Times without an offset are read as UTC, the server's clock. */
+fun parseServerInstant(iso: String?): Instant? {
+    if (iso.isNullOrBlank()) return null
+    return runCatching { OffsetDateTime.parse(iso).toInstant() }.getOrNull()
+        ?: runCatching { LocalDateTime.parse(iso).toInstant(ZoneOffset.UTC) }.getOrNull()
+}
+
+/** An instant in the phone's time zone as the website's offer history writes it: "28 Oct, 3:15 PM", Latin digits. */
+fun formatDayTime(instant: Instant, language: String): String {
+    val formatter = if (language == "en") {
+        DateTimeFormatter.ofPattern("d MMM, h:mm a", Locale.ENGLISH)
+    } else {
+        DateTimeFormatter.ofPattern("d MMM، h:mm a", Locale.forLanguageTag("ar-EG"))
+    }
+    return instant.atZone(ZoneId.systemDefault())
+        .format(formatter.withDecimalStyle(DecimalStyle.STANDARD))
 }
 
 private const val ISO_DATE_LENGTH = 10

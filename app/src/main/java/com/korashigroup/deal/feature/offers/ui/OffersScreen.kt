@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -23,7 +24,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,7 +40,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
@@ -46,9 +53,17 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.ui.CollectEffects
 import com.korashigroup.deal.core.ui.messageRes
-import com.korashigroup.deal.core.util.formatNumber
-import com.korashigroup.deal.feature.offers.domain.OfferSummary
+import com.korashigroup.deal.feature.offers.domain.OfferAction
+import com.korashigroup.deal.feature.offers.domain.OfferActor
+import com.korashigroup.deal.feature.offers.domain.OfferMove
+import com.korashigroup.deal.feature.offers.domain.OfferMoveType
+import com.korashigroup.deal.feature.offers.domain.OfferStatus
+import com.korashigroup.deal.feature.offers.domain.OfferThread
+import java.time.Instant
+import kotlin.time.Duration.Companion.minutes
+import kotlinx.coroutines.delay
 
 private val titleIconSize = 36.dp
 private val emptyIconSize = 44.dp
@@ -56,19 +71,43 @@ private val emptyIconSize = 44.dp
 /**
  * "Offers & negotiation", after the iOS sheet (IMG_1019 My offers, IMG_1020 Offers on my unit): an intro, two tabs
  * and each tab's live list. iOS shows it as a sheet with Close; here it is a full screen with the same bar, like
- * Saved. The offer card and its detail wait for their screenshots, so a card only shows the unit and the amount.
+ * Saved. The cards and the negotiation inside them follow the website's Offers page (owner, 2026-10-29).
  */
 @Composable
-fun OffersScreen(onClose: () -> Unit, viewModel: OffersViewModel = hiltViewModel()) {
+fun OffersScreen(
+    onClose: () -> Unit,
+    onOpenUnit: (String) -> Unit,
+    viewModel: OffersViewModel = hiltViewModel()
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var now by remember { mutableStateOf(Instant.now()) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onIntent(OffersIntent.Refresh) }
-    OffersContent(state, onClose, viewModel::onIntent)
+    // No realtime channel: while the page is in front, the clock and the lists refresh every minute.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                now = Instant.now()
+                delay(POLL_INTERVAL)
+                viewModel.onIntent(OffersIntent.Refresh)
+            }
+        }
+    }
+    CollectEffects(viewModel.effects) { effect ->
+        when (effect) {
+            is OffersEffect.OpenUnit -> onOpenUnit(effect.unitId)
+        }
+    }
+    OffersContent(state, now, onClose, viewModel::onIntent)
 }
+
+private val POLL_INTERVAL = 1.minutes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OffersContent(
     state: OffersState,
+    now: Instant,
     onClose: () -> Unit,
     onIntent: (OffersIntent) -> Unit,
     modifier: Modifier = Modifier
@@ -109,7 +148,15 @@ fun OffersContent(
         ) {
             item(key = "header") { Header(page) }
             item(key = "tabs") {
-                TabToggle(state.tab, onSelect = { onIntent(OffersIntent.TabSelected(it)) }, page)
+                TabToggle(
+                    selected = state.tab,
+                    badges = mapOf(
+                        OffersTab.Mine to state.mine.yourTurnCount,
+                        OffersTab.Received to state.received.yourTurnCount
+                    ),
+                    onSelect = { onIntent(OffersIntent.TabSelected(it)) },
+                    modifier = page
+                )
             }
             val list = state.current
             when {
@@ -130,7 +177,26 @@ fun OffersContent(
                 }
 
                 else -> items(list.offers, key = { it.id }) { offer ->
-                    OfferCard(offer, page.animateItem())
+                    val expanded = offer.id == state.expandedId
+                    OfferCard(
+                        thread = offer,
+                        received = state.tab == OffersTab.Received,
+                        expanded = expanded,
+                        panel = if (expanded) {
+                            OfferPanelState(
+                                composing = state.composing,
+                                pickedAmount = state.pickedAmount,
+                                confirming = state.confirming,
+                                sending = state.sending,
+                                error = state.actionError
+                            )
+                        } else {
+                            OfferPanelState()
+                        },
+                        now = now,
+                        onIntent = onIntent,
+                        modifier = page.animateItem()
+                    )
                 }
             }
         }
@@ -170,6 +236,7 @@ private fun Header(modifier: Modifier = Modifier) {
 @Composable
 private fun TabToggle(
     selected: OffersTab,
+    badges: Map<OffersTab, Int>,
     onSelect: (OffersTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -184,28 +251,49 @@ private fun TabToggle(
     ) {
         OffersTab.entries.forEach { tab ->
             val isSelected = tab == selected
-            Text(
-                stringResource(
-                    if (tab ==
-                        OffersTab.Mine
-                    ) {
-                        R.string.offers_tab_mine
-                    } else {
-                        R.string.offers_tab_received
-                    }
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (isSelected) colors.ink else colors.muted,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                modifier = Modifier
+            val badge = badges[tab] ?: 0
+            Row(
+                Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(DealRadius.xl))
                     .background(if (isSelected) colors.surface else colors.sand)
                     .selectable(isSelected, role = Role.Tab, onClick = { onSelect(tab) })
-                    .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.md)
-            )
+                    .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.md),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(
+                        if (tab ==
+                            OffersTab.Mine
+                        ) {
+                            R.string.offers_tab_mine
+                        } else {
+                            R.string.offers_tab_received
+                        }
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isSelected) colors.ink else colors.muted,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                // Offers waiting on the user, the website's orange count.
+                if (badge > 0) {
+                    Text(
+                        badge.toString(),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onBrand,
+                        modifier = Modifier
+                            .padding(start = DealSpacing.xs)
+                            .clip(CircleShape)
+                            .background(colors.accent)
+                            .padding(horizontal = DealSpacing.xs)
+                    )
+                }
+            }
         }
     }
 }
@@ -246,82 +334,6 @@ private fun EmptyCard(tab: OffersTab, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge,
             color = colors.muted,
             textAlign = TextAlign.Center
-        )
-    }
-}
-
-/** Not tappable yet: the offer page arrives with its screenshots. */
-@Composable
-private fun OfferCard(offer: OfferSummary, modifier: Modifier = Modifier) {
-    val colors = DealTheme.colors
-    val agreed = offer.agreedAmount
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraLarge)
-            .background(colors.surface)
-            .border(DealSize.border, colors.line, MaterialTheme.shapes.extraLarge)
-            .padding(DealSpacing.xl),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-    ) {
-        Text(
-            offer.unitTitle.ifEmpty { offer.unitCode },
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink
-        )
-        if (offer.unitTitle.isNotEmpty() && offer.unitCode.isNotEmpty()) {
-            Text(offer.unitCode, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
-        }
-        Text(
-            stringResource(
-                if (agreed !=
-                    null
-                ) {
-                    R.string.offers_agreed
-                } else {
-                    R.string.offers_buyer_offer
-                }
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.muted,
-            modifier = Modifier.padding(top = DealSpacing.sm)
-        )
-        Text(
-            stringResource(R.string.price_egp, formatNumber(agreed ?: offer.buyerOffer)),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = colors.brand
-        )
-    }
-}
-
-@DealPreviews
-@Composable
-private fun OffersEmptyPreview() {
-    DealPreviewSurface {
-        OffersContent(
-            OffersState(mine = OfferList(loading = false)),
-            onClose = {},
-            onIntent = {}
-        )
-    }
-}
-
-@DealPreviews
-@Composable
-private fun OffersReceivedPreview() {
-    DealPreviewSurface {
-        OffersContent(
-            OffersState(
-                tab = OffersTab.Received,
-                received = OfferList(
-                    loading = false,
-                    offers = listOf(OfferSummary(1, "Mivida", "DL-1024", null, 4_250_000))
-                )
-            ),
-            onClose = {},
-            onIntent = {}
         )
     }
 }
