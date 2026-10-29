@@ -326,20 +326,20 @@ private fun OfferForm(
             style = MaterialTheme.typography.bodySmall,
             color = colors.muted
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-            DealButton(
-                text = stringResource(R.string.unit_offer_send, price(amount)),
-                onClick = { onIntent(UnitOfferIntent.SendClicked) },
-                loading = state.sending,
-                modifier = Modifier.weight(1f)
-            )
-            DealButton(
-                text = stringResource(R.string.action_cancel),
-                onClick = { onIntent(UnitOfferIntent.CancelClicked) },
-                variant = DealButtonVariant.Ghost,
-                enabled = !state.sending
-            )
-        }
+        // Stacked, not side by side: "Send 1,052,500 EGP" did not fit next to Cancel on a 720px phone.
+        DealButton(
+            text = stringResource(R.string.unit_offer_send, price(amount)),
+            onClick = { onIntent(UnitOfferIntent.SendClicked) },
+            loading = state.sending,
+            modifier = Modifier.fillMaxWidth()
+        )
+        DealButton(
+            text = stringResource(R.string.action_cancel),
+            onClick = { onIntent(UnitOfferIntent.CancelClicked) },
+            variant = DealButtonVariant.Ghost,
+            enabled = !state.sending,
+            modifier = Modifier.fillMaxWidth()
+        )
         state.error?.let {
             Text(
                 stringResource(it.messageRes()),

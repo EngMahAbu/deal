@@ -372,20 +372,20 @@ private fun Composer(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-            DealButton(
-                text = stringResource(R.string.offers_send, price(amount)),
-                onClick = { onIntent(OfferPanelIntent.SendAmountClicked) },
-                loading = panel.sending,
-                modifier = Modifier.weight(1f)
-            )
-            DealButton(
-                text = stringResource(R.string.action_cancel),
-                onClick = { onIntent(OfferPanelIntent.CancelClicked) },
-                variant = DealButtonVariant.Ghost,
-                enabled = !panel.sending
-            )
-        }
+        // Stacked, not side by side: "Send 1,052,500 EGP" did not fit next to Cancel on a 720px phone.
+        DealButton(
+            text = stringResource(R.string.offers_send, price(amount)),
+            onClick = { onIntent(OfferPanelIntent.SendAmountClicked) },
+            loading = panel.sending,
+            modifier = Modifier.fillMaxWidth()
+        )
+        DealButton(
+            text = stringResource(R.string.action_cancel),
+            onClick = { onIntent(OfferPanelIntent.CancelClicked) },
+            variant = DealButtonVariant.Ghost,
+            enabled = !panel.sending,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 

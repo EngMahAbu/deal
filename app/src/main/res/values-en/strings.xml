@@ -1034,7 +1034,7 @@
     <string name="offers_minutes_left">%1$s min left</string>
     <string name="offers_buyer_word">Buyer</string>
     <string name="offers_asking">Asking</string>
-    <string name="offers_fee">Our fee: 1.25%% of the unit price</string>
+    <string name="offers_fee">Our fee: 1.25% of the unit price</string>
     <string name="offers_moves_left">Moves left</string>
     <string name="offers_moves_buyer">You %1$s · Owner %2$s</string>
     <string name="offers_moves_seller">You %1$s · Buyer %2$s</string>

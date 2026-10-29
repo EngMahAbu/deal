@@ -1047,7 +1047,7 @@
     <string name="offers_minutes_left">باقي %1$s دقيقة</string>
     <string name="offers_buyer_word">مشتري</string>
     <string name="offers_asking">السعر المطلوب</string>
-    <string name="offers_fee">عمولتنا 1.25%% من سعر الوحدة</string>
+    <string name="offers_fee">عمولتنا 1.25% من سعر الوحدة</string>
     <string name="offers_moves_left">حركات باقية</string>
     <string name="offers_moves_buyer">ليك %1$s · للمالك %2$s</string>
     <string name="offers_moves_seller">ليك %1$s · للمشتري %2$s</string>
