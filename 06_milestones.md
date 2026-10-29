@@ -124,7 +124,7 @@ Slices: `units-data` (DTOs, `UnitStatus` enum, mappers, repository, paging) → 
 
 **Done when:** read flows match the website for the test account; one owner-approved session walks make → counter → accept/reject on a unit the owner picks; no negotiation rules hard-coded on the client; enum names for `OfferThreadStatus`/`OfferMoveType` confirmed and written to doc 05.
 
-**Status 2026-10-29:** following the website (owner: no iOS screenshots needed for offers). Built: the Offers list cards with status, countdown and your-turn count, and the negotiation inside a card with accept / counter / raise / reject / withdraw and the minute poll; enum names read from the website and written to doc 05. Not done: the make-offer panel on unit detail (website `s5`: only on negotiable units, the owner sees the open-offer count), the `deal://offers` deep link, pull to refresh, and the owner-approved live run.
+**Status 2026-10-29:** following the website (owner: no iOS screenshots needed for offers). Built: the Offers list cards with status, countdown and your-turn count, and the negotiation inside a card with accept / counter / raise / reject / withdraw and the minute poll; enum names read from the website and written to doc 05; the make-offer panel under the unit page's price card (website `s5`: only on negotiable units, amounts from the floor price to the highest offer in the server's step, always paid in full; the owner sees the open-offer count; a buyer with an offer sees its negotiation). Not done: the `deal://offers` deep link, pull to refresh, and the owner-approved live run.
 
 ---
 

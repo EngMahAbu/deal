@@ -7,7 +7,6 @@ import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.network.onSuccess
 import com.korashigroup.deal.core.ui.MviViewModel
-import com.korashigroup.deal.feature.offers.domain.OfferAction
 import com.korashigroup.deal.feature.offers.domain.OfferStatus
 import com.korashigroup.deal.feature.offers.domain.OfferThread
 import com.korashigroup.deal.feature.offers.domain.OffersRepository
@@ -20,19 +19,32 @@ import kotlinx.coroutines.launch
 /** Key of `OffersRoute.offerId` in the saved state: type-safe routes store arguments under their property names. */
 internal const val OFFER_ID_ARG = "offerId"
 
+/** Key of `OffersRoute.received`: open on Offers on my unit (the unit page's owner link). */
+internal const val RECEIVED_ARG = "received"
+
 @HiltViewModel
 class OffersViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val sessionRepository: SessionRepository,
     private val offersRepository: OffersRepository
-) : MviViewModel<OffersState, OffersIntent, OffersEffect>(OffersState()) {
+) : MviViewModel<OffersState, OffersIntent, OffersEffect>(
+    OffersState(
+        tab = if (savedStateHandle.get<Boolean>(RECEIVED_ARG) == true) {
+            OffersTab.Received
+        } else {
+            OffersTab.Mine
+        }
+    )
+) {
     private val loadJobs = mutableMapOf<OffersTab, Job>()
     private var signedIn = false
 
     // A notification opens one offer; once both lists have arrived we open its card on its tab.
     private var targetId: Int? = savedStateHandle.get<String>(OFFER_ID_ARG)?.toIntOrNull()
     private var firstLoadHandled = false
-    private var tabPicked = false
+
+    // A tab asked for by the caller counts as picked, so the first load never switches away from it.
+    private var tabPicked = savedStateHandle.get<Boolean>(RECEIVED_ARG) == true
 
     init {
         // Offers belong to an account; signed out both tabs simply show their empty cards.
@@ -67,33 +79,18 @@ class OffersViewModel @Inject constructor(
             }
 
             is OffersIntent.OfferClicked -> setState {
-                closeComposer().copy(expandedId = if (expandedId == intent.id) null else intent.id)
+                copy(
+                    expandedId = if (expandedId == intent.id) null else intent.id,
+                    panel = OfferPanelState()
+                )
             }
 
-            OffersIntent.ComposeClicked -> setState {
-                copy(composing = true, pickedAmount = null, confirming = null, actionError = null)
-            }
-
-            is OffersIntent.AmountChanged -> setState { copy(pickedAmount = intent.amount) }
-
-            OffersIntent.SendAmountClicked -> {
+            is OffersIntent.Panel -> {
                 val thread = currentState.expanded ?: return
-                val action = thread.amountAction ?: return
-                val amount = thread.sliderAmount(currentState.pickedAmount) ?: return
-                send(thread, action, amount)
+                val (panel, request) = currentState.panel.reduce(intent.intent, thread)
+                setState { copy(panel = panel) }
+                request?.let { send(thread, it) }
             }
-
-            is OffersIntent.ActionClicked -> setState {
-                copy(confirming = intent.action, composing = false, actionError = null)
-            }
-
-            OffersIntent.ConfirmClicked -> {
-                val thread = currentState.expanded ?: return
-                val action = currentState.confirming ?: return
-                send(thread, action, amount = null)
-            }
-
-            OffersIntent.CancelClicked -> if (!currentState.sending) setState { closeComposer() }
 
             is OffersIntent.OpenUnitClicked -> sendEffect(
                 OffersEffect.OpenUnit(intent.unitId.toString())
@@ -101,22 +98,24 @@ class OffersViewModel @Inject constructor(
         }
     }
 
-    private fun send(thread: OfferThread, action: OfferAction, amount: Long?) {
-        if (currentState.sending || action !in thread.actions) return
-        setState { copy(sending = true, actionError = null) }
+    private fun send(thread: OfferThread, request: OfferMoveRequest) {
+        setState { copy(panel = panel.copy(sending = true, error = null)) }
         viewModelScope.launch {
-            offersRepository.act(thread, action, amount)
+            offersRepository.act(thread, request.action, request.amount)
                 .onSuccess { updated ->
                     setState {
-                        closeComposer().copy(
+                        copy(
                             mine = mine.replace(updated),
-                            received = received.replace(updated)
+                            received = received.replace(updated),
+                            panel = OfferPanelState()
                         )
                     }
                     // An agreement reserves the unit, which closes the user's other offers on it.
                     if (updated.status == OfferStatus.AGREED) refreshIdle()
                 }
-                .onFailure { error -> setState { copy(sending = false, actionError = error) } }
+                .onFailure { error ->
+                    setState { copy(panel = panel.copy(sending = false, error = error)) }
+                }
         }
     }
 
@@ -180,14 +179,6 @@ class OffersViewModel @Inject constructor(
             OffersTab.Received -> copy(received = received.reduce())
         }
     }
-
-    private fun OffersState.closeComposer() = copy(
-        composing = false,
-        pickedAmount = null,
-        confirming = null,
-        sending = false,
-        actionError = null
-    )
 
     private fun OfferList.replace(thread: OfferThread) =
         copy(offers = offers.map { if (it.id == thread.id) thread else it }.sortedWith(cardOrder))

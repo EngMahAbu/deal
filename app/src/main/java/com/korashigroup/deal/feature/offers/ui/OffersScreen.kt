@@ -182,17 +182,7 @@ fun OffersContent(
                         thread = offer,
                         received = state.tab == OffersTab.Received,
                         expanded = expanded,
-                        panel = if (expanded) {
-                            OfferPanelState(
-                                composing = state.composing,
-                                pickedAmount = state.pickedAmount,
-                                confirming = state.confirming,
-                                sending = state.sending,
-                                error = state.actionError
-                            )
-                        } else {
-                            OfferPanelState()
-                        },
+                        panel = if (expanded) state.panel else OfferPanelState(),
                         now = now,
                         onIntent = onIntent,
                         modifier = page.animateItem()

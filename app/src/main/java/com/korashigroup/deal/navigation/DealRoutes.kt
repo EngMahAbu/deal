@@ -29,7 +29,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object ResetPasswordRoute
 
 // Details (Offers lost its tab: it is reached from Home and the menu)
-@Serializable data class OffersRoute(val offerId: String? = null)
+@Serializable data class OffersRoute(val offerId: String? = null, val received: Boolean = false)
 
 @Serializable data class UnitDetailRoute(val unitId: String)
 

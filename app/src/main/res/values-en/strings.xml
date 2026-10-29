@@ -1072,6 +1072,25 @@
     <string name="offers_confirm_yes">Yes, confirm</string>
     <string name="offers_confirm_no">No</string>
     <string name="offers_open_unit">Open the unit</string>
+    <string name="unit_offer_owner_open">%1$s open offer(s) on your unit</string>
+    <string name="unit_offer_owner_none">No open offers on your unit right now</string>
+    <string name="unit_offer_owner_button">Offers on your unit</string>
+    <string name="unit_offer_yours">Your offer on this unit</string>
+    <string name="unit_offer_all_mine">All my offers</string>
+    <string name="unit_offer_title">Price not right for you?</string>
+    <string name="unit_offer_text">The owner is open to negotiating. Tell them the price you can pay and they\'ll answer you here in the app.</string>
+    <string name="unit_offer_negotiate">Negotiate the price</string>
+    <string name="unit_offer_private">Free, and nobody sees your name or number</string>
+    <string name="unit_offer_how_much">How much do you offer?</string>
+    <string name="unit_offer_summary">Your offer to the owner</string>
+    <string name="unit_offer_asking">Asking price</string>
+    <string name="unit_offer_your_offer">Your offer</string>
+    <string name="unit_offer_save">You save if accepted</string>
+    <string name="unit_offer_step_1">Pick the price that suits you and send it</string>
+    <string name="unit_offer_step_2">The owner accepts, or answers with another price</string>
+    <string name="unit_offer_step_3">If you agree, the unit is reserved for you and we call you</string>
+    <string name="unit_offer_rules">Each side has 48 hours to answer. If the owner says no, you can\'t offer on this unit again. Our fee is %1$s%% of the unit price, by bank cheque, only after the transfer.</string>
+    <string name="unit_offer_send">Send %1$s</string>
 
     <!-- Notifications (iOS IMG_1149, IMG_1151; the website's bell panel) -->
     <string name="notifications_mark_all_read">Mark all read</string>

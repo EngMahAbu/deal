@@ -59,6 +59,8 @@ import com.korashigroup.deal.core.util.WebLinks
  * showing, and its top bar names the tab it came from ("‹ Buy").
  *
  * @param backLabel the tab to go back to, or null to show the arrow alone (e.g. from another unit).
+ * @param offerPanel the make-offer panel, shown under the price card on negotiable units. It belongs to the offers
+ * feature, so the navigation hands it in.
  */
 @Composable
 fun UnitDetailScreen(
@@ -69,6 +71,7 @@ fun UnitDetailScreen(
     onOpenSell: () -> Unit,
     onOpenOffers: () -> Unit,
     onOpenLogin: () -> Unit,
+    offerPanel: @Composable (Modifier) -> Unit = {},
     viewModel: UnitDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -121,7 +124,7 @@ fun UnitDetailScreen(
         }
     }
     Box(Modifier.fillMaxSize()) {
-        UnitDetailContent(state, backLabel, onBack, viewModel::onIntent)
+        UnitDetailContent(state, backLabel, onBack, viewModel::onIntent, offerPanel = offerPanel)
         SnackbarHost(
             snackbarHostState,
             Modifier
@@ -137,7 +140,8 @@ fun UnitDetailContent(
     backLabel: String?,
     onBack: () -> Unit,
     onIntent: (UnitDetailIntent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    offerPanel: @Composable (Modifier) -> Unit = {}
 ) {
     val language = appLanguage()
     Column(
@@ -153,7 +157,7 @@ fun UnitDetailContent(
         )
         val unit = state.unit
         when {
-            unit != null -> UnitDetailBody(unit, state, onIntent)
+            unit != null -> UnitDetailBody(unit, state, onIntent, offerPanel)
 
             state.error != null -> ErrorState(
                 message = stringResource(state.error.messageRes()),
@@ -171,7 +175,8 @@ fun UnitDetailContent(
 private fun UnitDetailBody(
     unit: UnitListing,
     state: UnitDetailState,
-    onIntent: (UnitDetailIntent) -> Unit
+    onIntent: (UnitDetailIntent) -> Unit,
+    offerPanel: @Composable (Modifier) -> Unit
 ) {
     Column(
         Modifier
@@ -184,6 +189,8 @@ private fun UnitDetailBody(
         PhotoGallery(unit.images, state.photoIndex, onIntent, page)
         UnitHeader(unit, saved = unit.id in state.savedIds, onIntent = onIntent, modifier = page)
         PriceCard(unit, onIntent, page)
+        // The website shows it only on negotiable units; it hides itself while loading or when it has nothing.
+        if (unit.terms.negotiable) offerPanel(page)
         TrustCard(page)
         OwnUnitLink(onClick = { onIntent(UnitDetailIntent.OwnUnitClicked) }, modifier = page)
         SavingsCard(unit, page)

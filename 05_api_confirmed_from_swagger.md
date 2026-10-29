@@ -49,7 +49,7 @@ Units response (live, checked 2026-10-27; fixtures in `app/src/test/resources/fi
 ## Offers (auth)
 | Method | Path | Notes |
 |---|---|---|
-| GET | /api/offers/unit/{unitId} | UnitOfferStateDto: canOffer, reason, askingPrice, floorPrice, maxOffer, step, buyerFeePercent, existing thread |
+| GET | /api/offers/unit/{unitId} | UnitOfferStateDto: negotiable, isOwner, canOffer, reason, askingPrice, floorPrice, maxOffer, step, buyerFeePercent, openThreadsOnUnit, existing thread. Answers signed out too (checked live 2026-10-29: `canOffer: true`, `thread: null`) |
 | POST | /api/offers | `{unitId, amount, cashPlan}` → OfferThreadDto |
 | GET | /api/offers/{id} | OfferThreadDto (includes `moves`, `actions`, `nextMin/nextMax`, `deadlineAt`, moves left) |
 | POST | /api/offers/{id}/raise · /counter | `{amount, cashPlan}` |

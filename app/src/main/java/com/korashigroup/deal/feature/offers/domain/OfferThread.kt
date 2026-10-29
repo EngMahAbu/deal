@@ -181,4 +181,10 @@ interface OffersRepository {
         action: OfferAction,
         amount: Long? = null
     ): ApiResult<OfferThread>
+
+    /** Whether the user can offer on a unit, and their open offer on it. Works signed out too. */
+    suspend fun getUnitOffer(unitId: String): ApiResult<UnitOffer>
+
+    /** A first offer on a unit, paid in full like the website. Returns the new thread. */
+    suspend fun makeOffer(unitId: Int, amount: Long): ApiResult<OfferThread>
 }

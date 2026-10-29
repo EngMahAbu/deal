@@ -25,7 +25,33 @@ interface OffersApi {
         @Path("action") action: String,
         @Body body: OfferAmountRequest
     ): OfferThreadDto
+
+    @GET("api/offers/unit/{unitId}")
+    suspend fun unitOffer(@Path("unitId") unitId: String): UnitOfferStateDto
+
+    @POST("api/offers")
+    suspend fun createOffer(@Body body: CreateOfferRequest): OfferThreadDto
 }
+
+/** Swagger's `UnitOfferStateDto`. */
+@Serializable
+data class UnitOfferStateDto(
+    val negotiable: Boolean = false,
+    val isOwner: Boolean = false,
+    val canOffer: Boolean = false,
+    val reason: String? = null,
+    val askingPrice: Double = 0.0,
+    val floorPrice: Double = 0.0,
+    val maxOffer: Double = 0.0,
+    val step: Double = 0.0,
+    val buyerFeePercent: Double = 0.0,
+    val openThreadsOnUnit: Int = 0,
+    val thread: OfferThreadDto? = null
+)
+
+/** Swagger's `CreateOfferRequest`. */
+@Serializable
+data class CreateOfferRequest(val unitId: Int, val amount: Double, val cashPlan: Int)
 
 /** Swagger's `OfferThreadDto`. */
 @Serializable

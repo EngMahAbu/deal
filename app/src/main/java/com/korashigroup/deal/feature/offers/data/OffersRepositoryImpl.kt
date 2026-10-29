@@ -10,6 +10,7 @@ import com.korashigroup.deal.feature.offers.domain.OfferMoveType
 import com.korashigroup.deal.feature.offers.domain.OfferStatus
 import com.korashigroup.deal.feature.offers.domain.OfferThread
 import com.korashigroup.deal.feature.offers.domain.OffersRepository
+import com.korashigroup.deal.feature.offers.domain.UnitOffer
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -41,7 +42,31 @@ class OffersRepositoryImpl @Inject constructor(private val api: OffersApi, priva
             }
             dto.toDomain()
         }
+
+    override suspend fun getUnitOffer(unitId: String) =
+        safeApiCall(json) { api.unitOffer(unitId).toDomain() }
+
+    override suspend fun makeOffer(unitId: Int, amount: Long) = safeApiCall(json) {
+        api.createOffer(CreateOfferRequest(unitId, amount.toDouble(), CASH_PLAN_FULL)).toDomain()
+    }
 }
+
+// The website always offers "full" (OfferCashPlan 1); it never asks for a plan.
+private const val CASH_PLAN_FULL = 1
+
+internal fun UnitOfferStateDto.toDomain() = UnitOffer(
+    negotiable = negotiable,
+    isOwner = isOwner,
+    canOffer = canOffer,
+    reason = reason?.takeIf { it.isNotBlank() },
+    askingPrice = askingPrice.roundToLong(),
+    floorPrice = floorPrice.roundToLong(),
+    maxOffer = maxOffer.roundToLong(),
+    step = step.roundToLong(),
+    buyerFeePercent = buyerFeePercent,
+    openThreadsOnUnit = openThreadsOnUnit,
+    thread = thread?.toDomain()
+)
 
 internal fun OfferThreadDto.toDomain() = OfferThread(
     id = id,

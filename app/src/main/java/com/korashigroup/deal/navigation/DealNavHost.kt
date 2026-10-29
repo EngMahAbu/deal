@@ -22,6 +22,7 @@ import com.korashigroup.deal.feature.menu.ui.MenuItem
 import com.korashigroup.deal.feature.menu.ui.MenuScreen
 import com.korashigroup.deal.feature.notifications.ui.NotificationsScreen
 import com.korashigroup.deal.feature.offers.ui.OffersScreen
+import com.korashigroup.deal.feature.offers.ui.unit.UnitOfferPanel
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
@@ -142,7 +143,16 @@ private fun NavGraphBuilder.details(
             onOpenVerify = { navigate(VerifyUnitRoute) },
             onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
             onOpenOffers = { navigate(OffersRoute()) },
-            onOpenLogin = { navigate(AuthGraph) }
+            onOpenLogin = { navigate(AuthGraph) },
+            offerPanel = { modifier ->
+                UnitOfferPanel(
+                    onOpenLogin = { navigate(AuthGraph) },
+                    onOpenOffers = { offerId, received ->
+                        navigate(OffersRoute(offerId?.toString(), received))
+                    },
+                    modifier = modifier
+                )
+            }
         )
     }
     composable<LookupsDebugRoute> { LookupsScreen(onBack = back) }

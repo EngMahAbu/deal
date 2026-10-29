@@ -33,7 +33,6 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
-import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.formatDayTime
@@ -43,24 +42,15 @@ import com.korashigroup.deal.feature.offers.domain.OfferThread
 // History bubbles leave room on the other side, like a chat (the website's 85%).
 private val bubbleMaxWidth = 280.dp
 
-/** What the panel needs besides the thread: the open slider or confirmation, and the send state. */
-data class OfferPanelState(
-    val composing: Boolean = false,
-    val pickedAmount: Long? = null,
-    val confirming: OfferAction? = null,
-    val sending: Boolean = false,
-    val error: DataError? = null
-)
-
 /**
  * The website's `m0`: the numbers, the history, and the moves the server allows. Used inside an opened offer card,
- * and later on the unit page for the buyer's own offer.
+ * and on the unit page for the buyer's own offer.
  */
 @Composable
 fun OfferThreadPanel(
     thread: OfferThread,
     panel: OfferPanelState,
-    onIntent: (OffersIntent) -> Unit,
+    onIntent: (OfferPanelIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
@@ -255,13 +245,13 @@ private fun OfferThread.acceptPrice(): Long =
     if (isBuyer) lastSellerCounter ?: 0 else lastBuyerOffer
 
 @Composable
-private fun Actions(thread: OfferThread, sending: Boolean, onIntent: (OffersIntent) -> Unit) {
+private fun Actions(thread: OfferThread, sending: Boolean, onIntent: (OfferPanelIntent) -> Unit) {
     val colors = DealTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
         if (OfferAction.ACCEPT in thread.actions) {
             DealButton(
                 text = stringResource(R.string.offers_accept, price(thread.acceptPrice())),
-                onClick = { onIntent(OffersIntent.ActionClicked(OfferAction.ACCEPT)) },
+                onClick = { onIntent(OfferPanelIntent.ActionClicked(OfferAction.ACCEPT)) },
                 enabled = !sending,
                 leadingIcon = DealIcons.Check,
                 modifier = Modifier.fillMaxWidth()
@@ -274,7 +264,7 @@ private fun Actions(thread: OfferThread, sending: Boolean, onIntent: (OffersInte
                 text = stringResource(
                     if (counter) R.string.offers_counter else R.string.offers_raise
                 ),
-                onClick = { onIntent(OffersIntent.ComposeClicked) },
+                onClick = { onIntent(OfferPanelIntent.ComposeClicked) },
                 variant = DealButtonVariant.Ghost,
                 enabled = !sending,
                 leadingIcon = if (counter) DealIcons.Repeat else DealIcons.TrendingDown,
@@ -288,7 +278,7 @@ private fun Actions(thread: OfferThread, sending: Boolean, onIntent: (OffersInte
                     DealIcons.Close,
                     colors.danger,
                     !sending,
-                    { onIntent(OffersIntent.ActionClicked(OfferAction.REJECT)) },
+                    { onIntent(OfferPanelIntent.ActionClicked(OfferAction.REJECT)) },
                     Modifier.weight(1f)
                 )
             }
@@ -298,7 +288,7 @@ private fun Actions(thread: OfferThread, sending: Boolean, onIntent: (OffersInte
                     DealIcons.Undo,
                     colors.muted,
                     !sending,
-                    { onIntent(OffersIntent.ActionClicked(OfferAction.WITHDRAW)) },
+                    { onIntent(OfferPanelIntent.ActionClicked(OfferAction.WITHDRAW)) },
                     Modifier.weight(1f)
                 )
             }
@@ -336,7 +326,7 @@ private fun TextAction(
 private fun Composer(
     thread: OfferThread,
     panel: OfferPanelState,
-    onIntent: (OffersIntent) -> Unit
+    onIntent: (OfferPanelIntent) -> Unit
 ) {
     val colors = DealTheme.colors
     val amount = thread.sliderAmount(panel.pickedAmount) ?: return
@@ -371,7 +361,7 @@ private fun Composer(
             values = thread.nextAmounts,
             value = amount,
             askingPrice = thread.askingPrice,
-            onChange = { onIntent(OffersIntent.AmountChanged(it)) }
+            onChange = { onIntent(OfferPanelIntent.AmountChanged(it)) }
         )
         if (thread.isBuyer) {
             Text(
@@ -385,13 +375,13 @@ private fun Composer(
         Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
             DealButton(
                 text = stringResource(R.string.offers_send, price(amount)),
-                onClick = { onIntent(OffersIntent.SendAmountClicked) },
+                onClick = { onIntent(OfferPanelIntent.SendAmountClicked) },
                 loading = panel.sending,
                 modifier = Modifier.weight(1f)
             )
             DealButton(
                 text = stringResource(R.string.action_cancel),
-                onClick = { onIntent(OffersIntent.CancelClicked) },
+                onClick = { onIntent(OfferPanelIntent.CancelClicked) },
                 variant = DealButtonVariant.Ghost,
                 enabled = !panel.sending
             )
@@ -404,7 +394,7 @@ private fun Confirm(
     thread: OfferThread,
     action: OfferAction,
     sending: Boolean,
-    onIntent: (OffersIntent) -> Unit
+    onIntent: (OfferPanelIntent) -> Unit
 ) {
     val colors = DealTheme.colors
     val acceptQuestion = if (thread.isBuyer) {
@@ -430,7 +420,7 @@ private fun Confirm(
         Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
             DealButton(
                 text = stringResource(R.string.offers_confirm_yes),
-                onClick = { onIntent(OffersIntent.ConfirmClicked) },
+                onClick = { onIntent(OfferPanelIntent.ConfirmClicked) },
                 variant = if (action == OfferAction.ACCEPT) {
                     DealButtonVariant.Primary
                 } else {
@@ -441,7 +431,7 @@ private fun Confirm(
             )
             DealButton(
                 text = stringResource(R.string.offers_confirm_no),
-                onClick = { onIntent(OffersIntent.CancelClicked) },
+                onClick = { onIntent(OfferPanelIntent.CancelClicked) },
                 variant = DealButtonVariant.Ghost,
                 enabled = !sending
             )

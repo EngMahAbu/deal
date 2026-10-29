@@ -70,7 +70,7 @@ fun OfferCard(
         if (expanded) {
             HorizontalDivider(color = colors.line)
             Column(Modifier.padding(DealSpacing.md)) {
-                OfferThreadPanel(thread, panel, onIntent)
+                OfferThreadPanel(thread, panel, onIntent = { onIntent(OffersIntent.Panel(it)) })
                 TextButton(
                     onClick = { onIntent(OffersIntent.OpenUnitClicked(thread.unitId)) },
                     modifier = Modifier.align(Alignment.CenterHorizontally)

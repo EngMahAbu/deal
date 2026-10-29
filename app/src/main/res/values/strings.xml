@@ -1085,6 +1085,25 @@
     <string name="offers_confirm_yes">أيوه، أكّد</string>
     <string name="offers_confirm_no">لأ</string>
     <string name="offers_open_unit">افتح الوحدة</string>
+    <string name="unit_offer_owner_open">فيه %1$s عرض مفتوح على وحدتك</string>
+    <string name="unit_offer_owner_none">مفيش عروض مفتوحة على وحدتك دلوقتي</string>
+    <string name="unit_offer_owner_button">العروض على وحدتك</string>
+    <string name="unit_offer_yours">عرضك على الوحدة دي</string>
+    <string name="unit_offer_all_mine">كل عروضي</string>
+    <string name="unit_offer_title">السعر مش مناسبك؟</string>
+    <string name="unit_offer_text">صاحب الوحدة مستعد يتفاوض. قوله على السعر اللي تقدر تدفعه، وهو يرد عليك هنا في التطبيق.</string>
+    <string name="unit_offer_negotiate">فاوض على السعر</string>
+    <string name="unit_offer_private">ببلاش، ومن غير ما حد يعرف رقمك أو اسمك</string>
+    <string name="unit_offer_how_much">عايز تدفع كام؟</string>
+    <string name="unit_offer_summary">عرضك لصاحب الوحدة</string>
+    <string name="unit_offer_asking">السعر المطلوب</string>
+    <string name="unit_offer_your_offer">عرضك</string>
+    <string name="unit_offer_save">هتوفّر لو وافق</string>
+    <string name="unit_offer_step_1">اختار السعر اللي يناسبك وابعته</string>
+    <string name="unit_offer_step_2">صاحب الوحدة يوافق، أو يرد عليك بسعر تاني</string>
+    <string name="unit_offer_step_3">لو اتفقتوا، الوحدة بتتحجز لك وإحنا نكلمك</string>
+    <string name="unit_offer_rules">كل طرف عنده 48 ساعة يرد. لو صاحب الوحدة رفض، مش هتقدر تعرض تاني على نفس الوحدة. عمولتنا %1$s%% من سعر الوحدة، بشيك مصرفي بعد التنازل بس.</string>
+    <string name="unit_offer_send">ابعت عرض %1$s</string>
 
     <!-- Notifications (iOS IMG_1149, IMG_1151; the website's bell panel) -->
     <string name="notifications_mark_all_read">علّم الكل مقروء</string>

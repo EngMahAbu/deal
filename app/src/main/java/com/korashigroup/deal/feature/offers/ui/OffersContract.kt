@@ -1,7 +1,6 @@
 package com.korashigroup.deal.feature.offers.ui
 
 import com.korashigroup.deal.core.network.DataError
-import com.korashigroup.deal.feature.offers.domain.OfferAction
 import com.korashigroup.deal.feature.offers.domain.OfferThread
 
 enum class OffersTab { Mine, Received }
@@ -23,13 +22,8 @@ data class OffersState(
     val received: OfferList = OfferList(),
     /** The card opened to its negotiation, as on the website only one at a time. */
     val expandedId: Int? = null,
-    /** The price slider is open on the expanded offer, at this amount (null = its default). */
-    val composing: Boolean = false,
-    val pickedAmount: Long? = null,
-    /** Accept, reject or withdraw waiting for "Yes, confirm". */
-    val confirming: OfferAction? = null,
-    val sending: Boolean = false,
-    val actionError: DataError? = null
+    /** The opened card's slider, confirmation and send state. */
+    val panel: OfferPanelState = OfferPanelState()
 ) {
     val current: OfferList get() = if (tab == OffersTab.Mine) mine else received
 
@@ -38,10 +32,6 @@ data class OffersState(
             (mine.offers + received.offers).firstOrNull { it.id == id }
         }
 }
-
-/** The amount the slider shows: the picked one while the server still allows it, else the thread's default. */
-fun OfferThread.sliderAmount(picked: Long?): Long? =
-    picked?.takeIf { it in nextAmounts } ?: defaultNextAmount
 
 sealed interface OffersIntent {
     /** The screen came back to the foreground, or the minute poll ticked: an offer may have moved elsewhere. */
@@ -53,20 +43,8 @@ sealed interface OffersIntent {
 
     data class OfferClicked(val id: Int) : OffersIntent
 
-    /** "Counter with another price" or "Raise your offer". */
-    data object ComposeClicked : OffersIntent
-
-    data class AmountChanged(val amount: Long) : OffersIntent
-
-    data object SendAmountClicked : OffersIntent
-
-    /** Accept, reject or withdraw: asks to confirm first. */
-    data class ActionClicked(val action: OfferAction) : OffersIntent
-
-    data object ConfirmClicked : OffersIntent
-
-    /** Closes the slider or the confirmation. */
-    data object CancelClicked : OffersIntent
+    /** Something inside the opened card's negotiation. */
+    data class Panel(val intent: OfferPanelIntent) : OffersIntent
 
     data class OpenUnitClicked(val unitId: Int) : OffersIntent
 }
