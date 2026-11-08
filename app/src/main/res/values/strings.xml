@@ -492,11 +492,36 @@
     <string name="lookups_categories">التصنيفات</string>
     <string name="lookups_districts_count">الأحياء: %1$s</string>
 
-    <!-- Your protection (ضمان حقك), opened by Seller rules / Buyer rules. Copy from the website's rules page. -->
+    <!-- Your protection (ضمان حقك), upgraded to 3 tabs (Buy, Sell, Swap) matching website component x5. -->
     <string name="action_close">إغلاق</string>
     <string name="protection_title">حقوقك والتزاماتك</string>
     <string name="protection_subtitle">قواعد بسيطة بتحمي البايع والمشتري. النسخة القانونية الكاملة في %1$s.</string>
+    <string name="protection_subtitle_buy">قواعد بسيطة بتحميك وانت بتشتري وحدة. النسخة القانونية الكاملة في %1$s.</string>
+    <string name="protection_subtitle_sell">قواعد بسيطة بتحميك وانت بتبيع وحدتك. النسخة القانونية الكاملة في %1$s.</string>
+    <string name="protection_subtitle_swap">قواعد بسيطة بتحميك وانت بتبدّل وحدتك. النسخة القانونية الكاملة في %1$s.</string>
     <string name="protection_terms_link">الشروط والأحكام</string>
+
+    <!-- Top 3 Tabs -->
+    <string name="protection_tab_buy">للمشتري</string>
+    <string name="protection_tab_sell">للبائع</string>
+    <string name="protection_tab_swap">للتبديل</string>
+
+    <!-- Golden Rules -->
+    <string name="protection_golden_zero_title">صفر أوفر برايس</string>
+    <string name="protection_golden_zero_buy_text">بتدفع اللي البايع دفعه. مش جنيه زيادة.</string>
+    <string name="protection_golden_zero_sell_text">السعر هو اللي دفعته. مش جنيه زيادة.</string>
+    <string name="protection_golden_developer_title">التنازل في مقر المطور</string>
+    <string name="protection_golden_dev_buy_text">التنازل بيتم رسمي في مقر المطور، وبتدفع بشيك مصرفي.</string>
+    <string name="protection_golden_dev_sell_text">التنازل بيتم رسمي في مقر المطور، وبتقبض بشيك مصرفي.</string>
+    <string name="protection_golden_dev_swap_text">التنازل بيتم رسمي في نفس اليوم عند كل مطور، والفرق بشيك مصرفي.</string>
+    <string name="protection_golden_writing_title">كل حاجة مكتوبة</string>
+    <string name="protection_golden_writing_buy_text">المديونية والرسوم مكتوبة في الإعلان قبل ما تقرر.</string>
+    <string name="protection_golden_writing_sell_text">المديونية والرسوم بتتكتب في إعلانك قبل ما المشتري يقرر.</string>
+    <string name="protection_golden_writing_swap_text">مديونية الوحدتين مكتوبة قبل ما تقرر.</string>
+    <string name="protection_golden_agreement_title">موافقة الطرفين</string>
+    <string name="protection_golden_agreement_text">مفيش بدل غير بموافقة المالكين الاتنين.</string>
+
+    <!-- Legacy promise strings (preserved for compatibility) -->
     <string name="protection_promise_zero_title">صفر أوفر برايس</string>
     <string name="protection_promise_zero_text">السعر هو اللي البايع دفعه. مش جنيه زيادة.</string>
     <string name="protection_promise_no_money_title">مفيش فلوس قبل التنازل</string>
@@ -505,46 +530,91 @@
     <string name="protection_promise_writing_text">المديونية والرسوم بتتكتب في إعلانك قبل ما المشتري يقرر.</string>
     <string name="protection_promise_source_title">كل رقم معروف مصدره</string>
     <string name="protection_promise_source_text">اللي اتأكدنا منه بالمستندات مكتوب عليه \"متأكد\"، والتقديري مكتوب عليه \"تقديري\".</string>
+
     <string name="protection_side_seller">لو هتبيع</string>
     <string name="protection_side_buyer">لو هتشتري</string>
+
+    <!-- Seller Rules -->
     <string name="protection_seller_owners_title">الملّاك بس — مفيش سماسرة</string>
     <string name="protection_seller_owners_text">العقد باسمك، أو معاك توكيل رسمي بنراجعه. ممنوع السماسرة والوسطاء يعرضوا وحدات، وأي وحدة يبان إنها من وسيط بتتشال نهائياً.</string>
-    <string name="protection_seller_price_title">السعر = اللي دفعته</string>
-    <string name="protection_seller_price_text">تقدر تعمل خصم على سعر الوحده ، بس ما تقدرش تزوّد.</string>
+    <string name="protection_seller_price_title">السعر = اللي دفعته / صفر عموله عليك</string>
+    <string name="protection_seller_price_text">تقدر تعمل خصم على سعر الوحده ، بس ما تقدرش تزوّد.\nمش هتدفع لينا ولا جنيه عموله</string>
     <string name="protection_seller_fee_title">صفر عمولة عليك</string>
     <string name="protection_seller_fee_text">مش هتدفع لينا ولا جنيه عموله.</string>
     <string name="protection_seller_dues_title">قول على المديونية</string>
     <string name="protection_seller_dues_text">أي أقساط متأخرة أو غرامات لازم تتكتب. لو اتخبّت، الإعلان بيتشال.</string>
     <string name="protection_seller_review_title">مراجعة قبل النشر</string>
     <string name="protection_seller_review_text">بنراجع العقد وكشف الحساب خلال 24 ساعة.</string>
+    <string name="protection_seller_promise_title">وعد بيع مكتوب</string>
+    <string name="protection_seller_promise_text">لما تتفق مع المشتري بيتكتب بينكم وعد بيع في مقر شركتنا، فيه كل البنود الخاصة بالوحدة والسعر.</string>
+    <string name="protection_seller_tax_title">ضريبه التصرفات العقاريه</string>
+    <string name="protection_seller_tax_text">هيستلم البايع من المشتري وقت توقيع عقد وعد البيع نقدًا أو بشيك مصرفي عربون %1$s%% من إجمالي قيمة الوحدة ليسدد ضريبة التصرفات العقارية، على أن تُخصم هذه القيمة من إجمالي المبلغ المسدد من المشتري للبايع مقابل التنازل عن الوحدة العقارية في مقر المطور.</string>
+    <string name="protection_seller_booking_title">حجز الميعاد لجلسه التنازل عند المطور</string>
+    <string name="protection_seller_booking_text">بعد توقيع عقد وعد البيع بين البايع و المشترى يقوم البايع بحجز معاد لجلسه التنازل عند المطور و بتبلغنا بيه.</string>
     <string name="protection_seller_paid_title">تقبض في مقر المطور</string>
     <string name="protection_seller_paid_text">بتجيب معاك أصل عقد الوحدة و مستندات الوحده، وبتقبض بشيك مصرفي، وشيكاتك القديمة بترجعلك في نفس اليوم.</string>
     <string name="protection_seller_private_title">تقدر تختار العرض الخاص</string>
     <string name="protection_seller_private_text">وحدتك ما تظهرش في الموقع خالص، وبنعرضها بس على مشترين متحقق منهم ومناسبين ليها.</string>
     <string name="protection_seller_advice_title">مصلحتك فين</string>
     <string name="protection_seller_advice_text">بنعرض عليك كل الاختيارات، وهننصحك لو الأحسن ليك إنك تكمّل تعقدك أو تبدّل وحدتك.</string>
-    <string name="protection_withdraw_title">تقدر تنسحب</string>
+    <string name="protection_withdraw_title">حرية الانسحاب</string>
     <string name="protection_seller_withdraw_text">قبل التوقيع على عقد وعد البيع، ودون أي تكلفة.</string>
+
+    <!-- Buyer Rules -->
     <string name="protection_buyer_pay_title">تدفع اللي البايع دفعه بس</string>
     <string name="protection_buyer_pay_text">والباقي أقساط للمطور بنفس نظامها القديم.</string>
+    <string name="protection_buyer_deposit_title">العربون</string>
+    <string name="protection_buyer_deposit_text">هيستلم البايع من المشتري وقت توقيع عقد وعد البيع نقدًا أو بشيك مصرفي عربون %1$s%% من إجمالي قيمة الوحدة، على أن تُخصم هذه القيمة من إجمالي المبلغ المسدد من المشتري للبايع مقابل التنازل عن الوحدة العقارية في مقر المطور.</string>
     <string name="protection_buyer_fee_title">عمولتنا %1$s%% من إجمالي قيمة الوحدة طبقًا للعقد</string>
     <string name="protection_buyer_fee_text">بشيك مصرفي في جلسة إتمام التنازل عند المطور. لو التنازل ما تمش لأي سبب، مفيش عمولة على حد.</string>
     <string name="protection_buyer_costs_title">رسوم التنازل على المشتري</string>
     <string name="protection_buyer_costs_text">رسوم التنازل عند المطور بيدفعها المشتري، وقيمتها بتختلف حسب المطور.</string>
     <string name="protection_buyer_interest_title">إنك تقول مهتم ببلاش</string>
-    <string name="protection_buyer_interest_text">دوس \"مهتم بالشراء\" من صفحة الوحدة وفريقنا يكلّمك يكمّل معاك.</string>
+    <string name="protection_buyer_interest_text">اضغط \"مهتم بالشراء\" من صفحة الوحدة وفريقنا يكلّمك يكمّل معاك.</string>
+    <string name="protection_buyer_promise_title">وعد بيع مكتوب</string>
+    <string name="protection_buyer_promise_text">لما تتفق مع البايع بيتكتب بينكم وعد بيع في مقر شركتنا، فيه كل البنود الخاصة بالوحدة والسعر.</string>
+    <string name="protection_buyer_cheques_title">صور الشيكات للمراجعة</string>
+    <string name="protection_buyer_cheques_text">بعد توقيع عقد وعد البيع بتبعت للشركة صورة الشيك المصرفي الخاص بمستحقات البايع وصورة شيك العمولة للمراجعة.</string>
     <string name="protection_buyer_overdue_title">المتأخرات مش عليك</string>
     <string name="protection_buyer_overdue_text">بتتسدد للمطور يوم التنازل وتتخصم من البايع.</string>
     <string name="protection_buyer_contract_title">العقد بيبقى باسمك</string>
     <string name="protection_buyer_contract_text">بعد التنازل العقد والشيكات الجديدة باسمك.</string>
     <string name="protection_buyer_withdraw_text">تقدر تنسحب في أي وقت قبل توقيع عقد وعد البيع.</string>
+
+    <!-- Swap Rules -->
+    <string name="protection_swap_review_title">مراجعة العقدين</string>
+    <string name="protection_swap_review_text">بنراجع العقدين، وبنساعدكم في تقييم الوحدتين.</string>
+    <string name="protection_swap_difference_title">الفرق بسعر النهارده</string>
+    <string name="protection_swap_difference_text">بيتحسب بعد تحديد سعر الوحدتين النهارده، واللي بيتدفع هو الفرق بين الوحدتين بس.</string>
+    <string name="protection_swap_cheque_title">الفرق بشيك مصرفي</string>
+    <string name="protection_swap_cheque_text">بيستلمه صاحب الوحدة الأعلى سعرًا من الطرف التاني في جلسة التنازل.</string>
+    <string name="protection_swap_fees_title">ضريبة التصرفات العقارية ورسوم التنازل</string>
+    <string name="protection_swap_fees_text">يسدد الطرفين ضريبه التصرفات العقارية عند المطور الخاص بكل طرف , اما رسوم التنازل يسددها المتنازل إليه للمطور التابع للمتنازل .</string>
+    <string name="protection_swap_transfer_title">التنازل</string>
+    <string name="protection_swap_transfer_text">التنازل لكل طرف بيتم فى نفس اليوم فى وجود المستشار العقارى الخاص بشركتنا.</string>
+    <string name="protection_swap_plan_title">كل واحد يكمّل أقساط اللي خده</string>
+    <string name="protection_swap_plan_text">اثناء جلسه التنازل بيستلم المتنازل شيكاته القديمه من المطور التى تخص الاقساط المتبقيه و بيقدم المتنازل اليه شيكات جديده بنفس قيمه الاقساط و مدد السداد.</string>
+    <string name="protection_swap_fee_title">عمولتنا %1$s%% على كل طرف</string>
+    <string name="protection_swap_fee_text">كل طرف بيسدد %1$s%% من اجمالى سعر الوحده الى هتتنقل ملكيتها اليه</string>
+    <string name="protection_swap_privacy_title">سرية بياناتك</string>
+    <string name="protection_swap_privacy_text">اسمك ورقمك مش بيظهروا لأي طرف.</string>
+
+    <string name="protection_promise_details">تفاصيل عقد وعد البيع</string>
+
+    <!-- Forbidden / Never -->
     <string name="protection_never_title">ممنوع</string>
+    <string name="protection_never_seller_cheque">تتنازل عن الوحده قبل الاطلاع على الشيك المصرفى.</string>
     <string name="protection_never_seller_deposit">تاخد عربون أو أي فلوس برّه يوم التنازل</string>
     <string name="protection_never_seller_markup">تطلب أي مبلغ فوق اللي دفعته</string>
-    <string name="protection_never_seller_originals">تسلّم أصل العقد أو الشيكات لحد قبل التنازل</string>
+    <string name="protection_never_seller_originals">تسلّم أصل العقد أو الشيكات لحد قبل التنازل.</string>
     <string name="protection_never_buyer_transfer">تحوّل فلوس على حساب شخصي</string>
     <string name="protection_never_buyer_impostor">تصدّق حد بيقول إنه من طرفنا من غير ما تتأكد على %1$s</string>
+
+    <!-- Transfer Day -->
     <string name="protection_day_title">يوم التنازل بيحصل إيه؟</string>
+    <string name="protection_swap_day_title">يوم البدل بيحصل إيه؟</string>
+
+    <!-- Legacy day strings -->
     <string name="protection_day1_title">الطرفين في مقر المطور</string>
     <string name="protection_day1_text">ومعاهم مستشار من عندنا</string>
     <string name="protection_day2_title">المشتري يسلّم شيك مصرفي</string>
@@ -553,9 +623,47 @@
     <string name="protection_day3_text">ويرجّع للبايع شيكاته القديمة</string>
     <string name="protection_day4_title">المشتري يكمّل الأقساط</string>
     <string name="protection_day4_text">بشيكات جديدة باسمه</string>
+
+    <!-- Seller Day Steps -->
+    <string name="protection_day_seller_step1_title">انت والمشتري في مقر المطور</string>
+    <string name="protection_day_seller_step1_text">ومعاكم مستشار من عندنا</string>
+    <string name="protection_day_seller_step2_title">تستلم شيك مصرفي</string>
+    <string name="protection_day_seller_step2_text">بإجمالي اللي سددته من تمن الوحدة طبقًا للعقد، مخصوم منه العربون اللي استلمته</string>
+    <string name="protection_day_seller_step3_title">توقيع الطرفين على عقد التنازل</string>
+    <string name="protection_day_seller_step3_text">عند المطور</string>
+    <string name="protection_day_seller_step4_title">شيكاتك القديمة بترجعلك</string>
+    <string name="protection_day_seller_step4_text">في نفس اليوم</string>
+
+    <!-- Buyer Day Steps -->
+    <string name="protection_day_buyer_step1_title">انت والبايع في مقر المطور</string>
+    <string name="protection_day_buyer_step1_text">ومعاكم مستشار من عندنا</string>
+    <string name="protection_day_buyer_step2_title">تسلّم البايع شيك مصرفي</string>
+    <string name="protection_day_buyer_step2_text">بإجمالي اللي البايع سدده من تمن الوحدة طبقًا للعقد، مخصوم منه العربون اللي دفعته</string>
+    <string name="protection_day_buyer_step3_title">مصاريف التنازل</string>
+    <string name="protection_day_buyer_step3_text">بتدفعها عند المطور</string>
+    <string name="protection_day_buyer_step4_title">توقيع الطرفين على عقد التنازل</string>
+    <string name="protection_day_buyer_step4_text">عند المطور</string>
+    <string name="protection_day_buyer_step5_title">دفتر شيكات جديد</string>
+    <string name="protection_day_buyer_step5_text">باسمك، عشان تكمّل الأقساط</string>
+    <string name="protection_day_buyer_step6_title">عمولتنا</string>
+    <string name="protection_day_buyer_step6_text">%1$s%% من إجمالي قيمة الوحدة طبقًا للعقد، بشيك مصرفي بتسلّمه لمندوب الشركة في جلسة إتمام التنازل عند المطور</string>
+
+    <!-- Swap Day Steps -->
+    <string name="protection_day_swap_step1_title">المالكين عند كل مطور</string>
+    <string name="protection_day_swap_step1_text">ومعاكم مستشار من عندنا</string>
+    <string name="protection_day_swap_step2_title">الفرق بشيك مصرفي</string>
+    <string name="protection_day_swap_step2_text">لصاحب الوحدة الأعلى سعرًا، في جلسة التنازل</string>
+    <string name="protection_day_swap_step3_title">توقيع الطرفين على عقدي التنازل</string>
+    <string name="protection_day_swap_step3_text">عند كل مطور، في نفس اليوم</string>
+    <string name="protection_day_swap_step4_title">كل واحد يكمّل الأقساط</string>
+    <string name="protection_day_swap_step4_text">أقساط الوحدة اللي خدها</string>
+    <string name="protection_day_swap_step5_title">عمولتنا</string>
+    <string name="protection_day_swap_step5_text">%1$s%% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه، بشيك مصرفي في جلسة التنازل</string>
+
     <string name="protection_contact_title">حد خالف القواعد أو عندك سؤال؟</string>
     <string name="protection_contact_text">كلمنا على %1$s أو واتساب</string>
     <string name="protection_browse_units">تصفح الوحدات</string>
+    <string name="protection_swap_cta">بدّل وحدتك</string>
     <string name="protection_whatsapp_text">عندي سؤال عن القواعد</string>
     <!-- Auth: Login (iOS IMG_1078) -->
     <string name="login_title">تسجيل الدخول</string>

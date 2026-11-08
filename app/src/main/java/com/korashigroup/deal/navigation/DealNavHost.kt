@@ -50,8 +50,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     composable<HomeRoute> {
         HomeScreen(
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenSellerRules = { navigate(ProtectionRoute(buyer = false)) },
-            onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
+            onOpenSellerRules = { navigate(ProtectionRoute(tab = "sell")) },
+            onOpenBuyerRules = { navigate(ProtectionRoute(tab = "buy")) },
             onOpenVerifyUnit = { navigate(VerifyUnitRoute()) },
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenSellTab = { openTab(TopLevelDestination.Sell) },
@@ -62,7 +62,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     }
     composable<SellRoute> {
         SellScreen(
-            onOpenRules = { navigate(ProtectionRoute(buyer = false)) },
+            onOpenRules = { navigate(ProtectionRoute(tab = "sell")) },
             onOpenTerms = { navigate(TermsRoute) },
             // iOS: "Track your request" opens My account, where the sell requests are listed.
             onOpenSellRequests = { openTab(TopLevelDestination.Account) }
@@ -123,7 +123,8 @@ private fun NavGraphBuilder.details(
             onClose = back,
             onOpenTerms = { navigate(TermsRoute) },
             onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
-            onOpenBuy = { navController.navigateToTab(TopLevelDestination.Buy) }
+            onOpenBuy = { navController.navigateToTab(TopLevelDestination.Buy) },
+            onOpenSwap = { navController.navigateToTab(TopLevelDestination.Swap) }
         )
     }
     composable<VerifyUnitRoute> {
@@ -200,7 +201,7 @@ private fun NavGraphBuilder.profileScreens(
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
             onOpenSwap = { openTab(TopLevelDestination.Swap) },
-            onOpenRules = { navigate(ProtectionRoute()) }
+            onOpenRules = { navigate(ProtectionRoute(tab = "buy")) }
         )
     }
     composable<MySellRequestsRoute> {
@@ -260,7 +261,7 @@ private fun NavHostController.openMenuItem(item: MenuItem) {
 
         MenuItem.MyAccount -> navigateToTab(TopLevelDestination.Account)
 
-        MenuItem.Protection -> navigate(ProtectionRoute())
+        MenuItem.Protection -> navigate(ProtectionRoute(tab = "buy"))
 
         MenuItem.Saved -> navigate(FavouritesRoute)
 

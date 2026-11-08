@@ -53,8 +53,8 @@ import kotlinx.serialization.Serializable
 // Home > Sell's "Free statement" / "Get my statement": the statement inquiry (placeholder until M7)
 @Serializable data object StatementRequestRoute
 
-// Home's Seller rules / Buyer rules open Your protection on that side
-@Serializable data class ProtectionRoute(val buyer: Boolean = false)
+// Home's Seller rules / Buyer rules / Swap rules open Your protection on that tab
+@Serializable data class ProtectionRoute(val buyer: Boolean = false, val tab: String? = null)
 
 // Unit verification by code (Slice 2)
 @Serializable data class VerifyUnitRoute(val code: String? = null)

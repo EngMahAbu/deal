@@ -488,11 +488,36 @@
     <string name="lookups_categories">Categories</string>
     <string name="lookups_districts_count">Districts: %1$s</string>
 
-    <!-- Your protection, opened by Seller rules / Buyer rules. Copy from the iOS app, else the website. -->
+    <!-- Your protection, upgraded to 3 tabs (Buy, Sell, Swap) matching website component x5. -->
     <string name="action_close">Close</string>
     <string name="protection_title">Rights &amp; Duties</string>
     <string name="protection_subtitle">Simple rules that protect the seller and the buyer. The full legal version is in the %1$s.</string>
+    <string name="protection_subtitle_buy">Simple rules that protect you when you buy a unit. The full legal version is in the %1$s.</string>
+    <string name="protection_subtitle_sell">Simple rules that protect you when you sell your unit. The full legal version is in the %1$s.</string>
+    <string name="protection_subtitle_swap">Simple rules that protect you when you swap your unit. The full legal version is in the %1$s.</string>
     <string name="protection_terms_link">Terms &amp; Conditions</string>
+
+    <!-- Top 3 Tabs -->
+    <string name="protection_tab_buy">For buyers</string>
+    <string name="protection_tab_sell">For sellers</string>
+    <string name="protection_tab_swap">For swap</string>
+
+    <!-- Golden Rules -->
+    <string name="protection_golden_zero_title">Zero overprice</string>
+    <string name="protection_golden_zero_buy_text">You pay what the seller paid. Not a pound more.</string>
+    <string name="protection_golden_zero_sell_text">The price is what you paid. Not a pound more.</string>
+    <string name="protection_golden_developer_title">Transfer at the developer</string>
+    <string name="protection_golden_dev_buy_text">The transfer is signed at the developer, and you pay by bank cheque.</string>
+    <string name="protection_golden_dev_sell_text">The transfer is signed at the developer, and you are paid by bank cheque.</string>
+    <string name="protection_golden_dev_swap_text">The transfers are signed officially on the same day at each developer, and the difference is paid by bank cheque.</string>
+    <string name="protection_golden_writing_title">Everything in writing</string>
+    <string name="protection_golden_writing_buy_text">Dues and fees are listed before you decide.</string>
+    <string name="protection_golden_writing_sell_text">Dues and fees are listed on your unit before a buyer decides.</string>
+    <string name="protection_golden_writing_swap_text">Both units\' dues are in writing before you decide.</string>
+    <string name="protection_golden_agreement_title">Both owners agree</string>
+    <string name="protection_golden_agreement_text">No swap without both owners saying yes.</string>
+
+    <!-- Legacy promise strings (preserved for compatibility) -->
     <string name="protection_promise_zero_title">Zero over-price</string>
     <string name="protection_promise_zero_text">The price is what the seller paid. Not a pound more.</string>
     <string name="protection_promise_no_money_title">No money before the transfer</string>
@@ -501,46 +526,91 @@
     <string name="protection_promise_writing_text">Arrears and fees are written in the listing before you decide.</string>
     <string name="protection_promise_source_title">Every number has a known source</string>
     <string name="protection_promise_source_text">What we confirmed from documents is marked \"verified\"; estimates are marked \"estimate\".</string>
+
     <string name="protection_side_seller">If you\'re selling</string>
     <string name="protection_side_buyer">If you\'re buying</string>
+
+    <!-- Seller Rules -->
     <string name="protection_seller_owners_title">Owners only — no brokers</string>
-    <string name="protection_seller_owners_text">The contract is in your name, or you hold an official power of attorney we review. Brokers and middlemen may not list units, and any unit that looks like it\'s from a middleman is removed for good.</string>
-    <string name="protection_seller_price_title">The price = what you paid</string>
-    <string name="protection_seller_price_text">You can offer a discount, never add on top.</string>
+    <string name="protection_seller_owners_text">The contract is in your name, or you hold a formal power of attorney we review. Brokers and middlemen may not list; any unit found to come from one is removed for good.</string>
+    <string name="protection_seller_price_title">Price = what you paid / zero fee for you</string>
+    <string name="protection_seller_price_text">You can offer a discount on the unit price, but you can\'t add anything on top.\nYou won\'t pay us a single pound in fees.</string>
     <string name="protection_seller_fee_title">Zero commission for you</string>
-    <string name="protection_seller_fee_text">You won\'t pay us a single pound.</string>
+    <string name="protection_seller_fee_text">You won\'t pay us a single pound in fees.</string>
     <string name="protection_seller_dues_title">Declare all dues</string>
     <string name="protection_seller_dues_text">Any overdue installments or fines must be listed. Hidden dues get the listing removed.</string>
     <string name="protection_seller_review_title">Reviewed before listing</string>
     <string name="protection_seller_review_text">We check the contract and statement within 24h.</string>
+    <string name="protection_seller_promise_title">A written promise of sale</string>
+    <string name="protection_seller_promise_text">Once you agree with a buyer, you both sign a promise of sale at our office, with all unit terms and the price.</string>
+    <string name="protection_seller_tax_title">Real-estate disposal tax</string>
+    <string name="protection_seller_tax_text">When the promise of sale is signed, the seller receives from the buyer, in cash or by bank cheque, a deposit of %1$s%% of the total unit value, to pay the real-estate disposal tax. This amount is deducted from the total the buyer pays the seller for the transfer of the unit at the developer\'s office.</string>
+    <string name="protection_seller_booking_title">Booking the transfer session at the developer</string>
+    <string name="protection_seller_booking_text">After the seller and buyer sign the promise of sale, the seller books a date for the transfer session at the developer and lets us know.</string>
     <string name="protection_seller_paid_title">Paid at the developer</string>
-    <string name="protection_seller_paid_text">You bring the original unit contract, you are paid by bank cheque, and your old cheques are returned the same day.</string>
+    <string name="protection_seller_paid_text">You bring the original unit contract and the unit documents, you are paid by bank cheque, and your old cheques are returned the same day.</string>
     <string name="protection_seller_private_title">You can choose a private offer</string>
     <string name="protection_seller_private_text">Your unit doesn\'t appear on the site at all, and we only show it to verified buyers who fit.</string>
-    <string name="protection_seller_advice_title">Honest advice</string>
+    <string name="protection_seller_advice_title">Where your interest lies</string>
     <string name="protection_seller_advice_text">We lay out every option, and we\'ll advise you if you\'re better off keeping your contract or swapping your unit.</string>
     <string name="protection_withdraw_title">You can withdraw</string>
     <string name="protection_seller_withdraw_text">Before signing the promise of sale, at no cost.</string>
+
+    <!-- Buyer Rules -->
     <string name="protection_buyer_pay_title">Pay only what the seller paid</string>
-    <string name="protection_buyer_pay_text">The rest continues as installments to the developer.</string>
+    <string name="protection_buyer_pay_text">The rest continues as installments to the developer, on the same original plan.</string>
+    <string name="protection_buyer_deposit_title">Deposit</string>
+    <string name="protection_buyer_deposit_text">When the promise of sale is signed, the seller receives from the buyer, in cash or by bank cheque, a deposit of %1$s%% of the total unit value. This amount is deducted from the total the buyer pays the seller for the transfer of the unit at the developer\'s office.</string>
     <string name="protection_buyer_fee_title">Our fee is %1$s%% of the total unit value per the contract</string>
     <string name="protection_buyer_fee_text">By bank cheque at the transfer session at the developer. If the transfer doesn\'t complete, for any reason, nobody pays a fee.</string>
     <string name="protection_buyer_costs_title">Transfer fee is on the buyer</string>
     <string name="protection_buyer_costs_text">The developer\'s transfer fee is paid by the buyer; the amount differs by developer.</string>
     <string name="protection_buyer_interest_title">Showing interest is free</string>
     <string name="protection_buyer_interest_text">Tap \"Interested in buying\" on the unit page and our team calls you to go ahead.</string>
+    <string name="protection_buyer_promise_title">A written promise of sale</string>
+    <string name="protection_buyer_promise_text">Once you agree with the seller, you both sign a promise of sale at our office, with all unit terms and the price.</string>
+    <string name="protection_buyer_cheques_title">Cheque copies for review</string>
+    <string name="protection_buyer_cheques_text">After signing the promise of sale, you send the company a copy of the bank cheque for the seller\'s dues and a copy of the fee cheque for review.</string>
     <string name="protection_buyer_overdue_title">Overdues aren\'t on you</string>
     <string name="protection_buyer_overdue_text">They\'re settled on transfer day and deducted from the seller.</string>
     <string name="protection_buyer_contract_title">The contract becomes yours</string>
     <string name="protection_buyer_contract_text">After transfer, the contract and new cheques are in your name.</string>
     <string name="protection_buyer_withdraw_text">You can back out any time before signing the promise of sale.</string>
+
+    <!-- Swap Rules -->
+    <string name="protection_swap_review_title">Both contracts checked</string>
+    <string name="protection_swap_review_text">We review both contracts and help you value both units.</string>
+    <string name="protection_swap_difference_title">The difference at today\'s price</string>
+    <string name="protection_swap_difference_text">It\'s worked out after setting both units\' price today, and only the difference between them is paid.</string>
+    <string name="protection_swap_cheque_title">The difference by bank cheque</string>
+    <string name="protection_swap_cheque_text">The owner of the pricier unit receives it from the other side at the transfer session.</string>
+    <string name="protection_swap_fees_title">Disposal tax and transfer fee</string>
+    <string name="protection_swap_fees_text">Each side pays the disposal tax at their own developer, while the transfer fee is paid by the transferee to the transferor\'s developer.</string>
+    <string name="protection_swap_transfer_title">The transfer</string>
+    <string name="protection_swap_transfer_text">Each side\'s transfer takes place on the same day, with our real-estate advisor present.</string>
+    <string name="protection_swap_plan_title">Each carries on the plan they took</string>
+    <string name="protection_swap_plan_text">During the transfer session, the transferor receives from the developer their old cheques for the remaining installments, and the transferee provides new cheques with the same installment amounts and payment periods.</string>
+    <string name="protection_swap_fee_title">Our fee is %1$s%% from each side</string>
+    <string name="protection_swap_fee_text">Each side pays %1$s%% of the total price of the unit whose ownership passes to them.</string>
+    <string name="protection_swap_privacy_title">Your details stay hidden</string>
+    <string name="protection_swap_privacy_text">Nobody sees your name or number.</string>
+
+    <string name="protection_promise_details">Promise of sale details</string>
+
+    <!-- Forbidden / Never -->
     <string name="protection_never_title">Not allowed</string>
+    <string name="protection_never_seller_cheque">Transferring the unit before seeing the bank cheque.</string>
     <string name="protection_never_seller_deposit">Taking a deposit or any money outside on transfer day</string>
     <string name="protection_never_seller_markup">Asking for any amount above what you paid</string>
-    <string name="protection_never_seller_originals">Handing over the original contract or the cheques to anyone before the transfer</string>
+    <string name="protection_never_seller_originals">Handing over the original contract or cheques before transfer.</string>
     <string name="protection_never_buyer_transfer">Transferring money to a personal account</string>
     <string name="protection_never_buyer_impostor">Trusting anyone claiming to be us without checking on %1$s</string>
+
+    <!-- Transfer Day -->
     <string name="protection_day_title">What happens on transfer day?</string>
+    <string name="protection_swap_day_title">What happens on swap day?</string>
+
+    <!-- Legacy day strings -->
     <string name="protection_day1_title">Both sides at the developer\'s office</string>
     <string name="protection_day1_text">With an advisor from us</string>
     <string name="protection_day2_title">The buyer hands over a bank cheque</string>
@@ -549,9 +619,47 @@
     <string name="protection_day3_text">And gives the seller their old cheques back</string>
     <string name="protection_day4_title">The buyer carries on the instalments</string>
     <string name="protection_day4_text">With new cheques in their name</string>
+
+    <!-- Seller Day Steps -->
+    <string name="protection_day_seller_step1_title">You and the buyer at the developer</string>
+    <string name="protection_day_seller_step1_text">With one of our advisors</string>
+    <string name="protection_day_seller_step2_title">You receive a bank cheque</string>
+    <string name="protection_day_seller_step2_text">For the total you paid towards the unit price per the contract, minus the deposit you received</string>
+    <string name="protection_day_seller_step3_title">Both parties sign the transfer contract</string>
+    <string name="protection_day_seller_step3_text">At the developer</string>
+    <string name="protection_day_seller_step4_title">Your old cheques come back</string>
+    <string name="protection_day_seller_step4_text">The same day</string>
+
+    <!-- Buyer Day Steps -->
+    <string name="protection_day_buyer_step1_title">You and the seller at the developer</string>
+    <string name="protection_day_buyer_step1_text">With one of our advisors</string>
+    <string name="protection_day_buyer_step2_title">You hand the seller a bank cheque</string>
+    <string name="protection_day_buyer_step2_text">For the total the seller paid towards the unit price per the contract, minus the deposit you paid</string>
+    <string name="protection_day_buyer_step3_title">Transfer fees</string>
+    <string name="protection_day_buyer_step3_text">You pay them at the developer</string>
+    <string name="protection_day_buyer_step4_title">Both parties sign the transfer contract</string>
+    <string name="protection_day_buyer_step4_text">At the developer</string>
+    <string name="protection_day_buyer_step5_title">A new cheque book</string>
+    <string name="protection_day_buyer_step5_text">In your name, to continue the plan</string>
+    <string name="protection_day_buyer_step6_title">Our fee</string>
+    <string name="protection_day_buyer_step6_text">%1$s%% of the total unit value per the contract, by bank cheque handed to our representative at the transfer session at the developer</string>
+
+    <!-- Swap Day Steps -->
+    <string name="protection_day_swap_step1_title">Both owners at each developer</string>
+    <string name="protection_day_swap_step1_text">With one of our advisors</string>
+    <string name="protection_day_swap_step2_title">The difference by bank cheque</string>
+    <string name="protection_day_swap_step2_text">To the owner of the pricier unit, at the transfer session</string>
+    <string name="protection_day_swap_step3_title">Both owners sign the two transfer contracts</string>
+    <string name="protection_day_swap_step3_text">At each developer, on the same day</string>
+    <string name="protection_day_swap_step4_title">Each continues the plan</string>
+    <string name="protection_day_swap_step4_text">For the unit they took</string>
+    <string name="protection_day_swap_step5_title">Our fee</string>
+    <string name="protection_day_swap_step5_text">%1$s%% from each side, of the total price of the unit whose ownership passes to them, by bank cheque at the transfer session</string>
+
     <string name="protection_contact_title">Did someone break the rules, or do you have a question?</string>
     <string name="protection_contact_text">Call us on %1$s or WhatsApp</string>
     <string name="protection_browse_units">Browse units</string>
+    <string name="protection_swap_cta">Swap your unit</string>
     <string name="protection_whatsapp_text">I have a question about the rules</string>
     <!-- Auth: Login (iOS IMG_1078) -->
     <string name="login_title">Log in</string>

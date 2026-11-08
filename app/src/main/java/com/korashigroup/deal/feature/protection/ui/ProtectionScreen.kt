@@ -39,15 +39,14 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.CollectEffects
 import com.korashigroup.deal.core.util.WebLinks
-import com.korashigroup.deal.feature.home.ui.SafetySection
 
-// Position of the side switch in the list (header, promises, safety tiles, switch), for "Seller rules" to scroll to.
-private const val SIDE_TOGGLE_INDEX = 3
+// Position of the rules in the list (header, golden rules, rules), for scrolling.
+private const val RULES_INDEX = 2
 
 /**
- * "Your protection" (website "ضمان حقك"), after the iOS app (screenshots IMG_0996–1005): promises, the safety
- * tiles, the selling/buying rules, what's not allowed, transfer day and a contact card. iOS shows it as a sheet
- * with Close; here it is a full screen with the same bar.
+ * "Your protection" (website "حقوقك والتزاماتك"), matching web component x5 with 3 top tabs
+ * (Buy, Sell, Swap), golden rules cards, numbered rules, promise of sale details link,
+ * forbidden items, transfer day timeline and contact CTA.
  */
 @Composable
 fun ProtectionScreen(
@@ -55,6 +54,7 @@ fun ProtectionScreen(
     onOpenTerms: () -> Unit,
     onOpenSell: () -> Unit,
     onOpenBuy: () -> Unit,
+    onOpenSwap: () -> Unit,
     viewModel: ProtectionViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -63,7 +63,7 @@ fun ProtectionScreen(
     val resources = LocalResources.current
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
-            ProtectionEffect.ScrollToRules -> listState.animateScrollToItem(SIDE_TOGGLE_INDEX)
+            ProtectionEffect.ScrollToRules -> listState.animateScrollToItem(RULES_INDEX)
 
             ProtectionEffect.OpenTerms -> onOpenTerms()
 
@@ -75,6 +75,8 @@ fun ProtectionScreen(
             ProtectionEffect.OpenSell -> onOpenSell()
 
             ProtectionEffect.OpenBuy -> onOpenBuy()
+
+            ProtectionEffect.OpenSwap -> onOpenSwap()
         }
     }
     ProtectionContent(state, onClose, viewModel::onIntent, listState = listState)
@@ -90,10 +92,10 @@ fun ProtectionContent(
     listState: LazyListState = rememberLazyListState()
 ) {
     val colors = DealTheme.colors
-    val rules = if (state.side == ProtectionSide.Seller) sellerRules() else buyerRules()
-    val promises = promises()
-    val never = neverItems(state.side)
-    val daySteps = transferDaySteps()
+    val golden = goldenRules(state.tab)
+    val tabRules = rules(state.tab)
+    val never = neverItems(state.tab)
+    val daySteps = transferDaySteps(state.tab)
     val page = Modifier.padding(horizontal = DealSpacing.pageHorizontal)
     Column(
         modifier
@@ -117,63 +119,62 @@ fun ProtectionContent(
                     )
                 }
             },
-            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = colors.paper,
                 titleContentColor = colors.ink
+            )
+        )
+        ProtectionTabSelector(
+            selected = state.tab,
+            onSelect = { onIntent(ProtectionIntent.TabSelected(it)) },
+            modifier = Modifier.padding(
+                horizontal = DealSpacing.pageHorizontal,
+                vertical = DealSpacing.sm
             )
         )
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            // No side padding here: the safety section brings its own, every other item takes [page].
-            contentPadding = PaddingValues(vertical = DealSpacing.lg),
+            contentPadding = PaddingValues(vertical = DealSpacing.md),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
         ) {
             item(key = "header") {
-                Header(onTerms = { onIntent(ProtectionIntent.TermsClicked) }, modifier = page)
+                Header(
+                    tab = state.tab,
+                    onTerms = { onIntent(ProtectionIntent.TermsClicked) },
+                    modifier = page
+                )
             }
-            item(key = "promises") {
-                Column(page, verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)) {
-                    promises.forEach { PromiseCard(it) }
+            item(key = "golden") {
+                Column(page, verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                    golden.forEach { GoldenRuleCard(it) }
                 }
             }
-            item(key = "safety") {
-                SafetySection(
-                    onSellerRules = {
-                        onIntent(ProtectionIntent.RulesClicked(ProtectionSide.Seller))
-                    },
-                    onBuyerRules = {
-                        onIntent(ProtectionIntent.RulesClicked(ProtectionSide.Buyer))
-                    },
-                    onVerify = null
-                )
-            }
-            item(key = "side") {
-                SideToggle(
-                    selected = state.side,
-                    onSelect = { onIntent(ProtectionIntent.SideSelected(it)) },
-                    modifier = page.padding(horizontal = DealSpacing.xxl)
-                )
-            }
-            itemsIndexed(rules, key = { index, _ -> "${state.side}-$index" }) { index, rule ->
+            itemsIndexed(tabRules, key = { index, _ -> "${state.tab}-$index" }) { index, rule ->
                 RuleCard(index + 1, rule, page)
+            }
+            item(key = "promise_details") {
+                PromiseDetailsButton(
+                    onClick = { onIntent(ProtectionIntent.TermsClicked) },
+                    modifier = page
+                )
             }
             item(key = "never") { NeverCard(never, page) }
             item(key = "day-title") {
                 Text(
-                    stringResource(R.string.protection_day_title),
+                    dayTitle(state.tab),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = colors.ink,
-                    modifier = page.padding(top = DealSpacing.xxl)
+                    modifier = page.padding(top = DealSpacing.xl)
                 )
             }
-            itemsIndexed(daySteps, key = { index, _ -> "day-$index" }) { index, step ->
+            itemsIndexed(daySteps, key = { index, _ -> "${state.tab}-day-$index" }) { index, step ->
                 DayStepCard(index + 1, step, page)
             }
             item(key = "contact") {
                 ContactCard(
-                    side = state.side,
+                    tab = state.tab,
                     onWhatsApp = { onIntent(ProtectionIntent.WhatsAppClicked) },
                     onMainAction = { onIntent(ProtectionIntent.MainActionClicked) },
                     modifier = page.padding(top = DealSpacing.lg)
@@ -184,12 +185,17 @@ fun ProtectionContent(
     }
 }
 
-/** Big title, and the subtitle whose "Terms & Conditions" opens the terms page (a link on the website). */
+/** Big title, and the tab subtitle whose "Terms & Conditions" opens the terms page. */
 @Composable
-private fun Header(onTerms: () -> Unit, modifier: Modifier = Modifier) {
+private fun Header(tab: ProtectionTab, onTerms: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val link = stringResource(R.string.protection_terms_link)
-    val subtitle = stringResource(R.string.protection_subtitle, link)
+    val subtitleRes = when (tab) {
+        ProtectionTab.Buy -> R.string.protection_subtitle_buy
+        ProtectionTab.Sell -> R.string.protection_subtitle_sell
+        ProtectionTab.Swap -> R.string.protection_subtitle_swap
+    }
+    val subtitle = stringResource(subtitleRes, link)
     val start = subtitle.indexOf(link)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
         Text(
@@ -198,23 +204,31 @@ private fun Header(onTerms: () -> Unit, modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold,
             color = colors.ink
         )
-        Text(
-            buildAnnotatedString {
-                append(subtitle.substring(0, start))
-                withLink(
-                    LinkAnnotation.Clickable(
-                        tag = "terms",
-                        styles = TextLinkStyles(
-                            SpanStyle(color = colors.brand, fontWeight = FontWeight.SemiBold)
-                        ),
-                        linkInteractionListener = { onTerms() }
-                    )
-                ) { append(link) }
-                append(subtitle.substring(start + link.length))
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            color = colors.muted
-        )
+        if (start >= 0) {
+            Text(
+                buildAnnotatedString {
+                    append(subtitle.substring(0, start))
+                    withLink(
+                        LinkAnnotation.Clickable(
+                            tag = "terms",
+                            styles = TextLinkStyles(
+                                SpanStyle(color = colors.brand, fontWeight = FontWeight.SemiBold)
+                            ),
+                            linkInteractionListener = { onTerms() }
+                        )
+                    ) { append(link) }
+                    append(subtitle.substring(start + link.length))
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.muted
+            )
+        } else {
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.muted
+            )
+        }
     }
 }
 

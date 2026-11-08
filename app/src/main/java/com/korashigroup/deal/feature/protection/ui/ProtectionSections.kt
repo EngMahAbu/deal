@@ -33,6 +33,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
@@ -43,18 +44,19 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.BUYER_FEE_PERCENT
+import com.korashigroup.deal.core.model.DEPOSIT_PERCENT
 import com.korashigroup.deal.core.util.SupportContacts
 
-/** One numbered rule, promise or transfer-day step: icon, bold title and a line of explanation. */
+/** One numbered rule, golden rule or transfer-day step: icon, bold title and a line of explanation. */
 internal data class Rule(val icon: ImageVector, val title: String, val text: String)
 
-// Alpha of the text under a promise title and of the "Not allowed" border, after the website (white/70, danger/25).
-private const val PROMISE_TEXT_ALPHA = 0.7f
+// Alpha of the text under a golden rule title and of the "Not allowed" border, after the website (white/70, danger/25).
+private const val GOLDEN_TEXT_ALPHA = 0.7f
 private const val NEVER_BORDER_ALPHA = 0.25f
 
-/** The four navy promise cards at the top of the page. */
+/** Golden rules cards in navy, matching web component x5. */
 @Composable
-internal fun PromiseCard(rule: Rule, modifier: Modifier = Modifier) {
+internal fun GoldenRuleCard(rule: Rule, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     Column(
         modifier
@@ -79,68 +81,76 @@ internal fun PromiseCard(rule: Rule, modifier: Modifier = Modifier) {
         Text(
             rule.text,
             style = MaterialTheme.typography.bodyLarge,
-            color = colors.onBrand.copy(alpha = PROMISE_TEXT_ALPHA)
+            color = colors.onBrand.copy(alpha = GOLDEN_TEXT_ALPHA)
         )
     }
 }
 
-/** "If you're selling" / "If you're buying": a white pill whose selected half is navy. */
+/** Top 3-tab pill switcher (Buy, Sell, Swap) matching website component v0 and HomeTabs. */
 @Composable
-internal fun SideToggle(
-    selected: ProtectionSide,
-    onSelect: (ProtectionSide) -> Unit,
+internal fun ProtectionTabSelector(
+    selected: ProtectionTab,
+    onSelect: (ProtectionTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(DealRadius.pill))
-            .background(colors.surface)
-            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.pill))
+            .clip(RoundedCornerShape(DealRadius.xxxl))
+            .background(colors.brandInk)
             .padding(DealSpacing.xs)
-            .selectableGroup()
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        ProtectionSide.entries.forEach { side ->
-            val isSelected = side == selected
-            Row(
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(DealRadius.pill))
-                    .background(if (isSelected) colors.brand else colors.surface)
-                    .selectable(isSelected, role = Role.Tab, onClick = { onSelect(side) })
-                    .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
-                horizontalArrangement = Arrangement.spacedBy(
-                    DealSpacing.sm,
-                    Alignment.CenterHorizontally
-                ),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val content = if (isSelected) colors.onBrand else colors.ink
-                Icon(
-                    if (side == ProtectionSide.Seller) DealIcons.Tag else DealIcons.Search,
-                    contentDescription = null,
-                    tint = content,
-                    modifier = Modifier.size(DealSize.iconMedium)
-                )
-                Text(
-                    stringResource(
-                        if (side == ProtectionSide.Seller) {
-                            R.string.protection_side_seller
-                        } else {
-                            R.string.protection_side_buyer
-                        }
-                    ),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = content
-                )
+        ProtectionTab.entries.forEach { tab ->
+            val isSelected = tab == selected
+            val (icon, labelRes) = when (tab) {
+                ProtectionTab.Buy -> DealIcons.Search to R.string.home_tab_buy
+                ProtectionTab.Sell -> DealIcons.Tag to R.string.home_tab_sell
+                ProtectionTab.Swap -> DealIcons.Repeat to R.string.home_tab_swap
             }
+            TabItem(
+                text = stringResource(labelRes),
+                icon = icon,
+                selected = isSelected,
+                onClick = { onSelect(tab) }
+            )
         }
     }
 }
 
-/** A numbered rule of the selected side: icon tile, "1. Title" and its explanation. */
+@Composable
+private fun TabItem(text: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(
+                if (selected) colors.accent else androidx.compose.ui.graphics.Color.Transparent
+            )
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = colors.onBrand,
+            modifier = Modifier.size(DealSize.iconSmall)
+        )
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = colors.onBrand,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** A numbered rule of the selected tab: icon tile, "1. Title" and its explanation. */
 @Composable
 internal fun RuleCard(number: Int, rule: Rule, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
@@ -165,7 +175,9 @@ internal fun RuleCard(number: Int, rule: Rule, modifier: Modifier = Modifier) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)) {
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = colors.muted)) { append("$number. ") }
+                    withStyle(SpanStyle(color = colors.brand, fontWeight = FontWeight.Bold)) {
+                        append("$number. ")
+                    }
                     append(rule.title)
                 },
                 style = MaterialTheme.typography.titleMedium,
@@ -177,7 +189,34 @@ internal fun RuleCard(number: Int, rule: Rule, modifier: Modifier = Modifier) {
     }
 }
 
-/** "Not allowed": the side's forbidden moves, red-bordered with red bullets. */
+/** Button linking to promise of sale terms and conditions. */
+@Composable
+internal fun PromiseDetailsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        OutlinedButton(
+            onClick = onClick,
+            shape = RoundedCornerShape(DealRadius.pill),
+            border = BorderStroke(DealSize.border, colors.line),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.brand)
+        ) {
+            Icon(
+                DealIcons.FileText,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+            Text(
+                stringResource(R.string.protection_promise_details),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(start = DealSpacing.sm)
+            )
+        }
+    }
+}
+
+/** "Not allowed": forbidden moves for the active tab, red-bordered with red bullets. */
 @Composable
 internal fun NeverCard(items: List<String>, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
@@ -253,10 +292,10 @@ internal fun DayStepCard(number: Int, step: Rule, modifier: Modifier = Modifier)
     }
 }
 
-/** Closing card: "Did someone break the rules…?", the hotline line, WhatsApp and the side's main action. */
+/** Closing card: "Did someone break the rules…?", hotline, WhatsApp and the tab's main action. */
 @Composable
 internal fun ContactCard(
-    side: ProtectionSide,
+    tab: ProtectionTab,
     onWhatsApp: () -> Unit,
     onMainAction: () -> Unit,
     modifier: Modifier = Modifier
@@ -289,7 +328,6 @@ internal fun ContactCard(
             Modifier.fillMaxWidth().padding(top = DealSpacing.md),
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
-            // Plain Material buttons: DealButton's wide side padding cuts the labels on a half-width button.
             OutlinedButton(
                 onClick = onWhatsApp,
                 shape = RoundedCornerShape(DealRadius.xxl),
@@ -322,10 +360,10 @@ internal fun ContactCard(
             ) {
                 Text(
                     stringResource(
-                        if (side == ProtectionSide.Seller) {
-                            R.string.home_sell_list_unit
-                        } else {
-                            R.string.protection_browse_units
+                        when (tab) {
+                            ProtectionTab.Buy -> R.string.protection_browse_units
+                            ProtectionTab.Sell -> R.string.home_sell_list_unit
+                            ProtectionTab.Swap -> R.string.protection_swap_cta
                         }
                     ),
                     style = MaterialTheme.typography.titleSmall,
@@ -337,140 +375,330 @@ internal fun ContactCard(
 }
 
 @Composable
-internal fun promises(): List<Rule> = listOf(
-    rule(
-        DealIcons.Ban,
-        R.string.protection_promise_zero_title,
-        R.string.protection_promise_zero_text
-    ),
-    rule(
-        DealIcons.Hand,
-        R.string.protection_promise_no_money_title,
-        R.string.protection_promise_no_money_text
-    ),
-    rule(
-        DealIcons.FileText,
-        R.string.protection_promise_writing_title,
-        R.string.protection_promise_writing_text
-    ),
-    rule(
-        DealIcons.BadgeCheck,
-        R.string.protection_promise_source_title,
-        R.string.protection_promise_source_text
+internal fun goldenRules(tab: ProtectionTab): List<Rule> = when (tab) {
+    ProtectionTab.Buy -> listOf(
+        rule(
+            DealIcons.Ban,
+            R.string.protection_golden_zero_title,
+            R.string.protection_golden_zero_buy_text
+        ),
+        rule(
+            DealIcons.Building,
+            R.string.protection_golden_developer_title,
+            R.string.protection_golden_dev_buy_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_golden_writing_title,
+            R.string.protection_golden_writing_buy_text
+        )
     )
-)
 
-/** The iOS app's nine seller rules (the website also has "A written promise of sale"). */
-@Composable
-internal fun sellerRules(): List<Rule> = listOf(
-    rule(
-        DealIcons.UserCheck,
-        R.string.protection_seller_owners_title,
-        R.string.protection_seller_owners_text
-    ),
-    rule(
-        DealIcons.Tag,
-        R.string.protection_seller_price_title,
-        R.string.protection_seller_price_text
-    ),
-    rule(
-        DealIcons.ClipboardList,
-        R.string.protection_seller_fee_title,
-        R.string.protection_seller_fee_text
-    ),
-    rule(
-        DealIcons.AlertTriangle,
-        R.string.protection_seller_dues_title,
-        R.string.protection_seller_dues_text
-    ),
-    rule(
-        DealIcons.FileSearch,
-        R.string.protection_seller_review_title,
-        R.string.protection_seller_review_text
-    ),
-    rule(
-        DealIcons.Building,
-        R.string.protection_seller_paid_title,
-        R.string.protection_seller_paid_text
-    ),
-    rule(
-        DealIcons.EyeOff,
-        R.string.protection_seller_private_title,
-        R.string.protection_seller_private_text
-    ),
-    rule(
-        DealIcons.MessageSquare,
-        R.string.protection_seller_advice_title,
-        R.string.protection_seller_advice_text
-    ),
-    rule(
-        DealIcons.Undo,
-        R.string.protection_withdraw_title,
-        R.string.protection_seller_withdraw_text
+    ProtectionTab.Sell -> listOf(
+        rule(
+            DealIcons.Ban,
+            R.string.protection_golden_zero_title,
+            R.string.protection_golden_zero_sell_text
+        ),
+        rule(
+            DealIcons.Building,
+            R.string.protection_golden_developer_title,
+            R.string.protection_golden_dev_sell_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_golden_writing_title,
+            R.string.protection_golden_writing_sell_text
+        )
     )
-)
 
-/** The website's buyer rules, without "A written promise of sale" to match the iOS seller list. */
-@Composable
-internal fun buyerRules(): List<Rule> = listOf(
-    rule(
-        DealIcons.Banknote,
-        R.string.protection_buyer_pay_title,
-        R.string.protection_buyer_pay_text
-    ),
-    Rule(
-        DealIcons.Percent,
-        stringResource(R.string.protection_buyer_fee_title, BUYER_FEE_PERCENT.toString()),
-        stringResource(R.string.protection_buyer_fee_text)
-    ),
-    rule(
-        DealIcons.Receipt,
-        R.string.protection_buyer_costs_title,
-        R.string.protection_buyer_costs_text
-    ),
-    rule(
-        DealIcons.Heart,
-        R.string.protection_buyer_interest_title,
-        R.string.protection_buyer_interest_text
-    ),
-    rule(
-        DealIcons.AlertTriangle,
-        R.string.protection_buyer_overdue_title,
-        R.string.protection_buyer_overdue_text
-    ),
-    rule(
-        DealIcons.FileText,
-        R.string.protection_buyer_contract_title,
-        R.string.protection_buyer_contract_text
-    ),
-    rule(
-        DealIcons.Undo,
-        R.string.protection_withdraw_title,
-        R.string.protection_buyer_withdraw_text
+    ProtectionTab.Swap -> listOf(
+        rule(
+            DealIcons.Users,
+            R.string.protection_golden_agreement_title,
+            R.string.protection_golden_agreement_text
+        ),
+        rule(
+            DealIcons.Building,
+            R.string.protection_golden_developer_title,
+            R.string.protection_golden_dev_swap_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_golden_writing_title,
+            R.string.protection_golden_writing_swap_text
+        )
     )
-)
+}
 
 @Composable
-internal fun neverItems(side: ProtectionSide): List<String> = when (side) {
-    ProtectionSide.Seller -> listOf(
-        stringResource(R.string.protection_never_seller_deposit),
-        stringResource(R.string.protection_never_seller_markup),
+internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
+    ProtectionTab.Buy -> listOf(
+        rule(
+            DealIcons.Banknote,
+            R.string.protection_buyer_pay_title,
+            R.string.protection_buyer_pay_text
+        ),
+        Rule(
+            DealIcons.Receipt,
+            stringResource(R.string.protection_buyer_deposit_title),
+            stringResource(R.string.protection_buyer_deposit_text, DEPOSIT_PERCENT.toString())
+        ),
+        Rule(
+            DealIcons.Percent,
+            stringResource(R.string.protection_buyer_fee_title, BUYER_FEE_PERCENT.toString()),
+            stringResource(R.string.protection_buyer_fee_text)
+        ),
+        rule(
+            DealIcons.Receipt,
+            R.string.protection_buyer_costs_title,
+            R.string.protection_buyer_costs_text
+        ),
+        rule(
+            DealIcons.Heart,
+            R.string.protection_buyer_interest_title,
+            R.string.protection_buyer_interest_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_buyer_promise_title,
+            R.string.protection_buyer_promise_text
+        ),
+        rule(
+            DealIcons.ClipboardList,
+            R.string.protection_buyer_cheques_title,
+            R.string.protection_buyer_cheques_text
+        ),
+        rule(
+            DealIcons.AlertTriangle,
+            R.string.protection_buyer_overdue_title,
+            R.string.protection_buyer_overdue_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_buyer_contract_title,
+            R.string.protection_buyer_contract_text
+        ),
+        rule(
+            DealIcons.Undo,
+            R.string.protection_withdraw_title,
+            R.string.protection_buyer_withdraw_text
+        )
+    )
+
+    ProtectionTab.Sell -> listOf(
+        rule(
+            DealIcons.UserCheck,
+            R.string.protection_seller_owners_title,
+            R.string.protection_seller_owners_text
+        ),
+        rule(
+            DealIcons.Tag,
+            R.string.protection_seller_price_title,
+            R.string.protection_seller_price_text
+        ),
+        rule(
+            DealIcons.AlertTriangle,
+            R.string.protection_seller_dues_title,
+            R.string.protection_seller_dues_text
+        ),
+        rule(
+            DealIcons.FileSearch,
+            R.string.protection_seller_review_title,
+            R.string.protection_seller_review_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_seller_promise_title,
+            R.string.protection_seller_promise_text
+        ),
+        Rule(
+            DealIcons.Receipt,
+            stringResource(R.string.protection_seller_tax_title),
+            stringResource(R.string.protection_seller_tax_text, DEPOSIT_PERCENT.toString())
+        ),
+        rule(
+            DealIcons.Calendar,
+            R.string.protection_seller_booking_title,
+            R.string.protection_seller_booking_text
+        ),
+        rule(
+            DealIcons.Banknote,
+            R.string.protection_seller_paid_title,
+            R.string.protection_seller_paid_text
+        ),
+        rule(
+            DealIcons.MessageSquare,
+            R.string.protection_seller_advice_title,
+            R.string.protection_seller_advice_text
+        ),
+        rule(
+            DealIcons.Undo,
+            R.string.protection_withdraw_title,
+            R.string.protection_seller_withdraw_text
+        )
+    )
+
+    ProtectionTab.Swap -> listOf(
+        rule(
+            DealIcons.FileSearch,
+            R.string.protection_swap_review_title,
+            R.string.protection_swap_review_text
+        ),
+        rule(
+            DealIcons.Tag,
+            R.string.protection_swap_difference_title,
+            R.string.protection_swap_difference_text
+        ),
+        rule(
+            DealIcons.Banknote,
+            R.string.protection_swap_cheque_title,
+            R.string.protection_swap_cheque_text
+        ),
+        rule(
+            DealIcons.Receipt,
+            R.string.protection_swap_fees_title,
+            R.string.protection_swap_fees_text
+        ),
+        rule(
+            DealIcons.Building,
+            R.string.protection_swap_transfer_title,
+            R.string.protection_swap_transfer_text
+        ),
+        rule(
+            DealIcons.Key,
+            R.string.protection_swap_plan_title,
+            R.string.protection_swap_plan_text
+        ),
+        Rule(
+            DealIcons.Percent,
+            stringResource(R.string.protection_swap_fee_title, BUYER_FEE_PERCENT.toString()),
+            stringResource(R.string.protection_swap_fee_text, BUYER_FEE_PERCENT.toString())
+        ),
+        rule(
+            DealIcons.EyeOff,
+            R.string.protection_swap_privacy_title,
+            R.string.protection_swap_privacy_text
+        )
+    )
+}
+
+@Composable
+internal fun neverItems(tab: ProtectionTab): List<String> = when (tab) {
+    ProtectionTab.Buy -> listOf(
+        stringResource(R.string.protection_never_buyer_transfer),
+        stringResource(R.string.protection_never_buyer_impostor, SupportContacts.HOTLINE)
+    )
+
+    ProtectionTab.Sell -> listOf(
+        stringResource(R.string.protection_never_seller_cheque),
         stringResource(R.string.protection_never_seller_originals)
     )
 
-    ProtectionSide.Buyer -> listOf(
+    ProtectionTab.Swap -> listOf(
         stringResource(R.string.protection_never_buyer_transfer),
+        stringResource(R.string.protection_never_seller_originals),
         stringResource(R.string.protection_never_buyer_impostor, SupportContacts.HOTLINE)
     )
 }
 
 @Composable
-internal fun transferDaySteps(): List<Rule> = listOf(
-    rule(DealIcons.Building, R.string.protection_day1_title, R.string.protection_day1_text),
-    rule(DealIcons.Banknote, R.string.protection_day2_title, R.string.protection_day2_text),
-    rule(DealIcons.SquarePen, R.string.protection_day3_title, R.string.protection_day3_text),
-    rule(DealIcons.Key, R.string.protection_day4_title, R.string.protection_day4_text)
+internal fun dayTitle(tab: ProtectionTab): String = stringResource(
+    if (tab ==
+        ProtectionTab.Swap
+    ) {
+        R.string.protection_swap_day_title
+    } else {
+        R.string.protection_day_title
+    }
 )
+
+@Composable
+internal fun transferDaySteps(tab: ProtectionTab): List<Rule> = when (tab) {
+    ProtectionTab.Buy -> listOf(
+        rule(
+            DealIcons.Building,
+            R.string.protection_day_buyer_step1_title,
+            R.string.protection_day_buyer_step1_text
+        ),
+        rule(
+            DealIcons.Banknote,
+            R.string.protection_day_buyer_step2_title,
+            R.string.protection_day_buyer_step2_text
+        ),
+        rule(
+            DealIcons.Receipt,
+            R.string.protection_day_buyer_step3_title,
+            R.string.protection_day_buyer_step3_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_day_buyer_step4_title,
+            R.string.protection_day_buyer_step4_text
+        ),
+        rule(
+            DealIcons.Key,
+            R.string.protection_day_buyer_step5_title,
+            R.string.protection_day_buyer_step5_text
+        ),
+        Rule(
+            DealIcons.Percent,
+            stringResource(R.string.protection_day_buyer_step6_title),
+            stringResource(R.string.protection_day_buyer_step6_text, BUYER_FEE_PERCENT.toString())
+        )
+    )
+
+    ProtectionTab.Sell -> listOf(
+        rule(
+            DealIcons.Building,
+            R.string.protection_day_seller_step1_title,
+            R.string.protection_day_seller_step1_text
+        ),
+        rule(
+            DealIcons.Banknote,
+            R.string.protection_day_seller_step2_title,
+            R.string.protection_day_seller_step2_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_day_seller_step3_title,
+            R.string.protection_day_seller_step3_text
+        ),
+        rule(
+            DealIcons.Undo,
+            R.string.protection_day_seller_step4_title,
+            R.string.protection_day_seller_step4_text
+        )
+    )
+
+    ProtectionTab.Swap -> listOf(
+        rule(
+            DealIcons.Building,
+            R.string.protection_day_swap_step1_title,
+            R.string.protection_day_swap_step1_text
+        ),
+        rule(
+            DealIcons.Banknote,
+            R.string.protection_day_swap_step2_title,
+            R.string.protection_day_swap_step2_text
+        ),
+        rule(
+            DealIcons.FileText,
+            R.string.protection_day_swap_step3_title,
+            R.string.protection_day_swap_step3_text
+        ),
+        rule(
+            DealIcons.Key,
+            R.string.protection_day_swap_step4_title,
+            R.string.protection_day_swap_step4_text
+        ),
+        Rule(
+            DealIcons.Percent,
+            stringResource(R.string.protection_day_swap_step5_title),
+            stringResource(R.string.protection_day_swap_step5_text, BUYER_FEE_PERCENT.toString())
+        )
+    )
+}
 
 @Composable
 private fun rule(icon: ImageVector, title: Int, text: Int) =
@@ -480,13 +708,17 @@ private fun rule(icon: ImageVector, title: Int, text: Int) =
 @Composable
 private fun RuleCardPreview() {
     DealPreviewSurface {
-        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-            PromiseCard(promises().first())
-            SideToggle(ProtectionSide.Seller, onSelect = {})
-            RuleCard(1, sellerRules().first())
-            NeverCard(neverItems(ProtectionSide.Seller))
-            DayStepCard(1, transferDaySteps().first())
-            ContactCard(ProtectionSide.Seller, onWhatsApp = {}, onMainAction = {})
+        Column(
+            modifier = Modifier.padding(DealSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            ProtectionTabSelector(ProtectionTab.Buy, onSelect = {})
+            GoldenRuleCard(goldenRules(ProtectionTab.Buy).first())
+            RuleCard(1, rules(ProtectionTab.Buy).first())
+            PromiseDetailsButton(onClick = {})
+            NeverCard(neverItems(ProtectionTab.Buy))
+            DayStepCard(1, transferDaySteps(ProtectionTab.Buy).first())
+            ContactCard(ProtectionTab.Buy, onWhatsApp = {}, onMainAction = {})
         }
     }
 }

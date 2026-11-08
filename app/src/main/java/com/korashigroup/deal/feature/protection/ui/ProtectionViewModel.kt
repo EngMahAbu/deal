@@ -5,27 +5,26 @@ import com.korashigroup.deal.core.ui.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
-/** Key of `ProtectionRoute.buyer` in the saved state: type-safe routes store arguments under their property names. */
+/** Key of `ProtectionRoute.buyer` in the saved state. */
 internal const val PROTECTION_BUYER_ARG = "buyer"
 
-/** "Your protection": static rules, so the state is only which side's rules are showing. */
+/** Key of `ProtectionRoute.tab` in the saved state. */
+internal const val PROTECTION_TAB_ARG = "tab"
+
+/** "Your protection": static rules, with top 3 tabs (Buy, Sell, Swap). */
 @HiltViewModel
 class ProtectionViewModel @Inject constructor(savedStateHandle: SavedStateHandle) :
     MviViewModel<ProtectionState, ProtectionIntent, ProtectionEffect>(
         ProtectionState(
-            side = if (savedStateHandle.get<Boolean>(PROTECTION_BUYER_ARG) == true) {
-                ProtectionSide.Buyer
-            } else {
-                ProtectionSide.Seller
-            }
+            tab = parseInitialTab(savedStateHandle)
         )
     ) {
     override fun onIntent(intent: ProtectionIntent) {
         when (intent) {
-            is ProtectionIntent.SideSelected -> setState { copy(side = intent.side) }
+            is ProtectionIntent.TabSelected -> setState { copy(tab = intent.tab) }
 
             is ProtectionIntent.RulesClicked -> {
-                setState { copy(side = intent.side) }
+                setState { copy(tab = intent.tab) }
                 sendEffect(ProtectionEffect.ScrollToRules)
             }
 
@@ -34,11 +33,33 @@ class ProtectionViewModel @Inject constructor(savedStateHandle: SavedStateHandle
             ProtectionIntent.WhatsAppClicked -> sendEffect(ProtectionEffect.OpenWhatsApp)
 
             ProtectionIntent.MainActionClicked -> sendEffect(
-                when (currentState.side) {
-                    ProtectionSide.Seller -> ProtectionEffect.OpenSell
-                    ProtectionSide.Buyer -> ProtectionEffect.OpenBuy
+                when (currentState.tab) {
+                    ProtectionTab.Buy -> ProtectionEffect.OpenBuy
+                    ProtectionTab.Sell -> ProtectionEffect.OpenSell
+                    ProtectionTab.Swap -> ProtectionEffect.OpenSwap
                 }
             )
+        }
+    }
+
+    companion object {
+        internal fun parseInitialTab(savedStateHandle: SavedStateHandle): ProtectionTab {
+            val tabArg = savedStateHandle.get<String>(PROTECTION_TAB_ARG)
+            if (tabArg != null) {
+                return when (tabArg.lowercase()) {
+                    "sell", "seller" -> ProtectionTab.Sell
+                    "swap" -> ProtectionTab.Swap
+                    "buy", "buyer" -> ProtectionTab.Buy
+                    else -> ProtectionTab.Buy
+                }
+            }
+            return if (savedStateHandle.get<Boolean>(PROTECTION_BUYER_ARG) == true) {
+                ProtectionTab.Buy
+            } else if (savedStateHandle.contains(PROTECTION_BUYER_ARG)) {
+                ProtectionTab.Sell
+            } else {
+                ProtectionTab.Buy
+            }
         }
     }
 }

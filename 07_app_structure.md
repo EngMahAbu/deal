@@ -52,7 +52,7 @@ graph TD
     UNIT --> OFFERS
     UNIT --> SELL
     BUY --> SELL
-    HOME --> RULES["Your protection (Seller / Buyer rules)<br/>ProtectionRoute(buyer)"]
+    HOME --> RULES["Your protection (Buy / Sell / Swap rules)<br/>ProtectionRoute(tab)"]
     HOME --> VERIFY["Verify a unit<br/>VerifyUnitRoute"]
     HOME --> BUY
     ACCOUNT --> OFFERS["Offers<br/>OffersRoute"]
@@ -112,7 +112,7 @@ All screens except the lookups debug screen are `PlaceholderScreen`s today. The 
 | My sell requests | `MySellRequestsRoute` | Account | 3.8 (`profile/my-units`) | M4 |
 | Sell request | `SellRequestDetailRoute(code)` | Account (a sell request row) | — | Real screen (`feature/sell/ui/request`, iOS IMG_1127–1131), read-only: header, details progress with the five parts, photos, documents, Where is my request?, You'll receive. Editing the parts, adding photos and deleting documents to come |
 | Terms and privacy | `TermsRoute` | Account, Sell tab, Your protection | 3.8 | M4 |
-| Your protection (ضمان حقك) | `ProtectionRoute(buyer)` | Home safety section (Seller rules → seller side, Buyer rules → buyer side), Menu. Leads to Terms, Sell tab, Buy tab, WhatsApp | website `rules` page | M2 (built; full screen with a Close bar, a sheet on iOS) |
+| Your protection (ضمان حقك / حقوقك والتزاماتك) | `ProtectionRoute(buyer, tab)` | Home safety section (Seller rules → Sell tab, Buyer rules → Buy tab), Menu ("حقوقك والتزاماتك" → Buy tab). Leads to Terms, Sell tab, Buy tab, Swap tab, WhatsApp | website `rules` page (`x5`) | Slice 3: 3 top tabs (Buy, Sell, Swap), golden rules cards, numbered rules, promise of sale details, forbidden items, transfer day timeline |
 | Free statement request | `StatementRequestRoute` | Home > Sell ("Free statement", "Get my statement") | — | Placeholder; the statement inquiry sheet comes in M7 |
 | Verify a unit | `VerifyUnitRoute(code: String? = null)` | Home (safety section), Unit detail ("Verify" button) | website `/verify` | Real screen (`feature/verify/ui`): code input (LTR, uppercase auto-format), verified summary card, checks list, open unit button, unverified/not-found card with support dialer, trust pillars |
 | Lookups debug (temporary) | `LookupsDebugRoute` | Nothing since the real drawer (2026-10-28) | — | M1; remove before release |

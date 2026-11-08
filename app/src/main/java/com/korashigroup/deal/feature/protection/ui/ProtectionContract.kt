@@ -1,22 +1,20 @@
 package com.korashigroup.deal.feature.protection.ui
 
-/** Whose rules the page lists: Seller rules opens it on [Seller], Buyer rules on [Buyer]. */
-enum class ProtectionSide { Seller, Buyer }
+/** Whose rules the page lists: [Buy], [Sell], [Swap]. */
+enum class ProtectionTab { Buy, Sell, Swap }
 
-data class ProtectionState(val side: ProtectionSide = ProtectionSide.Seller)
+data class ProtectionState(val tab: ProtectionTab = ProtectionTab.Buy)
 
 sealed interface ProtectionIntent {
-    /** The "If you're selling / If you're buying" switch. */
-    data class SideSelected(val side: ProtectionSide) : ProtectionIntent
+    data class TabSelected(val tab: ProtectionTab) : ProtectionIntent
 
-    /** The Seller rules / Buyer rules buttons inside the page: pick the side and jump to its rules. */
-    data class RulesClicked(val side: ProtectionSide) : ProtectionIntent
+    data class RulesClicked(val tab: ProtectionTab) : ProtectionIntent
 
     data object TermsClicked : ProtectionIntent
 
     data object WhatsAppClicked : ProtectionIntent
 
-    /** "List your unit" for sellers, "Browse units" for buyers. */
+    /** "Browse units" for buy, "List your unit" for sell, "Swap your unit" for swap. */
     data object MainActionClicked : ProtectionIntent
 }
 
@@ -30,4 +28,6 @@ sealed interface ProtectionEffect {
     data object OpenSell : ProtectionEffect
 
     data object OpenBuy : ProtectionEffect
+
+    data object OpenSwap : ProtectionEffect
 }
