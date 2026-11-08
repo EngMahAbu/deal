@@ -3,7 +3,9 @@ package com.korashigroup.deal.feature.units.ui.buy
 import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.testing.FakeFavoritesRepository
+import com.korashigroup.deal.core.testing.FakeInquiriesRepository
 import com.korashigroup.deal.core.testing.FakeLookupsRepository
+import com.korashigroup.deal.core.testing.FakeSessionRepository
 import com.korashigroup.deal.core.testing.FakeUnitsRepository
 import com.korashigroup.deal.core.testing.Fixtures
 import com.korashigroup.deal.core.testing.MainDispatcherRule
@@ -24,7 +26,9 @@ class BuyFilterSheetTest {
             FakeUnitsRepository(),
             FakeLookupsRepository(),
             BuySearchRequests(),
-            FakeFavoritesRepository()
+            FakeFavoritesRepository(),
+            FakeSessionRepository(),
+            FakeInquiriesRepository()
         )
     }
     private val state get() = viewModel.state.value

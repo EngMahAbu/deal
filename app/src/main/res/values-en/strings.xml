@@ -327,6 +327,16 @@
     <string name="buy_remove_filter">Remove %1$s</string>
     <string name="buy_empty_title">Nothing matches this search today</string>
     <string name="buy_empty_text">New units go up every day.</string>
+    <string name="buy_alert_card_title">Alert me when a matching unit is listed</string>
+    <string name="buy_alert_card_subtitle">Enter your WhatsApp number and we\'ll alert you as soon as a matching unit is listed with zero overprice.</string>
+    <string name="buy_alert_phone_label">WhatsApp number</string>
+    <string name="buy_alert_phone_placeholder">01xxxxxxxxx</string>
+    <string name="buy_alert_submit">Alert me</string>
+    <string name="buy_alert_submitting">Setting alert...</string>
+    <string name="buy_alert_success_title">Alert registered successfully!</string>
+    <string name="buy_alert_success_subtitle">We\'ll message you on WhatsApp as soon as a matching unit is listed.</string>
+    <string name="buy_alert_reset">Change number or search</string>
+    <string name="buy_alert_error">Failed to set alert, please try again.</string>
     <string name="filters_title">Filters</string>
     <string name="filters_close">Close</string>
     <string name="filters_budget">Search by your budget</string>
@@ -341,6 +351,7 @@
     <string name="filters_fewer">Fewer filters</string>
     <string name="filters_developer">Developer</string>
     <string name="filters_developer_search">Search for a developer</string>
+    <string name="filters_developer_not_found">No developer found with this name</string>
     <string name="filters_show">Show %1$s units</string>
     <string name="sort_newest">Newest</string>
     <string name="sort_deals">Biggest discount</string>

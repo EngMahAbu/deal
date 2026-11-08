@@ -137,6 +137,21 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
                             onAction = { onIntent(BuyIntent.ClearAll) }
                         )
                     }
+                    item(key = "alert") {
+                        SearchAlertCard(
+                            phone = state.alertPhone,
+                            isSubmitting = state.isSubmittingAlert,
+                            success = state.alertSuccess,
+                            errorMessage = state.alertErrorRes?.let { stringResource(it) },
+                            phoneError = state.alertPhoneErrorRes?.let { stringResource(it) },
+                            onPhoneChange = { onIntent(BuyIntent.AlertPhoneChanged(it)) },
+                            onSubmit = { onIntent(BuyIntent.SubmitAlertClicked) },
+                            onReset = { onIntent(BuyIntent.ResetAlert) },
+                            modifier = Modifier
+                                .padding(horizontal = DealSpacing.lg)
+                                .padding(bottom = DealSpacing.xl)
+                        )
+                    }
                 } else {
                     item(key = "note") { SavingsNote() }
                     item(key = "cards") { UnitCards(state, onIntent) }
@@ -397,6 +412,24 @@ private fun BuyContentPreview() {
     DealPreviewSurface {
         Box(Modifier.height(CardWidth * 3)) {
             BuyContent(BuyState(isLoading = false), onIntent = {})
+        }
+    }
+}
+
+@DealPreviews
+@Composable
+private fun BuyContentEmptyAlertPreview() {
+    DealPreviewSurface {
+        Box(Modifier.height(CardWidth * 3)) {
+            BuyContent(
+                BuyState(
+                    isLoading = false,
+                    results = emptyList(),
+                    query = "ميفيدا",
+                    alertPhone = "01012345678"
+                ),
+                onIntent = {}
+            )
         }
     }
 }

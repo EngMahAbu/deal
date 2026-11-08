@@ -330,6 +330,16 @@
     <string name="buy_remove_filter">شيل %1$s</string>
     <string name="buy_empty_title">مفيش وحدة بالمواصفات دي النهارده</string>
     <string name="buy_empty_text">بس فيه وحدات جديدة بتنزل كل يوم.</string>
+    <string name="buy_alert_card_title">نبّهني أول ما تنزل وحدة مطابقة</string>
+    <string name="buy_alert_card_subtitle">اكتب رقم الواتساب وهنبعتلك أول ما تنزل وحدة تناسب بحثك بدون أي أوڤربرايس.</string>
+    <string name="buy_alert_phone_label">رقم الواتساب</string>
+    <string name="buy_alert_phone_placeholder">01xxxxxxxxx</string>
+    <string name="buy_alert_submit">نبّهني</string>
+    <string name="buy_alert_submitting">جاري التسجيل...</string>
+    <string name="buy_alert_success_title">تم تسجيل طلبك بنجاح!</string>
+    <string name="buy_alert_success_subtitle">هنبعتلك رسالة على الواتساب أول ما تنزل وحدة مطابقة لمواصفات بحثك.</string>
+    <string name="buy_alert_reset">تعديل الرقم أو البحث</string>
+    <string name="buy_alert_error">تعذر تسجيل التنبيه، حاول مرة أخرى.</string>
     <string name="filters_title">الفلاتر</string>
     <string name="filters_close">إغلاق</string>
     <string name="filters_budget">دوّر بميزانيتك</string>
@@ -344,6 +354,7 @@
     <string name="filters_fewer">فلاتر أقل</string>
     <string name="filters_developer">المطور</string>
     <string name="filters_developer_search">دوّر على مطور</string>
+    <string name="filters_developer_not_found">لا يوجد مطور بهذا الاسم</string>
     <string name="filters_show">اعرض %1$s وحدة</string>
     <string name="sort_newest">الأحدث</string>
     <string name="sort_deals">أكبر خصم</string>

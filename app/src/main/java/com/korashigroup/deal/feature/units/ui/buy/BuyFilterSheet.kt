@@ -320,7 +320,9 @@ private fun <T> ChipSection(
 @Composable
 private fun MoreFilters(sheet: FilterSheet, options: FilterOptions, onIntent: (BuyIntent) -> Unit) {
     val colors = DealTheme.colors
-    var expanded by rememberSaveable { mutableStateOf(false) }
+    val hasActiveDeveloper =
+        sheet.filters.developers.isNotEmpty() || sheet.developerQuery.isNotBlank()
+    var expanded by rememberSaveable(hasActiveDeveloper) { mutableStateOf(hasActiveDeveloper) }
     SectionTitle(
         title = stringResource(if (expanded) R.string.filters_fewer else R.string.filters_more),
         expanded = expanded,
@@ -330,7 +332,7 @@ private fun MoreFilters(sheet: FilterSheet, options: FilterOptions, onIntent: (B
     )
     if (expanded) {
         SectionDivider()
-        FoldingSection(stringResource(R.string.filters_developer)) {
+        FoldingSection(stringResource(R.string.filters_developer), initiallyExpanded = true) {
             Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)) {
                 DealTextField(
                     value = sheet.developerQuery,
@@ -339,12 +341,22 @@ private fun MoreFilters(sheet: FilterSheet, options: FilterOptions, onIntent: (B
                     leadingIcon = DealIcons.Search,
                     modifier = Modifier.fillMaxWidth()
                 )
-                options.developersMatching(sheet.developerQuery).forEach { developer ->
-                    DeveloperRow(
-                        name = developer,
-                        selected = developer in sheet.filters.developers,
-                        onClick = { onIntent(BuyIntent.SheetDeveloperToggled(developer)) }
+                val matching = options.developersMatching(sheet.developerQuery)
+                if (matching.isEmpty() && sheet.developerQuery.isNotBlank()) {
+                    Text(
+                        stringResource(R.string.filters_developer_not_found),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.inkSoft,
+                        modifier = Modifier.padding(vertical = DealSpacing.sm)
                     )
+                } else {
+                    matching.forEach { developer ->
+                        DeveloperRow(
+                            name = developer,
+                            selected = developer in sheet.filters.developers,
+                            onClick = { onIntent(BuyIntent.SheetDeveloperToggled(developer)) }
+                        )
+                    }
                 }
             }
         }

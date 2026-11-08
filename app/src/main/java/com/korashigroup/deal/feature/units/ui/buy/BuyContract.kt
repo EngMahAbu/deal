@@ -7,6 +7,7 @@ import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.UnitSort
+import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.feature.units.domain.ActiveFilter
 
@@ -32,7 +33,15 @@ data class BuyState(
     /** The open filter sheet, or null when closed. */
     val sheet: FilterSheet? = null,
     /** The user's saved unit ids, for the hearts on the cards. */
-    val savedIds: Set<String> = emptySet()
+    val savedIds: Set<String> = emptySet(),
+    /** The current signed-in user, or null when signed out. */
+    val user: User? = null,
+    /** WhatsApp phone number for the Search Alert ("نبّهني") box on empty results. */
+    val alertPhone: String = "",
+    val isSubmittingAlert: Boolean = false,
+    val alertSuccess: Boolean = false,
+    val alertErrorRes: Int? = null,
+    val alertPhoneErrorRes: Int? = null
 ) {
     val visibleUnits: List<UnitListing> get() = results.take(shown)
 }
@@ -41,6 +50,12 @@ sealed interface BuyIntent {
     data object Retry : BuyIntent
 
     data class QueryChanged(val query: String) : BuyIntent
+
+    data class AlertPhoneChanged(val phone: String) : BuyIntent
+
+    data object SubmitAlertClicked : BuyIntent
+
+    data object ResetAlert : BuyIntent
 
     data object DealsToggled : BuyIntent
 
