@@ -44,7 +44,7 @@ sealed interface MenuIntent {
 }
 
 sealed interface MenuEffect {
-    /** Leave the drawer and open [item]'s screen; Contact never comes here, it opens the call dialog. */
+    /** Leave the drawer and open [item]'s screen. */
     data class Open(val item: MenuItem) : MenuEffect
 
     data object Close : MenuEffect

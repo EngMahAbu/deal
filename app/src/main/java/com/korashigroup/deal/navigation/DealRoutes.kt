@@ -59,6 +59,9 @@ import kotlinx.serialization.Serializable
 // Unit verification by code (Slice 2)
 @Serializable data class VerifyUnitRoute(val code: String? = null)
 
+// Contact Us (Slice 5)
+@Serializable data object ContactRoute
+
 // Drawer's FAQ and About us (placeholders until their content and screenshots arrive)
 @Serializable data object FaqRoute
 

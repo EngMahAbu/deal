@@ -14,6 +14,7 @@ import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
+import com.korashigroup.deal.feature.contact.ui.ContactScreen
 import com.korashigroup.deal.feature.faq.ui.FaqScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
@@ -121,6 +122,13 @@ private fun NavGraphBuilder.details(
             onBack = back,
             onOpenLogin = { navigate(AuthGraph) },
             onOpenSellTab = { navController.navigateToTab(TopLevelDestination.Sell) }
+        )
+    }
+    composable<ContactRoute> {
+        ContactScreen(
+            onBack = back,
+            onOpenAbout = { navigate(AboutRoute) },
+            onOpenHome = { navController.navigateToTab(TopLevelDestination.Home) }
         )
     }
     composable<ProtectionRoute> {
@@ -257,28 +265,16 @@ private val TopLevelDestination.menuItem: MenuItem
 private fun NavHostController.openMenuItem(item: MenuItem) {
     when (item) {
         MenuItem.Home -> navigateToTab(TopLevelDestination.Home)
-
         MenuItem.ListUnit -> navigateToTab(TopLevelDestination.Sell)
-
         MenuItem.Swap -> navigateToTab(TopLevelDestination.Swap)
-
         MenuItem.Buy -> navigateToTab(TopLevelDestination.Buy)
-
         MenuItem.MyAccount -> navigateToTab(TopLevelDestination.Account)
-
         MenuItem.Protection -> navigate(ProtectionRoute(tab = "buy"))
-
         MenuItem.Saved -> navigate(FavouritesRoute)
-
         MenuItem.Comparisons -> navigate(ComparisonsRoute)
-
         MenuItem.Offers -> navigate(OffersRoute())
-
         MenuItem.Faq -> navigate(FaqRoute)
-
         MenuItem.About -> navigate(AboutRoute)
-
-        // Contact stays in the drawer: it shows the support call dialog.
-        MenuItem.Contact -> Unit
+        MenuItem.Contact -> navigate(ContactRoute)
     }
 }

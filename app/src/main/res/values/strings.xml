@@ -1368,4 +1368,44 @@
     <string name="statement_success_whatsapp_button">مستعجل؟ كلمنا واتساب</string>
     <string name="statement_success_done_button">الرئيسية</string>
 
+    <!-- Contact screen (web component D5) -->
+    <string name="screen_contact">تواصل معنا</string>
+    <string name="contact_title">كلمنا</string>
+    <string name="contact_subtitle">ابعتلنا رسالة، إيميل أو واتساب وحد متخصص هيرد عليك.</string>
+    <string name="contact_hotline_title">الخط الساخن</string>
+    <string name="contact_whatsapp_title">واتساب</string>
+    <string name="contact_whatsapp_subtitle">بنرد في دقايق</string>
+    <string name="contact_whatsapp_prefill">مرحباً، عندي سؤال</string>
+    <string name="contact_email_title">الإيميل</string>
+    <string name="contact_hq_label">مقر الشركة</string>
+    <string name="contact_hq_value">6 أكتوبر، الجيزة</string>
+    <string name="contact_hours_label">مواعيد الشغل</string>
+    <string name="contact_hours_value">كل يوم من 10 الصبح لـ 10 بالليل</string>
+    <string name="contact_who_we_are_label">مين احنا</string>
+    <string name="contact_who_we_are_desc">ديل منصة مصرية بتوصّل اللي عايز يخرج من وحدته باللي عايز يشتري بسعر زمان، أو يبدّل.</string>
+    <string name="contact_more_about_us">اعرف أكتر عننا</string>
+    <string name="contact_form_title">ابعتلنا رسالة</string>
+    <string name="contact_form_subtitle">حد متخصص هيرد عليك في أقرب وقت.</string>
+    <string name="contact_topic_label">بخصوص إيه؟</string>
+    <string name="contact_topic_sell">عندي وحدة</string>
+    <string name="contact_topic_buy">عايز أشتري</string>
+    <string name="contact_topic_swap">عايز أبدّل</string>
+    <string name="contact_topic_other">حاجة تانية</string>
+    <string name="contact_name_label">اسمك</string>
+    <string name="contact_name_placeholder">اسمك بالكامل</string>
+    <string name="contact_phone_label">موبايل (واتساب)</string>
+    <string name="contact_phone_placeholder">01xxxxxxxxx</string>
+    <string name="contact_message_label">رسالتك</string>
+    <string name="contact_message_placeholder">مثلاً: عندي شقة في التجمع ودفعت مليون ونص، ينفع أبيعها؟</string>
+    <string name="contact_validation_header">كمّل البيانات دي الأول:</string>
+    <string name="contact_error_name">اكتب اسمك</string>
+    <string name="contact_error_phone">رقم موبايل مصري صحيح، 11 رقم</string>
+    <string name="contact_error_message">اكتب رسالتك</string>
+    <string name="contact_error_general">تعذر إرسال الرسالة، يرجى المحاولة مرة أخرى.</string>
+    <string name="contact_submit_button">ابعت الرسالة</string>
+    <string name="contact_submitting">بنبعت...</string>
+    <string name="contact_success_title">رسالتك وصلت.</string>
+    <string name="contact_success_subtitle">هنرد عليك في أقرب وقت، غالباً في نفس اليوم.</string>
+    <string name="contact_success_home">الرئيسية</string>
+    <string name="contact_success_whatsapp">مستعجل؟ كلمنا واتساب</string>
 </resources>

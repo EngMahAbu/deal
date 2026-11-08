@@ -20,11 +20,7 @@ class MenuViewModel @Inject constructor(private val sessionRepository: SessionRe
 
     override fun onIntent(intent: MenuIntent) {
         when (intent) {
-            is MenuIntent.ItemClicked -> if (intent.item == MenuItem.Contact) {
-                setState { copy(showContactDialog = true) }
-            } else {
-                sendEffect(MenuEffect.Open(intent.item))
-            }
+            is MenuIntent.ItemClicked -> sendEffect(MenuEffect.Open(intent.item))
 
             MenuIntent.CloseClicked -> sendEffect(MenuEffect.Close)
 
