@@ -443,6 +443,34 @@
 
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_verify_unit">Verify a unit</string>
+    <string name="verify_unit_header_subtitle">Enter the unit code you received and we will verify if the unit is genuine, listed with us, and its papers match the developer statement.</string>
+    <string name="verify_unit_code_label">Unit code</string>
+    <string name="verify_unit_code_placeholder">e.g. WHD-PH-8821</string>
+    <string name="verify_unit_code_helper">Enter the code shown on the listing or link (letters and numbers)</string>
+    <string name="verify_unit_action_verify">Verify now</string>
+    <string name="verify_unit_action_clear">Clear</string>
+    <string name="verify_unit_loading">Verifying code and matching developer records...</string>
+    <string name="verify_unit_success_badge">Verified &amp; Audited Unit</string>
+    <string name="verify_unit_success_title">Unit details verified successfully</string>
+    <string name="verify_unit_success_subtitle">This unit is officially listed on DEAL, and all contracts and payments match the developer account statement.</string>
+    <string name="verify_unit_code_tag">Code: %1$s</string>
+    <string name="verify_unit_checks_title">Audit &amp; Verification Checks</string>
+    <string name="verify_unit_action_open_unit">Open unit details</string>
+    <string name="verify_unit_check_contract">Contract original, audited and legal</string>
+    <string name="verify_unit_check_payments">Payments match developer account statement</string>
+    <string name="verify_unit_check_no_overprice">Zero overprice and no hidden dues</string>
+    <string name="verify_unit_not_found_badge">Not found or unverified</string>
+    <string name="verify_unit_not_found_title">Could not find a unit with this code</string>
+    <string name="verify_unit_not_found_desc">Please make sure the code was typed correctly. If someone sent you this unit claiming to be DEAL, please contact our support before making any payment.</string>
+    <string name="verify_unit_action_contact_support">Contact Support</string>
+    <string name="verify_unit_pillars_title">How DEAL verifies every unit</string>
+    <string name="verify_unit_pillar_contract_title">Original contract audit</string>
+    <string name="verify_unit_pillar_contract_desc">We verify seller ownership and chain of title with the developer to prevent any legal dispute.</string>
+    <string name="verify_unit_pillar_statement_title">Statement matching</string>
+    <string name="verify_unit_pillar_statement_desc">We audit paid and remaining installments directly with the developer official statement.</string>
+    <string name="verify_unit_pillar_safety_title">Zero overprice guarantee</string>
+    <string name="verify_unit_pillar_safety_desc">Transfer takes place at developer headquarters for the actual price paid, zero hidden markup.</string>
+    <string name="verify_unit_error_empty_code">Please enter a unit code first</string>
     <string name="screen_login">Sign in</string>
     <string name="screen_verify_otp">Verify phone number</string>
     <string name="screen_reset_password">Reset password</string>

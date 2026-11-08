@@ -67,7 +67,7 @@ fun UnitDetailScreen(
     backLabel: String?,
     onBack: () -> Unit,
     onOpenUnit: (String) -> Unit,
-    onOpenVerify: () -> Unit,
+    onOpenVerify: (String?) -> Unit,
     onOpenSell: () -> Unit,
     onOpenOffers: () -> Unit,
     onOpenLogin: () -> Unit,
@@ -84,7 +84,7 @@ fun UnitDetailScreen(
         when (effect) {
             is UnitDetailEffect.OpenUnit -> onOpenUnit(effect.unitId)
 
-            UnitDetailEffect.OpenVerify -> onOpenVerify()
+            is UnitDetailEffect.OpenVerify -> onOpenVerify(effect.code)
 
             UnitDetailEffect.OpenSell -> onOpenSell()
 

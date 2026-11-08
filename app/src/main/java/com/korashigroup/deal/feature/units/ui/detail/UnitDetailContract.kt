@@ -41,7 +41,7 @@ sealed interface UnitDetailIntent {
 sealed interface UnitDetailEffect {
     data class OpenUnit(val unitId: String) : UnitDetailEffect
 
-    data object OpenVerify : UnitDetailEffect
+    data class OpenVerify(val code: String? = null) : UnitDetailEffect
 
     /** "Own a unit and can't keep up?" opens the Sell tab, as the website's link opens its sell page. */
     data object OpenSell : UnitDetailEffect

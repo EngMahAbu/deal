@@ -30,6 +30,7 @@ import com.korashigroup.deal.feature.sell.ui.request.SellRequestScreen
 import com.korashigroup.deal.feature.swap.ui.SwapScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
+import com.korashigroup.deal.feature.verify.ui.VerifyUnitScreen
 
 /** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
 @Composable
@@ -51,7 +52,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
             onOpenSellerRules = { navigate(ProtectionRoute(buyer = false)) },
             onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
-            onOpenVerifyUnit = { navigate(VerifyUnitRoute) },
+            onOpenVerifyUnit = { navigate(VerifyUnitRoute()) },
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenSellTab = { openTab(TopLevelDestination.Sell) },
             onOpenSwapTab = { openTab(TopLevelDestination.Swap) },
@@ -126,7 +127,10 @@ private fun NavGraphBuilder.details(
         )
     }
     composable<VerifyUnitRoute> {
-        PlaceholderScreen(R.string.screen_verify_unit, navigate, onBack = back)
+        VerifyUnitScreen(
+            onClose = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) }
+        )
     }
     composable<OffersRoute> {
         OffersScreen(onClose = back, onOpenUnit = { navigate(UnitDetailRoute(it)) })
@@ -140,7 +144,7 @@ private fun NavGraphBuilder.details(
             backLabel = backTab?.let { stringResource(it.label) },
             onBack = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenVerify = { navigate(VerifyUnitRoute) },
+            onOpenVerify = { code -> navigate(VerifyUnitRoute(code)) },
             onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
             onOpenOffers = { navigate(OffersRoute()) },
             onOpenLogin = { navigate(AuthGraph) },

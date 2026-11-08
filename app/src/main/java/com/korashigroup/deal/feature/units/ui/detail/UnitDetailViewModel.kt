@@ -44,7 +44,8 @@ class UnitDetailViewModel @Inject constructor(
                 sendEffect(UnitDetailEffect.ShareUnit(it))
             }
 
-            UnitDetailIntent.VerifyClicked -> sendEffect(UnitDetailEffect.OpenVerify)
+            UnitDetailIntent.VerifyClicked ->
+                sendEffect(UnitDetailEffect.OpenVerify(unit?.publicCode ?: unit?.id))
 
             UnitDetailIntent.BookViewingClicked ->
                 unit?.let { sendEffect(UnitDetailEffect.OpenWhatsApp(it, viewing = true)) }

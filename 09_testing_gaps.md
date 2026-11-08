@@ -29,6 +29,7 @@
 
 | Area | Code | What to test | Notes |
 |---|---|---|---|
+| Unit verification UI & ViewModel | `feature/verify/ui/VerifyUnitViewModel.kt`, `VerifyUnitScreen.kt` | Initial code in SavedStateHandle triggers verify on start; typing uppercases and clears error; verify blank shows empty error toast; verify calls VerifyRepository.verifyUnit; success with found=true renders verified summary card, checks list, and open unit button; success with found=false renders not-found warning card and support button; error shows error card with retry; open unit sends OpenUnit effect; RTL and LTR previews | Turbine tests for VerifyUnitViewModel; Robolectric compose test for VerifyUnitContent |
 | Buy screen UI | `feature/units/ui/buy/BuyScreen.kt` | Filter badge shows the active-filter count; sort menu hides "Biggest discount" unless the current sort is DEALS; cards load more near the end (LazyRow); empty state's Clear all | Robolectric compose test with `BuyContent(state, onIntent)` and a recording `onIntent` |
 | Filter sheet UI | `feature/units/ui/buy/BuyFilterSheet.kt` | Type and More filters start folded; More filters ↔ Fewer filters label; budget sliders disabled when the switch is off; Show button text uses `formatNumber`; RTL layout | Logic is already covered by `BuyFilterSheetTest`; only the composable is missing |
 | Sort label mapping | `BuyScreen.kt` `UnitSort.label` | Every `UnitSort` has a string in both `values` and `values-en` | A plain test over `UnitSort.entries` |

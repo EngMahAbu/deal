@@ -447,6 +447,34 @@
 
     <!-- Screens (placeholders until each feature lands) -->
     <string name="screen_verify_unit">اتأكد من وحدة</string>
+    <string name="verify_unit_header_subtitle">اكتب كود الوحدة اللي وصلك وهنقولك إذا كانت الوحدة حقيقية ومعروضة عندنا فعلاً وكل أوراقها سليمة ومطابقة للمطور.</string>
+    <string name="verify_unit_code_label">كود الوحدة</string>
+    <string name="verify_unit_code_placeholder">مثال: WHD-PH-8821</string>
+    <string name="verify_unit_code_helper">أدخل الكود المطبوع على إعلان الوحدة أو كود الرابط (حروف إنجليزية وأرقام)</string>
+    <string name="verify_unit_action_verify">تحقق الآن</string>
+    <string name="verify_unit_action_clear">مسح</string>
+    <string name="verify_unit_loading">جاري مراجعة الكود والتحقق من سجلات المطور...</string>
+    <string name="verify_unit_success_badge">وحدة موثقة ومطابقة</string>
+    <string name="verify_unit_success_title">تم التحقق من بيانات الوحدة بنجاح</string>
+    <string name="verify_unit_success_subtitle">الوحدة دي مسجلة رسمياً على ديل، وجميع أوراقها سليمة ومطابقة لكشوف حسابات المطور.</string>
+    <string name="verify_unit_code_tag">الكود: %1$s</string>
+    <string name="verify_unit_checks_title">نتائج التدقيق والتحقق</string>
+    <string name="verify_unit_action_open_unit">افتح صفحة الوحدة</string>
+    <string name="verify_unit_check_contract">العقد أصلي ومراجع وقانوني</string>
+    <string name="verify_unit_check_payments">المدفوعات متطابقة مع كشف حساب المطور</string>
+    <string name="verify_unit_check_no_overprice">خالية من الأوفر برايس وأي غرامات خفية</string>
+    <string name="verify_unit_not_found_badge">غير معتمدة أو غير موجودة</string>
+    <string name="verify_unit_not_found_title">لم نتمكن من العثور على وحدة بهذا الكود</string>
+    <string name="verify_unit_not_found_desc">تأكد من كتابة الكود بشكل صحيح. إذا كان شخص قد أرسل لك هذه الوحدة مدعياً أنها عبر ديل، ننصحك بالتواصل معنا فوراً قبل دفع أي مبالغ.</string>
+    <string name="verify_unit_action_contact_support">تواصل مع خدمة العملاء</string>
+    <string name="verify_unit_pillars_title">إزاي ديل بتضمن سلامة كل وحدة؟</string>
+    <string name="verify_unit_pillar_contract_title">مراجعة العقد الأصلي</string>
+    <string name="verify_unit_pillar_contract_desc">بنتأكد من ملكية البائع وتسلسل العقود مع المطور لمنع أي نزاع قانوني.</string>
+    <string name="verify_unit_pillar_statement_title">مطابقة كشف الحساب</string>
+    <string name="verify_unit_pillar_statement_desc">بنراجع المبالغ المدفوعة والمتبقية ومواعيد الأقساط مباشرة مع كشف حساب المطور الرسمي.</string>
+    <string name="verify_unit_pillar_safety_title">ضمان صفر أوفر برايس</string>
+    <string name="verify_unit_pillar_safety_desc">التنازل بيتم داخل مقر المطور بالثمن الفعلي المدفوع فقط، بدون أي زيادة خفية.</string>
+    <string name="verify_unit_error_empty_code">من فضلك اكتب كود الوحدة أولاً</string>
     <string name="screen_login">تسجيل الدخول</string>
     <string name="screen_verify_otp">تأكيد رقم الهاتف</string>
     <string name="screen_reset_password">إعادة تعيين كلمة المرور</string>
