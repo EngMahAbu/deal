@@ -1,0 +1,91 @@
+{
+    "found": true,
+    "verified": true,
+    "code": "WHD-PH-8821",
+    "unit": {
+        "id": "1",
+        "publicCode": "WHD-10001",
+        "title": "شقة فاخرة بحري بإطلالة بحيرات في بالم هيلز التجمع",
+        "titleEn": "Luxury North-Facing Apartment with Lake View in Palm Hills New Cairo",
+        "developer": "بالم هيلز للتعمير (Palm Hills)",
+        "developerEn": "Palm Hills Developments",
+        "compound": "كمبوند بالم هيلز نيو كايرو",
+        "compoundEn": "Palm Hills New Cairo",
+        "location": "التجمع الخامس، القاهرة الجديدة",
+        "locationEn": "Fifth Settlement, New Cairo",
+        "regionId": 1,
+        "region": "قاهرة",
+        "regionEn": "Cairo",
+        "subAreaId": 1,
+        "subArea": "القاهرة الجديدة",
+        "subAreaEn": "New Cairo",
+        "districtId": null,
+        "district": null,
+        "districtEn": null,
+        "propertyType": "شقة",
+        "propertyCategory": "سكني",
+        "propertyTypeEn": "Apartment",
+        "originalContractPrice": 4600000.0,
+        "currentMarketPrice": 8900000.0,
+        "paidCashAmount": 1850000.0,
+        "remainingAmount": 2750000.0,
+        "installmentPeriodYears": 5.0,
+        "installmentFrequency": "ربع سنوي",
+        "installmentValue": 137500.0,
+        "nextInstallmentDate": "2026-11-15",
+        "deliveryDate": "2027-06-30",
+        "deliveryStatus": "استلام 2027",
+        "deliveryStatusEn": "Delivery 2027",
+        "areaM2": 175.0,
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "floor": "الدور الثالث (أسانسير)",
+        "floorEn": "3rd Floor (Elevator)",
+        "finishing": "نص تشطيب",
+        "finishingEn": "Semi-finished",
+        "maintenanceFee": 230000.0,
+        "transferFeePolicy": "معفي من رسوم التنازل",
+        "transferFeePolicyEn": "Exempt from Transfer Fees",
+        "verifiedContract": true,
+        "verificationCode": "WHD-PH-8821",
+        "overpriceAmount": 0,
+        "images": [
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "features": [
+            "إطلالة مباشرة على بحيرة"
+        ],
+        "featuresEn": [
+            "Direct Lake View"
+        ],
+        "description": "الوصف",
+        "descriptionEn": "Description",
+        "contractYear": 2022,
+        "viewsCount": 1429,
+        "offersCount": 0,
+        "isHotDeal": true,
+        "isFeatured": true,
+        "urgencyBadge": "خصم 150 ألف ج كاش",
+        "urgencyBadgeEn": "Fire Sale: 150K EGP Discount",
+        "eligibleForSwap": true,
+        "instantLiquidityEligible": true,
+        "constructionProgress": 82,
+        "negotiable": false,
+        "status": 4,
+        "publishedAt": "2026-10-06T09:30:47.674869"
+    },
+    "checks": [
+        {
+            "key": "contract",
+            "ok": true
+        },
+        {
+            "key": "payments",
+            "ok": true
+        },
+        {
+            "key": "noOverprice",
+            "ok": true
+        }
+    ]
+}

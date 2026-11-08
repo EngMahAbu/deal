@@ -87,6 +87,7 @@ Found with read-only production calls during M1 (2026-10-26). The live API wins 
 | Sub-areas | `{id, ar, en}` | Also carry `districtsCount` | Kept in `SubArea.districtsCount` |
 | Units text search | `Query` filters `GET /api/units` | `Query` is ignored (any value returns all units) and also makes the server ignore `PageSize` (always 25). The other filters work | The website does not use the server filters: it loads every unit (`page=N&pageSize=100&sort=newest`) and filters and sorts in the browser. `UnitsRepository.getAllUnits()` does the same; asking backend to fix `Query` |
 | Unit id | `UnitDto.id` | String of digits, while other unit endpoints take an int | Kept as `String` in `UnitListing.id` and routes |
+| Verification code lookup | Swagger `GET /api/verify/{code}` returns `VerifyCodeResult` | Returns 200 with `{found: false, verified: false, code, unit: null, checks: []}` when not found (not 404) | `VerifyRepositoryImpl` maps `found = false` directly to `UnitVerificationResult` |
 
 ## Gaps closed vs doc 04
 Unit endpoints, offer actions, reference data, uploads, token refresh, and pagination are all confirmed above.

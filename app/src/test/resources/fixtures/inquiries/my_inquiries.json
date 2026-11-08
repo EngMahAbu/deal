@@ -1,0 +1,20 @@
+[
+    {
+        "id": 101,
+        "unitId": 1,
+        "unitTitle": "شقة فاخرة بالتجمع",
+        "inquiryType": 9,
+        "status": 2,
+        "message": "طلب حجز معاينة",
+        "createdAt": "2026-11-08T12:00:00Z"
+    },
+    {
+        "id": 102,
+        "unitId": null,
+        "unitTitle": null,
+        "inquiryType": 4,
+        "status": 1,
+        "message": "استفسار بخصوص بيع وحدة",
+        "createdAt": "2026-11-08T13:00:00Z"
+    }
+]

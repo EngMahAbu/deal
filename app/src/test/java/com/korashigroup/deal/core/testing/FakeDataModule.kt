@@ -2,12 +2,16 @@ package com.korashigroup.deal.core.testing
 
 import com.korashigroup.deal.core.data.favorites.FavoritesModule
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
+import com.korashigroup.deal.core.data.inquiries.InquiriesModule
+import com.korashigroup.deal.core.data.inquiries.InquiriesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsModule
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.session.SessionModule
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.data.units.UnitsModule
 import com.korashigroup.deal.core.data.units.UnitsRepository
+import com.korashigroup.deal.core.data.verify.VerifyModule
+import com.korashigroup.deal.core.data.verify.VerifyRepository
 import com.korashigroup.deal.core.network.InMemoryTokenStore
 import com.korashigroup.deal.core.network.TokenRefresher
 import com.korashigroup.deal.core.network.TokenStore
@@ -25,7 +29,9 @@ import javax.inject.Singleton
         UnitsModule::class,
         LookupsModule::class,
         SessionModule::class,
-        FavoritesModule::class
+        FavoritesModule::class,
+        VerifyModule::class,
+        InquiriesModule::class
     ]
 )
 object FakeDataModule {
@@ -47,8 +53,17 @@ object FakeDataModule {
 
     @Provides
     @Singleton
+    fun provideVerifyRepository(): VerifyRepository = FakeVerifyRepository()
+
+    @Provides
+    @Singleton
+    fun provideInquiriesRepository(): InquiriesRepository = FakeInquiriesRepository()
+
+    @Provides
+    @Singleton
     fun provideTokenStore(): TokenStore = InMemoryTokenStore()
 
     @Provides
+    @Singleton
     fun provideTokenRefresher(): TokenRefresher = TokenRefresher { null }
 }
