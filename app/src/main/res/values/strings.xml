@@ -785,7 +785,7 @@
     <string name="sell_cancel_all">لو لغيت مع المطور ممكن تخسر &lt;b&gt;كل اللي دفعته (%1$s)&lt;/b&gt;</string>
     <string name="sell_cancel_from_all">لو لغيت مع المطور ممكن تخسر من &lt;b&gt;%1$s&lt;/b&gt; لحد &lt;b&gt;كل اللي دفعته&lt;/b&gt;</string>
     <string name="sell_cancel_range">لو لغيت مع المطور ممكن تخسر من &lt;b&gt;%1$s لحد %2$s&lt;/b&gt;</string>
-    <string name="sell_cancel_note">(10% – 15% من سعر الوحدة)</string>
+    <string name="sell_cancel_note" formatted="false">(10% – 15% من سعر الوحدة)</string>
     <string name="sell_cancel_note_over">الغرامة 10–15%% من سعر الوحدة (%1$s – %2$s) — أكبر من اللي دفعته</string>
     <string name="sell_missing_contract_pages">صور العقد</string>
     <string name="sell_missing_payment_schedule">جدول سداد الأقساط</string>
