@@ -969,6 +969,9 @@
     <string name="sell_rule_overprice_text">I\'ll take only what I paid, and no side deposits</string>
     <string name="sell_rule_dues">I\'ll declare dues</string>
     <string name="sell_rule_dues_text">any overdue installments or fines</string>
+    <string name="sell_signed_out_title">Sign in first to list your unit</string>
+    <string name="sell_signed_out_text">You must sign in to continue listing your unit and track your request.</string>
+    <string name="sell_signed_out_login">Sign in</string>
     <string name="sell_send">Send my request</string>
     <string name="sell_terms_line">By sending you agree to the %1$s and %2$s</string>
     <string name="sell_terms_link">Terms</string>

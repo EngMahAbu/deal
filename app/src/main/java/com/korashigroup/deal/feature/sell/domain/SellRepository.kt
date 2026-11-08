@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.sell.domain
 
 import com.korashigroup.deal.core.network.ApiResult
+import com.korashigroup.deal.feature.sell.data.SellFormDto
 
 /** Everything the sell form sends. Names are the Arabic ones the website sends; files are content URIs. */
 data class SellSubmission(
@@ -38,7 +39,21 @@ data class SellSubmission(
 /** The request is in; [failedUploads] files did not make it and can be added later from My account. */
 data class SellSent(val code: String, val failedUploads: Int)
 
+/** Draft save result holding the code and optional access token. */
+data class SellDraftResult(val code: String, val accessToken: String?)
+
 interface SellRepository {
-    /** Creates the request, then uploads its documents and photos, as the website does. */
-    suspend fun send(submission: SellSubmission): ApiResult<SellSent>
+    /** Saves a server draft of the request. */
+    suspend fun saveDraft(
+        form: SellFormDto,
+        code: String? = null,
+        token: String? = null
+    ): ApiResult<SellDraftResult>
+
+    /** Creates or finalizes the request, then uploads its documents and photos, as the website does. */
+    suspend fun send(
+        submission: SellSubmission,
+        draftCode: String? = null,
+        draftToken: String? = null
+    ): ApiResult<SellSent>
 }

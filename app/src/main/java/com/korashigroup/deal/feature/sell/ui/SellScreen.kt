@@ -49,6 +49,7 @@ fun SellScreen(
     onOpenRules: () -> Unit,
     onOpenTerms: () -> Unit,
     onOpenSellRequests: () -> Unit,
+    onOpenLogin: () -> Unit = {},
     viewModel: SellViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -58,6 +59,8 @@ fun SellScreen(
     val context = LocalContext.current
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
+            SellEffect.OpenLogin -> onOpenLogin()
+
             SellEffect.ScrollToForm -> listState.animateScrollToItem(FORM_INDEX)
 
             SellEffect.OpenWhatsApp ->
@@ -121,9 +124,15 @@ fun SellContent(
             item(key = "intro") { SellIntro() }
             item(key = "points") { SellPoints() }
             item(key = "arrears") { ArrearsNote() }
-            item(key = "form") { SellFormCard(state, onIntent) }
-            item(key = "get-back") { GetBackCard(state.money.payout) }
-            item(key = "next-steps") { NextStepsNote() }
+            if (state.user == null) {
+                item(key = "signed-out") {
+                    SignedOutSellCard(onLogin = { onIntent(SellIntent.LoginClicked) })
+                }
+            } else {
+                item(key = "form") { SellFormCard(state, onIntent) }
+                item(key = "get-back") { GetBackCard(state.money.payout) }
+                item(key = "next-steps") { NextStepsNote() }
+            }
             // Room for the floating support buttons over the last card.
             item(key = "bottom-space") {
                 Spacer(Modifier.height(DealSize.floatingButton + DealSpacing.xxl))
@@ -135,10 +144,33 @@ fun SellContent(
 
 @DealPreviews
 @Composable
-private fun SellContentPreview() {
+private fun SellContentSignedInPreview() {
     DealPreviewSurface {
         SellContent(
-            SellState(ownerName = "Ahmed", missing = listOf(SellMissing.Mobile)),
+            SellState(
+                user = com.korashigroup.deal.core.model.User(
+                    id = "1",
+                    fullName = "Ahmed",
+                    phone = "01000000000",
+                    email = null,
+                    roleCode = 1,
+                    isPhoneVerified = true,
+                    avatarUrl = null
+                ),
+                ownerName = "Ahmed",
+                missing = listOf(SellMissing.Mobile)
+            ),
+            onIntent = {}
+        )
+    }
+}
+
+@DealPreviews
+@Composable
+private fun SellContentSignedOutPreview() {
+    DealPreviewSurface {
+        SellContent(
+            SellState(user = null),
             onIntent = {}
         )
     }

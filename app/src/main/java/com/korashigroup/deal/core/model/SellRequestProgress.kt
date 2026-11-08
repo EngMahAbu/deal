@@ -58,18 +58,17 @@ data class SellRequestFigures(
 
     /** The server's stage, except that a request with every detail in counts as being reviewed. */
     fun stage(raw: String?): SellRequestStage {
-        val stage = when (raw) {
+        val normalized = raw?.trim()?.lowercase()
+        val stage = when (normalized) {
             "closed" -> return SellRequestStage.Closed
-            "reviewing" -> SellRequestStage.Reviewing
+            "reviewing", "in_review", "inreview" -> SellRequestStage.Reviewing
             "listed" -> SellRequestStage.Listed
-            "matched" -> SellRequestStage.Matched
-            "transferred" -> SellRequestStage.Transferred
+            "matched", "buyer_found", "buyerfound" -> SellRequestStage.Matched
+            "transferred", "paid_out", "paidout" -> SellRequestStage.Transferred
             else -> SellRequestStage.Received
         }
         val complete = detailsPercent == DETAILS_COMPLETE
-        return if (stage == SellRequestStage.Received &&
-            complete
-        ) {
+        return if (stage == SellRequestStage.Received && complete) {
             SellRequestStage.Reviewing
         } else {
             stage

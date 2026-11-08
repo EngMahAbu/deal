@@ -352,17 +352,16 @@ internal fun TrackerCard(request: SellRequestDetail) {
             stringResource(R.string.request_step_payout_text)
         )
     )
-    // As on the website: the received step is always done, so the current step is at least the statement.
-    val current = maxOf(request.stage.trackerIndex, 1)
+    val current = request.stage.trackerIndex
+    val allDone = request.stage == SellRequestStage.Transferred
     RequestCard(stringResource(R.string.request_tracker_title)) {
         Column {
             steps.forEachIndexed { index, step ->
                 TrackerRow(
                     step,
-                    done = index < current,
-                    isCurrent = index == current,
-                    isLast =
-                        index == steps.lastIndex
+                    done = if (allDone) true else index < current,
+                    isCurrent = !allDone && index == current,
+                    isLast = index == steps.lastIndex
                 )
             }
         }

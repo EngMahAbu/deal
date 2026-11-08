@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.safeApiCall
+import com.korashigroup.deal.feature.sell.domain.SellDraftResult
 import com.korashigroup.deal.feature.sell.domain.SellRepository
 import com.korashigroup.deal.feature.sell.domain.SellSent
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
@@ -31,20 +32,62 @@ import retrofit2.Retrofit
 private const val FALLBACK_TYPE = "application/octet-stream"
 
 /**
- * The website's send (its `createRequest`): create the request, upload the documents together, then the photos
- * one by one. Only the create can fail the send; a file that fails to upload is counted, not fatal.
+ * The website's send (its `createRequest`): create or update the draft request, upload the documents together,
+ * then the photos one by one. Only the create/update can fail the send; a file that fails to upload is counted,
+ * not fatal.
  */
 class SellRepositoryImpl @Inject constructor(
     private val api: SellApi,
     private val json: Json,
     @ApplicationContext private val context: Context
 ) : SellRepository {
-    override suspend fun send(submission: SellSubmission): ApiResult<SellSent> {
-        val created = safeApiCall(json) { api.create(submission.toDto()) }
-        if (created is ApiResult.Failure) return created
-        val response = (created as ApiResult.Success).data
-        val code = response.code ?: return ApiResult.Failure(DataError.Unknown)
-        val token = response.accessToken
+
+    override suspend fun saveDraft(
+        form: SellFormDto,
+        code: String?,
+        token: String?
+    ): ApiResult<SellDraftResult> {
+        return if (code.isNullOrBlank()) {
+            when (val created = safeApiCall(json) { api.create(form, draft = true) }) {
+                is ApiResult.Success -> {
+                    val respCode = created.data.code ?: return ApiResult.Failure(DataError.Unknown)
+                    ApiResult.Success(SellDraftResult(respCode, created.data.accessToken))
+                }
+
+                is ApiResult.Failure -> created
+            }
+        } else {
+            when (
+                val updated = safeApiCall(json) {
+                    api.update(code, form, draft = true, token = token)
+                }
+            ) {
+                is ApiResult.Success -> ApiResult.Success(SellDraftResult(code, token))
+                is ApiResult.Failure -> updated
+            }
+        }
+    }
+
+    override suspend fun send(
+        submission: SellSubmission,
+        draftCode: String?,
+        draftToken: String?
+    ): ApiResult<SellSent> {
+        val form = submission.toDto()
+        val (code, token) = if (!draftCode.isNullOrBlank()) {
+            val updateResult = safeApiCall(json) {
+                api.update(draftCode, form, draft = false, token = draftToken)
+            }
+            if (updateResult is ApiResult.Failure) return updateResult
+            Pair(draftCode, draftToken)
+        } else {
+            val createResult = safeApiCall(json) { api.create(form, draft = false) }
+            if (createResult is ApiResult.Failure) return createResult
+            val resp = (createResult as ApiResult.Success).data
+            val c = resp.code ?: return ApiResult.Failure(DataError.Unknown)
+            Pair(c, resp.accessToken)
+        }
+
         val failedDocuments = coroutineScope {
             submission.documents.map { (docType, uri) ->
                 async {

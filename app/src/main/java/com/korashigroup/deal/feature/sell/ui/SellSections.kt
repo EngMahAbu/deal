@@ -35,6 +35,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
@@ -216,13 +217,14 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                         modifier = Modifier.weight(1f)
                     )
                 } else {
+                    val allRulesAgreed = state.papers.agreed.size >= SellRule.entries.size
                     DealButton(
                         text = stringResource(
                             if (state.sending) R.string.sell_sending else R.string.sell_send
                         ),
                         onClick = { onIntent(SellIntent.SendClicked) },
                         leadingIcon = DealIcons.Send,
-                        enabled = !state.sending,
+                        enabled = !state.sending && allRulesAgreed,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -486,6 +488,51 @@ private fun WhatsAppButton(onClick: () -> Unit) {
 @Composable
 internal fun GetBackCard(payout: SellPayout?) {
     WhiteCard { GetBackContent(payout) }
+}
+
+/** "Sign in first to list your unit": shown in place of the sell form card when signed out. */
+@Composable
+internal fun SignedOutSellCard(onLogin: () -> Unit) {
+    val colors = DealTheme.colors
+    WhiteCard {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = DealSpacing.md),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+        ) {
+            Icon(
+                DealIcons.Lock,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier
+                    .size(DealSize.headerButton + DealSpacing.lg)
+                    .clip(CircleShape)
+                    .background(colors.brandSoft)
+                    .padding(DealSpacing.md)
+            )
+            Text(
+                stringResource(R.string.sell_signed_out_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                stringResource(R.string.sell_signed_out_text),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.inkSoft,
+                textAlign = TextAlign.Center
+            )
+            DealButton(
+                text = stringResource(R.string.sell_signed_out_login),
+                onClick = onLogin,
+                leadingIcon = DealIcons.CircleUser,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
 }
 
 @Composable

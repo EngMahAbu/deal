@@ -7,6 +7,7 @@ import com.korashigroup.deal.core.model.District
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.SubArea
+import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.feature.sell.domain.SellDeveloper
 import com.korashigroup.deal.feature.sell.domain.SellPayout
 import com.korashigroup.deal.feature.sell.domain.SellSent
@@ -164,6 +165,9 @@ data class SellUnitAnswers(
 )
 
 data class SellState(
+    val user: User? = null,
+    val draftCode: String? = null,
+    val draftToken: String? = null,
     val step: SellStep = SellStep.Details,
     val ownerName: String = "",
     val ownerMobile: String = "",
@@ -255,9 +259,13 @@ sealed interface SellIntent {
 
     /** "Done" on the success screen: back to an empty form. */
     data object DoneClicked : SellIntent
+
+    data object LoginClicked : SellIntent
 }
 
 sealed interface SellEffect {
+    data object OpenLogin : SellEffect
+
     /** Bring the form card back into view, so the new step or the "Missing:" box shows. */
     data object ScrollToForm : SellEffect
 

@@ -978,6 +978,9 @@
     <string name="sell_rule_overprice_text">هاخد اللي دفعته بس، ومن غير أي عربون جانبي</string>
     <string name="sell_rule_dues">هقول على المديونية</string>
     <string name="sell_rule_dues_text">أي أقساط متأخرة أو غرامات</string>
+    <string name="sell_signed_out_title">سجّل دخول الأول عشان تعرض وحدتك</string>
+    <string name="sell_signed_out_text">لازم تسجّل دخول عشان تقدر تكمل خطوات عرض وحدتك وتتابع طلبك أول بأول.</string>
+    <string name="sell_signed_out_login">تسجيل الدخول</string>
     <string name="sell_send">ابعت طلبي</string>
     <string name="sell_terms_line">بإرسال الطلب إنت موافق على %1$s و%2$s</string>
     <string name="sell_terms_link">الشروط والأحكام</string>

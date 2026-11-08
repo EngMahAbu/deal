@@ -2,11 +2,13 @@ package com.korashigroup.deal.feature.sell.ui
 
 import androidx.lifecycle.viewModelScope
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
+import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.MobileNumber
+import com.korashigroup.deal.feature.sell.data.SellFormDto
 import com.korashigroup.deal.feature.sell.domain.SellRepository
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,13 +20,13 @@ private const val MAX_AMOUNT_DIGITS = 12
 private const val LAST_DELIVERY_YEAR = 2029
 
 /**
- * The Sell tab's form. The fields start empty even when signed in, as on iOS (the website prefills them). Steps
- * move locally for now: the website saves a server draft on every Next (`POST /api/sell-requests?draft=true`),
- * which joins with the money and photos steps.
+ * The Sell tab's form. Pre-fills user details when signed in; unauthenticated users are gated. Steps
+ * persist a server draft on Next when signed in (`POST /api/sell-requests?draft=true` / `PUT ...`).
  */
 @HiltViewModel
 class SellViewModel @Inject constructor(
     private val lookupsRepository: LookupsRepository,
+    private val sessionRepository: SessionRepository,
     private val sellRepository: SellRepository
 ) : MviViewModel<SellState, SellIntent, SellEffect>(SellState()) {
     private var lookupsJob: Job? = null
@@ -33,6 +35,33 @@ class SellViewModel @Inject constructor(
 
     init {
         loadLookups()
+        observeUser()
+    }
+
+    private fun observeUser() {
+        viewModelScope.launch {
+            sessionRepository.currentUser.collect { user ->
+                setState {
+                    copy(
+                        user = user,
+                        ownerName = if (ownerName.isBlank() &&
+                            user != null
+                        ) {
+                            user.fullName
+                        } else {
+                            ownerName
+                        },
+                        ownerMobile = if (ownerMobile.isBlank() &&
+                            user != null
+                        ) {
+                            user.phone
+                        } else {
+                            ownerMobile
+                        }
+                    )
+                }
+            }
+        }
     }
 
     override fun onIntent(intent: SellIntent) {
@@ -202,8 +231,15 @@ class SellViewModel @Inject constructor(
 
             // A fresh form for the next unit; the loaded areas and activities stay.
             SellIntent.DoneClicked -> setState {
-                SellState(options = options.copy(subAreas = emptyList(), districts = emptyList()))
+                SellState(
+                    user = user,
+                    options = options.copy(subAreas = emptyList(), districts = emptyList()),
+                    ownerName = user?.fullName.orEmpty(),
+                    ownerMobile = user?.phone.orEmpty()
+                )
             }
+
+            SellIntent.LoginClicked -> sendEffect(SellEffect.OpenLogin)
         }
     }
 
@@ -213,6 +249,12 @@ class SellViewModel @Inject constructor(
      */
     private fun send() {
         if (currentState.sending) return
+        val allRulesAgreed = currentState.papers.agreed.size >= SellRule.entries.size
+        if (!allRulesAgreed) {
+            setState { copy(step = SellStep.Photos, missing = listOf(SellMissing.Rules)) }
+            sendEffect(SellEffect.ScrollToForm)
+            return
+        }
         val firstGap = SellStep.entries.firstNotNullOfOrNull { step ->
             missingIn(currentState.copy(step = step)).takeIf { it.isNotEmpty() }?.let { step to it }
         }
@@ -225,7 +267,13 @@ class SellViewModel @Inject constructor(
         val submission = currentState.toSubmission() ?: return
         setState { copy(sending = true, sendError = null, missing = emptyList()) }
         viewModelScope.launch {
-            when (val result = sellRepository.send(submission)) {
+            when (
+                val result = sellRepository.send(
+                    submission,
+                    currentState.draftCode,
+                    currentState.draftToken
+                )
+            ) {
                 is ApiResult.Success -> setState { copy(sending = false, sent = result.data) }
 
                 is ApiResult.Failure -> setState {
@@ -379,8 +427,63 @@ class SellViewModel @Inject constructor(
             setState { copy(missing = missing) }
             sendEffect(SellEffect.ScrollToForm)
         } else {
+            persistDraftIfNeeded()
             SellStep.entries.getOrNull(currentState.step.ordinal + 1)?.let(::goTo)
         }
+    }
+
+    private fun persistDraftIfNeeded() {
+        if (currentState.user == null) return
+        val draftDto = currentState.toDraftDto()
+        val draftCode = currentState.draftCode
+        val draftToken = currentState.draftToken
+        viewModelScope.launch {
+            val result = sellRepository.saveDraft(draftDto, draftCode, draftToken)
+            if (result is ApiResult.Success) {
+                setState {
+                    copy(
+                        draftCode = result.data.code,
+                        draftToken = result.data.accessToken ?: draftToken
+                    )
+                }
+            }
+        }
+    }
+
+    private fun SellState.toDraftDto(): SellFormDto {
+        val date = unit.deliveryDate
+        val delivered = unit.delivered
+        return SellFormDto(
+            ownerName = ownerName.trim().ifBlank { null },
+            ownerPhone = ownerMobile.trim().ifBlank { null },
+            regionId = unit.region?.id,
+            region = unit.region?.name?.ar,
+            subAreaId = unit.subArea?.id,
+            subArea = unit.subArea?.name?.ar,
+            districtId = unit.district?.id,
+            district = unit.district?.name?.ar,
+            developer = unit.developer?.name?.ar,
+            compound = unit.compound?.ar?.trim(),
+            propertyCategory = unit.category?.name?.ar,
+            propertyType = unit.type?.ar,
+            alreadyDelivered = delivered,
+            deliveryStatus = delivered?.let { deliveryStatus(it, date?.year) },
+            deliveryDate = date?.takeUnless { delivered == true }?.toString(),
+            contractPrice = (money.contractPrice ?: 0L).toDouble(),
+            paidAmount = (money.paid ?: 0L).toDouble(),
+            hasLatePenalties = money.hasFines,
+            latePenaltiesAmount = (money.fines ?: 0L).toDouble(),
+            deductPenaltiesFromPrice = true,
+            currentMarketPrice = (money.marketPrice ?: 0L).toDouble(),
+            willingToDiscount = money.discount,
+            discountAmount = (money.discountAmount ?: 0L).toDouble(),
+            negotiable = money.negotiable,
+            eligibleForSwap = money.swap,
+            swapTargetType = money.swapTarget.takeIf { money.swap }?.ifBlank { null },
+            ackOwner = SellRule.Owner in papers.agreed,
+            ackNoOverprice = SellRule.NoOverprice in papers.agreed,
+            ackDeclareDues = SellRule.DeclareDues in papers.agreed
+        )
     }
 
     private fun goTo(step: SellStep) {

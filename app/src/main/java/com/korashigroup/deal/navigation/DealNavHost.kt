@@ -71,7 +71,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenRules = { navigate(ProtectionRoute(tab = "sell")) },
             onOpenTerms = { navigate(TermsRoute) },
             // iOS: "Track your request" opens My account, where the sell requests are listed.
-            onOpenSellRequests = { openTab(TopLevelDestination.Account) }
+            onOpenSellRequests = { openTab(TopLevelDestination.Account) },
+            onOpenLogin = { navigate(AuthGraph) }
         )
     }
     composable<SwapRoute> {
