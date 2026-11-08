@@ -72,6 +72,7 @@ fun UnitDetailScreen(
     onOpenSell: () -> Unit,
     onOpenOffers: () -> Unit,
     onOpenLogin: () -> Unit,
+    onOpenThanks: (inquiryId: Int, unitCode: String?) -> Unit = { _, _ -> },
     offerPanel: @Composable (Modifier) -> Unit = {},
     viewModel: UnitDetailViewModel = hiltViewModel()
 ) {
@@ -123,6 +124,8 @@ fun UnitDetailScreen(
 
             UnitDetailEffect.OpenLogin -> onOpenLogin()
 
+            is UnitDetailEffect.OpenThanks -> onOpenThanks(effect.inquiryId, effect.unitCode)
+
             is UnitDetailEffect.ShowToast -> Toast.makeText(
                 context,
                 effect.messageRes,
@@ -164,7 +167,16 @@ fun UnitDetailContent(
         )
         val unit = state.unit
         when {
-            unit != null -> UnitDetailBody(unit, state, onIntent, offerPanel)
+            unit != null -> {
+                UnitDetailBody(unit, state, onIntent, offerPanel)
+                if (state.bookingForm != null) {
+                    ViewingBookingBottomSheet(
+                        form = state.bookingForm,
+                        unit = unit,
+                        onIntent = onIntent
+                    )
+                }
+            }
 
             state.error != null -> ErrorState(
                 message = stringResource(state.error.messageRes()),

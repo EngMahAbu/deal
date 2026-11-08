@@ -1,7 +1,25 @@
 package com.korashigroup.deal.feature.units.ui.detail
 
 import com.korashigroup.deal.core.model.UnitListing
+import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.util.MobileNumber
+
+data class ViewingBookingForm(
+    val name: String = "",
+    val phone: String = "",
+    val notes: String = "",
+    val showErrors: Boolean = false,
+    val isSubmitting: Boolean = false,
+    val submitError: DataError? = null
+) {
+    val nameMissing: Boolean get() = name.trim().length < MIN_NAME_LENGTH
+    val phoneInvalid: Boolean get() = !MobileNumber.isValid(phone)
+
+    private companion object {
+        const val MIN_NAME_LENGTH = 2
+    }
+}
 
 data class UnitDetailState(
     val isLoading: Boolean = true,
@@ -13,7 +31,11 @@ data class UnitDetailState(
     /** The user's saved unit ids, for the Save pill and the similar cards' hearts. */
     val savedIds: Set<String> = emptySet(),
     /** Unit ids selected for comparison. */
-    val compareIds: Set<String> = emptySet()
+    val compareIds: Set<String> = emptySet(),
+    /** Current session user, needed to gate booking viewing and prefill form. */
+    val user: User? = null,
+    /** The active viewing booking sheet form while open. */
+    val bookingForm: ViewingBookingForm? = null
 )
 
 sealed interface UnitDetailIntent {
@@ -30,6 +52,16 @@ sealed interface UnitDetailIntent {
     data object VerifyClicked : UnitDetailIntent
 
     data object BookViewingClicked : UnitDetailIntent
+
+    data object BookingDismissed : UnitDetailIntent
+
+    data class BookingNameChanged(val value: String) : UnitDetailIntent
+
+    data class BookingPhoneChanged(val value: String) : UnitDetailIntent
+
+    data class BookingNotesChanged(val value: String) : UnitDetailIntent
+
+    data object BookingSubmitClicked : UnitDetailIntent
 
     data object WhatsAppClicked : UnitDetailIntent
 
@@ -59,8 +91,10 @@ sealed interface UnitDetailEffect {
 
     data class ShareUnit(val unit: UnitListing) : UnitDetailEffect
 
-    /** Saving needs an account: Save or a heart while signed out opens Login. */
+    /** Saving or booking viewing needs an account: while signed out opens Login. */
     data object OpenLogin : UnitDetailEffect
+
+    data class OpenThanks(val inquiryId: Int, val unitCode: String?) : UnitDetailEffect
 
     data class ShowToast(val messageRes: Int) : UnitDetailEffect
 }

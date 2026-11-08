@@ -65,6 +65,13 @@ import kotlinx.serialization.Serializable
 // Contact Us (Slice 5)
 @Serializable data object ContactRoute
 
+// Reusable thanks/confirmation screen (Slice 8)
+@Serializable data class ThanksRoute(
+    val kind: String = "viewing",
+    val inquiryId: Int? = null,
+    val referenceCode: String? = null
+)
+
 // Drawer's FAQ and About us (placeholders until their content and screenshots arrive)
 @Serializable data object FaqRoute
 

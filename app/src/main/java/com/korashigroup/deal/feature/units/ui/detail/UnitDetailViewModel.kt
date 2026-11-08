@@ -5,11 +5,15 @@ import androidx.lifecycle.viewModelScope
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
+import com.korashigroup.deal.core.data.inquiries.InquiriesRepository
+import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
+import com.korashigroup.deal.core.model.ViewingInquiry
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.ui.MviViewModel
+import com.korashigroup.deal.core.util.MobileNumber
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -23,7 +27,9 @@ class UnitDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val unitsRepository: UnitsRepository,
     private val favoritesRepository: FavoritesRepository,
-    private val compareRepository: CompareRepository
+    private val compareRepository: CompareRepository,
+    private val sessionRepository: SessionRepository,
+    private val inquiriesRepository: InquiriesRepository
 ) : MviViewModel<UnitDetailState, UnitDetailIntent, UnitDetailEffect>(UnitDetailState()) {
     private val unitId: String = checkNotNull(savedStateHandle[UNIT_ID_ARG])
 
@@ -34,6 +40,9 @@ class UnitDetailViewModel @Inject constructor(
         }
         viewModelScope.launch {
             compareRepository.compareIds.collect { ids -> setState { copy(compareIds = ids) } }
+        }
+        viewModelScope.launch {
+            sessionRepository.currentUser.collect { user -> setState { copy(user = user) } }
         }
     }
 
@@ -60,8 +69,40 @@ class UnitDetailViewModel @Inject constructor(
             UnitDetailIntent.VerifyClicked ->
                 sendEffect(UnitDetailEffect.OpenVerify(unit?.publicCode ?: unit?.id))
 
-            UnitDetailIntent.BookViewingClicked ->
-                unit?.let { sendEffect(UnitDetailEffect.OpenWhatsApp(it, viewing = true)) }
+            UnitDetailIntent.BookViewingClicked -> {
+                val user = currentState.user
+                if (user == null) {
+                    sendEffect(UnitDetailEffect.OpenLogin)
+                } else {
+                    setState {
+                        copy(
+                            bookingForm = ViewingBookingForm(
+                                name = user.fullName,
+                                phone = user.phone
+                            )
+                        )
+                    }
+                }
+            }
+
+            UnitDetailIntent.BookingDismissed -> setState { copy(bookingForm = null) }
+
+            is UnitDetailIntent.BookingNameChanged -> setState {
+                copy(bookingForm = bookingForm?.copy(name = intent.value))
+            }
+
+            is UnitDetailIntent.BookingPhoneChanged -> {
+                val normalized = MobileNumber.normalize(intent.value)
+                setState {
+                    copy(bookingForm = bookingForm?.copy(phone = normalized))
+                }
+            }
+
+            is UnitDetailIntent.BookingNotesChanged -> setState {
+                copy(bookingForm = bookingForm?.copy(notes = intent.value))
+            }
+
+            UnitDetailIntent.BookingSubmitClicked -> submitBooking()
 
             UnitDetailIntent.WhatsAppClicked ->
                 unit?.let { sendEffect(UnitDetailEffect.OpenWhatsApp(it, viewing = false)) }
@@ -78,6 +119,50 @@ class UnitDetailViewModel @Inject constructor(
             is UnitDetailIntent.SimilarCompareClicked -> viewModelScope.launch {
                 val added = compareRepository.toggleCompare(intent.unitId)
                 if (!added) sendEffect(UnitDetailEffect.ShowToast(R.string.compare_max_reached))
+            }
+        }
+    }
+
+    private fun submitBooking() {
+        val form = currentState.bookingForm ?: return
+        val unit = currentState.unit ?: return
+        if (form.isSubmitting) return
+
+        if (form.nameMissing || form.phoneInvalid) {
+            setState { copy(bookingForm = form.copy(showErrors = true)) }
+            return
+        }
+
+        setState { copy(bookingForm = form.copy(isSubmitting = true, submitError = null)) }
+
+        viewModelScope.launch {
+            val inquiry = ViewingInquiry(
+                unitId = unit.id,
+                name = form.name.trim(),
+                phone = form.phone.trim(),
+                message = form.notes.trim().takeIf { it.isNotBlank() }
+            )
+            when (val result = inquiriesRepository.submitViewingInquiry(inquiry)) {
+                is ApiResult.Success -> {
+                    setState { copy(bookingForm = null) }
+                    sendEffect(
+                        UnitDetailEffect.OpenThanks(
+                            inquiryId = result.data.id,
+                            unitCode = unit.codeForDisplay
+                        )
+                    )
+                }
+
+                is ApiResult.Failure -> {
+                    setState {
+                        copy(
+                            bookingForm = currentState.bookingForm?.copy(
+                                isSubmitting = false,
+                                submitError = result.error
+                            )
+                        )
+                    }
+                }
             }
         }
     }

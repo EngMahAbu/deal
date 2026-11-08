@@ -9,6 +9,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
+import androidx.navigation.toRoute
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
@@ -19,6 +20,8 @@ import com.korashigroup.deal.feature.contact.ui.ContactScreen
 import com.korashigroup.deal.feature.faq.ui.FaqScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
+import com.korashigroup.deal.feature.inquiries.ui.ThanksKind
+import com.korashigroup.deal.feature.inquiries.ui.ThanksScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.menu.ui.MenuItem
 import com.korashigroup.deal.feature.menu.ui.MenuScreen
@@ -163,6 +166,15 @@ private fun NavGraphBuilder.details(
             onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
             onOpenOffers = { navigate(OffersRoute()) },
             onOpenLogin = { navigate(AuthGraph) },
+            onOpenThanks = { inquiryId, unitCode ->
+                navigate(
+                    ThanksRoute(
+                        kind = "viewing",
+                        inquiryId = inquiryId,
+                        referenceCode = unitCode
+                    )
+                )
+            },
             offerPanel = { modifier ->
                 UnitOfferPanel(
                     onOpenLogin = { navigate(AuthGraph) },
@@ -172,6 +184,16 @@ private fun NavGraphBuilder.details(
                     modifier = modifier
                 )
             }
+        )
+    }
+    composable<ThanksRoute> { entry ->
+        val route = entry.toRoute<ThanksRoute>()
+        ThanksScreen(
+            kind = ThanksKind.fromId(route.kind),
+            inquiryId = route.inquiryId,
+            referenceCode = route.referenceCode,
+            onDone = { navController.navigateToTab(TopLevelDestination.Home) },
+            onBack = back
         )
     }
     composable<LookupsDebugRoute> { LookupsScreen(onBack = back) }
