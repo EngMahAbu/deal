@@ -1254,4 +1254,104 @@
     <string name="notifications_type_offer_reopened">You can make an offer again</string>
     <string name="notifications_type_staff_call_parties">Offer agreed — call both sides</string>
     <string name="notifications_type_update">Update</string>
+
+    <!-- Statement Request Screen (Slice 4) -->
+    <string name="statement_badge_free" formatted="false">100% Unbiased Advisory · Completely Free</string>
+    <string name="statement_header_title">Your unit statement — free</string>
+    <string name="statement_header_subtitle_accent">You don\'t have to decide today. Know where you stand first, then we talk.</string>
+    <string name="statement_header_description">Before you decide anything: what cancelling returns and when, what selling or swapping pays, and our honest advice — even if keeping it is best.</string>
+
+    <string name="statement_card_cancel_title">If you cancel</string>
+    <string name="statement_card_cancel_desc">Exact refund amount, schedule &amp; terms</string>
+    <string name="statement_card_sell_title">If you sell or swap</string>
+    <string name="statement_card_sell_desc">Cash in hand &amp; monthly savings</string>
+    <string name="statement_card_advice_title">Our honest advice</string>
+    <string name="statement_card_advice_desc">Unbiased advice even if keeping it is best</string>
+
+    <string name="statement_no_commitment">No commitment. Your unit won\'t be listed.</string>
+    <string name="statement_confidential" formatted="false">100% Confidential</string>
+    <string name="statement_never_published">Never published</string>
+
+    <string name="statement_auth_title">Log in first to ask for a statement</string>
+    <string name="statement_auth_text">We send the statement and follow up through your account.</string>
+    <string name="statement_auth_button">Log in</string>
+
+    <string name="statement_estimator_title">Instant preview</string>
+    <string name="statement_estimator_badge">Estimate</string>
+    <string name="statement_estimator_empty_title">Enter contract price &amp; amount paid</string>
+    <string name="statement_estimator_empty_desc">We will show you the difference right here</string>
+    <string name="statement_estimator_cancel_title">Cancel with developer</string>
+    <string name="statement_estimator_cancel_loss">Loss</string>
+    <string name="statement_estimator_cancel_range">%1$s – %2$s</string>
+    <string name="statement_estimator_cancel_desc" formatted="false">The developer deducts 10–15% of the unit price, and refunds using the same payment schedule and period</string>
+    <string name="statement_estimator_sell_title">Sell through us cash</string>
+    <string name="statement_estimator_sell_best">Best Return</string>
+    <string name="statement_estimator_sell_desc">Cash on transfer day at developer</string>
+    <string name="statement_estimator_sell_after_arrears"> · after %1$s arrears</string>
+    <string name="statement_estimator_contract_note">Full statement analyzes your actual contract schedule.</string>
+
+    <string name="statement_report_title">What\'s in the statement?</string>
+    <string name="statement_report_item_1">Developer cancellation: exact refund, fine &amp; timeline</string>
+    <string name="statement_report_item_2">Exit via platform: cash in hand upon transfer</string>
+    <string name="statement_report_item_3">Property swap: options to switch to lower installments</string>
+    <string name="statement_report_item_4">If you continue: remaining balance &amp; delivery timeline</string>
+    <string name="statement_report_item_5">Our honest advice: the best choice for your finances</string>
+
+    <string name="statement_whatsapp_button">Or request statement via WhatsApp</string>
+    <string name="statement_whatsapp_prefill">Hello, I\'d like a unit statement and advice</string>
+
+    <string name="statement_form_step1">Unit &amp; Contract Info</string>
+    <string name="statement_field_developer">Developer</string>
+    <string name="statement_field_developer_placeholder">e.g. Palm Hills</string>
+    <string name="statement_field_compound">Compound</string>
+    <string name="statement_field_compound_placeholder">e.g. Palm Hills New Cairo</string>
+    <string name="statement_field_contract_price">Contract price</string>
+    <string name="statement_field_paid_amount">Paid so far</string>
+    <string name="statement_field_paid_hint">Down payment + paid installments</string>
+
+    <string name="statement_form_step2">Financial Status &amp; Arrears</string>
+    <string name="statement_field_has_penalties">Any overdue installments or fines?</string>
+    <string name="statement_field_penalties_hint">Be upfront — makes the calculation accurate</string>
+    <string name="statement_field_penalties_amount">Roughly how much? (if you know)</string>
+
+    <string name="statement_form_step3">Contract Document (Optional)</string>
+    <string name="statement_field_document_label">Contract photo or developer ledger (optional)</string>
+    <string name="statement_field_document_hint" formatted="false">Makes the statement faster and more accurate — 100% confidential</string>
+    <string name="statement_field_upload_button">Choose contract photo or document</string>
+    <string name="statement_field_remove_file">Remove document</string>
+
+    <string name="statement_form_step4">Contact Info to Receive Statement</string>
+    <string name="statement_field_name">Your name</string>
+    <string name="statement_field_name_placeholder">e.g. Ahmed Mahmoud</string>
+    <string name="statement_field_phone">Mobile / WhatsApp</string>
+    <string name="statement_field_phone_hint">Detailed statement will be sent here</string>
+
+    <string name="statement_submit_button">Send me my free statement</string>
+    <string name="statement_submitting">Sending...</string>
+    <string name="statement_privacy_agree">By submitting you agree to the </string>
+    <string name="statement_privacy_link">Privacy &amp; Data Protection</string>
+
+    <string name="statement_error_title">Please complete:</string>
+    <string name="statement_error_name">Your name (at least 2 letters)</string>
+    <string name="statement_error_phone">Valid mobile (01xxxxxxxxx)</string>
+    <string name="statement_error_developer">Developer is required</string>
+    <string name="statement_error_price">Contract price is required</string>
+    <string name="statement_error_paid">Amount paid is required</string>
+    <string name="statement_error_paid_exceeds_price">Paid is more than contract price</string>
+    <string name="statement_error_general">Failed to submit request, please try again.</string>
+
+    <string name="statement_success_title">Statement request received.</string>
+    <string name="statement_success_subtitle">No commitment — your unit isn\'t listed unless you decide to.</string>
+    <string name="statement_success_next">What happens next</string>
+    <string name="statement_success_step1_title">A call from your advisor</string>
+    <string name="statement_success_step1_desc">Within one business day</string>
+    <string name="statement_success_step2_title">We check your contract and dues</string>
+    <string name="statement_success_step2_desc">And work out every option in numbers</string>
+    <string name="statement_success_step3_title">Your statement on WhatsApp</string>
+    <string name="statement_success_step3_desc">Cancel, sell, swap or keep — with our advice</string>
+    <string name="statement_success_step4_title">Your call</string>
+    <string name="statement_success_step4_desc">And if you sell, your details are ready</string>
+    <string name="statement_success_sell_button">Want to list it now?</string>
+    <string name="statement_success_whatsapp_button">In a hurry? WhatsApp us</string>
+    <string name="statement_success_done_button">Home</string>
 </resources>

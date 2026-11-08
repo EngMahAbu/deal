@@ -27,6 +27,7 @@ import com.korashigroup.deal.feature.profile.ui.AccountScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
 import com.korashigroup.deal.feature.sell.ui.request.SellRequestScreen
+import com.korashigroup.deal.feature.statement.ui.StatementRequestScreen
 import com.korashigroup.deal.feature.swap.ui.SwapScreen
 import com.korashigroup.deal.feature.units.ui.buy.BuyScreen
 import com.korashigroup.deal.feature.units.ui.detail.UnitDetailScreen
@@ -116,7 +117,11 @@ private fun NavGraphBuilder.details(
         )
     }
     composable<StatementRequestRoute> {
-        PlaceholderScreen(R.string.screen_statement_request, navigate, onBack = back)
+        StatementRequestScreen(
+            onBack = back,
+            onOpenLogin = { navigate(AuthGraph) },
+            onOpenSellTab = { navController.navigateToTab(TopLevelDestination.Sell) }
+        )
     }
     composable<ProtectionRoute> {
         ProtectionScreen(

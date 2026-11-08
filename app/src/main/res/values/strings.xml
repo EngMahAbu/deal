@@ -1268,4 +1268,104 @@
     <string name="notifications_type_staff_call_parties">اتفقنا على السعر — كلّم الطرفين</string>
     <string name="notifications_type_update">تحديث</string>
 
+    <!-- Statement Request Screen (Slice 4) -->
+    <string name="statement_badge_free" formatted="false">خدمة استشارية محايدة 100% · مجاناً بالكامل</string>
+    <string name="statement_header_title">كشف حساب وحدتك — مجاناً</string>
+    <string name="statement_header_subtitle_accent">مش لازم تقرر النهارده. اعرف موقفك الأول، وبعدين نتكلم.</string>
+    <string name="statement_header_description">قبل ما تقرر أي حاجة: بنقولك لو لغيت هترجعلك كام وامتى، ولو بعت أو بدّلت هتقبض كام، ونصيحتنا الصريحة — حتى لو الأحسن إنك تكمّل.</string>
+
+    <string name="statement_card_cancel_title">لو لغيت مع المطور</string>
+    <string name="statement_card_cancel_desc">هيرجعلك كام بالضبط، ومواعيد وشروط الاسترداد</string>
+    <string name="statement_card_sell_title">لو بعت أو بدّلت</string>
+    <string name="statement_card_sell_desc">الكاش اللي هتقبضه في إيدك وفارق التوفير في الأقساط</string>
+    <string name="statement_card_advice_title">نصيحتنا الصريحة</string>
+    <string name="statement_card_advice_desc">رأي مالي حيادي حتى لو الأنسب إنك تكمّل</string>
+
+    <string name="statement_no_commitment">من غير أي التزام. وحدتك مش هتتعرض للبيع.</string>
+    <string name="statement_confidential" formatted="false">سرية تامة 100%</string>
+    <string name="statement_never_published">لا يتم نشر أي شيء</string>
+
+    <string name="statement_auth_title">سجّل دخول الأول عشان تطلب كشف حساب</string>
+    <string name="statement_auth_text">بنبعتلك الكشف ونتابع معاك على حسابك.</string>
+    <string name="statement_auth_button">سجّل دخول</string>
+
+    <string name="statement_estimator_title">نظرة أولية فورية</string>
+    <string name="statement_estimator_badge">حسبة تقديرية</string>
+    <string name="statement_estimator_empty_title">اكتب سعر العقد والمدفوع</string>
+    <string name="statement_estimator_empty_desc">وهنوريك الفرق بين الإلغاء والبيع فوري هنا</string>
+    <string name="statement_estimator_cancel_title">لو لغيت مع المطور</string>
+    <string name="statement_estimator_cancel_loss">خصم وخسارة</string>
+    <string name="statement_estimator_cancel_range">%1$s – %2$s</string>
+    <string name="statement_estimator_cancel_desc" formatted="false">المطور بيخصم من 10% لـ 15% من سعر الوحدة، والاسترداد بنفس طريقة ومدة السداد</string>
+    <string name="statement_estimator_sell_title">لو بعت عن طريقنا كاش</string>
+    <string name="statement_estimator_sell_best">أفضل عائد</string>
+    <string name="statement_estimator_sell_desc">كاش فوري يوم التنازل في بنك المطور</string>
+    <string name="statement_estimator_sell_after_arrears"> · بعد تسوية المتأخرات %1$s</string>
+    <string name="statement_estimator_contract_note">الكشف الكامل بيتعمل على عقدك الفعلي وجدول أقساطك.</string>
+
+    <string name="statement_report_title">تقرير الكشف فيه إيه بالضبط؟</string>
+    <string name="statement_report_item_1">الإلغاء مع المطور: هيرجعلك كام بالضبط، وإيه الغرامة ومواعيد الصرف</string>
+    <string name="statement_report_item_2">البيع عن طريقنا: هتقبض كام كاش في جيبك عند التنازل</string>
+    <string name="statement_report_item_3">تبديل الوحدة: خيارات التبديل بوحدة قسطها الشهري أخف</string>
+    <string name="statement_report_item_4">لو كملت: حسبة الالتزامات المتبقية وموعد التسليم المتوقع</string>
+    <string name="statement_report_item_5">نصيحتنا الصريحة: دراسة القرار الأنسب لمصلحتك المالية</string>
+
+    <string name="statement_whatsapp_button">أو اطلب الكشف مباشرة على واتساب</string>
+    <string name="statement_whatsapp_prefill">مرحباً، محتاج كشف حساب واستشارة لوحدتي</string>
+
+    <string name="statement_form_step1">بيانات الوحدة في العقد</string>
+    <string name="statement_field_developer">المطور</string>
+    <string name="statement_field_developer_placeholder">مثلاً: بالم هيلز</string>
+    <string name="statement_field_compound">الكمبوند</string>
+    <string name="statement_field_compound_placeholder">مثلاً: بالم هيلز نيو كايرو</string>
+    <string name="statement_field_contract_price">سعر الوحدة في العقد</string>
+    <string name="statement_field_paid_amount">دفعت كام لحد النهارده؟</string>
+    <string name="statement_field_paid_hint">المقدم + الأقساط اللي اتدفعت</string>
+
+    <string name="statement_form_step2">الموقف المالي والأقساط المتأخرة</string>
+    <string name="statement_field_has_penalties">عليك أقساط متأخرة أو غرامات؟</string>
+    <string name="statement_field_penalties_hint">قول بصراحة — بيخلّي الكشف أدق ومطابق للواقع</string>
+    <string name="statement_field_penalties_amount">حوالي كام؟ (لو تعرف)</string>
+
+    <string name="statement_form_step3">مستند العقد (اختياري)</string>
+    <string name="statement_field_document_label">صورة العقد أو كشف حساب المطور (اختياري)</string>
+    <string name="statement_field_document_hint">بتخلّي الكشف أدق وأسرع — وسريّة تماماً مش بتظهر لحد</string>
+    <string name="statement_field_upload_button">اختر صورة أو مستند العقد</string>
+    <string name="statement_field_remove_file">حذف المستند</string>
+
+    <string name="statement_form_step4">بيانات التواصل لاستلام الكشف</string>
+    <string name="statement_field_name">اسمك</string>
+    <string name="statement_field_name_placeholder">مثلاً: أحمد محمود</string>
+    <string name="statement_field_phone">رقم الموبايل (واتساب)</string>
+    <string name="statement_field_phone_hint">الكشف والتقرير المالي هيوصلك عليه</string>
+
+    <string name="statement_submit_button">ابعتلي كشف الحساب مجاناً</string>
+    <string name="statement_submitting">بنبعت...</string>
+    <string name="statement_privacy_agree">بالإرسال إنت موافق على </string>
+    <string name="statement_privacy_link">سياسة الخصوصية وسرية البيانات</string>
+
+    <string name="statement_error_title">برجاء استكمال البيانات الآتية:</string>
+    <string name="statement_error_name">اسمك (حرفين على الأقل)</string>
+    <string name="statement_error_phone">موبايل صحيح (01xxxxxxxxx)</string>
+    <string name="statement_error_developer">المطور مطلوب</string>
+    <string name="statement_error_price">سعر العقد مطلوب</string>
+    <string name="statement_error_paid">المدفوع مطلوب</string>
+    <string name="statement_error_paid_exceeds_price">المدفوع أكبر من سعر العقد</string>
+    <string name="statement_error_general">تعذر إرسال الطلب، يرجى المحاولة مرة أخرى.</string>
+
+    <string name="statement_success_title">طلب كشف الحساب وصل.</string>
+    <string name="statement_success_subtitle">ومفيش أي التزام — وحدتك مش هتتعرض لحد ما إنت تقرر.</string>
+    <string name="statement_success_next">اللي هيحصل بعد كده</string>
+    <string name="statement_success_step1_title">مكالمة من مستشارك</string>
+    <string name="statement_success_step1_desc">خلال يوم عمل</string>
+    <string name="statement_success_step2_title">نراجع عقدك والمديونية</string>
+    <string name="statement_success_step2_desc">ونحسب كل اختيار بالأرقام</string>
+    <string name="statement_success_step3_title">الكشف يوصلك على واتساب</string>
+    <string name="statement_success_step3_desc">إلغاء، بيع، تبديل، أو تكمّل — ونصيحتنا</string>
+    <string name="statement_success_step4_title">القرار ليك</string>
+    <string name="statement_success_step4_desc">ولو قررت تبيع، بياناتك جاهزة</string>
+    <string name="statement_success_sell_button">عايز تعرضها للبيع دلوقتي؟</string>
+    <string name="statement_success_whatsapp_button">مستعجل؟ كلمنا واتساب</string>
+    <string name="statement_success_done_button">الرئيسية</string>
+
 </resources>
