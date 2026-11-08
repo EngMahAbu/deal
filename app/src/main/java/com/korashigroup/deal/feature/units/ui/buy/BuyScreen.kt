@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.units.ui.buy
 
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -82,11 +84,20 @@ fun BuyScreen(
     viewModel: BuyViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             is BuyEffect.OpenUnit -> onOpenUnit(effect.unitId)
+
             BuyEffect.OpenLogin -> onOpenLogin()
+
             BuyEffect.OpenSell -> onOpenSell()
+
+            is BuyEffect.ShowToast -> Toast.makeText(
+                context,
+                effect.messageRes,
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
     BuyContent(state, viewModel::onIntent)
@@ -399,6 +410,8 @@ private fun UnitCards(state: BuyState, onIntent: (BuyIntent) -> Unit) {
                 onClick = { onIntent(BuyIntent.UnitClicked(unit.id)) },
                 onFavouriteClick = { onIntent(BuyIntent.FavouriteClicked(unit.id)) },
                 saved = unit.id in state.savedIds,
+                onCompareClick = { onIntent(BuyIntent.CompareClicked(unit.id)) },
+                isCompared = unit.id in state.compareIds,
                 inBudget = state.budget != null,
                 modifier = Modifier.width(CardWidth)
             )

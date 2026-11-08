@@ -53,6 +53,8 @@
     <string name="unit_card_more_details">More details</string>
     <string name="unit_card_save">Save</string>
     <string name="unit_card_unsave">Remove from saved</string>
+    <string name="unit_card_compare">Add to compare</string>
+    <string name="unit_card_uncompare">Remove from compare</string>
 
     <!-- Home: top tabs -->
     <string name="home_tab_buy">Buy</string>
@@ -758,6 +760,23 @@
     <string name="comparisons_empty">No units to compare right now</string>
     <string name="comparisons_browse_title">Want to compare specific units of your own choice?</string>
     <string name="comparisons_browse_action">Browse units and choose yourself</string>
+    <string name="account_tile_comparing">Comparing</string>
+    <string name="compare_floating_pill">Compare (%1$d)</string>
+    <string name="compare_title">Compare units</string>
+    <string name="compare_subtitle">Compare specs and prices side by side</string>
+    <string name="compare_empty_title">No units to compare</string>
+    <string name="compare_empty_subtitle">Tap the compare button on unit cards to compare them here</string>
+    <string name="compare_add_unit">Add unit</string>
+    <string name="compare_add_unit_slot">Add unit to compare</string>
+    <string name="compare_clear_all">Clear all</string>
+    <string name="compare_remove_unit">Remove from comparison</string>
+    <string name="compare_search_placeholder">Search by name, compound, or code…</string>
+    <string name="compare_search_empty">No matching units found</string>
+    <string name="compare_already_added">Already added</string>
+    <string name="compare_max_reached">Maximum 4 units can be compared</string>
+    <string name="compare_specs_header">Specs and prices</string>
+    <string name="unit_detail_compare">Compare</string>
+    <string name="unit_detail_compared">Comparing</string>
     <string name="account_offers_title">Offers &amp; negotiation</string>
     <string name="account_offers_text">Your offers on units, and the offers on your units</string>
     <string name="account_sell_requests_title">Sell requests</string>

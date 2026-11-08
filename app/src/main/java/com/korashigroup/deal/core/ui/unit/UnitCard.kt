@@ -79,7 +79,9 @@ fun UnitCard(
     modifier: Modifier = Modifier,
     inBudget: Boolean = false,
     onFavouriteClick: (() -> Unit)? = null,
-    saved: Boolean = false
+    saved: Boolean = false,
+    onCompareClick: (() -> Unit)? = null,
+    isCompared: Boolean = false
 ) {
     val colors = DealTheme.colors
     Box(
@@ -106,7 +108,14 @@ fun UnitCard(
                     )
                 )
         )
-        TopBadges(unit, onFavouriteClick, saved, Modifier.align(Alignment.TopStart))
+        TopBadges(
+            unit = unit,
+            onFavouriteClick = onFavouriteClick,
+            saved = saved,
+            onCompareClick = onCompareClick,
+            isCompared = isCompared,
+            modifier = Modifier.align(Alignment.TopStart)
+        )
         CardFacts(unit, inBudget, onClick, Modifier.align(Alignment.BottomStart))
     }
 }
@@ -116,6 +125,8 @@ private fun TopBadges(
     unit: UnitListing,
     onFavouriteClick: (() -> Unit)?,
     saved: Boolean,
+    onCompareClick: (() -> Unit)?,
+    isCompared: Boolean,
     modifier: Modifier
 ) {
     val colors = DealTheme.colors
@@ -142,21 +153,47 @@ private fun TopBadges(
                 )
             }
         }
-        if (onFavouriteClick != null) {
-            Surface(
-                onClick = onFavouriteClick,
-                shape = CircleShape,
-                color = colors.surface,
-                contentColor = if (saved) colors.danger else colors.ink,
-                modifier = Modifier.size(DealSize.headerButton)
-            ) {
-                Icon(
-                    if (saved) DealIcons.HeartFilled else DealIcons.Heart,
-                    contentDescription = stringResource(
-                        if (saved) R.string.unit_card_unsave else R.string.unit_card_save
-                    ),
-                    modifier = Modifier.padding(DealSpacing.md)
-                )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (onCompareClick != null) {
+                Surface(
+                    onClick = onCompareClick,
+                    shape = CircleShape,
+                    color = if (isCompared) colors.brand else colors.surface,
+                    contentColor = if (isCompared) colors.onBrand else colors.ink,
+                    modifier = Modifier.size(DealSize.headerButton)
+                ) {
+                    Icon(
+                        DealIcons.ArrowLeftRight,
+                        contentDescription = stringResource(
+                            if (isCompared) {
+                                R.string.unit_card_uncompare
+                            } else {
+                                R.string.unit_card_compare
+                            }
+                        ),
+                        modifier = Modifier.padding(DealSpacing.md)
+                    )
+                }
+            }
+            if (onFavouriteClick != null) {
+                Surface(
+                    onClick = onFavouriteClick,
+                    shape = CircleShape,
+                    color = colors.surface,
+                    contentColor = if (saved) colors.danger else colors.ink,
+                    modifier = Modifier.size(DealSize.headerButton)
+                ) {
+                    Icon(
+                        if (saved) DealIcons.HeartFilled else DealIcons.Heart,
+                        contentDescription = stringResource(
+                            if (saved) R.string.unit_card_unsave else R.string.unit_card_save
+                        ),
+                        modifier = Modifier.padding(DealSpacing.md)
+                    )
+                }
             }
         }
     }

@@ -445,6 +445,7 @@ internal fun BudgetSection(
 internal fun OffersSection(
     state: BuyHomeState,
     savedIds: Set<String>,
+    compareIds: Set<String> = emptySet(),
     onIntent: (HomeIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -548,6 +549,8 @@ internal fun OffersSection(
                     onClick = { onIntent(HomeIntent.UnitClicked(unit.id)) },
                     onFavouriteClick = { onIntent(HomeIntent.FavouriteClicked(unit.id)) },
                     saved = unit.id in savedIds,
+                    onCompareClick = { onIntent(HomeIntent.CompareClicked(unit.id)) },
+                    isCompared = unit.id in compareIds,
                     inBudget = unit.id in state.inBudgetIds,
                     modifier = Modifier.width(OfferCardWidth)
                 )

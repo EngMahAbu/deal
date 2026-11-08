@@ -2,6 +2,7 @@ package com.korashigroup.deal.navigation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.notifications.NotificationsRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.model.User
@@ -25,7 +26,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AppSessionViewModel @Inject constructor(
     sessionRepository: SessionRepository,
-    private val notificationsRepository: NotificationsRepository
+    private val notificationsRepository: NotificationsRepository,
+    compareRepository: CompareRepository
 ) : ViewModel() {
     val user: StateFlow<User?> =
         sessionRepository.currentUser.stateIn(
@@ -37,6 +39,11 @@ class AppSessionViewModel @Inject constructor(
     val badgeCount: StateFlow<Int> =
         notificationsRepository.inbox
             .map { it?.badgeCount ?: 0 }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), 0)
+
+    val compareCount: StateFlow<Int> =
+        compareRepository.compareIds
+            .map { it.size }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), 0)
 
     private val foreground = MutableStateFlow(false)

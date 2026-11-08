@@ -2,6 +2,8 @@ package com.korashigroup.deal.feature.home.ui
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.units.BuySearchRequests
@@ -35,7 +37,8 @@ class HomeViewModel @Inject constructor(
     private val unitsRepository: UnitsRepository,
     private val lookupsRepository: LookupsRepository,
     private val buySearchRequests: BuySearchRequests,
-    private val favoritesRepository: FavoritesRepository
+    private val favoritesRepository: FavoritesRepository,
+    private val compareRepository: CompareRepository
 ) : MviViewModel<HomeState, HomeIntent, HomeEffect>(
     HomeState(tab = savedStateHandle.get<HomeTab>(KEY_TAB) ?: HomeTab.Buy)
 ) {
@@ -48,6 +51,9 @@ class HomeViewModel @Inject constructor(
         load()
         viewModelScope.launch {
             favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
+        viewModelScope.launch {
+            compareRepository.compareIds.collect { ids -> setState { copy(compareIds = ids) } }
         }
     }
 
@@ -125,6 +131,13 @@ class HomeViewModel @Inject constructor(
             is HomeIntent.FavouriteClicked -> viewModelScope.launch {
                 favoritesRepository.toggle(intent.unitId).onFailure { error ->
                     if (error == DataError.Unauthorized) sendEffect(HomeEffect.OpenLogin)
+                }
+            }
+
+            is HomeIntent.CompareClicked -> viewModelScope.launch {
+                val added = compareRepository.toggleCompare(intent.unitId)
+                if (!added) {
+                    sendEffect(HomeEffect.ShowToast(R.string.compare_max_reached))
                 }
             }
 

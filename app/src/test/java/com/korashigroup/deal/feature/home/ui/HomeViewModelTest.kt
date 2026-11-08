@@ -11,6 +11,7 @@ import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitSort
 import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.testing.FakeCompareRepository
 import com.korashigroup.deal.core.testing.FakeFavoritesRepository
 import com.korashigroup.deal.core.testing.FakeLookupsRepository
 import com.korashigroup.deal.core.testing.FakeUnitsRepository
@@ -32,8 +33,14 @@ class HomeViewModelTest {
     )
     private val requests = BuySearchRequests()
 
-    private fun viewModel(handle: SavedStateHandle = SavedStateHandle()) =
-        HomeViewModel(handle, units, lookups, requests, FakeFavoritesRepository())
+    private fun viewModel(handle: SavedStateHandle = SavedStateHandle()) = HomeViewModel(
+        handle,
+        units,
+        lookups,
+        requests,
+        FakeFavoritesRepository(),
+        FakeCompareRepository()
+    )
 
     private val HomeViewModel.buy get() = state.value.buy
 

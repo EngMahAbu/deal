@@ -24,6 +24,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.feature.profile.ui.userInitial
 
@@ -39,6 +40,7 @@ fun DealApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val user by sessionViewModel.user.collectAsStateWithLifecycle()
     val badgeCount by sessionViewModel.badgeCount.collectAsStateWithLifecycle()
+    val compareCount by sessionViewModel.compareCount.collectAsStateWithLifecycle()
     LifecycleResumeEffect(sessionViewModel) {
         sessionViewModel.onForegroundChanged(true)
         onPauseOrDispose { sessionViewModel.onForegroundChanged(false) }
@@ -82,6 +84,16 @@ fun DealApp(
             DealNavHost(navController)
             if (currentTab != null) {
                 SupportButtons(Modifier.align(Alignment.BottomCenter))
+            }
+            val isCompareRoute = destination?.hasRoute(CompareRoute::class) == true
+            if (compareCount > 0 && !isCompareRoute) {
+                FloatingComparePill(
+                    count = compareCount,
+                    onClick = { navController.navigate(CompareRoute) },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = DealSpacing.lg)
+                )
             }
         }
     }

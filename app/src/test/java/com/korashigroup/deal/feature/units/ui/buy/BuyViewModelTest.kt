@@ -10,6 +10,7 @@ import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.model.monthlyInstallment
 import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.testing.FakeCompareRepository
 import com.korashigroup.deal.core.testing.FakeFavoritesRepository
 import com.korashigroup.deal.core.testing.FakeInquiriesRepository
 import com.korashigroup.deal.core.testing.FakeLookupsRepository
@@ -37,7 +38,8 @@ class BuyViewModelTest {
         requests,
         FakeFavoritesRepository(),
         FakeSessionRepository(),
-        FakeInquiriesRepository()
+        FakeInquiriesRepository(),
+        FakeCompareRepository()
     )
 
     @Test

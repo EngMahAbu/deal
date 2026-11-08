@@ -54,6 +54,8 @@
     <string name="unit_card_more_details">تفاصيل أكتر</string>
     <string name="unit_card_save">حفظ</string>
     <string name="unit_card_unsave">إزالة من المحفوظة</string>
+    <string name="unit_card_compare">إضافة للمقارنة</string>
+    <string name="unit_card_uncompare">إزالة من المقارنة</string>
 
     <!-- Home: top tabs -->
     <string name="home_tab_buy">اشتري</string>
@@ -763,6 +765,23 @@
     <string name="comparisons_empty">لا توجد وحدات للمقارنة حالياً</string>
     <string name="comparisons_browse_title">تريد مقارنة وحدات محددة من اختيارك الخاص؟</string>
     <string name="comparisons_browse_action">تصفح الوحدات واختر بنفسك</string>
+    <string name="account_tile_comparing">في المقارنة</string>
+    <string name="compare_floating_pill">قارن (%1$d)</string>
+    <string name="compare_title">مقارنة الوحدات</string>
+    <string name="compare_subtitle">قارن بين مواصفات وأسعار الوحدات جنباً إلى جنب</string>
+    <string name="compare_empty_title">لا توجد وحدات في المقارنة</string>
+    <string name="compare_empty_subtitle">اضغط على زر المقارنة على بطاقات الوحدات لمقارنتها هنا</string>
+    <string name="compare_add_unit">أضف وحدة</string>
+    <string name="compare_add_unit_slot">أضف وحدة للمقارنة</string>
+    <string name="compare_clear_all">مسح الكل</string>
+    <string name="compare_remove_unit">إزالة من المقارنة</string>
+    <string name="compare_search_placeholder">ابحث بالاسم أو الكمبوند أو الكود…</string>
+    <string name="compare_search_empty">لم يتم العثور على وحدات مطابقة</string>
+    <string name="compare_already_added">مضافة بالفعل</string>
+    <string name="compare_max_reached">الحد الأقصى للمقارنة 4 وحدات</string>
+    <string name="compare_specs_header">المواصفات والأسعار</string>
+    <string name="unit_detail_compare">قارن</string>
+    <string name="unit_detail_compared">في المقارنة</string>
     <string name="account_offers_title">العروض والتفاوض</string>
     <string name="account_offers_text">عروضك على الوحدات، والعروض على وحداتك</string>
     <string name="account_sell_requests_title">طلبات البيع</string>

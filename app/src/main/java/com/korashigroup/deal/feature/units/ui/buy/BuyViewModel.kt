@@ -2,6 +2,7 @@ package com.korashigroup.deal.feature.units.ui.buy
 
 import androidx.lifecycle.viewModelScope
 import com.korashigroup.deal.R
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.inquiries.InquiriesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
@@ -44,7 +45,8 @@ class BuyViewModel @Inject constructor(
     private val buySearchRequests: BuySearchRequests,
     private val favoritesRepository: FavoritesRepository,
     private val sessionRepository: SessionRepository,
-    private val inquiriesRepository: InquiriesRepository
+    private val inquiriesRepository: InquiriesRepository,
+    private val compareRepository: CompareRepository
 ) : MviViewModel<BuyState, BuyIntent, BuyEffect>(BuyState()) {
     private var units: List<UnitListing> = emptyList()
     private var lookups: Lookups? = null
@@ -56,6 +58,9 @@ class BuyViewModel @Inject constructor(
         load()
         viewModelScope.launch {
             favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
+        viewModelScope.launch {
+            compareRepository.compareIds.collect { ids -> setState { copy(compareIds = ids) } }
         }
         viewModelScope.launch {
             sessionRepository.currentUser.collect { user ->
@@ -125,6 +130,13 @@ class BuyViewModel @Inject constructor(
             is BuyIntent.FavouriteClicked -> viewModelScope.launch {
                 favoritesRepository.toggle(intent.unitId).onFailure { error ->
                     if (error == DataError.Unauthorized) sendEffect(BuyEffect.OpenLogin)
+                }
+            }
+
+            is BuyIntent.CompareClicked -> viewModelScope.launch {
+                val added = compareRepository.toggleCompare(intent.unitId)
+                if (!added) {
+                    sendEffect(BuyEffect.ShowToast(R.string.compare_max_reached))
                 }
             }
 

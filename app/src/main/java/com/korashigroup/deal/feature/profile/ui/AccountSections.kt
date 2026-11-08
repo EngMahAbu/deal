@@ -205,9 +205,9 @@ internal fun CountTiles(state: AccountState, onIntent: (AccountIntent) -> Unit) 
             modifier = tile
         )
         CountTile(
-            icon = DealIcons.Weight,
-            count = MARKET_COMPARISONS_COUNT,
-            label = stringResource(R.string.account_tile_comparisons),
+            icon = DealIcons.ArrowLeftRight,
+            count = state.compareCount,
+            label = stringResource(R.string.account_tile_comparing),
             onClick = { onIntent(AccountIntent.ComparisonsClicked) },
             modifier = tile
         )

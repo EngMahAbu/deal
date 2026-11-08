@@ -584,6 +584,7 @@ internal fun OffersRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
 internal fun SimilarUnits(
     units: List<UnitListing>,
     savedIds: Set<String>,
+    compareIds: Set<String> = emptySet(),
     onIntent: (UnitDetailIntent) -> Unit
 ) {
     if (units.isEmpty()) return
@@ -606,6 +607,10 @@ internal fun SimilarUnits(
                         onIntent(UnitDetailIntent.SimilarFavouriteClicked(unit.id))
                     },
                     saved = unit.id in savedIds,
+                    onCompareClick = {
+                        onIntent(UnitDetailIntent.SimilarCompareClicked(unit.id))
+                    },
+                    isCompared = unit.id in compareIds,
                     modifier = Modifier.width(SimilarCardWidth)
                 )
             }

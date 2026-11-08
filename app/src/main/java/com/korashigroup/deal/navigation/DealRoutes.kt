@@ -47,8 +47,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object MySellRequestsRoute
 
-// "Market comparisons", from the app drawer and the Account tile
+// "Market comparisons", from the app drawer
 @Serializable data object ComparisonsRoute
+
+// Custom interactive unit comparison (Slice 7)
+@Serializable data object CompareRoute
 
 // Home > Sell's "Free statement" / "Get my statement": the statement inquiry (placeholder until M7)
 @Serializable data object StatementRequestRoute

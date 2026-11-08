@@ -170,6 +170,7 @@ internal fun PhotoGallery(
 internal fun UnitHeader(
     unit: UnitListing,
     saved: Boolean,
+    compared: Boolean = false,
     onIntent: (UnitDetailIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -246,6 +247,15 @@ internal fun UnitHeader(
                 contentColor = if (saved) colors.danger else colors.ink
             ) {
                 onIntent(UnitDetailIntent.SaveClicked)
+            }
+            PillButton(
+                icon = DealIcons.ArrowLeftRight,
+                text = stringResource(
+                    if (compared) R.string.unit_detail_compared else R.string.unit_detail_compare
+                ),
+                contentColor = if (compared) colors.brand else colors.ink
+            ) {
+                onIntent(UnitDetailIntent.CompareClicked)
             }
             PillButton(DealIcons.Share, stringResource(R.string.unit_detail_share)) {
                 onIntent(UnitDetailIntent.ShareClicked)

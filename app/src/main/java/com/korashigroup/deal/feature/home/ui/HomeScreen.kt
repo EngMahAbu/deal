@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.home.ui
 
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -62,6 +63,12 @@ fun HomeScreen(
 
             HomeEffect.OpenStatementRequest -> onOpenStatementRequest()
 
+            is HomeEffect.ShowToast -> Toast.makeText(
+                context,
+                effect.messageRes,
+                Toast.LENGTH_SHORT
+            ).show()
+
             HomeEffect.DialHotline -> uriHandler.openUri(SupportContacts.HOTLINE_DIAL_URI)
 
             HomeEffect.OpenWhatsApp -> uriHandler.openUri(SupportContacts.WHATSAPP_URL)
@@ -94,7 +101,7 @@ fun HomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit, modifier: Modi
             modifier = Modifier.padding(horizontal = DealSpacing.lg, vertical = DealSpacing.sm)
         )
         when (state.tab) {
-            HomeTab.Buy -> BuyHomeContent(state.buy, state.savedIds, onIntent)
+            HomeTab.Buy -> BuyHomeContent(state.buy, state.savedIds, state.compareIds, onIntent)
             HomeTab.Sell -> SellHomeContent(state.sell, onIntent)
             HomeTab.Swap -> SwapHomeContent(state, onIntent)
         }
@@ -108,6 +115,7 @@ internal const val HOME_BUY_LIST_TAG = "home_buy_list"
 private fun BuyHomeContent(
     state: BuyHomeState,
     savedIds: Set<String>,
+    compareIds: Set<String>,
     onIntent: (HomeIntent) -> Unit
 ) {
     val dataReady = !state.isLoading && state.error == null
@@ -122,7 +130,7 @@ private fun BuyHomeContent(
                 })
             }
             item(key = "budget") { BudgetSection(state, onIntent) }
-            item(key = "offers") { OffersSection(state, savedIds, onIntent) }
+            item(key = "offers") { OffersSection(state, savedIds, compareIds, onIntent) }
         } else {
             item(key = "data-placeholder") {
                 BuyDataPlaceholder(state, onRetry = { onIntent(HomeIntent.Retry) })

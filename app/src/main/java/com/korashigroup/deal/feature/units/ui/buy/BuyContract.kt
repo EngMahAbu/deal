@@ -34,6 +34,8 @@ data class BuyState(
     val sheet: FilterSheet? = null,
     /** The user's saved unit ids, for the hearts on the cards. */
     val savedIds: Set<String> = emptySet(),
+    /** Unit ids selected for comparison. */
+    val compareIds: Set<String> = emptySet(),
     /** The current signed-in user, or null when signed out. */
     val user: User? = null,
     /** WhatsApp phone number for the Search Alert ("نبّهني") box on empty results. */
@@ -74,6 +76,8 @@ sealed interface BuyIntent {
 
     data class FavouriteClicked(val unitId: String) : BuyIntent
 
+    data class CompareClicked(val unitId: String) : BuyIntent
+
     data object SellClicked : BuyIntent
 
     data object FilterClicked : BuyIntent
@@ -112,6 +116,8 @@ sealed interface BuyEffect {
 
     /** "Have a unit to sell?" opens the Sell tab. */
     data object OpenSell : BuyEffect
+
+    data class ShowToast(val messageRes: Int) : BuyEffect
 }
 
 /** The filter sheet's choices: regions, sub-area names, categories with their types, and developers. */

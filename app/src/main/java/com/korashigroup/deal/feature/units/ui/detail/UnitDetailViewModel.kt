@@ -2,6 +2,8 @@ package com.korashigroup.deal.feature.units.ui.detail
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.network.ApiResult
@@ -20,7 +22,8 @@ internal const val UNIT_ID_ARG = "unitId"
 class UnitDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val unitsRepository: UnitsRepository,
-    private val favoritesRepository: FavoritesRepository
+    private val favoritesRepository: FavoritesRepository,
+    private val compareRepository: CompareRepository
 ) : MviViewModel<UnitDetailState, UnitDetailIntent, UnitDetailEffect>(UnitDetailState()) {
     private val unitId: String = checkNotNull(savedStateHandle[UNIT_ID_ARG])
 
@@ -28,6 +31,9 @@ class UnitDetailViewModel @Inject constructor(
         load()
         viewModelScope.launch {
             favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
+        viewModelScope.launch {
+            compareRepository.compareIds.collect { ids -> setState { copy(compareIds = ids) } }
         }
     }
 
@@ -39,6 +45,13 @@ class UnitDetailViewModel @Inject constructor(
             is UnitDetailIntent.PhotoSelected -> setState { copy(photoIndex = intent.index) }
 
             UnitDetailIntent.SaveClicked -> unit?.let { toggleSaved(it.id) }
+
+            UnitDetailIntent.CompareClicked -> unit?.let {
+                viewModelScope.launch {
+                    val added = compareRepository.toggleCompare(it.id)
+                    if (!added) sendEffect(UnitDetailEffect.ShowToast(R.string.compare_max_reached))
+                }
+            }
 
             UnitDetailIntent.ShareClicked -> unit?.let {
                 sendEffect(UnitDetailEffect.ShareUnit(it))
@@ -61,6 +74,11 @@ class UnitDetailViewModel @Inject constructor(
                 sendEffect(UnitDetailEffect.OpenUnit(intent.unitId))
 
             is UnitDetailIntent.SimilarFavouriteClicked -> toggleSaved(intent.unitId)
+
+            is UnitDetailIntent.SimilarCompareClicked -> viewModelScope.launch {
+                val added = compareRepository.toggleCompare(intent.unitId)
+                if (!added) sendEffect(UnitDetailEffect.ShowToast(R.string.compare_max_reached))
+            }
         }
     }
 

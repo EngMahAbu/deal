@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.units.ui.detail
 
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -121,6 +122,12 @@ fun UnitDetailScreen(
             }
 
             UnitDetailEffect.OpenLogin -> onOpenLogin()
+
+            is UnitDetailEffect.ShowToast -> Toast.makeText(
+                context,
+                effect.messageRes,
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
     Box(Modifier.fillMaxSize()) {
@@ -187,7 +194,13 @@ private fun UnitDetailBody(
     ) {
         val page = Modifier.padding(horizontal = DealSpacing.pageHorizontal)
         PhotoGallery(unit.images, state.photoIndex, onIntent, page)
-        UnitHeader(unit, saved = unit.id in state.savedIds, onIntent = onIntent, modifier = page)
+        UnitHeader(
+            unit,
+            saved = unit.id in state.savedIds,
+            compared = unit.id in state.compareIds,
+            onIntent = onIntent,
+            modifier = page
+        )
         PriceCard(unit, onIntent, page)
         // The website shows it only on negotiable units; it hides itself while loading or when it has nothing.
         if (unit.terms.negotiable) offerPanel(page)
@@ -200,7 +213,7 @@ private fun UnitDetailBody(
         DuesCard(unit, page)
         AboutSection(unit, page)
         OffersRow(onClick = { onIntent(UnitDetailIntent.OffersClicked) }, modifier = page)
-        SimilarUnits(state.similar, state.savedIds, onIntent)
+        SimilarUnits(state.similar, state.savedIds, state.compareIds, onIntent)
         // Room for the floating support buttons over the last section.
         Spacer(Modifier.height(DealSize.floatingButton + DealSpacing.lg))
     }

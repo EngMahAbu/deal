@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.profile.ui
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.network.onSuccess
@@ -14,11 +15,17 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AccountViewModel @Inject constructor(
     private val sessionRepository: SessionRepository,
-    private val accountRepository: AccountRepository
+    private val accountRepository: AccountRepository,
+    private val compareRepository: CompareRepository
 ) : MviViewModel<AccountState, AccountIntent, AccountEffect>(AccountState()) {
     private var summaryJob: Job? = null
 
     init {
+        viewModelScope.launch {
+            compareRepository.compareIds.collect { ids ->
+                setState { copy(compareCount = ids.size) }
+            }
+        }
         viewModelScope.launch {
             sessionRepository.currentUser.collect { user ->
                 val changed = user?.id != currentState.user?.id

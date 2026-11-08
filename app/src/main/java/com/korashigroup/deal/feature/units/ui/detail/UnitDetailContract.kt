@@ -11,7 +11,9 @@ data class UnitDetailState(
     val similar: List<UnitListing> = emptyList(),
     val photoIndex: Int = 0,
     /** The user's saved unit ids, for the Save pill and the similar cards' hearts. */
-    val savedIds: Set<String> = emptySet()
+    val savedIds: Set<String> = emptySet(),
+    /** Unit ids selected for comparison. */
+    val compareIds: Set<String> = emptySet()
 )
 
 sealed interface UnitDetailIntent {
@@ -20,6 +22,8 @@ sealed interface UnitDetailIntent {
     data class PhotoSelected(val index: Int) : UnitDetailIntent
 
     data object SaveClicked : UnitDetailIntent
+
+    data object CompareClicked : UnitDetailIntent
 
     data object ShareClicked : UnitDetailIntent
 
@@ -36,6 +40,8 @@ sealed interface UnitDetailIntent {
     data class SimilarUnitClicked(val unitId: String) : UnitDetailIntent
 
     data class SimilarFavouriteClicked(val unitId: String) : UnitDetailIntent
+
+    data class SimilarCompareClicked(val unitId: String) : UnitDetailIntent
 }
 
 sealed interface UnitDetailEffect {
@@ -55,4 +61,6 @@ sealed interface UnitDetailEffect {
 
     /** Saving needs an account: Save or a heart while signed out opens Login. */
     data object OpenLogin : UnitDetailEffect
+
+    data class ShowToast(val messageRes: Int) : UnitDetailEffect
 }

@@ -1,5 +1,7 @@
 package com.korashigroup.deal.core.testing
 
+import com.korashigroup.deal.core.data.compare.CompareModule
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesModule
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.inquiries.InquiriesModule
@@ -31,10 +33,15 @@ import javax.inject.Singleton
         SessionModule::class,
         FavoritesModule::class,
         VerifyModule::class,
-        InquiriesModule::class
+        InquiriesModule::class,
+        CompareModule::class
     ]
 )
 object FakeDataModule {
+    @Provides
+    @Singleton
+    fun provideCompareRepository(): CompareRepository = FakeCompareRepository()
+
     @Provides
     @Singleton
     fun provideUnitsRepository(): UnitsRepository = FakeUnitsRepository()

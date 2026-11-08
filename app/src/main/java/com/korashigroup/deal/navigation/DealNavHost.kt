@@ -14,6 +14,7 @@ import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
+import com.korashigroup.deal.feature.comparisons.ui.custom.CompareScreen
 import com.korashigroup.deal.feature.contact.ui.ContactScreen
 import com.korashigroup.deal.feature.faq.ui.FaqScreen
 import com.korashigroup.deal.feature.favorites.ui.SavedScreen
@@ -88,7 +89,7 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
             onOpenLogin = { navigate(AuthGraph) },
             onOpenSellRequests = { navigate(MySellRequestsRoute) },
             onOpenFavourites = { navigate(FavouritesRoute) },
-            onOpenComparisons = { navigate(ComparisonsRoute) },
+            onOpenComparisons = { navigate(CompareRoute) },
             onOpenOffers = { navigate(OffersRoute()) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) }
@@ -202,6 +203,13 @@ private fun NavGraphBuilder.profileScreens(
     composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
     composable<ComparisonsRoute> {
         ComparisonsScreen(
+            onClose = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+        )
+    }
+    composable<CompareRoute> {
+        CompareScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenBuy = { openTab(TopLevelDestination.Buy) }

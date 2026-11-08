@@ -11,7 +11,8 @@ data class AccountState(
     val summary: AccountSummary? = null,
     val summaryLoading: Boolean = false,
     val summaryError: DataError? = null,
-    val requestCode: String = ""
+    val requestCode: String = "",
+    val compareCount: Int = 0
 )
 
 sealed interface AccountIntent {
