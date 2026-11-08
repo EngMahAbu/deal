@@ -56,28 +56,28 @@
 
     <!-- Home: top tabs -->
     <string name="home_tab_buy">Buy</string>
-    <string name="home_tab_sell">Sell my unit</string>
-    <string name="home_tab_swap">Swap my unit</string>
+    <string name="home_tab_sell">Sell</string>
+    <string name="home_tab_swap">Swap</string>
 
     <!-- Home > Buy: hero (English as in the iOS app) -->
-    <string name="home_buy_badge">Official transfer at the developer\'s office · no over-price</string>
-    <string name="home_buy_line1">Buy at the contract-day price,</string>
-    <string name="home_buy_line2">cheaper than the market price.</string>
+    <string name="home_buy_badge">Official transfer at the developer · no overprice</string>
+    <string name="home_buy_line1">Buy at the original contract price,</string>
+    <string name="home_buy_line2">below today\'s market.</string>
     <string name="home_buy_lead">Looking for a unit?</string>
-    <string name="home_buy_body">Buy at the contract-day price — cheaper than the market — and carry on with the same instalments. Every figure is verified from the contract and receipts, and we\'re with you through the transfer, step by step.</string>
-    <string name="home_buy_point1">Every unit is reviewed: the contract, payment receipts and the developer\'s account statement</string>
-    <string name="home_buy_point2">You see the cash required, the instalment and the remainder before you talk to anyone</string>
-    <string name="home_buy_point3">Viewings are free, and we arrange them with the owner</string>
-    <string name="home_buy_point4">The fee is only paid when the transfer is completed at the developer\'s office</string>
-    <string name="home_buy_card1_title">Old-time price</string>
-    <string name="home_buy_card1_text">Cheaper than today\'s developer price</string>
-    <string name="home_buy_card2_title">Paperwork reviewed</string>
-    <string name="home_buy_card2_text">Contract and debt are verified</string>
+    <string name="home_buy_body">Buy at the original contract price — below market — and continue the same instalments. Every number is checked against the contract and receipts, and we walk you through the transfer step by step.</string>
+    <string name="home_buy_point1">Every unit is checked against its contract and payment receipts before listing</string>
+    <string name="home_buy_point2">See the cash needed, monthly and balance before talking to anyone</string>
+    <string name="home_buy_point3">Like a unit? Tell us you\'re interested — and we\'ll reach out to the owner</string>
+    <string name="home_buy_point4" formatted="false">Our fee is 1.25% of the total unit value per the contract, paid by bank cheque at the transfer session at the developer</string>
+    <string name="home_buy_card1_title">At the old price</string>
+    <string name="home_buy_card1_text">Below the developer\'s price today</string>
+    <string name="home_buy_card2_title">Papers checked</string>
+    <string name="home_buy_card2_text">Contract and dues verified</string>
     <string name="home_buy_card3_title">Straight from the owner</string>
-    <string name="home_buy_card3_text">No brokers, no over-price</string>
+    <string name="home_buy_card3_text">No brokers, no overprice</string>
 
     <!-- Home > Buy: quick search -->
-    <string name="home_search_placeholder">Search by compound or developer</string>
+    <string name="home_search_placeholder">Search by compound or developer name</string>
     <string name="home_all_areas">All areas</string>
     <string name="home_all_activities">All activities</string>
     <string name="home_max_monthly">Max monthly</string>
@@ -93,7 +93,7 @@
     <string name="home_stat_at_developer">at the developer</string>
 
     <!-- Home > Buy: regions -->
-    <string name="home_regions_title">Where are the deals now?</string>
+    <string name="home_regions_title">Where the deals are</string>
     <string name="home_regions_subtitle">Tap a region to see its units</string>
     <plurals name="home_region_units">
         <item quantity="one">%1$s unit</item>
@@ -132,15 +132,15 @@
 
     <!-- Home > Buy: how it works -->
     <string name="home_steps_kicker">How it works</string>
-    <string name="home_steps_title">Four steps, that’s it</string>
+    <string name="home_steps_title">Four steps, that\'s it</string>
     <string name="home_buy_step1_title">Set your budget</string>
-    <string name="home_buy_step1_text">The cash you have and the instalment that suits you</string>
-    <string name="home_buy_step2_title">Reserve the unit</string>
-    <string name="home_buy_step2_text">Your name and number, and we call you</string>
-    <string name="home_buy_step3_title">Be sure of the paperwork</string>
-    <string name="home_buy_step3_text">The contract and the debt are reviewed</string>
-    <string name="home_buy_step4_title">Take over in your name</string>
-    <string name="home_buy_step4_text">Official transfer, and you carry on the instalments</string>
+    <string name="home_buy_step1_text">Your cash and a comfortable monthly, the area and unit type</string>
+    <string name="home_buy_step2_title">Say you want to buy</string>
+    <string name="home_buy_step2_text">Name and mobile — we call you within one business day and arrange it with the owner</string>
+    <string name="home_buy_step3_title">Check the papers</string>
+    <string name="home_buy_step3_text" formatted="false">Contract &amp; dues verified, and the promise of sale is signed at our office with a 10% deposit on the total unit value</string>
+    <string name="home_buy_step4_title">Take it over</string>
+    <string name="home_buy_step4_text" formatted="false">Official transfer at the developer, continue the plan with new cheques in your name, and our 1.25% fee at the transfer session</string>
 
     <!-- Home: your money stays safe -->
     <string name="home_safe_title">Your money stays safe</string>
@@ -152,73 +152,75 @@
     <string name="home_safe_dues">Dues in writing</string>
     <string name="home_safe_owners">Owners only</string>
     <string name="home_safe_buyer_fee">Buyers pay %1$s%% only</string>
-    <string name="home_seller_rules">Seller rules</string>
-    <string name="home_buyer_rules">Buyer rules</string>
+    <string name="home_seller_rules">Selling rules</string>
+    <string name="home_buyer_rules">Buying rules</string>
     <string name="home_verify_title">Sent a unit in our name? Verify it</string>
     <string name="home_verify_text">Enter its code and see it is really ours</string>
 
     <!-- Home > Buy: closing card -->
-    <string name="home_buy_cta_title">Found a unit you like?</string>
-    <string name="home_buy_cta_text">Reserve it from its page. The paperwork is reviewed before you pay anything.</string>
-    <string name="home_buy_cta_button">See all deals</string>
+    <string name="home_buy_cta_title">Found one you like?</string>
+    <string name="home_buy_cta_text">Tell us you want to buy from its page — the papers are checked before you pay anything.</string>
+    <string name="home_buy_cta_button">See all offers</string>
+
     <!-- Home > Swap my unit (iOS app wording) -->
-    <string name="home_swap_badge">Official swap at the developer\'s office · with both sides\' approval</string>
+    <string name="home_swap_badge">Official swap at the developer</string>
     <string name="home_swap_line1">Swap your unit</string>
-    <string name="home_swap_line2">for one that suits you better.</string>
+    <string name="home_swap_line2">for one that fits you better.</string>
     <string name="home_swap_lead">Want a different unit?</string>
-    <string name="home_swap_body">Pick a unit whose owner wants to swap, and see the difference and the new instalment before you decide. We get the other side\'s approval and review both contracts, and you swap the same day — whoever\'s unit is worth more takes the difference.</string>
+    <string name="home_swap_body">Pick a unit whose owner wants to swap and see the new monthly before you decide. We help you value both units at today\'s price, and you swap the same day — the owner of the pricier unit gets the difference from the other side.</string>
     <string name="home_swap_point1">Tell us your unit and what you want: the area, the type and the instalment that suits you</string>
     <string name="home_swap_point2">We show you the difference in what\'s paid and the new instalment before you decide</string>
     <string name="home_swap_point3">No swap happens without both owners\' approval, and we review both contracts</string>
     <string name="home_swap_point4">Both transfers are done on the same day, and each of you carries on with the other\'s instalments</string>
     <string name="home_swap_card1_title">A real swap</string>
-    <string name="home_swap_card1_text">Between agreeing owners</string>
-    <string name="home_swap_card2_title">Both contracts reviewed</string>
+    <string name="home_swap_card1_text">Between two willing owners</string>
+    <string name="home_swap_card2_title">Both contracts checked</string>
     <string name="home_swap_card2_text">Before anyone signs</string>
     <string name="home_swap_card3_title">Same day</string>
-    <string name="home_swap_card3_text">At the developer\'s office</string>
+    <string name="home_swap_card3_text">At the developer</string>
     <string name="home_swap_pitch_title">Swap your unit for another</string>
     <string name="home_swap_pitch_text">With another owner who wants your unit — whoever\'s unit is worth more receives the difference.</string>
-    <string name="home_swap_try">Try a swap</string>
-    <string name="home_swap_start">Start the swap</string>
+    <string name="home_swap_try">Swap your unit</string>
+    <string name="home_swap_start">Swap your unit</string>
     <string name="home_swap_step1_title">Tell us your unit and what you want</string>
-    <string name="home_swap_step1_text">What you paid, your monthly, area and type</string>
+    <string name="home_swap_step1_text">What you paid, your monthly, area and type, and we value the unit\'s total price today</string>
     <string name="home_swap_step2_title">Pick a unit whose owner wants to swap</string>
-    <string name="home_swap_step2_text">And see the difference and the new instalment before you decide</string>
+    <string name="home_swap_step2_text">See the difference and the new monthly before you decide</string>
     <string name="home_swap_step3_title">We get the other owner\'s OK</string>
-    <string name="home_swap_step3_text">We show them your unit and check both contracts</string>
-    <string name="home_swap_step4_title">Swap on the same day</string>
-    <string name="home_swap_step4_text" formatted="false">Each carries on the other\'s plan; you settle the difference. 1.25% on the unit you take, after signing</string>
+    <string name="home_swap_step3_text">We check both contracts and work out the difference after setting both units\' price today, and the promise of sale is signed at our office</string>
+    <string name="home_swap_step4_title" formatted="false">Swap on the same day</string>
+    <string name="home_swap_step4_text" formatted="false">The transfer is between both sides at each developer, and each carries on the plan they took. The owner of the pricier unit gets the difference by bank cheque, and our 1.25% fee from each side is paid at the transfer session</string>
     <string name="home_swap_only_on">Only on</string>
     <string name="home_swap_title">Want a different unit? Swap it.</string>
-    <string name="home_swap_text">Find an owner who wants to swap with you: you take their unit, they take yours, and each of you carries on the other\'s plan. Only the difference in what was paid changes hands.</string>
+    <string name="home_swap_text">Find an owner who wants to swap with you: you take their unit, they take yours.</string>
     <string name="home_swap_why1">A lower monthly if yours is too heavy — or bigger, or elsewhere</string>
-    <string name="home_swap_why2">The difference is on what\'s paid, not today\'s price</string>
-    <string name="home_swap_why3">Only units whose owners want to swap — and we get their OK on yours</string>
+    <string name="home_swap_why2">The difference is worked out after valuing both units at today\'s price, and we help you with the valuation</string>
+    <string name="home_swap_why3">Only units whose owners genuinely want to swap — with their OK on yours before any move</string>
     <string name="home_swap_yours">Your unit — paid</string>
-    <string name="home_swap_theirs">The other owner\'s unit — paid</string>
+    <string name="home_swap_theirs">The other unit — paid</string>
     <string name="home_swap_difference">You pay only the difference</string>
     <string name="home_swap_example_note">Illustrative. Theirs has more paid in, so you pay them the difference — the other way round, they pay you. The actual figure is set after both contracts are reviewed.</string>
-    <string name="home_swap_units_count">%1$s units whose owners want to swap</string>
-    <string name="home_swap_cta_title">Your unit isn\'t right for you?</string>
-    <string name="home_swap_cta_text">Tell us your unit and what you want, and we\'ll find who will swap with you.</string>
+    <string name="home_swap_units_count">Units whose owners want to swap</string>
+    <string name="home_swap_cta_title">Your unit no longer fits?</string>
+    <string name="home_swap_cta_text">Tell us your unit and what you want — we find someone to swap with.</string>
+
     <!-- Home > Sell my unit (iOS app wording) -->
-    <string name="home_sell_badge">Official transfer at the developer\'s office · no fee for you</string>
-    <string name="home_sell_line1">The seller gets back everything they paid,</string>
-    <string name="home_sell_line2">with no commission.</string>
-    <string name="home_sell_lead">Can\'t keep up with your instalments?</string>
-    <string name="home_sell_body" formatted="false">Sell your unit with no over-price and get your money back in cash, instead of risking a loss of up to 10–15% of the whole unit price if you cancel, depending on your contract.</string>
-    <string name="home_sell_point1">You send your unit\'s details in a minute, and the account statement is free</string>
-    <string name="home_sell_point2">Your name and number are only shown to a serious buyer</string>
-    <string name="home_sell_point3">Arrears are deducted on transfer day — you don\'t have to pay them first</string>
-    <string name="home_sell_point4">You get paid by bank cheque at the developer\'s office, and if keeping your contract is better for you, we\'ll tell you straight</string>
+    <string name="home_sell_badge">Official transfer at the developer</string>
+    <string name="home_sell_line1">Sellers get back everything they paid,</string>
+    <string name="home_sell_line2">with no fee.</string>
+    <string name="home_sell_lead">Can\'t keep up with the instalments?</string>
+    <string name="home_sell_body" formatted="false">Sell your unit with no overprice and get your money back in cash, instead of risking a loss of 10–15% of the whole contract price on cancellation, depending on your contract.</string>
+    <string name="home_sell_point1">Send your unit details in a minute — the statement is free</string>
+    <string name="home_sell_point2">Your name and number never appear — buyers talk to us</string>
+    <string name="home_sell_point3">Arrears come off on transfer day — no need to clear them first</string>
+    <string name="home_sell_point4">Paid by bank cheque at the developer — and if keeping your contract is better, we’ll say so</string>
     <string name="home_sell_card1_title">Don\'t cancel &amp; lose</string>
-    <string name="home_sell_card1_text">We sell your unit for what you paid</string>
+    <string name="home_sell_card1_text">Sold for what you paid</string>
     <string name="home_sell_card2_title">Have arrears?</string>
-    <string name="home_sell_card2_text">Deducted as usual on transfer day</string>
-    <string name="home_sell_card3_title">Private &amp; secure</string>
-    <string name="home_sell_card3_text">No one will know you\'re selling</string>
-    <string name="home_sell_pitch_title">Sell your unit for what you paid</string>
+    <string name="home_sell_card2_text">Deducted on transfer day</string>
+    <string name="home_sell_card3_title" formatted="false">100% Confidential</string>
+    <string name="home_sell_card3_text">No one knows you sell</string>
+    <string name="home_sell_pitch_title">Sell your unit and get everything you paid in cash, without a single pound off</string>
     <string name="home_sell_pitch_text">Zero fee, fully private — even with arrears.</string>
     <string name="home_sell_list_unit">List your unit</string>
     <string name="home_sell_list_unit_now">List your unit now</string>
@@ -227,27 +229,27 @@
     <string name="home_sell_stat_overprice">overprice</string>
     <string name="home_sell_stat_cheque">Bank cheque</string>
     <string name="home_sell_stat_at_developer">at the developer</string>
-    <string name="home_sell_benefit1_title">Behind on dues?</string>
-    <string name="home_sell_benefit1_text">Deducted directly on transfer day</string>
-    <string name="home_sell_benefit2_title" formatted="false">100% Confidential</string>
-    <string name="home_sell_benefit2_text">Name and number never published</string>
-    <string name="home_sell_benefit3_title">Zero fee for sellers</string>
-    <string name="home_sell_benefit3_text">Receive cash via bank cheque</string>
+    <string name="home_sell_benefit1_title">Behind on payments? Fine</string>
+    <string name="home_sell_benefit1_text">We still sell it. Arrears and fines come out of your payout on transfer day — nothing to pay now.</string>
+    <string name="home_sell_benefit2_title" formatted="false">A quiet sale</string>
+    <string name="home_sell_benefit2_text">No signs, no broker calls. Your name and number are never published — buyers talk to us.</string>
+    <string name="home_sell_benefit3_title">One advisor, start to finish</string>
+    <string name="home_sell_benefit3_text">The same person from the first call until you hold the cheque. You\'ll never repeat yourself.</string>
     <string name="home_sell_free_statement">Free statement</string>
     <string name="home_sell_warning">Got a warning from developer?</string>
     <string name="home_sell_call">Call %1$s</string>
     <string name="home_sell_before_cancel">before cancellation</string>
-    <string name="home_sell_step1_title">Send your unit\'s details</string>
-    <string name="home_sell_step1_text">One minute, and it\'s free</string>
-    <string name="home_sell_step2_title">Free account statement</string>
-    <string name="home_sell_step2_text">We review the contract and the debt and tell you where you stand</string>
-    <string name="home_sell_step3_title">We connect you with a serious buyer</string>
-    <string name="home_sell_step3_text">Your name and number are never shown</string>
-    <string name="home_sell_step4_title">You transfer and get paid</string>
-    <string name="home_sell_step4_text">At the developer\'s office, by bank cheque</string>
-    <string name="home_calc_kicker">Thinking of cancelling?</string>
+    <string name="home_sell_step1_title">Send your unit details</string>
+    <string name="home_sell_step1_text">Area, developer and compound, unit price and what you paid, installment type and number of installments, and contract photos</string>
+    <string name="home_sell_step2_title">Free statement</string>
+    <string name="home_sell_step2_text">We\'ll review your documents and figures and confirm they\'re correct</string>
+    <string name="home_sell_step3_title">We find a serious buyer</string>
+    <string name="home_sell_step3_text">Serious buyers whose details we check before they contact you; your name and number stay fully confidential</string>
+    <string name="home_sell_step4_title">Transfer &amp; get paid</string>
+    <string name="home_sell_step4_text" formatted="false">The promise of sale at our office with a 10% deposit, the transfer at the developer, the rest of your money by bank cheque, and zero fee for you</string>
+    <string name="home_calc_kicker">Thinking of cancelling with the developer?</string>
     <string name="home_calc_title">See what cancelling would cost you</string>
-    <string name="home_calc_text" formatted="false">Developers deduct 10–15% of the whole contract on cancellation and refund the rest in instalments. Try your numbers.</string>
+    <string name="home_calc_text" formatted="false">Developers deduct 10–15% of the whole contract on cancellation and refund the rest using the same payment schedule and period. Try your numbers.</string>
     <string name="home_calc_card_title">Try your numbers</string>
     <string name="home_calc_contract">Contract price</string>
     <string name="home_calc_paid">Paid so far</string>
@@ -261,12 +263,12 @@
     <string name="home_calc_share">Send this to someone you trust</string>
     <string name="home_calc_share_text">My unit is %1$s and I\'ve paid %2$s.\nCancelling returns %3$s–%4$s over years — I\'d lose %5$s–%6$s.\nSelling through DEAL: %2$s cash.\nWhat do you think?</string>
     <string name="home_why_kicker">If you can\'t keep up</string>
-    <string name="home_why_title">Why sell through</string>
+    <string name="home_why_title">To exit ahead and at peace</string>
     <string name="home_why_title_end">?</string>
     <string name="home_why_photo_caption">One advisor with you from the first call until you’re paid</string>
-    <string name="home_why_free">Free</string>
-    <string name="home_why_statement_title">Start with a statement</string>
-    <string name="home_why_statement_text">We review your contract, payments and balance and tell you in numbers: sell, swap or keep going. No commitment.</string>
+    <string name="home_why_free">Request a free statement</string>
+    <string name="home_why_statement_title">A free statement for your unit</string>
+    <string name="home_why_statement_text">Know your exact position before taking any decision</string>
     <string name="home_get_statement">Get my statement</string>
     <string name="home_why1_title">Behind on payments? Fine</string>
     <string name="home_why1_text">We still sell it. Arrears and fines come out of your payout on transfer day — nothing to pay now.</string>
@@ -275,7 +277,7 @@
     <string name="home_why3_title">A quiet sale</string>
     <string name="home_why3_text">No signs, no broker calls. Your name and number are never published — buyers talk to us.</string>
     <string name="home_why4_title">No pressure</string>
-    <string name="home_why4_text">If you\'re better off keeping your unit, we\'ll tell you. It\'s your call.</string>
+    <string name="home_why4_text">If the statement shows you\'re better off keeping it, we\'ll say so. Your call, in your time.</string>
     <string name="home_compare_kicker">Before you decide</string>
     <string name="home_compare_title">Compare for yourself.. and make your decision</string>
     <string name="home_compare_best">Best &amp; Safest For You</string>
@@ -289,14 +291,14 @@
     <string name="home_compare_privacy">Your privacy</string>
     <string name="home_compare_safe">Is the money safe?</string>
     <string name="home_compare_options">Other options</string>
-    <string name="home_compare_us_get">Everything you paid — zero fee</string>
+    <string name="home_compare_us_get">What you paid, minus the disposal tax — zero fee</string>
     <string name="home_compare_us_when">Cash on transfer day, by bank cheque</string>
     <string name="home_compare_us_arrears">Deducted on transfer day — nothing to pay now</string>
     <string name="home_compare_us_privacy">Your name and number stay private</string>
-    <string name="home_compare_us_safe">No money before transfer, at the developer</string>
+    <string name="home_compare_us_safe">Official transfer at the developer, by bank cheque</string>
     <string name="home_compare_us_options">Swap for a lower monthly</string>
     <string name="home_compare_dev_get" formatted="false">What you paid, minus 10–15% of the whole contract</string>
-    <string name="home_compare_dev_when">In instalments, possibly years</string>
+    <string name="home_compare_dev_when">Per the same schedule and period, possibly years</string>
     <string name="home_compare_dev_arrears">Deducted, possibly with extra fines</string>
     <string name="home_compare_none">—</string>
     <string name="home_compare_no">No</string>
@@ -304,7 +306,7 @@
     <string name="home_compare_broker_when">Whenever he finds a buyer</string>
     <string name="home_compare_broker_arrears">Often must be paid first</string>
     <string name="home_compare_broker_privacy">Ads, and your number with many people</string>
-    <string name="home_compare_broker_safe">Deposits and cash in hand</string>
+    <string name="home_compare_broker_safe">Cash in hand, no paperwork</string>
     <string name="home_sell_cta_title">Before you cancel, know where you stand</string>
     <string name="home_sell_cta_text">A free statement and honest advice — no commitment.</string>
     <string name="home_whatsapp">WhatsApp</string>
@@ -460,7 +462,7 @@
 
     <!-- Your protection, opened by Seller rules / Buyer rules. Copy from the iOS app, else the website. -->
     <string name="action_close">Close</string>
-    <string name="protection_title">Your protection</string>
+    <string name="protection_title">Rights &amp; Duties</string>
     <string name="protection_subtitle">Simple rules that protect the seller and the buyer. The full legal version is in the %1$s.</string>
     <string name="protection_terms_link">Terms &amp; Conditions</string>
     <string name="protection_promise_zero_title">Zero over-price</string>
@@ -476,40 +478,40 @@
     <string name="protection_seller_owners_title">Owners only — no brokers</string>
     <string name="protection_seller_owners_text">The contract is in your name, or you hold an official power of attorney we review. Brokers and middlemen may not list units, and any unit that looks like it\'s from a middleman is removed for good.</string>
     <string name="protection_seller_price_title">The price = what you paid</string>
-    <string name="protection_seller_price_text">You can give a discount, but you can\'t mark it up.</string>
+    <string name="protection_seller_price_text">You can offer a discount, never add on top.</string>
     <string name="protection_seller_fee_title">Zero commission for you</string>
     <string name="protection_seller_fee_text">You won\'t pay us a single pound.</string>
-    <string name="protection_seller_dues_title">Tell us about the debts</string>
-    <string name="protection_seller_dues_text">Any overdue instalments or penalties must be written down. If they\'re hidden, the listing is removed.</string>
-    <string name="protection_seller_review_title">Reviewed before publishing</string>
-    <string name="protection_seller_review_text">We review the contract and the account statement with the developer within 24 hours.</string>
-    <string name="protection_seller_paid_title">You get paid at the developer\'s office</string>
-    <string name="protection_seller_paid_text">By bank cheque, and your old cheques come back to you the same day.</string>
+    <string name="protection_seller_dues_title">Declare all dues</string>
+    <string name="protection_seller_dues_text">Any overdue installments or fines must be listed. Hidden dues get the listing removed.</string>
+    <string name="protection_seller_review_title">Reviewed before listing</string>
+    <string name="protection_seller_review_text">We check the contract and statement within 24h.</string>
+    <string name="protection_seller_paid_title">Paid at the developer</string>
+    <string name="protection_seller_paid_text">You bring the original unit contract, you are paid by bank cheque, and your old cheques are returned the same day.</string>
     <string name="protection_seller_private_title">You can choose a private offer</string>
     <string name="protection_seller_private_text">Your unit doesn\'t appear on the site at all, and we only show it to verified buyers who fit.</string>
     <string name="protection_seller_advice_title">Honest advice</string>
-    <string name="protection_seller_advice_text">We show you all your options, and if keeping your contract is better for you, we\'ll tell you.</string>
+    <string name="protection_seller_advice_text">We lay out every option, and we\'ll advise you if you\'re better off keeping your contract or swapping your unit.</string>
     <string name="protection_withdraw_title">You can withdraw</string>
-    <string name="protection_seller_withdraw_text">Before signing, you can take your listing down any time at no cost.</string>
+    <string name="protection_seller_withdraw_text">Before signing the promise of sale, at no cost.</string>
     <string name="protection_buyer_pay_title">Pay only what the seller paid</string>
-    <string name="protection_buyer_pay_text">The rest carries on as instalments to the developer, on the same plan.</string>
-    <string name="protection_buyer_fee_title">Our fee is %1$s%% of the unit price</string>
-    <string name="protection_buyer_fee_text">Paid only if the transfer goes through. If it doesn\'t, for any reason, nobody pays a fee.</string>
-    <string name="protection_buyer_costs_title">Fees are on the buyer</string>
-    <string name="protection_buyer_costs_text">Any fees, such as the developer\'s transfer fee, are paid by the buyer; the amount depends on the developer.</string>
+    <string name="protection_buyer_pay_text">The rest continues as installments to the developer.</string>
+    <string name="protection_buyer_fee_title">Our fee is %1$s%% of the total unit value per the contract</string>
+    <string name="protection_buyer_fee_text">By bank cheque at the transfer session at the developer. If the transfer doesn\'t complete, for any reason, nobody pays a fee.</string>
+    <string name="protection_buyer_costs_title">Transfer fee is on the buyer</string>
+    <string name="protection_buyer_costs_text">The developer\'s transfer fee is paid by the buyer; the amount differs by developer.</string>
     <string name="protection_buyer_interest_title">Showing interest is free</string>
     <string name="protection_buyer_interest_text">Tap \"Interested in buying\" on the unit page and our team calls you to go ahead.</string>
     <string name="protection_buyer_overdue_title">Overdues aren\'t on you</string>
-    <string name="protection_buyer_overdue_text">They\'re paid to the developer on transfer day and deducted from the seller.</string>
+    <string name="protection_buyer_overdue_text">They\'re settled on transfer day and deducted from the seller.</string>
     <string name="protection_buyer_contract_title">The contract becomes yours</string>
-    <string name="protection_buyer_contract_text">After the transfer, the contract and the new cheques are in your name.</string>
-    <string name="protection_buyer_withdraw_text">You can back out any time before signing the sale contract.</string>
+    <string name="protection_buyer_contract_text">After transfer, the contract and new cheques are in your name.</string>
+    <string name="protection_buyer_withdraw_text">You can back out any time before signing the promise of sale.</string>
     <string name="protection_never_title">Not allowed</string>
     <string name="protection_never_seller_deposit">Taking a deposit or any money outside on transfer day</string>
     <string name="protection_never_seller_markup">Asking for any amount above what you paid</string>
     <string name="protection_never_seller_originals">Handing over the original contract or the cheques to anyone before the transfer</string>
     <string name="protection_never_buyer_transfer">Transferring money to a personal account</string>
-    <string name="protection_never_buyer_impostor">Trusting anyone who says they\'re from us without checking on %1$s</string>
+    <string name="protection_never_buyer_impostor">Trusting anyone claiming to be us without checking on %1$s</string>
     <string name="protection_day_title">What happens on transfer day?</string>
     <string name="protection_day1_title">Both sides at the developer\'s office</string>
     <string name="protection_day1_text">With an advisor from us</string>
@@ -959,19 +961,19 @@
     <!-- FAQ (drawer): iOS IMG_1022–1028 -->
     <string name="faq_title">Common questions</string>
     <string name="faq_old_price_q">What does buying at the old contract price mean?</string>
-    <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the original schedule. No overprice.</string>
+    <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the contract schedule. Zero overprice.</string>
     <string name="faq_arrears_q">I\'m behind and have fines — can I still sell?</string>
-    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer settles them with the developer. Nothing to pay before.</string>
+    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer continues the contract.</string>
     <string name="faq_money_back_q">Do I really get all my money back?</string>
-    <string name="faq_money_back_a">Yes. The buyer pays you everything you paid the developer — no deductions, no fee for you.</string>
+    <string name="faq_money_back_a">You get back everything you paid the developer minus the disposal tax, with no fee on you. Paid by bank cheque on transfer day.</string>
     <string name="faq_keep_q">If I\'m better off keeping my unit, will you say so?</string>
-    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will tell you — no commitment.</string>
+    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will say so, with no obligation.</string>
     <string name="faq_privacy_q">Will people know I\'m selling?</string>
-    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and buyers contact us first.</string>
+    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and any buyer contacts us.</string>
     <string name="faq_swap_q">How does a swap work?</string>
-    <string name="faq_swap_a">Pick any listed unit. We sell yours at what you paid, buy the new one for you, and arrange both transfers together. You just pay or receive the difference.</string>
+    <string name="faq_swap_a">Pick a unit whose owner wants to swap. Once both owners agree and both contracts are checked, the transfer happens on the same day — the pricier unit takes the difference.</string>
     <string name="faq_protected_q">How am I protected?</string>
-    <string name="faq_protected_a">Transfer is signed at the developer, paid by bank cheque, and no money changes hands before.</string>
+    <string name="faq_protected_a">Once seller and buyer agree, they sign a promise of sale at our office, with all unit terms and the price; then the transfer is signed officially at the developer and paid by bank cheque.</string>
 
     <!-- About us (iOS IMG_1029–1035) -->
     <string name="about_we_are">We are</string>
@@ -985,30 +987,30 @@
     <string name="about_problem_warning_text">Then cancellation if you fall behind on an instalment</string>
     <string name="about_what_title">What do we do?</string>
     <string name="about_sellers_title">For sellers</string>
-    <string name="about_sellers_text">Can\'t keep up? Leave your unit and take what you paid — even with arrears — with no commission.</string>
+    <string name="about_sellers_text">Can\'t keep up? Exit with what you paid, minus the disposal tax — even with arrears — no fee.</string>
     <string name="about_buyers_title">For buyers</string>
-    <string name="about_buyers_text">Buy at the old contract price and carry on the instalments.</string>
-    <string name="about_swappers_title">For those who want a change</string>
-    <string name="about_swappers_text">Swap your unit for one with an instalment that suits you, and pay or receive the difference.</string>
+    <string name="about_buyers_text">Buy at the old contract price and continue the plan.</string>
+    <string name="about_swappers_title">For switchers</string>
+    <string name="about_swappers_text">Swap for a unit with a monthly you can manage, and settle the difference.</string>
     <string name="about_apart_title">What sets us apart?</string>
-    <string name="about_apart_monthly_title">Search by your instalment</string>
-    <string name="about_apart_monthly_text">Tell us what you have and what you can pay per month</string>
+    <string name="about_apart_monthly_title">Search by monthly</string>
+    <string name="about_apart_monthly_text">Tell us your cash and monthly budget</string>
     <string name="about_apart_swap_title">Unit-for-unit swaps</string>
-    <string name="about_apart_swap_text">Without selling first</string>
+    <string name="about_apart_swap_text">No need to sell first</string>
     <string name="about_apart_track_title">Track your request</string>
-    <string name="about_apart_track_text">See where your request is, step by step</string>
-    <string name="about_apart_review_title">Reviewed before publishing</string>
-    <string name="about_apart_review_text">The contract and the debt are reviewed with the developer</string>
+    <string name="about_apart_track_text">Know where it stands, step by step</string>
+    <string name="about_apart_review_title">Checked before listing</string>
+    <string name="about_apart_review_text">Contract and dues verified with the developer</string>
     <string name="about_promise_title">Our promise to you</string>
     <string name="about_promise_clarity_title">Clarity</string>
     <string name="about_promise_clarity_text">Every number in front of you: paid, remaining, debt and fees.</string>
     <string name="about_promise_safety_title">Safety</string>
-    <string name="about_promise_safety_text">No money moves except at the developer\'s office on transfer day.</string>
+    <string name="about_promise_safety_text">Documented procedures protecting both parties and official transfer.</string>
     <string name="about_promise_speed_title">Speed</string>
     <string name="about_promise_speed_text">A review within 24 hours, and follow-up until you get paid.</string>
     <string name="about_promise_fairness_title">Fairness</string>
-    <string name="about_promise_fairness_text">The seller pays nothing, and the buyer only %1$s%%.</string>
-    <string name="about_full_rules">Read the full rules</string>
+    <string name="about_promise_fairness_text">Sellers pay no fee; buyers only %1$s%% of the total unit value per the contract.</string>
+    <string name="about_full_rules">Read the full rules →</string>
     <string name="about_contact_title">Got a question? Talk to us</string>
     <string name="about_contact_text">Our team replies every day</string>
     <string name="about_whatsapp_text">Hi, I have a question</string>

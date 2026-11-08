@@ -57,8 +57,8 @@
 
     <!-- Home: top tabs -->
     <string name="home_tab_buy">اشتري</string>
-    <string name="home_tab_sell">أبيع وحدتي</string>
-    <string name="home_tab_swap">أبدّل وحدتي</string>
+    <string name="home_tab_sell">بيع</string>
+    <string name="home_tab_swap">بدّل</string>
 
     <!-- Home > Buy: hero (Arabic from the website and the iOS app) -->
     <string name="home_buy_badge">تنازل رسمي في مقر المطور · من غير أوفر</string>
@@ -66,10 +66,10 @@
     <string name="home_buy_line2">أرخص من سعر السوق.</string>
     <string name="home_buy_lead">بتدوّر على وحدة؟</string>
     <string name="home_buy_body">اشتري بسعر يوم التعاقد — أرخص من سعر السوق — وكمّل نفس الأقساط. كل الأرقام متحققة من العقد والإيصالات، وإحنا معاك في إجراءات التنازل خطوة بخطوة.</string>
-    <string name="home_buy_point1">كل وحدة مراجعة: العقد وإيصالات الدفع وكشف حساب المطور</string>
+    <string name="home_buy_point1">كل وحدة متراجعة على العقد وإيصالات الدفع قبل النشر</string>
     <string name="home_buy_point2">بتشوف المطلوب كاش والقسط والمتبقي قبل ما تكلّم حد</string>
-    <string name="home_buy_point3">المعاينة مجانية، وإحنا بنرتبها مع المالك</string>
-    <string name="home_buy_point4">العمولة بتتدفع بس لما التنازل يتم في مقر المطور</string>
+    <string name="home_buy_point3">لو عجبتك وحدة قولنا إنك مهتم، وإحنا هنكلم صاحبها</string>
+    <string name="home_buy_point4" formatted="false">عمولتنا 1.25% من إجمالي قيمة الوحدة طبقًا للعقد، والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور</string>
     <string name="home_buy_card1_title">بسعر زمان</string>
     <string name="home_buy_card1_text">أرخص من سعر المطور النهارده</string>
     <string name="home_buy_card2_title">ورق متراجع</string>
@@ -83,13 +83,13 @@
     <string name="home_all_activities">كل الأنشطة</string>
     <string name="home_max_monthly">أقصى قسط شهري</string>
     <string name="home_search">ابحث</string>
-    <string name="home_quick">سريع:</string>
+    <string name="home_quick">بحث سريع:</string>
     <string name="home_chip_top_deals">فرص مميزة</string>
     <string name="home_chip_ready_now">استلام فوري</string>
     <string name="home_chip_low_monthly">أقل قسط</string>
     <string name="home_stat_zero">صفر</string>
     <string name="home_stat_seller_fee">عمولة على البايع</string>
-    <string name="home_stat_overprice">أوفر برايس</string>
+    <string name="home_stat_overprice">أوفر على المشتري</string>
     <string name="home_stat_bank_cheque">شيك مصرفي</string>
     <string name="home_stat_at_developer">في مقر المطور</string>
 
@@ -139,13 +139,13 @@
     <string name="home_steps_kicker">إزاي بنشتغل</string>
     <string name="home_steps_title">4 خطوات وبس</string>
     <string name="home_buy_step1_title">حدد ميزانيتك</string>
-    <string name="home_buy_step1_text">الكاش اللي معاك والقسط اللي يريحك</string>
-    <string name="home_buy_step2_title">احجز الوحدة</string>
-    <string name="home_buy_step2_text">باسمك ورقمك، وإحنا نكلّمك</string>
+    <string name="home_buy_step1_text">الكاش اللي معاك والقسط اللي يريحك، والمنطقة ونوع الوحدة</string>
+    <string name="home_buy_step2_title">قول إنك مهتم بالشراء</string>
+    <string name="home_buy_step2_text">باسمك ورقمك، وإحنا نكلّمك خلال يوم عمل ونرتب مع صاحبها</string>
     <string name="home_buy_step3_title">اطمن على الورق</string>
-    <string name="home_buy_step3_text">العقد والمديونية متراجعين</string>
+    <string name="home_buy_step3_text" formatted="false">العقد والمديونية متراجعين، وبيتكتب عقد وعد البيع في مقر شركتنا بعربون 10% من إجمالي قيمة الوحدة</string>
     <string name="home_buy_step4_title">استلم باسمك</string>
-    <string name="home_buy_step4_text">تنازل رسمي وتكمّل الأقساط</string>
+    <string name="home_buy_step4_text" formatted="false">تنازل رسمي في مقر المطور، وتكمّل الأقساط بشيكات جديدة باسمك، وعمولتنا 1.25% في جلسة التنازل</string>
 
     <!-- Home: your money stays safe -->
     <string name="home_safe_title">فلوسك في أمان</string>
@@ -157,21 +157,21 @@
     <string name="home_safe_dues">المديونية مكتوبة</string>
     <string name="home_safe_owners">ملّاك بس</string>
     <string name="home_safe_buyer_fee">المشتري &#x2066;%1$s%%&#x2069; عمولة بس</string>
-    <string name="home_seller_rules">قواعد البايع</string>
-    <string name="home_buyer_rules">قواعد المشتري</string>
+    <string name="home_seller_rules">قواعد البيع</string>
+    <string name="home_buyer_rules">قواعد الشراء</string>
     <string name="home_verify_title">حد بعتلك وحدة باسمنا؟ اتأكد منها</string>
     <string name="home_verify_text">اكتب الكود اللي عليها وشوف إنها عندنا فعلاً</string>
 
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">لقيت وحدة عاجباك؟</string>
-    <string name="home_buy_cta_text">احجزها من صفحتها، والورق متراجع قبل ما تدفع حاجة.</string>
+    <string name="home_buy_cta_text">قولنا إنك مهتم بالشراء من صفحتها، والورق متراجع قبل ما تدفع حاجة.</string>
     <string name="home_buy_cta_button">شوف كل الفرص</string>
     <!-- Home > Swap my unit (iOS app; Arabic from the website) -->
-    <string name="home_swap_badge">تبديل رسمي في مقر المطور · بموافقة الطرفين</string>
+    <string name="home_swap_badge">تبديل رسمي في مقر المطور</string>
     <string name="home_swap_line1">بدّل وحدتك</string>
     <string name="home_swap_line2">بوحدة تناسبك أكتر.</string>
     <string name="home_swap_lead">عايز وحدة غير اللي معاك؟</string>
-    <string name="home_swap_body">اختار وحدة صاحبها عايز يبدّل، وشوف الفرق والقسط الجديد قبل ما تقرر. بناخد موافقة الطرف التاني ونراجع العقدين، وتبدلوا في نفس اليوم — واللي وحدته أغلى ياخد الفرق.</string>
+    <string name="home_swap_body">اختار وحدة صاحبها عايز يبدّل، وشوف القسط الجديد قبل ما تقرر. بنساعدكم في تقييم الوحدتين بسعر النهارده، وبتبدلوا في نفس اليوم — واللي وحدته أعلى ياخد الفرق من الطرف التاني.</string>
     <string name="home_swap_point1">قولنا وحدتك وعاوز إيه: المنطقة والنوع والقسط اللي يريحك</string>
     <string name="home_swap_point2">بنوريك الفرق في المدفوع والقسط الجديد قبل ما تقرر</string>
     <string name="home_swap_point3">مفيش بدل غير بموافقة المالكين الاتنين، وبنراجع العقدين</string>
@@ -184,46 +184,46 @@
     <string name="home_swap_card3_text">في مقر المطور</string>
     <string name="home_swap_pitch_title">بدّل وحدتك بوحدة تانية</string>
     <string name="home_swap_pitch_text">مع مالك تاني عايز وحدتك — واللي وحدته أغلى ياخد الفرق.</string>
-    <string name="home_swap_try">جرّب التبديل</string>
-    <string name="home_swap_start">ابدأ البدل</string>
+    <string name="home_swap_try">بدّل وحدتك</string>
+    <string name="home_swap_start">بدّل وحدتك</string>
     <string name="home_swap_step1_title">قولنا وحدتك وعاوز إيه</string>
-    <string name="home_swap_step1_text">اللي دفعته وقسطك، والمنطقة والنوع</string>
+    <string name="home_swap_step1_text">اللي دفعته وقسطك، والمنطقة والنوع، وإحنا بنقيّملك إجمالي سعر الوحدة النهارده</string>
     <string name="home_swap_step2_title">اختار وحدة صاحبها عايز يبدل</string>
     <string name="home_swap_step2_text">وشوف الفرق والقسط الجديد قبل ما تقرر</string>
     <string name="home_swap_step3_title">ناخد موافقة الطرف التاني</string>
-    <string name="home_swap_step3_text">ونراجع العقدين الاتنين</string>
-    <string name="home_swap_step4_title">تبدلوا في نفس اليوم</string>
-    <string name="home_swap_step4_text" formatted="false">كل واحد يكمّل أقساط اللي خده، والفرق بيتسوّى بينكم. 1.25% على الوحدة اللي بتاخدها، بعد التوقيع</string>
+    <string name="home_swap_step3_text">ونراجع العقدين، ونحسب الفرق بعد تحديد سعر الوحدتين النهارده، وبيتكتب عقد وعد البيع في مقر شركتنا</string>
+    <string name="home_swap_step4_title" formatted="false">تبدلوا في نفس اليوم</string>
+    <string name="home_swap_step4_text" formatted="false">التنازل بين الطرفين عند كل مطور، وكل واحد بيكمّل أقساط اللي خده. صاحب الوحدة الأعلى سعرًا بياخد الفرق بشيك مصرفي، وعمولتنا 1.25% على الطرفين من كل طرف في جلسة التنازل</string>
     <string name="home_swap_only_on">حصري على</string>
     <string name="home_swap_title">عايز تغيّر وحدتك؟ بدّلها.</string>
-    <string name="home_swap_text">لاقي حد عايز يبدل معاك: انت تاخد وحدته وهو ياخد وحدتك، وكل واحد يكمّل أقساط اللي خده. اللي بيتدفع هو الفرق في المدفوع بس.</string>
+    <string name="home_swap_text">لاقي حد عايز يبدل معاك: انت تاخد وحدته وهو ياخد وحدتك.</string>
     <string name="home_swap_why1">وحدة قسطها أقل لو القسط تقل عليك — أو أكبر، أو في منطقة تانية</string>
-    <string name="home_swap_why2">الفرق بيتحسب على المدفوع، مش على سعر النهارده</string>
-    <string name="home_swap_why3">بنوريك بس الوحدات اللي أصحابها عايزين يبدلوا، وبناخد موافقتهم على وحدتك</string>
-    <string name="home_swap_yours">وحدتك — مدفوع فيها</string>
-    <string name="home_swap_theirs">وحدة اللي هيبدل معاك — مدفوع فيها</string>
+    <string name="home_swap_why2">الفرق بيتحسب بعد تقييم سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم</string>
+    <string name="home_swap_why3">وحدات أصحابها عايزين يبدّلوا فعلاً — وموافقتهم على وحدتك مضمونة قبل أي خطوة</string>
+    <string name="home_swap_yours">وحدتك أنت — المدفوع</string>
+    <string name="home_swap_theirs">وحدة الطرف التاني — المدفوع</string>
     <string name="home_swap_difference">تدفع الفرق بس</string>
     <string name="home_swap_example_note">مثال توضيحي. وحدته مدفوع فيها أكتر، فانت اللي بتدفعله الفرق — ولو العكس هو اللي بيدفعلك. الفرق الفعلي بيتحدد بعد مراجعة العقدين.</string>
-    <string name="home_swap_units_count">%1$s وحدة أصحابها عايزين يبدّلوا</string>
+    <string name="home_swap_units_count">وحدات أصحابها عايزين يبدّلوا</string>
     <string name="home_swap_cta_title">وحدتك مش مناسبة ليك؟</string>
     <string name="home_swap_cta_text">قولنا وحدتك وعاوز إيه، وإحنا ندوّرلك على اللي يبدّل معاك.</string>
     <!-- Home > Sell my unit (iOS app; Arabic from the website) -->
-    <string name="home_sell_badge">تنازل رسمي في مقر المطور · من غير عمولة عليك</string>
+    <string name="home_sell_badge">تنازل رسمي في مقر المطور</string>
     <string name="home_sell_line1">البايع ياخد كل اللي دفعه،</string>
     <string name="home_sell_line2">من غير عمولة عليه.</string>
     <string name="home_sell_lead">لو مش قادر تكمّل أقساطك:</string>
-    <string name="home_sell_body" formatted="false">بيع وحدتك من غير أوفر واسترجع فلوسك كاش، بدل ما تخاطر بخسارة توصل لـ 10–15% من سعر الوحدة كلها في الإلغاء حسب عقدك.</string>
-    <string name="home_sell_point1">بتبعت بيانات وحدتك في دقيقة، وكشف الحساب مجاني</string>
-    <string name="home_sell_point2">اسمك ورقمك مش بيظهروا غير لمشتري جاد</string>
+    <string name="home_sell_body" formatted="false">بيع وحدتك من غير أوفر واسترجع فلوسك كاش، بدل ما تخاطر بخسارة توصل لـ 10–15% من سعر الوحدة عند الالغاء عند المطور حسب عقدك.</string>
+    <string name="home_sell_point1">بتبعت بيانات وحدتك في دقيقة، وبنعملك كشف حساب مجانا</string>
+    <string name="home_sell_point2">اسمك ورقمك مش بيظهروا لأي حد — المشتري بيكلّمنا إحنا</string>
     <string name="home_sell_point3">المتأخرات بتتخصم يوم التنازل — مش لازم تسددها الأول</string>
-    <string name="home_sell_point4">بتقبض بشيك مصرفي في مقر المطور، ولو تكمّل عقدك أحسن ليك هنقولك بصراحة</string>
+    <string name="home_sell_point4">بتقبض بشيك مصرفي في مقر المطور، ولو أحسن ليك تكمل عقدك هنقولك بصراحة</string>
     <string name="home_sell_card1_title">ما تلغيش وتخسر</string>
     <string name="home_sell_card1_text">بنبيع وحدتك بالسعر اللي دفعته</string>
     <string name="home_sell_card2_title">عليك متأخرات؟</string>
     <string name="home_sell_card2_text">بتتخصم عادي يوم التنازل</string>
-    <string name="home_sell_card3_title">سرية وأمان</string>
+    <string name="home_sell_card3_title" formatted="false">سرية وأمان</string>
     <string name="home_sell_card3_text">محدش هيعرف إنك بتبيع</string>
-    <string name="home_sell_pitch_title">بيع وحدتك باللي دفعته</string>
+    <string name="home_sell_pitch_title">بيع وحدتك وخد اللي دفعته بالكامل كاش من غير خصم ولا مليم</string>
     <string name="home_sell_pitch_text">صفر عمولة عليك، في سرية، وحتى لو عليك متأخرات.</string>
     <string name="home_sell_list_unit">اعرض وحدتك</string>
     <string name="home_sell_list_unit_now">اعرض وحدتك الآن</string>
@@ -233,26 +233,26 @@
     <string name="home_sell_stat_cheque">شيك مصرفي</string>
     <string name="home_sell_stat_at_developer">في مقر المطور</string>
     <string name="home_sell_benefit1_title">عليك متأخرات؟</string>
-    <string name="home_sell_benefit1_text">بتتخصم تلقائياً يوم التنازل</string>
-    <string name="home_sell_benefit2_title" formatted="false">سرية تامة 100%</string>
-    <string name="home_sell_benefit2_text">اسمك ورقمك وبياناتك مش بيتنشروا</string>
-    <string name="home_sell_benefit3_title">صفر عمولة على البايع</string>
-    <string name="home_sell_benefit3_text">استلم كاش بشيك مصرفي معتمد</string>
+    <string name="home_sell_benefit1_text">بنبيعها برضه. المتأخرات والغرامات بتتخصم من فلوسك يوم التنازل، فمش محتاج تدفع حاجة دلوقتي.</string>
+    <string name="home_sell_benefit2_title" formatted="false">بيع في هدوء</string>
+    <string name="home_sell_benefit2_text">من غير يافطة ولا تليفونات سماسرة. اسمك ورقمك مش بيتنشروا، والمشترين بيكلمونا احنا.</string>
+    <string name="home_sell_benefit3_title">مستشار واحد معاك</string>
+    <string name="home_sell_benefit3_text">نفس الشخص من أول مكالمة لحد ما تقبض الشيك. مش هتحكي حكايتك مرتين.</string>
     <string name="home_sell_free_statement">كشف حساب مجاني</string>
     <string name="home_sell_warning">جالك إنذار من المطور؟</string>
     <string name="home_sell_call">كلّمنا %1$s</string>
     <string name="home_sell_before_cancel">قبل الإلغاء</string>
     <string name="home_sell_step1_title">ابعت بيانات وحدتك</string>
-    <string name="home_sell_step1_text">دقيقة واحدة، ومجاناً</string>
+    <string name="home_sell_step1_text">المنطقة والمطور والكمبوند، وسعر الوحدة واللي دفعته، ونوع القسط وعدد الأقساط، وصور العقد</string>
     <string name="home_sell_step2_title">كشف حساب مجاني</string>
-    <string name="home_sell_step2_text">نراجع العقد والمديونية ونقولك موقفك</string>
+    <string name="home_sell_step2_text">هنراجع المستندات والأرقام ونتأكد من صحتها</string>
     <string name="home_sell_step3_title">نوصلك بمشتري جاد</string>
-    <string name="home_sell_step3_text">واسمك ورقمك مش بيظهروا</string>
+    <string name="home_sell_step3_text">مشترين جادين بنراجع بياناتهم قبل ما يتواصلوا معاك، واسمك ورقمك في سرية تامة</string>
     <string name="home_sell_step4_title">تتنازل وتقبض</string>
-    <string name="home_sell_step4_text">في مقر المطور بشيك مصرفي</string>
-    <string name="home_calc_kicker">لو بتفكر تلغي</string>
+    <string name="home_sell_step4_text" formatted="false">عقد وعد البيع في مقر شركتنا بعربون 10%، والتنازل في مقر المطور، وتقبض باقي فلوسك بشيك مصرفي، وصفر عمولة عليك</string>
+    <string name="home_calc_kicker">لو بتفكر تلغي مع المطور</string>
     <string name="home_calc_title">احسب هتخسر كام لو لغيت</string>
-    <string name="home_calc_text" formatted="false">المطور بيخصم 10–15% من سعر العقد كله لو لغيت، وبيرجعلك الباقي على أقساط. حط أرقامك وشوف الفرق.</string>
+    <string name="home_calc_text" formatted="false">المطور بيخصم 10–15% من سعر العقد كله لو لغيت، وبيرجعلك الباقي بنفس طريقة ومدة السداد. حط أرقامك وشوف الفرق.</string>
     <string name="home_calc_card_title">احسب بأرقامك</string>
     <string name="home_calc_contract">سعر الوحدة في العقد</string>
     <string name="home_calc_paid">دفعت كام لحد دلوقتي؟</string>
@@ -294,14 +294,14 @@
     <string name="home_compare_privacy">خصوصيتك</string>
     <string name="home_compare_safe">فلوسك في أمان؟</string>
     <string name="home_compare_options">اختيارات تانية</string>
-    <string name="home_compare_us_get">اللي دفعته كامل — صفر عمولة</string>
+    <string name="home_compare_us_get">اللي دفعته ناقص ضريبة التصرفات — صفر عمولة</string>
     <string name="home_compare_us_when">كاش يوم التنازل، بشيك مصرفي</string>
     <string name="home_compare_us_arrears">بتتخصم يوم التنازل — مش محتاج تدفع حاجة دلوقتي</string>
     <string name="home_compare_us_privacy">اسمك ورقمك مش بيتنشروا</string>
-    <string name="home_compare_us_safe">تنازل رسمي موثق في مقر المطور</string>
+    <string name="home_compare_us_safe">تنازل رسمي في مقر المطور بشيك مصرفي</string>
     <string name="home_compare_us_options">تبدّلها بوحدة قسطها أقل</string>
     <string name="home_compare_dev_get" formatted="false">اللي دفعته ناقص 10–15% من سعر العقد كله</string>
-    <string name="home_compare_dev_when">على أقساط، ممكن تاخد سنين</string>
+    <string name="home_compare_dev_when">بنفس طريقة ومدة السداد، ممكن تاخد سنين</string>
     <string name="home_compare_dev_arrears">بتتخصم، وممكن غرامات زيادة</string>
     <string name="home_compare_none">—</string>
     <string name="home_compare_no">لأ</string>
@@ -309,7 +309,7 @@
     <string name="home_compare_broker_when">لما يلاقي مشتري</string>
     <string name="home_compare_broker_arrears">غالباً لازم تسددها الأول</string>
     <string name="home_compare_broker_privacy">إعلانات، ورقمك مع ناس كتير</string>
-    <string name="home_compare_broker_safe">معاملات فردية وتداول يدوي</string>
+    <string name="home_compare_broker_safe">كاش في إيد من غير ورق</string>
     <string name="home_sell_cta_title">قبل ما تلغي، اعرف موقفك</string>
     <string name="home_sell_cta_text">كشف حساب مجاني لوحدتك ونصيحة صريحة — من غير أي التزام.</string>
     <string name="home_whatsapp">واتساب</string>
@@ -466,7 +466,7 @@
 
     <!-- Your protection (ضمان حقك), opened by Seller rules / Buyer rules. Copy from the website's rules page. -->
     <string name="action_close">إغلاق</string>
-    <string name="protection_title">ضمان حقك</string>
+    <string name="protection_title">حقوقك والتزاماتك</string>
     <string name="protection_subtitle">قواعد بسيطة بتحمي البايع والمشتري. النسخة القانونية الكاملة في %1$s.</string>
     <string name="protection_terms_link">الشروط والأحكام</string>
     <string name="protection_promise_zero_title">صفر أوفر برايس</string>
@@ -474,7 +474,7 @@
     <string name="protection_promise_no_money_title">مفيش فلوس قبل التنازل</string>
     <string name="protection_promise_no_money_text">كل الفلوس بتتدفع في مقر المطور يوم التنازل.</string>
     <string name="protection_promise_writing_title">كل حاجة مكتوبة</string>
-    <string name="protection_promise_writing_text">المديونية والرسوم مكتوبة في الإعلان قبل ما تقرر.</string>
+    <string name="protection_promise_writing_text">المديونية والرسوم بتتكتب في إعلانك قبل ما المشتري يقرر.</string>
     <string name="protection_promise_source_title">كل رقم معروف مصدره</string>
     <string name="protection_promise_source_text">اللي اتأكدنا منه بالمستندات مكتوب عليه \"متأكد\"، والتقديري مكتوب عليه \"تقديري\".</string>
     <string name="protection_side_seller">لو هتبيع</string>
@@ -482,34 +482,34 @@
     <string name="protection_seller_owners_title">الملّاك بس — مفيش سماسرة</string>
     <string name="protection_seller_owners_text">العقد باسمك، أو معاك توكيل رسمي بنراجعه. ممنوع السماسرة والوسطاء يعرضوا وحدات، وأي وحدة يبان إنها من وسيط بتتشال نهائياً.</string>
     <string name="protection_seller_price_title">السعر = اللي دفعته</string>
-    <string name="protection_seller_price_text">تقدر تعمل خصم، بس ما تقدرش تزوّد.</string>
+    <string name="protection_seller_price_text">تقدر تعمل خصم على سعر الوحده ، بس ما تقدرش تزوّد.</string>
     <string name="protection_seller_fee_title">صفر عمولة عليك</string>
-    <string name="protection_seller_fee_text">مش هتدفع لينا ولا جنيه.</string>
+    <string name="protection_seller_fee_text">مش هتدفع لينا ولا جنيه عموله.</string>
     <string name="protection_seller_dues_title">قول على المديونية</string>
     <string name="protection_seller_dues_text">أي أقساط متأخرة أو غرامات لازم تتكتب. لو اتخبّت، الإعلان بيتشال.</string>
     <string name="protection_seller_review_title">مراجعة قبل النشر</string>
-    <string name="protection_seller_review_text">بنراجع العقد وكشف الحساب مع المطور خلال 24 ساعة.</string>
+    <string name="protection_seller_review_text">بنراجع العقد وكشف الحساب خلال 24 ساعة.</string>
     <string name="protection_seller_paid_title">تقبض في مقر المطور</string>
-    <string name="protection_seller_paid_text">بشيك مصرفي، وشيكاتك القديمة بترجعلك في نفس اليوم.</string>
+    <string name="protection_seller_paid_text">بتجيب معاك أصل عقد الوحدة و مستندات الوحده، وبتقبض بشيك مصرفي، وشيكاتك القديمة بترجعلك في نفس اليوم.</string>
     <string name="protection_seller_private_title">تقدر تختار العرض الخاص</string>
     <string name="protection_seller_private_text">وحدتك ما تظهرش في الموقع خالص، وبنعرضها بس على مشترين متحقق منهم ومناسبين ليها.</string>
-    <string name="protection_seller_advice_title">نصيحة بصراحة</string>
-    <string name="protection_seller_advice_text">بنعرض عليك كل الاختيارات، ولو الأحسن ليك إنك تكمّل تعاقدك هنقولك.</string>
+    <string name="protection_seller_advice_title">مصلحتك فين</string>
+    <string name="protection_seller_advice_text">بنعرض عليك كل الاختيارات، وهننصحك لو الأحسن ليك إنك تكمّل تعقدك أو تبدّل وحدتك.</string>
     <string name="protection_withdraw_title">تقدر تنسحب</string>
-    <string name="protection_seller_withdraw_text">قبل التوقيع تشيل إعلانك في أي وقت ومن غير تكلفة.</string>
+    <string name="protection_seller_withdraw_text">قبل التوقيع على عقد وعد البيع، ودون أي تكلفة.</string>
     <string name="protection_buyer_pay_title">تدفع اللي البايع دفعه بس</string>
     <string name="protection_buyer_pay_text">والباقي أقساط للمطور بنفس نظامها القديم.</string>
-    <string name="protection_buyer_fee_title">عمولتنا &#x2066;%1$s%%&#x2069; من سعر الوحدة</string>
-    <string name="protection_buyer_fee_text">وبتتدفع بس لو التنازل تم. لو ما تمش لأي سبب، مفيش عمولة على حد.</string>
-    <string name="protection_buyer_costs_title">الرسوم على المشتري</string>
-    <string name="protection_buyer_costs_text">أي رسوم زي رسوم التنازل عند المطور بيدفعها المشتري، وقيمتها بتختلف حسب المطور.</string>
+    <string name="protection_buyer_fee_title">عمولتنا %1$s%% من إجمالي قيمة الوحدة طبقًا للعقد</string>
+    <string name="protection_buyer_fee_text">بشيك مصرفي في جلسة إتمام التنازل عند المطور. لو التنازل ما تمش لأي سبب، مفيش عمولة على حد.</string>
+    <string name="protection_buyer_costs_title">رسوم التنازل على المشتري</string>
+    <string name="protection_buyer_costs_text">رسوم التنازل عند المطور بيدفعها المشتري، وقيمتها بتختلف حسب المطور.</string>
     <string name="protection_buyer_interest_title">إنك تقول مهتم ببلاش</string>
     <string name="protection_buyer_interest_text">دوس \"مهتم بالشراء\" من صفحة الوحدة وفريقنا يكلّمك يكمّل معاك.</string>
     <string name="protection_buyer_overdue_title">المتأخرات مش عليك</string>
     <string name="protection_buyer_overdue_text">بتتسدد للمطور يوم التنازل وتتخصم من البايع.</string>
     <string name="protection_buyer_contract_title">العقد بيبقى باسمك</string>
     <string name="protection_buyer_contract_text">بعد التنازل العقد والشيكات الجديدة باسمك.</string>
-    <string name="protection_buyer_withdraw_text">تقدر تنسحب في أي وقت قبل توقيع عقد البيع.</string>
+    <string name="protection_buyer_withdraw_text">تقدر تنسحب في أي وقت قبل توقيع عقد وعد البيع.</string>
     <string name="protection_never_title">ممنوع</string>
     <string name="protection_never_seller_deposit">تاخد عربون أو أي فلوس برّه يوم التنازل</string>
     <string name="protection_never_seller_markup">تطلب أي مبلغ فوق اللي دفعته</string>
@@ -973,18 +973,18 @@
     <string name="faq_old_price_q">يعني إيه أشتري بسعر العقد القديم؟</string>
     <string name="faq_old_price_a">بتدفع للبايع اللي هو دفعه للمطور بالظبط، وتكمّل باقي الأقساط بنفس جدول العقد. من غير أي أوفر.</string>
     <string name="faq_arrears_q">عليا أقساط متأخرة وغرامات، ينفع أبيع؟</string>
-    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يسددها للمطور. مش محتاج تدفع حاجة قبلها.</string>
+    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يكمّل العقد.</string>
     <string name="faq_money_back_q">هسترد فلوسي كلها فعلاً؟</string>
-    <string name="faq_money_back_a">أيوه. المشتري بيدفعلك كل اللي دفعته للمطور، من غير خصم ومن غير عمولة عليك.</string>
+    <string name="faq_money_back_a">بتسترد كل اللي دفعته للمطور ناقص ضريبة التصرفات العقارية، ومن غير عمولة عليك. بشيك مصرفي يوم التنازل.</string>
     <string name="faq_keep_q">لو الأحسن إني أكمّل أقساطي، هتقولولي؟</string>
     <string name="faq_keep_a">أيوه. كشف الحساب بيقارن كل الاختيارات، ولو الاستمرار أحسن ليك هنقولك ده، ومن غير أي التزام.</string>
     <string name="faq_privacy_q">حد هيعرف إني ببيع وحدتي؟</string>
-    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا الأول.</string>
-    <string name="faq_swap_q">إزاي التبديل بيشتغل؟</string>
-    <string name="faq_swap_a">بتختار أي وحدة معروضة. إحنا بنبيع وحدتك باللي دفعته، وبنشتريلك الجديدة، ونرتّب التنازلين مع بعض. إنت بتدفع أو بتاخد الفرق بس.</string>
+    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا.</string>
+    <string name="faq_swap_q">إزاي البدل بيشتغل؟</string>
+    <string name="faq_swap_a">بتختار وحدة صاحبها عايز يبدّل، وبعد موافقة المالكين الاتنين ومراجعة العقدين بيتم التنازلين في نفس اليوم — وصاحب الوحدة الأغلى ياخد الفرق.</string>
     <string name="faq_protected_q">إيه اللي يضمن حقي؟</string>
     <!-- iOS wording; the website's answer also mentions a promise of sale, which iOS leaves out -->
-    <string name="faq_protected_a">التنازل بيتم رسمي في مقر المطور، والفلوس بشيك مصرفي، ومفيش فلوس بتتدفع قبله.</string>
+    <string name="faq_protected_a">لما البايع والمشتري يتفقوا بيتكتب بينهم وعد بيع في مقر شركتنا، فيه كل البنود الخاصة بالوحدة والسعر، وبعدها التنازل بيتم رسمي في مقر المطور، والفلوس بشيك مصرفي.</string>
 
     <!-- About us (iOS IMG_1029–1035; Arabic from the website page "احنا مين") -->
     <string name="about_we_are">احنا</string>
@@ -998,7 +998,7 @@
     <string name="about_problem_warning_text">وبعده إلغاء لو اتأخرت في القسط</string>
     <string name="about_what_title">بنعمل إيه؟</string>
     <string name="about_sellers_title">للبايع</string>
-    <string name="about_sellers_text">مش قادر تكمّل؟ تخرج من وحدتك وتاخد اللي دفعته — حتى لو عليك متأخرات — من غير عمولة.</string>
+    <string name="about_sellers_text">مش قادر تكمّل؟ تخرج من وحدتك وتاخد اللي دفعته ناقص ضريبة التصرفات — حتى لو عليك متأخرات — من غير عمولة.</string>
     <string name="about_buyers_title">للمشتري</string>
     <string name="about_buyers_text">تشتري بسعر العقد القديم وتكمّل الأقساط.</string>
     <string name="about_swappers_title">للي عاوز يغيّر</string>
@@ -1016,12 +1016,12 @@
     <string name="about_promise_clarity_title">وضوح</string>
     <string name="about_promise_clarity_text">كل رقم قدامك: المدفوع، الباقي، المديونية، والرسوم.</string>
     <string name="about_promise_safety_title">أمان</string>
-    <string name="about_promise_safety_text">مفيش فلوس بتتحرك غير في مقر المطور يوم التنازل.</string>
+    <string name="about_promise_safety_text">إجراءات موثقة تضمن حقوق الطرفين وتنازل رسمي معتمد.</string>
     <string name="about_promise_speed_title">سرعة</string>
     <string name="about_promise_speed_text">مراجعة خلال 24 ساعة، ومتابعة لحد ما تقبض.</string>
     <string name="about_promise_fairness_title">عدل</string>
-    <string name="about_promise_fairness_text">البايع ما بيدفعش حاجة، والمشتري %1$s%% بس.</string>
-    <string name="about_full_rules">اقرا القواعد كاملة</string>
+    <string name="about_promise_fairness_text">البايع ما عليهوش عمولة، والمشتري %1$s%% من إجمالي قيمة الوحدة طبقًا للعقد بس.</string>
+    <string name="about_full_rules">اقرا القواعد كاملة ←</string>
     <string name="about_contact_title">عندك سؤال؟ كلمنا</string>
     <string name="about_contact_text">فريقنا بيرد كل يوم</string>
     <string name="about_whatsapp_text">مرحباً، عندي سؤال</string>
