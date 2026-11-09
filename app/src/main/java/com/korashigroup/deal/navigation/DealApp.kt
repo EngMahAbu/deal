@@ -53,6 +53,31 @@ fun DealApp(
     LaunchedEffect(tab) { tab?.let { lastTab = it } }
     val currentTab = tab ?: lastTab.takeIf { destination?.hasRoute(UnitDetailRoute::class) == true }
 
+    // A signed-in-only tab opened while signed out goes to sign-in instead, and on to the tab once signed in.
+    // Leaving sign-in any other way (close, back) drops the pending tab.
+    var tabAfterSignIn by rememberSaveable { mutableStateOf<TopLevelDestination?>(null) }
+    val inAuth = destination?.hierarchy?.any { it.hasRoute(AuthGraph::class) } == true
+    LaunchedEffect(inAuth) { if (!inAuth) tabAfterSignIn = null }
+    val openTab: (TopLevelDestination) -> Unit = { target ->
+        if (target.requiresSignIn && user == null) {
+            tabAfterSignIn = target
+            navController.navigate(AuthGraph)
+        } else {
+            navController.navigateToTab(target)
+        }
+    }
+    // Signing out on a signed-in-only tab (or the app restoring onto one) leaves it for Home.
+    val signedOut by sessionViewModel.signedOut.collectAsStateWithLifecycle()
+    LaunchedEffect(tab, signedOut) {
+        if (signedOut && tab?.requiresSignIn == true) {
+            navController.navigateToTab(TopLevelDestination.Home)
+        }
+    }
+    val onSignedIn: () -> Unit = {
+        tabAfterSignIn?.let(navController::navigateToTab)
+        tabAfterSignIn = null
+    }
+
     Scaffold(
         containerColor = DealTheme.colors.paper,
         // The header handles the status bar itself; pushed screens' top bars do the same.
@@ -63,7 +88,7 @@ fun DealApp(
                     userInitial = user?.let(::userInitial),
                     badgeCount = if (user != null) badgeCount else 0,
                     onNotificationsClick = { navController.navigate(NotificationsRoute) },
-                    onAccountClick = { navController.navigateToTab(TopLevelDestination.Account) },
+                    onAccountClick = { openTab(TopLevelDestination.Account) },
                     onSignInClick = { navController.navigate(AuthGraph) },
                     onMenuClick = { navController.navigate(MenuRoute) }
                 )
@@ -71,7 +96,7 @@ fun DealApp(
         },
         bottomBar = {
             if (currentTab != null) {
-                DealBottomBar(selected = currentTab, onSelect = navController::navigateToTab)
+                DealBottomBar(selected = currentTab, onSelect = openTab)
             }
         }
     ) { padding ->
@@ -81,7 +106,7 @@ fun DealApp(
                 // Under the header the status bar is already taken, so tab screens' own top bars skip it.
                 .consumeWindowInsets(padding)
         ) {
-            DealNavHost(navController)
+            DealNavHost(navController, openTab = openTab, onSignedIn = onSignedIn)
             if (currentTab != null) {
                 SupportButtons(Modifier.align(Alignment.BottomCenter))
             }
@@ -102,7 +127,10 @@ fun DealApp(
 internal fun NavDestination.topLevelDestination(): TopLevelDestination? =
     TopLevelDestination.entries.firstOrNull { tab -> hierarchy.any { it.hasRoute(tab.routeClass) } }
 
-/** Switches tabs keeping one back stack per tab: state is saved on leave and restored on return. */
+/**
+ * Switches tabs keeping one back stack per tab: state is saved on leave and restored on return. Callers in the UI
+ * go through `openTab` in [DealApp], which applies [TopLevelDestination.requiresSignIn] first.
+ */
 internal fun NavHostController.navigateToTab(tab: TopLevelDestination) {
     navigate(tab.route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }

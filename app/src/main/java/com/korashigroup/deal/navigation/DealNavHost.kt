@@ -40,15 +40,22 @@ import com.korashigroup.deal.feature.verify.ui.VerifyUnitScreen
 
 /** App navigation graph. Every screen is a placeholder until its milestone (06_milestones.md) replaces it. */
 @Composable
-fun DealNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+fun DealNavHost(
+    navController: NavHostController,
+    /** Every tab switch goes through here, so a signed-in-only tab is gated in one place ([DealApp]). */
+    openTab: (TopLevelDestination) -> Unit,
+    /** Runs after sign-in or sign-up has left the auth flow. */
+    onSignedIn: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val navigate: (Any) -> Unit = { navController.navigate(it) }
     val back: () -> Unit = { navController.navigateUp() }
 
     NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
-        tabs(navigate, openTab = { navController.navigateToTab(it) })
-        details(navController, navigate, back)
-        profileScreens(navigate, back, openTab = { navController.navigateToTab(it) })
-        authGraph(navController, navigate, back)
+        tabs(navigate, openTab)
+        details(navController, navigate, back, openTab)
+        profileScreens(navigate, back, openTab)
+        authGraph(navController, navigate, back, onSignedIn)
     }
 }
 
@@ -104,7 +111,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
 private fun NavGraphBuilder.details(
     navController: NavHostController,
     navigate: (Any) -> Unit,
-    back: () -> Unit
+    back: () -> Unit,
+    openTab: (TopLevelDestination) -> Unit
 ) {
     composable<MenuRoute> { entry ->
         val fromTab = remember(entry) {
@@ -118,7 +126,7 @@ private fun NavGraphBuilder.details(
         MenuScreen(
             current = fromTab?.menuItem,
             onClose = back,
-            onOpen = { item -> leaveMenu { navController.openMenuItem(item) } },
+            onOpen = { item -> leaveMenu { navController.openMenuItem(item, openTab) } },
             onOpenLogin = { leaveMenu { navigate(AuthGraph) } }
         )
     }
@@ -126,23 +134,23 @@ private fun NavGraphBuilder.details(
         StatementRequestScreen(
             onBack = back,
             onOpenLogin = { navigate(AuthGraph) },
-            onOpenSellTab = { navController.navigateToTab(TopLevelDestination.Sell) }
+            onOpenSellTab = { openTab(TopLevelDestination.Sell) }
         )
     }
     composable<ContactRoute> {
         ContactScreen(
             onBack = back,
             onOpenAbout = { navigate(AboutRoute) },
-            onOpenHome = { navController.navigateToTab(TopLevelDestination.Home) }
+            onOpenHome = { openTab(TopLevelDestination.Home) }
         )
     }
     composable<ProtectionRoute> {
         ProtectionScreen(
             onClose = back,
             onOpenTerms = { navigate(TermsRoute) },
-            onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
-            onOpenBuy = { navController.navigateToTab(TopLevelDestination.Buy) },
-            onOpenSwap = { navController.navigateToTab(TopLevelDestination.Swap) }
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenSwap = { openTab(TopLevelDestination.Swap) }
         )
     }
     composable<VerifyUnitRoute> {
@@ -164,7 +172,7 @@ private fun NavGraphBuilder.details(
             onBack = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenVerify = { code -> navigate(VerifyUnitRoute(code)) },
-            onOpenSell = { navController.navigateToTab(TopLevelDestination.Sell) },
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenOffers = { navigate(OffersRoute()) },
             onOpenLogin = { navigate(AuthGraph) },
             onOpenThanks = { inquiryId, unitCode ->
@@ -193,7 +201,7 @@ private fun NavGraphBuilder.details(
             kind = ThanksKind.fromId(route.kind),
             inquiryId = route.inquiryId,
             referenceCode = route.referenceCode,
-            onDone = { navController.navigateToTab(TopLevelDestination.Home) },
+            onDone = { openTab(TopLevelDestination.Home) },
             onBack = back
         )
     }
@@ -257,14 +265,19 @@ private fun NavGraphBuilder.profileScreens(
 private fun NavGraphBuilder.authGraph(
     navController: NavHostController,
     navigate: (Any) -> Unit,
-    back: () -> Unit
+    back: () -> Unit,
+    onSignedIn: () -> Unit
 ) {
     // Closing or finishing sign-in leaves the whole flow at once, back to the screen that opened it.
     val leaveAuth: () -> Unit = { navController.popBackStack<AuthGraph>(inclusive = true) }
+    val finishAuth: () -> Unit = {
+        leaveAuth()
+        onSignedIn()
+    }
     navigation<AuthGraph>(startDestination = LoginRoute) {
         composable<LoginRoute> {
             LoginScreen(
-                onLoggedIn = leaveAuth,
+                onLoggedIn = finishAuth,
                 onClose = leaveAuth,
                 onOpenForgotPassword = { navigate(ResetPasswordRoute) },
                 onOpenRegister = { navigate(RegisterRoute) }
@@ -272,7 +285,7 @@ private fun NavGraphBuilder.authGraph(
         }
         // Register is only opened from Login, so "Log in" just goes back to it.
         composable<RegisterRoute> {
-            RegisterScreen(onRegistered = leaveAuth, onOpenLogin = back, onClose = leaveAuth)
+            RegisterScreen(onRegistered = finishAuth, onOpenLogin = back, onClose = leaveAuth)
         }
         composable<VerifyOtpRoute> {
             PlaceholderScreen(R.string.screen_verify_otp, navigate, onBack = back)
@@ -293,13 +306,13 @@ private val TopLevelDestination.menuItem: MenuItem
         TopLevelDestination.Account -> MenuItem.MyAccount
     }
 
-private fun NavHostController.openMenuItem(item: MenuItem) {
+private fun NavHostController.openMenuItem(item: MenuItem, openTab: (TopLevelDestination) -> Unit) {
     when (item) {
-        MenuItem.Home -> navigateToTab(TopLevelDestination.Home)
-        MenuItem.ListUnit -> navigateToTab(TopLevelDestination.Sell)
-        MenuItem.Swap -> navigateToTab(TopLevelDestination.Swap)
-        MenuItem.Buy -> navigateToTab(TopLevelDestination.Buy)
-        MenuItem.MyAccount -> navigateToTab(TopLevelDestination.Account)
+        MenuItem.Home -> openTab(TopLevelDestination.Home)
+        MenuItem.ListUnit -> openTab(TopLevelDestination.Sell)
+        MenuItem.Swap -> openTab(TopLevelDestination.Swap)
+        MenuItem.Buy -> openTab(TopLevelDestination.Buy)
+        MenuItem.MyAccount -> openTab(TopLevelDestination.Account)
         MenuItem.Protection -> navigate(ProtectionRoute(tab = "buy"))
         MenuItem.Saved -> navigate(FavouritesRoute)
         MenuItem.Comparisons -> navigate(ComparisonsRoute)

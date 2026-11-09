@@ -36,6 +36,12 @@ class AppSessionViewModel @Inject constructor(
             null
         )
 
+    /** True once the stored session has been read and nobody is signed in; false while it is still loading. */
+    val signedOut: StateFlow<Boolean> =
+        sessionRepository.currentUser
+            .map { it == null }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), false)
+
     val badgeCount: StateFlow<Int> =
         notificationsRepository.inbox
             .map { it?.badgeCount ?: 0 }

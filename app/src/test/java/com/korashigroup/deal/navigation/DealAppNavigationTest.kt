@@ -23,11 +23,15 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import com.korashigroup.deal.HiltTestActivity
 import com.korashigroup.deal.R
+import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.User
+import com.korashigroup.deal.core.testing.FakeSessionRepository
 import com.korashigroup.deal.feature.home.ui.HOME_BUY_LIST_TAG
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
+import javax.inject.Inject
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -46,6 +50,10 @@ class DealAppNavigationTest {
 
     @get:Rule(order = 1)
     val rule = createAndroidComposeRule<HiltTestActivity>()
+
+    // The same singleton the app reads, so a test can sign in before showing the app.
+    @Inject
+    lateinit var sessionRepository: SessionRepository
 
     private fun text(@StringRes id: Int) = RuntimeEnvironment.getApplication().getString(id)
 
@@ -80,6 +88,13 @@ class DealAppNavigationTest {
         TopLevelDestination.entries.forEach { destination ->
             tab(destination).performClick()
 
+            if (destination.requiresSignIn) {
+                // Signed out in tests (FakeSessionRepository): the tab opens sign-in instead, and closing it stays put.
+                rule.onNodeWithText(text(R.string.login_forgot_password)).assertIsDisplayed()
+                rule.onNodeWithContentDescription(text(R.string.action_close)).performClick()
+                tab(destination).assertIsNotSelected()
+                return@forEach
+            }
             tab(destination).assertIsSelected()
             when (destination) {
                 // The real Home screen: its own top tabs instead of a placeholder title.
@@ -88,10 +103,8 @@ class DealAppNavigationTest {
                         !hasAnyAncestor(hasTestTag(BOTTOM_BAR_TAG))
                 ).assertIsSelected()
 
-                // The real Buy screen.
-                TopLevelDestination.Buy -> rule.onNodeWithText(
-                    text(R.string.buy_title)
-                ).assertIsDisplayed()
+                // Needs sign-in, handled above; the signed-in Buy screen is checked from Home's closing card.
+                TopLevelDestination.Buy -> Unit
 
                 // The real Sell screen.
                 TopLevelDestination.Sell -> rule.onNodeWithText(
@@ -124,7 +137,17 @@ class DealAppNavigationTest {
     }
 
     @Test
-    fun `home closing card opens Buy with all units, Buy opens Sell, rules open their screen`() {
+    fun `signed in, home closing card opens Buy, Buy opens Sell, rules open their screen`() {
+        hiltRule.inject()
+        (sessionRepository as FakeSessionRepository).user.value = User(
+            id = "1",
+            fullName = "Test",
+            phone = "01000000000",
+            email = null,
+            roleCode = 1,
+            isPhoneVerified = true,
+            avatarUrl = null
+        )
         setContent()
 
         scrollHomeTo(R.string.home_buy_cta_button)
