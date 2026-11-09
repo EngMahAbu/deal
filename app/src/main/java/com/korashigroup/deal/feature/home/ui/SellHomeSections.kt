@@ -28,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -196,7 +195,7 @@ internal fun IconButtonFilled(
     }
 }
 
-/** "Sell your unit for what you paid": List your unit, then Zero fee · Zero overprice · Bank cheque. */
+/** "Sell your unit for what you paid" and List your unit. */
 @Composable
 private fun SellPitchCard(onListUnit: () -> Unit) {
     PitchCard(
@@ -208,7 +207,9 @@ private fun SellPitchCard(onListUnit: () -> Unit) {
     )
 }
 
-/** The Sell and Swap tabs' first card: a title, a line, one action, and the three promises underneath. */
+// The website shows the Zero fee · Zero overprice · Bank cheque strip only on the Buy tab's search card.
+
+/** The Sell and Swap tabs' first card: a title, a line and one action. */
 @Composable
 internal fun PitchCard(
     title: String,
@@ -219,56 +220,21 @@ internal fun PitchCard(
 ) {
     val colors = DealTheme.colors
     HomeCard {
-        Column {
-            Column(
-                Modifier.padding(DealSpacing.xl),
-                verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
-            ) {
-                Text(title, style = MaterialTheme.typography.titleLarge, color = colors.ink)
-                Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
-                IconButtonFilled(
-                    text = button,
-                    icon = icon,
-                    container = colors.brand,
-                    content = colors.onBrand,
-                    onClick = onClick,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-            HorizontalDivider(color = colors.line)
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).background(colors.sandSoft)) {
-                PitchStat(R.string.home_sell_stat_zero, R.string.home_sell_stat_seller_fee)
-                VerticalDivider(color = colors.line)
-                PitchStat(R.string.home_sell_stat_zero, R.string.home_sell_stat_overprice)
-                VerticalDivider(color = colors.line)
-                PitchStat(R.string.home_sell_stat_cheque, R.string.home_sell_stat_at_developer)
-            }
+        Column(
+            Modifier.padding(DealSpacing.xl),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            Text(title, style = MaterialTheme.typography.titleLarge, color = colors.ink)
+            Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+            IconButtonFilled(
+                text = button,
+                icon = icon,
+                container = colors.brand,
+                content = colors.onBrand,
+                onClick = onClick,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
-    }
-}
-
-@Composable
-private fun RowScope.PitchStat(value: Int, label: Int) {
-    val colors = DealTheme.colors
-    Column(
-        Modifier.weight(
-            1f
-        ).fillMaxHeight().padding(vertical = DealSpacing.xl, horizontal = DealSpacing.sm),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            stringResource(value),
-            style = MaterialTheme.typography.titleLarge,
-            color = colors.brand,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            stringResource(label),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.ink,
-            textAlign = TextAlign.Center
-        )
     }
 }
 

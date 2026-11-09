@@ -7,6 +7,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,12 +30,14 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -44,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealSelectField
+import com.korashigroup.deal.core.designsystem.component.DealTextField
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
 import com.korashigroup.deal.core.designsystem.component.SelectOption
@@ -78,6 +84,188 @@ private val regionPhotos = mapOf(
     "العين السخنة" to "1519046904884-53103b34b206"
 ).mapValues { (_, id) ->
     "https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=320&h=320&q=70"
+}
+
+/** White card under the hero: text search, area, activity, cash and monthly sliders, Search, quick chips, promise strip. */
+@Composable
+internal fun QuickSearchCard(
+    state: BuyHomeState,
+    onIntent: (HomeIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = DealTheme.colors
+    val language = appLanguage()
+    val search = state.quickSearch
+    Column(
+        modifier
+            .fillMaxWidth()
+            .padding(DealSpacing.lg)
+            .clip(RoundedCornerShape(DealRadius.xxxl))
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxxl))
+    ) {
+        Column(
+            Modifier.padding(DealSpacing.xl),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            DealTextField(
+                value = search.query,
+                onValueChange = { onIntent(HomeIntent.QueryChanged(it)) },
+                placeholder = stringResource(R.string.home_search_placeholder),
+                leadingIcon = DealIcons.Search
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                val allAreas = stringResource(R.string.home_all_areas)
+                DealSelectField(
+                    selectedLabel =
+                        state.regions.firstOrNull { it.id == search.regionId }?.name?.get(language)
+                            ?: allAreas,
+                    options = listOf(SelectOption<Int?>(null, allAreas)) +
+                        state.regions.map { SelectOption<Int?>(it.id, it.name.get(language)) },
+                    onSelect = { onIntent(HomeIntent.QuickRegionPicked(it)) },
+                    modifier = Modifier.weight(1f)
+                )
+                val allActivities = stringResource(R.string.home_all_activities)
+                DealSelectField(
+                    selectedLabel =
+                        state.categories.firstOrNull {
+                            it.name.ar == search.category
+                        }?.name?.get(language)
+                            ?: allActivities,
+                    options = listOf(SelectOption<String?>(null, allActivities)) +
+                        state.categories.map {
+                            SelectOption<String?>(it.name.ar, it.name.get(language))
+                        },
+                    onSelect = { onIntent(HomeIntent.QuickCategoryPicked(it)) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            // The website's two sliders, starting at the default budget; only a moved one limits the search.
+            BudgetSlider(
+                icon = DealIcons.ClipboardList,
+                label = stringResource(R.string.home_budget_cash),
+                value = search.cash ?: Budget.Default.cash,
+                range = Budget.CashRange,
+                step = Budget.CASH_STEP,
+                onChange = { onIntent(HomeIntent.QuickCashChanged(it)) }
+            )
+            BudgetSlider(
+                icon = DealIcons.CalendarClock,
+                label = stringResource(R.string.home_budget_monthly),
+                value = search.monthly ?: Budget.Default.monthly,
+                range = Budget.MonthlyRange,
+                step = Budget.MONTHLY_STEP,
+                onChange = { onIntent(HomeIntent.QuickMonthlyChanged(it)) }
+            )
+            Button(
+                onClick = { onIntent(HomeIntent.SearchClicked) },
+                shape = RoundedCornerShape(DealRadius.xxl),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.brand,
+                    contentColor = colors.onBrand
+                ),
+                modifier = Modifier.fillMaxWidth().height(DealSize.buttonHeight)
+            ) {
+                Icon(
+                    DealIcons.Search,
+                    contentDescription = null,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+                Text(
+                    stringResource(R.string.home_search),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(start = DealSpacing.sm)
+                )
+            }
+            Text(
+                stringResource(R.string.home_quick),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.ink
+            )
+            QuickChips(onIntent)
+        }
+        PromiseStrip()
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuickChips(onIntent: (HomeIntent) -> Unit) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        QuickChipButton(stringResource(R.string.home_chip_top_deals), DealIcons.Flame) {
+            onIntent(HomeIntent.QuickChipClicked(QuickChip.TopDeals))
+        }
+        QuickChipButton(stringResource(R.string.home_chip_ready_now), DealIcons.Key) {
+            onIntent(HomeIntent.QuickChipClicked(QuickChip.ReadyNow))
+        }
+        QuickChipButton(stringResource(R.string.home_chip_low_monthly), DealIcons.ClipboardList) {
+            onIntent(HomeIntent.QuickChipClicked(QuickChip.LowMonthly))
+        }
+    }
+}
+
+@Composable
+private fun QuickChipButton(text: String, icon: ImageVector, onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .clip(CircleShape)
+            .background(colors.accent)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        Text(text, style = MaterialTheme.typography.titleSmall, color = colors.onBrand)
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = colors.onBrand,
+            modifier = Modifier.size(DealSize.iconMedium)
+        )
+    }
+}
+
+/** "Zero seller fee · Zero overprice · Bank cheque at the developer" along the bottom of the search card. */
+@Composable
+private fun PromiseStrip() {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .background(colors.sandSoft)
+            .padding(vertical = DealSpacing.lg)
+    ) {
+        listOf(
+            R.string.home_stat_zero to R.string.home_stat_seller_fee,
+            R.string.home_stat_zero to R.string.home_stat_overprice,
+            R.string.home_stat_bank_cheque to R.string.home_stat_at_developer
+        ).forEachIndexed { index, (title, text) ->
+            if (index > 0) VerticalDivider(color = colors.line)
+            Column(
+                Modifier.weight(1f).padding(horizontal = DealSpacing.xs),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    stringResource(title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.brandInk,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    stringResource(text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.inkSoft,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    }
 }
 
 /** "Where are the deals now?": a row of region photos with their unit count, lowest cash and biggest discount. */

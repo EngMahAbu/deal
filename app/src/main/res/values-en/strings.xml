@@ -73,6 +73,19 @@
     <string name="home_buy_point4" formatted="false">Our fee is 1.25% of the total unit value per the contract, paid by bank cheque at the transfer session at the developer</string>
 
     <!-- Home > Buy: quick search -->
+    <string name="home_search_placeholder">Search by compound or developer name</string>
+    <string name="home_all_areas">All areas</string>
+    <string name="home_all_activities">All activities</string>
+    <string name="home_search">Search</string>
+    <string name="home_quick">Quick:</string>
+    <string name="home_chip_top_deals">Top deals</string>
+    <string name="home_chip_ready_now">Ready now</string>
+    <string name="home_chip_low_monthly">Low monthly</string>
+    <string name="home_stat_zero">Zero</string>
+    <string name="home_stat_seller_fee">seller fee</string>
+    <string name="home_stat_overprice">overprice</string>
+    <string name="home_stat_bank_cheque">Bank cheque</string>
+    <string name="home_stat_at_developer">at the developer</string>
 
     <!-- Home > Buy: regions -->
     <string name="home_regions_title">Where the deals are</string>
@@ -225,11 +238,6 @@
     <string name="home_sell_pitch_text">Zero fee, fully private — even with arrears.</string>
     <string name="home_sell_list_unit">List your unit</string>
     <string name="home_sell_list_unit_now">List your unit now</string>
-    <string name="home_sell_stat_zero">Zero</string>
-    <string name="home_sell_stat_seller_fee">seller fee</string>
-    <string name="home_sell_stat_overprice">overprice</string>
-    <string name="home_sell_stat_cheque">Bank cheque</string>
-    <string name="home_sell_stat_at_developer">at the developer</string>
     <string name="home_sell_benefit1_title">Behind on payments? Fine</string>
     <string name="home_sell_benefit1_text">We still sell it. Arrears and fines come out of your payout on transfer day — nothing to pay now.</string>
     <string name="home_sell_benefit2_title" formatted="false">A quiet sale</string>
