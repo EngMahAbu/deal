@@ -20,8 +20,8 @@ enum class TopLevelDestination(
     Account(AccountRoute, AccountRoute::class, R.string.tab_account)
     ;
 
-    /** Opens only for a signed-in user; signed out, sign-in comes first (owner decision 2026-11-09: Buy). */
-    val requiresSignIn: Boolean get() = this == Buy
+    /** Opens only for a signed-in user; signed out, sign-in comes first (owner decisions 2026-11-09: Buy, then Sell and Swap). */
+    val requiresSignIn: Boolean get() = this == Buy || this == Sell || this == Swap
 
     val icon: ImageVector
         @Composable get() = when (this) {
