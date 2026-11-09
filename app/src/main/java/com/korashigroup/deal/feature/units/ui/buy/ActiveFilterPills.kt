@@ -29,6 +29,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.model.UnitView
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.util.formatNumber
@@ -130,9 +131,9 @@ private fun ActiveFilter.label(): String {
 
         is ActiveFilter.Finishing -> name.get(language)
 
-        is ActiveFilter.Frequency -> name
+        is ActiveFilter.Frequency -> frequencyChoiceLabel(name)
 
-        is ActiveFilter.View -> name
+        is ActiveFilter.View -> UnitView.fromKey(name)?.let { viewLabel(it) } ?: name
 
         ActiveFilter.Negotiable -> stringResource(R.string.unit_card_negotiable)
 

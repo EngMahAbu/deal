@@ -4,6 +4,7 @@ import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.UnitSort
@@ -97,7 +98,9 @@ sealed interface BuyIntent {
 
     data class SheetRegionToggled(val regionId: Int) : BuyIntent
 
-    data class SheetSubAreaToggled(val name: String) : BuyIntent
+    data class SheetSubAreaToggled(val subAreaId: Int) : BuyIntent
+
+    data class SheetLocationQueryChanged(val query: String) : BuyIntent
 
     data class SheetCategoryToggled(val category: String) : BuyIntent
 
@@ -106,7 +109,27 @@ sealed interface BuyIntent {
     data class SheetDeveloperToggled(val developer: String) : BuyIntent
 
     data class SheetDeveloperQueryChanged(val query: String) : BuyIntent
+
+    /** Null is "Any"; 5 is "5+". */
+    data class SheetBedroomsPicked(val count: Int?) : BuyIntent
+
+    data class SheetAreaMinChanged(val text: String) : BuyIntent
+
+    data class SheetAreaMaxChanged(val text: String) : BuyIntent
+
+    data class SheetDeliveryToggled(val status: String) : BuyIntent
+
+    data class SheetViewToggled(val key: String) : BuyIntent
+
+    data class SheetFinishingToggled(val finishing: String) : BuyIntent
+
+    data class SheetFrequencyToggled(val frequency: String) : BuyIntent
+
+    data class SheetExtraToggled(val extra: FilterExtra) : BuyIntent
 }
+
+/** The website's "Extras" switches. */
+enum class FilterExtra { DISCOUNTED, SWAPPABLE, NO_TRANSFER_FEE, NO_PENALTIES }
 
 sealed interface BuyEffect {
     data class OpenUnit(val unitId: String) : BuyEffect
@@ -120,24 +143,47 @@ sealed interface BuyEffect {
     data class ShowToast(val messageRes: Int) : BuyEffect
 }
 
-/** The filter sheet's choices: regions, sub-area names, categories with their types, and developers. */
+/** The filter sheet's choices: lookups, sub-areas of the picked regions, and developers counted from the units. */
 data class FilterOptions(
     val regions: List<Region> = emptyList(),
-    val subAreas: List<String> = emptyList(),
     val categories: List<Category> = emptyList(),
-    val developers: List<String> = emptyList()
+    val finishings: List<LocalizedText> = emptyList(),
+    /** Arabic only, as the backend sends them. */
+    val frequencies: List<String> = emptyList(),
+    /** Developers of the listed units, most units first, as on the website. */
+    val developers: List<DeveloperOption> = emptyList(),
+    /** Sub-areas of each region loaded so far; the sheet loads a region's when it is picked. */
+    val subAreasByRegion: Map<Int, List<SubArea>> = emptyMap(),
+    /** Units per sub-area id. */
+    val subAreaCounts: Map<Int, Int> = emptyMap()
 ) {
-    /** Types of the picked categories, or of every category when none is picked (iOS app). */
+    /** Types of the picked categories, or of every category when none is picked. */
     fun typesFor(picked: List<String>): List<LocalizedText> = categories
         .filter { picked.isEmpty() || it.name.ar in picked }
         .flatMap { it.types }
         .distinctBy { it.ar }
 
-    /** Developer names hold Arabic and English, so a search in either language finds them. */
-    fun developersMatching(query: String): List<String> = query.trim().let { q ->
-        if (q.isEmpty()) developers else developers.filter { it.contains(q, ignoreCase = true) }
+    /** The website's Location choices: sub-areas of the picked regions, those with most units first. */
+    fun locationsFor(regionIds: List<Int>): List<SubArea> = regionIds
+        .flatMap { subAreasByRegion[it].orEmpty() }
+        .distinctBy { it.id }
+        .sortedByDescending { subAreaCounts[it.id] ?: 0 }
+
+    /** A search in either language finds a developer. */
+    fun developersMatching(query: String): List<DeveloperOption> = query.trim().let { q ->
+        if (q.isEmpty()) {
+            developers
+        } else {
+            developers.filter {
+                it.name.ar.contains(q, ignoreCase = true) ||
+                    it.name.en.contains(q, ignoreCase = true)
+            }
+        }
     }
 }
+
+/** A developer in the sheet: [name].ar is the filter value, [count] its listed units. */
+data class DeveloperOption(val name: LocalizedText, val count: Int)
 
 /** The sheet's draft, applied only by "Show N units". [matchCount] is what the button would show. */
 data class FilterSheet(
@@ -145,5 +191,6 @@ data class FilterSheet(
     val budgetOn: Boolean,
     val budget: Budget,
     val developerQuery: String = "",
+    val locationQuery: String = "",
     val matchCount: Int = 0
 )

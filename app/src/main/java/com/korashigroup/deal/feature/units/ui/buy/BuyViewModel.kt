@@ -16,6 +16,7 @@ import com.korashigroup.deal.core.model.SearchAlertInquiry
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.UnitSort
+import com.korashigroup.deal.core.model.UnitView
 import com.korashigroup.deal.core.model.filterAndSort
 import com.korashigroup.deal.core.model.fitsBudget
 import com.korashigroup.deal.core.model.hasSellerDiscount
@@ -160,37 +161,73 @@ class BuyViewModel @Inject constructor(
                 copy(budget = budget.copy(monthly = intent.monthly))
             }
 
-            is BuyIntent.SheetRegionToggled ->
-                editSheetFilters { copy(regionIds = regionIds.toggle(intent.regionId)) }
+            is BuyIntent.SheetRegionToggled -> {
+                editSheetFilters { withRegionToggled(intent.regionId) }
+                loadSubAreas(intent.regionId)
+            }
 
             is BuyIntent.SheetSubAreaToggled ->
-                editSheetFilters { copy(subAreas = subAreas.toggle(intent.name)) }
+                editSheetFilters { copy(subAreaIds = subAreaIds.toggle(intent.subAreaId)) }
 
-            is BuyIntent.SheetCategoryToggled ->
-                editSheetFilters { copy(categories = categories.toggle(intent.category)) }
+            is BuyIntent.SheetLocationQueryChanged -> setState {
+                copy(sheet = sheet?.copy(locationQuery = intent.query))
+            }
+
+            // Like the website, types of a category that is no longer picked are dropped.
+            is BuyIntent.SheetCategoryToggled -> editSheetFilters {
+                val picked = categories.toggle(intent.category)
+                val allowed = currentState.options.typesFor(picked).map { it.ar }.toSet()
+                copy(categories = picked, types = types.filter { it in allowed })
+            }
 
             is BuyIntent.SheetTypeToggled -> editSheetFilters {
                 copy(types = types.toggle(intent.type))
             }
 
-            // The iOS Developer list is radio-style: one developer at a time, tap again to clear.
-            is BuyIntent.SheetDeveloperToggled -> editSheetFilters {
-                copy(
-                    developers = if (intent.developer in
-                        developers
-                    ) {
-                        emptyList()
-                    } else {
-                        listOf(intent.developer)
-                    }
-                )
-            }
+            is BuyIntent.SheetDeveloperToggled ->
+                editSheetFilters { copy(developers = developers.toggle(intent.developer)) }
 
             is BuyIntent.SheetDeveloperQueryChanged -> setState {
                 copy(sheet = sheet?.copy(developerQuery = intent.query))
             }
+
+            is BuyIntent.SheetBedroomsPicked -> editSheetFilters { copy(bedrooms = intent.count) }
+
+            is BuyIntent.SheetAreaMinChanged -> editSheetFilters {
+                copy(areaMin = areaOf(intent.text))
+            }
+
+            is BuyIntent.SheetAreaMaxChanged -> editSheetFilters {
+                copy(areaMax = areaOf(intent.text))
+            }
+
+            is BuyIntent.SheetDeliveryToggled ->
+                editSheetFilters { copy(delivery = delivery.toggle(intent.status)) }
+
+            is BuyIntent.SheetViewToggled -> editSheetFilters {
+                copy(views = views.toggle(intent.key))
+            }
+
+            is BuyIntent.SheetFinishingToggled ->
+                editSheetFilters { copy(finishing = finishing.toggle(intent.finishing)) }
+
+            is BuyIntent.SheetFrequencyToggled ->
+                editSheetFilters { copy(frequency = frequency.toggle(intent.frequency)) }
+
+            is BuyIntent.SheetExtraToggled -> editSheetFilters {
+                when (intent.extra) {
+                    FilterExtra.DISCOUNTED -> copy(discounted = !discounted)
+                    FilterExtra.SWAPPABLE -> copy(swappable = !swappable)
+                    FilterExtra.NO_TRANSFER_FEE -> copy(noTransferFee = !noTransferFee)
+                    FilterExtra.NO_PENALTIES -> copy(noPenalties = !noPenalties)
+                }
+            }
         }
     }
+
+    // Like the website, an empty or zero size means "no bound".
+    private fun areaOf(text: String): Double? =
+        text.filter(Char::isDigit).take(AREA_MAX_DIGITS).toDoubleOrNull()?.takeIf { it > 0 }
 
     // The sheet starts from what the list shows now; the budget sliders keep their last values even when off.
     private fun openSheet() {
@@ -201,6 +238,34 @@ class BuyViewModel @Inject constructor(
             budget = current.budget ?: lastBudget
         )
         setState { copy(sheet = draft.copy(matchCount = matchesFor(draft).size)) }
+        draft.filters.regionIds.forEach(::loadSubAreas)
+    }
+
+    // Unpicking a region also drops its picked sub-areas, as on the website.
+    private fun UnitFilters.withRegionToggled(regionId: Int): UnitFilters {
+        val picked = regionIds.toggle(regionId)
+        if (regionId in picked) return copy(regionIds = picked)
+        val dropped = currentState.options.subAreasByRegion[regionId].orEmpty().map {
+            it.id
+        }.toSet()
+        return copy(regionIds = picked, subAreaIds = subAreaIds.filterNot { it in dropped })
+    }
+
+    /** Loads the Location choices of [regionId] once; the repository caches them too. */
+    private fun loadSubAreas(regionId: Int) {
+        if (regionId in currentState.options.subAreasByRegion) return
+        viewModelScope.launch {
+            val subAreas = (lookupsRepository.getSubAreas(regionId) as? ApiResult.Success)?.data
+                ?: return@launch
+            setState {
+                copy(
+                    options = options.copy(
+                        subAreasByRegion =
+                            options.subAreasByRegion + (regionId to subAreas)
+                    )
+                )
+            }
+        }
     }
 
     private fun applySheet() {
@@ -257,14 +322,17 @@ class BuyViewModel @Inject constructor(
                     setState {
                         copy(
                             isLoading = false,
-                            options = lookups?.let {
-                                FilterOptions(
-                                    it.regions,
-                                    it.subAreaNames,
-                                    it.categories,
-                                    it.developers
-                                )
-                            } ?: FilterOptions(),
+                            options = FilterOptions(
+                                regions = lookups?.regions.orEmpty(),
+                                categories = lookups?.categories.orEmpty(),
+                                finishings = lookups?.finishings.orEmpty(),
+                                frequencies = lookups?.frequencies.orEmpty(),
+                                developers = developerOptions(units),
+                                subAreasByRegion = options.subAreasByRegion,
+                                subAreaCounts = units.mapNotNull { it.place.subAreaId }
+                                    .groupingBy { it }
+                                    .eachCount()
+                            ),
                             discountedCount = units.count {
                                 it.hasSellerDiscount
                             }
@@ -396,7 +464,7 @@ class BuyViewModel @Inject constructor(
 
                 is ActiveFilter.Frequency -> add(filter.name)
 
-                is ActiveFilter.View -> add(filter.name)
+                is ActiveFilter.View -> add(UnitView.fromKey(filter.name)?.ar ?: filter.name)
 
                 ActiveFilter.Negotiable -> add("قابل للتفاوض")
 
@@ -487,3 +555,12 @@ class BuyViewModel @Inject constructor(
 
 /** Adds [item] when absent, removes it when present (multi-select chips). */
 private fun <T> List<T>.toggle(item: T): List<T> = if (item in this) this - item else this + item
+
+// Sizes are whole square metres; six digits is beyond any unit.
+private const val AREA_MAX_DIGITS = 6
+
+/** The website's developer list: each developer of the units with its unit count, most first. */
+private fun developerOptions(units: List<UnitListing>): List<DeveloperOption> = units
+    .groupBy { it.developer.ar }
+    .map { (_, group) -> DeveloperOption(group.first().developer, group.size) }
+    .sortedByDescending { it.count }

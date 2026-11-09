@@ -35,6 +35,24 @@ data class UnitFilters(
     val maxMonthly: Long? = null
 )
 
+/** The website's view choices: [key] is what a unit lists in its views, [ar] the Arabic name. */
+enum class UnitView(val key: String, val ar: String) {
+    OPEN("open", "فيو مفتوح"),
+    WATER("water", "مسطحات مائية"),
+    LANDSCAPE("landscape", "لاند سكيب"),
+    STREET("street", "على شارع"),
+    SEA("sea", "فيو بحر"),
+    CLUBHOUSE("clubhouse", "كلوب هاوس");
+
+    companion object {
+        fun fromKey(key: String): UnitView? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** The website's delivery choices, as the API's statuses: ready now, each year to 2035, then 2036 and later. */
+val DeliveryChoices: List<String> =
+    listOf(DELIVERY_READY_NOW) + (2026..2035).map { "استلام $it" } + "استلام 2036+"
+
 /** What the buyer can pay: cash now and a monthly installment. */
 data class Budget(val cash: Long, val monthly: Long) {
     companion object {

@@ -47,8 +47,7 @@ class BuyFilterSheetTest {
         assertEquals(Budget.Default, sheet.budget)
         assertEquals(18, sheet.matchCount)
         assertEquals(Fixtures.lookups.regions, state.options.regions)
-        assertEquals(Fixtures.lookups.subAreaNames, state.options.subAreas)
-        assertEquals(Fixtures.lookups.developers, state.options.developers)
+        assertEquals(Fixtures.units.size, state.options.developers.sumOf { it.count })
     }
 
     @Test
@@ -109,7 +108,7 @@ class BuyFilterSheetTest {
     @Test
     fun `developer search narrows the list and a developer filters the units`() {
         viewModel.onIntent(BuyIntent.FilterClicked)
-        val palmHills = Fixtures.lookups.developers.first { "Palm Hills" in it }
+        val palmHills = state.options.developers.first { "Palm Hills" in it.name.ar }.name.ar
 
         viewModel.onIntent(BuyIntent.SheetDeveloperQueryChanged("palm"))
         viewModel.onIntent(BuyIntent.SheetDeveloperToggled(palmHills))
@@ -119,26 +118,26 @@ class BuyFilterSheetTest {
     }
 
     @Test
-    fun `developer rows pick one at a time and a second tap clears`() {
+    fun `developer rows tick several at a time and a second tap unticks`() {
         viewModel.onIntent(BuyIntent.FilterClicked)
-        val (first, second) = Fixtures.lookups.developers.take(2)
+        val (first, second) = state.options.developers.take(2).map { it.name.ar }
 
         viewModel.onIntent(BuyIntent.SheetDeveloperToggled(first))
         viewModel.onIntent(BuyIntent.SheetDeveloperToggled(second))
-        assertEquals(listOf(second), sheet.filters.developers)
+        assertEquals(listOf(first, second), sheet.filters.developers)
 
         viewModel.onIntent(BuyIntent.SheetDeveloperToggled(second))
-        assertTrue(sheet.filters.developers.isEmpty())
+        assertEquals(listOf(first), sheet.filters.developers)
     }
 
     @Test
-    fun `location chips filter by sub-area name`() {
+    fun `location chips filter by sub-area id`() {
         viewModel.onIntent(BuyIntent.FilterClicked)
-        val name = Fixtures.lookups.subAreaNames.first()
+        val id = Fixtures.units.firstNotNullOf { it.place.subAreaId }
 
-        viewModel.onIntent(BuyIntent.SheetSubAreaToggled(name))
+        viewModel.onIntent(BuyIntent.SheetSubAreaToggled(id))
 
-        assertEquals(Fixtures.units.count { it.place.subArea.ar == name }, sheet.matchCount)
+        assertEquals(Fixtures.units.count { it.place.subAreaId == id }, sheet.matchCount)
     }
 
     @Test
