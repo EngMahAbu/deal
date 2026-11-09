@@ -42,14 +42,14 @@
     <string name="price_egp">EGP %1$s</string>
 
     <!-- Unit card -->
-    <string name="unit_card_deal_off">Deal · %1$s%% off</string>
+    <string name="unit_card_deal_off">%1$s EGP off</string>
     <string name="unit_card_negotiable">Negotiable</string>
     <string name="unit_card_verified">Verified</string>
     <string name="unit_card_in_budget">In budget</string>
     <string name="unit_card_cash_required">Cash required now</string>
     <string name="unit_card_beds">%1$s beds</string>
     <string name="unit_card_area">%1$s m²</string>
-    <string name="unit_card_savings">−%1$s%%</string>
+    <string name="unit_card_savings">About %1$s EGP below market</string>
     <string name="unit_card_more_details">More details</string>
     <string name="unit_card_save">Save</string>
     <string name="unit_card_unsave">Remove from saved</string>

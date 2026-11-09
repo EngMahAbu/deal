@@ -21,7 +21,7 @@ val UnitListing.hasSellerDiscount: Boolean get() = sellerDiscount > 0
 /** Cash the buyer pays the owner now: what the owner paid, minus their discount. */
 val UnitListing.cashRequired: Long get() = max(0L, price.paidCash - sellerDiscount)
 
-/** The "Deal · 8% off" badge: the discount as a share of the paid cash, 0 without a discount. */
+/** The discount as a share of the paid cash, 0 without a discount. */
 val UnitListing.discountPercent: Int
     get() = if (hasSellerDiscount && price.paidCash > 0) {
         (sellerDiscount * 100.0 / price.paidCash).roundToInt()

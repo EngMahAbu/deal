@@ -42,8 +42,8 @@ class UnitCardTest {
     fun `discounted unit shows the website's figures and badges`() {
         show(previewUnit, inBudget = true)
 
-        rule.onNodeWithText("Deal · 8% off").assertIsDisplayed()
-        rule.onNodeWithText("Negotiable").assertIsDisplayed()
+        rule.onNodeWithText("150K EGP off").assertIsDisplayed()
+        rule.onAllNodesWithText("Negotiable").assertCountEquals(0)
         rule.onNodeWithText("Verified").assertIsDisplayed()
         rule.onNodeWithText("In budget").assertIsDisplayed()
         rule.onNodeWithText("Palm Hills New Cairo").assertIsDisplayed()
@@ -55,7 +55,7 @@ class UnitCardTest {
         rule.onNodeWithText("Apartment").assertIsDisplayed()
         rule.onNodeWithText("3 beds").assertIsDisplayed()
         rule.onNodeWithText("175 m²").assertIsDisplayed()
-        rule.onNodeWithText("−49%").assertIsDisplayed()
+        rule.onNodeWithText("About 4.39M EGP below market").assertIsDisplayed()
     }
 
     @Test
@@ -63,7 +63,7 @@ class UnitCardTest {
         show(previewUnitPlain)
 
         rule.onNodeWithText("EGP 1,850,000").assertIsDisplayed()
-        listOf("Deal · 8% off", "Negotiable", "Verified", "In budget").forEach {
+        listOf("150K EGP off", "Negotiable", "Verified", "In budget").forEach {
             rule.onAllNodesWithText(it).assertCountEquals(0)
         }
         rule.onAllNodesWithContentDescription("Save").assertCountEquals(0)

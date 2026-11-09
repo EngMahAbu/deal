@@ -10,15 +10,16 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -49,15 +50,16 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
-import com.korashigroup.deal.core.model.discountPercent
 import com.korashigroup.deal.core.model.hasSellerDiscount
-import com.korashigroup.deal.core.model.savingsPercent
+import com.korashigroup.deal.core.model.savings
+import com.korashigroup.deal.core.model.sellerDiscount
 import com.korashigroup.deal.core.ui.appLanguage
+import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.util.formatNumber
 import kotlin.math.roundToLong
 
-/** Width / height of the card, after the iOS app (a tall photo card). */
-private const val CARD_ASPECT_RATIO = 0.68f
+/** Height of every unit card, whatever its width: fits the longest content (two chip rows, a two-line savings note). */
+private val CardHeight = 536.dp
 
 private val PreviewWidth = 320.dp
 
@@ -84,9 +86,11 @@ fun UnitCard(
     isCompared: Boolean = false
 ) {
     val colors = DealTheme.colors
+    // A fixed height keeps every card the same height. It is tall enough for the longest content
+    // (two rows of chips, a two-line savings note), and the facts use capped line counts so they always fit.
     Box(
         modifier
-            .aspectRatio(CARD_ASPECT_RATIO)
+            .height(CardHeight)
             .clip(RoundedCornerShape(DealRadius.xxxl))
             .background(colors.brand)
             .clickable(role = Role.Button, onClick = onClick)
@@ -95,68 +99,107 @@ fun UnitCard(
             model = unit.images.firstOrNull(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.matchParentSize()
         )
         Box(
             Modifier
-                .fillMaxSize()
+                .matchParentSize()
                 .background(
                     Brush.verticalGradient(
+                        0f to colors.brandInk.copy(alpha = 0.35f),
                         0.25f to Color.Transparent,
-                        0.6f to colors.brandInk.copy(alpha = 0.75f),
+                        0.5f to colors.brandInk.copy(alpha = 0.75f),
                         1f to colors.brandInk.copy(alpha = 0.95f)
                     )
                 )
         )
-        TopBadges(
-            unit = unit,
-            onFavouriteClick = onFavouriteClick,
-            saved = saved,
-            onCompareClick = onCompareClick,
-            isCompared = isCompared,
-            modifier = Modifier.align(Alignment.TopStart)
-        )
-        CardFacts(unit, inBudget, onClick, Modifier.align(Alignment.BottomStart))
+        // A column, not stacked layers: if the facts ever outgrow the card they are clipped at the bottom
+        // instead of sliding under the top badges.
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(DealSpacing.lg)
+        ) {
+            TopBar(
+                unit = unit,
+                inBudget = inBudget,
+                onFavouriteClick = onFavouriteClick,
+                saved = saved,
+                onCompareClick = onCompareClick,
+                isCompared = isCompared
+            )
+            Spacer(Modifier.weight(1f).heightIn(min = DealSpacing.lg))
+            CardFacts(unit, onClick, Modifier)
+        }
     }
 }
 
+/** Status chips wrap on the start side; the icon buttons stack on the end side so the two never meet. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TopBadges(
+private fun TopBar(
     unit: UnitListing,
+    inBudget: Boolean,
     onFavouriteClick: (() -> Unit)?,
     saved: Boolean,
     onCompareClick: (() -> Unit)?,
-    isCompared: Boolean,
-    modifier: Modifier
+    isCompared: Boolean
 ) {
     val colors = DealTheme.colors
     Row(
-        modifier
-            .fillMaxWidth()
-            .padding(DealSpacing.lg),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
         verticalAlignment = Alignment.Top
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
+        FlowRow(
+            Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+        ) {
             if (unit.hasSellerDiscount) {
                 Badge(
-                    text = stringResource(R.string.unit_card_deal_off, unit.discountPercent),
+                    text = stringResource(
+                        R.string.unit_card_deal_off,
+                        compactAmount(unit.sellerDiscount)
+                    ),
                     icon = DealIcons.Flame,
                     container = colors.accent
                 )
             }
-            if (unit.terms.negotiable) {
+            if (unit.verification.verifiedContract) {
                 Badge(
-                    text = stringResource(R.string.unit_card_negotiable),
-                    icon = DealIcons.TrendingDown,
-                    container = colors.success
+                    text = stringResource(R.string.unit_card_verified),
+                    icon = DealIcons.BadgeCheck,
+                    container = colors.ink.copy(alpha = 0.6f)
+                )
+            }
+            if (inBudget) {
+                Badge(
+                    text = stringResource(R.string.unit_card_in_budget),
+                    icon = null,
+                    container = colors.surface,
+                    content = colors.brandInk
                 )
             }
         }
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
+            if (onFavouriteClick != null) {
+                Surface(
+                    onClick = onFavouriteClick,
+                    shape = CircleShape,
+                    color = colors.surface,
+                    contentColor = if (saved) colors.danger else colors.ink,
+                    modifier = Modifier.size(DealSize.headerButton)
+                ) {
+                    Icon(
+                        if (saved) DealIcons.HeartFilled else DealIcons.Heart,
+                        contentDescription = stringResource(
+                            if (saved) R.string.unit_card_unsave else R.string.unit_card_save
+                        ),
+                        modifier = Modifier.padding(DealSpacing.md)
+                    )
+                }
+            }
             if (onCompareClick != null) {
                 Surface(
                     onClick = onCompareClick,
@@ -178,71 +221,24 @@ private fun TopBadges(
                     )
                 }
             }
-            if (onFavouriteClick != null) {
-                Surface(
-                    onClick = onFavouriteClick,
-                    shape = CircleShape,
-                    color = colors.surface,
-                    contentColor = if (saved) colors.danger else colors.ink,
-                    modifier = Modifier.size(DealSize.headerButton)
-                ) {
-                    Icon(
-                        if (saved) DealIcons.HeartFilled else DealIcons.Heart,
-                        contentDescription = stringResource(
-                            if (saved) R.string.unit_card_unsave else R.string.unit_card_save
-                        ),
-                        modifier = Modifier.padding(DealSpacing.md)
-                    )
-                }
-            }
         }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardFacts(
-    unit: UnitListing,
-    inBudget: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier
-) {
-    val colors = DealTheme.colors
+private fun CardFacts(unit: UnitListing, onClick: () -> Unit, modifier: Modifier) {
     val language = appLanguage()
-    val onPhoto = colors.onBrand
+    val onPhoto = DealTheme.colors.onBrand
     Column(
-        modifier
-            .fillMaxWidth()
-            .padding(DealSpacing.lg),
+        modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (unit.verification.verifiedContract) {
-                Badge(
-                    text = stringResource(R.string.unit_card_verified),
-                    icon = DealIcons.BadgeCheck,
-                    container = colors.ink.copy(alpha = 0.6f)
-                )
-            }
-            Spacer(Modifier.weight(1f))
-            if (inBudget) {
-                Text(
-                    stringResource(R.string.unit_card_in_budget),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.brandInk,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(DealRadius.lg))
-                        .background(colors.surface)
-                        .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs)
-                )
-            }
-        }
         Text(
             unit.compound.get(language),
             style = MaterialTheme.typography.headlineSmall,
             color = onPhoto,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         LocationLine(unit, language)
@@ -251,27 +247,24 @@ private fun CardFacts(
             style = MaterialTheme.typography.bodyMedium,
             color = onPhoto.copy(alpha = 0.8f)
         )
-        Row(
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-        ) {
+        Text(
+            stringResource(R.string.price_egp, formatNumber(unit.cashRequired)),
+            style = MaterialTheme.typography.headlineSmall,
+            color = onPhoto,
+            maxLines = 1
+        )
+        // On its own line, as on the website: beside the price it has no room on a phone-width card.
+        if (unit.hasSellerDiscount) {
             Text(
-                stringResource(R.string.price_egp, formatNumber(unit.cashRequired)),
-                style = MaterialTheme.typography.headlineSmall,
-                color = onPhoto,
+                stringResource(R.string.price_egp, formatNumber(unit.price.paidCash)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = onPhoto.copy(alpha = 0.6f),
+                textDecoration = TextDecoration.LineThrough,
                 maxLines = 1
             )
-            if (unit.hasSellerDiscount) {
-                Text(
-                    stringResource(R.string.price_egp, formatNumber(unit.price.paidCash)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = onPhoto.copy(alpha = 0.6f),
-                    textDecoration = TextDecoration.LineThrough,
-                    maxLines = 1
-                )
-            }
         }
         FactChips(unit, language)
+        SavingsLine(unit)
         Spacer(Modifier.height(DealSpacing.xs))
         OutlinedButton(
             onClick = onClick,
@@ -308,7 +301,7 @@ private fun LocationLine(unit: UnitListing, language: String) {
             parts.joinToString(" · "),
             style = MaterialTheme.typography.bodyLarge,
             color = onPhoto,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -317,7 +310,6 @@ private fun LocationLine(unit: UnitListing, language: String) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FactChips(unit: UnitListing, language: String) {
-    val colors = DealTheme.colors
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
@@ -334,12 +326,25 @@ private fun FactChips(unit: UnitListing, language: String) {
                 )
             )
         }
-        if (unit.savingsPercent > 0) {
-            FactChip(
-                stringResource(R.string.unit_card_savings, unit.savingsPercent),
-                container = colors.accent
-            )
-        }
+    }
+}
+
+/** The website's "about X below market" line, under a thin rule. */
+@Composable
+private fun SavingsLine(unit: UnitListing) {
+    if (unit.savings <= 0) return
+    val colors = DealTheme.colors
+    Column(
+        Modifier.padding(top = DealSpacing.xs),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        HorizontalDivider(thickness = DealSize.border, color = colors.onBrand.copy(alpha = 0.2f))
+        Text(
+            stringResource(R.string.unit_card_savings, compactAmount(unit.savings)),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.success
+        )
     }
 }
 
@@ -361,7 +366,12 @@ private fun FactChip(
 }
 
 @Composable
-private fun Badge(text: String, icon: ImageVector, container: Color) {
+private fun Badge(
+    text: String,
+    icon: ImageVector?,
+    container: Color,
+    content: Color = DealTheme.colors.onBrand
+) {
     Row(
         Modifier
             .clip(CircleShape)
@@ -370,17 +380,21 @@ private fun Badge(text: String, icon: ImageVector, container: Color) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = DealTheme.colors.onBrand,
-            modifier = Modifier.size(DealSize.iconMedium)
-        )
+        if (icon != null) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = content,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+        }
         Text(
             text,
             style = MaterialTheme.typography.titleSmall,
-            color = DealTheme.colors.onBrand,
-            fontWeight = FontWeight.Bold
+            color = content,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
