@@ -220,7 +220,7 @@ private fun RulesButton(text: String, onClick: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun VerifyCard(onClick: () -> Unit) {
+internal fun VerifyCard(onClick: () -> Unit) {
     val colors = DealTheme.colors
     Row(
         Modifier

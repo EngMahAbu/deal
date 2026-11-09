@@ -40,16 +40,30 @@ data class BuyHomeState(
     val offersFilter: OffersFilter = OffersFilter(),
     val offers: OffersView = OffersView(),
     /** Unit ids that fit [budget], for the cards' "In budget" tag. */
-    val inBudgetIds: Set<String> = emptySet()
+    val inBudgetIds: Set<String> = emptySet(),
+    /** The open FAQ question's position, or null; one at a time, the first open at start, as on the website. */
+    val faqExpanded: Int? = 0
 )
 
-/** Home's quick search card. [maxMonthly] is the raw text of the "Max monthly" field. */
+/**
+ * Home's quick search card. [cash] and [monthly] are its own sliders, null until moved: as on the website, only a
+ * moved slider limits the search, and the other one then means "no limit".
+ */
 data class QuickSearch(
     val query: String = "",
     val regionId: Int? = null,
     val category: String? = null,
-    val maxMonthly: String = ""
-)
+    val cash: Long? = null,
+    val monthly: Long? = null
+) {
+    /** The budget the search applies, or null when neither slider was moved. */
+    val budget: Budget?
+        get() = if (cash == null && monthly == null) {
+            null
+        } else {
+            Budget(cash ?: Budget.CashRange.last, monthly ?: Budget.MonthlyRange.last)
+        }
+}
 
 /** Shortcut chips under the quick search, as on the website. */
 enum class QuickChip { TopDeals, ReadyNow, LowMonthly }
@@ -65,7 +79,12 @@ sealed interface HomeIntent {
 
     data class QuickCategoryPicked(val category: String?) : HomeIntent
 
-    data class MaxMonthlyChanged(val text: String) : HomeIntent
+    data class QuickCashChanged(val cash: Long) : HomeIntent
+
+    data class QuickMonthlyChanged(val monthly: Long) : HomeIntent
+
+    /** Opens a FAQ question, or closes it when it is already open. */
+    data class FaqQuestionClicked(val index: Int) : HomeIntent
 
     data object SearchClicked : HomeIntent
 

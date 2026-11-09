@@ -59,7 +59,7 @@ internal data class HeroContent(
     val tiles: List<HeroTile>
 )
 
-/** Top of Home > Buy: photo, badge, headline, lead text, check points and three tiles. */
+/** Top of Home > Buy: photo, badge, headline, lead text and check points. */
 @Composable
 fun BuyHero(modifier: Modifier = Modifier) {
     HomeHero(
@@ -75,23 +75,8 @@ fun BuyHero(modifier: Modifier = Modifier) {
                 R.string.home_buy_point3,
                 R.string.home_buy_point4
             ),
-            tiles = listOf(
-                HeroTile(
-                    DealIcons.ClipboardList,
-                    R.string.home_buy_card1_title,
-                    R.string.home_buy_card1_text
-                ),
-                HeroTile(
-                    DealIcons.ShieldCheck,
-                    R.string.home_buy_card2_title,
-                    R.string.home_buy_card2_text
-                ),
-                HeroTile(
-                    DealIcons.UserCheck,
-                    R.string.home_buy_card3_title,
-                    R.string.home_buy_card3_text
-                )
-            )
+            // The website dropped the Buy hero's three tiles (2026-11-09); Sell and Swap keep theirs.
+            tiles = emptyList()
         ),
         modifier
     )

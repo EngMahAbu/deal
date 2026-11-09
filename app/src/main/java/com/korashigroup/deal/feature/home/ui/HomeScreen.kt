@@ -136,11 +136,14 @@ private fun BuyHomeContent(
                 BuyDataPlaceholder(state, onRetry = { onIntent(HomeIntent.Retry) })
             }
         }
-        item(key = "safety") {
-            SafetySection(
-                onSellerRules = { onIntent(HomeIntent.SellerRulesClicked) },
-                onBuyerRules = { onIntent(HomeIntent.BuyerRulesClicked) },
-                onVerify = { onIntent(HomeIntent.VerifyUnitClicked) }
+        // The website replaced "Your money stays safe" on this tab with "Buying rules" and added a FAQ.
+        item(key = "rules") {
+            BuyRulesSection(onVerify = { onIntent(HomeIntent.VerifyUnitClicked) })
+        }
+        item(key = "faq") {
+            BuyFaqSection(
+                expanded = state.faqExpanded,
+                onQuestionClick = { onIntent(HomeIntent.FaqQuestionClicked(it)) }
             )
         }
         item(key = "closing") {

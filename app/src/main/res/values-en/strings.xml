@@ -71,18 +71,11 @@
     <string name="home_buy_point2">See the cash needed, monthly and balance before talking to anyone</string>
     <string name="home_buy_point3">Like a unit? Tell us you\'re interested — and we\'ll reach out to the owner</string>
     <string name="home_buy_point4" formatted="false">Our fee is 1.25% of the total unit value per the contract, paid by bank cheque at the transfer session at the developer</string>
-    <string name="home_buy_card1_title">At the old price</string>
-    <string name="home_buy_card1_text">Below the developer\'s price today</string>
-    <string name="home_buy_card2_title">Papers checked</string>
-    <string name="home_buy_card2_text">Contract and dues verified</string>
-    <string name="home_buy_card3_title">Straight from the owner</string>
-    <string name="home_buy_card3_text">No brokers, no overprice</string>
 
     <!-- Home > Buy: quick search -->
     <string name="home_search_placeholder">Search by compound or developer name</string>
     <string name="home_all_areas">All areas</string>
     <string name="home_all_activities">All activities</string>
-    <string name="home_max_monthly">Max monthly</string>
     <string name="home_search">Search</string>
     <string name="home_quick">Quick:</string>
     <string name="home_chip_top_deals">Top deals</string>
@@ -119,7 +112,8 @@
     <!-- Home > Buy: offers you shouldn't miss -->
     <string name="home_offers_title">Offers you shouldn\'t miss</string>
     <string name="home_offers_subtitle">Verified before listing — owner discounts first</string>
-    <string name="home_offers_discounted">Below what was paid (%1$s)</string>
+    <string name="home_offers_see_all">See all</string>
+    <string name="home_offers_discounted">Number of offers (%1$s)</string>
     <string name="home_filter_area">Area</string>
     <string name="home_filter_location">Location</string>
     <string name="home_filter_activity">Activity</string>
@@ -140,7 +134,7 @@
     <string name="home_buy_step2_title">Say you want to buy</string>
     <string name="home_buy_step2_text">Name and mobile — we call you within one business day and arrange it with the owner</string>
     <string name="home_buy_step3_title">Check the papers</string>
-    <string name="home_buy_step3_text" formatted="false">Contract &amp; dues verified, and the promise of sale is signed at our office with a 10% deposit on the total unit value</string>
+    <string name="home_buy_step3_text" formatted="false">Contract &amp; dues verified, and the promise of sale is signed at our office with a 2.5% deposit on the total unit value</string>
     <string name="home_buy_step4_title">Take it over</string>
     <string name="home_buy_step4_text" formatted="false">Official transfer at the developer, continue the plan with new cheques in your name, and our 1.25% fee at the transfer session</string>
 
@@ -158,6 +152,24 @@
     <string name="home_buyer_rules">Buying rules</string>
     <string name="home_verify_title">Sent a unit in our name? Verify it</string>
     <string name="home_verify_text">Enter its code and see it is really ours</string>
+    <!-- Home > Buy: the website's "Buying rules" (replaced "Your money stays safe" on this tab) and its FAQ -->
+    <string name="home_buy_rules_subtitle">Fixed rules on every unit you buy</string>
+    <string name="home_buy_rule_developer_title">Money at the developer</string>
+    <string name="home_buy_rule_developer_text">A deposit you pay the seller on the day the promise of sale is signed, so the seller can pay the disposal tax to the developer and the transfer can go ahead</string>
+    <string name="home_buy_rule_overprice_title">Zero overprice</string>
+    <string name="home_buy_rule_overprice_text">You pay what the owner paid, not a pound more</string>
+    <string name="home_buy_rule_papers_title">Papers checked</string>
+    <string name="home_buy_rule_papers_text">We review the contract details, the receipt and the dues before you pay</string>
+    <string name="home_buy_rule_owner_title">Straight from the owner</string>
+    <string name="home_buy_rule_owner_text">No brokers in between</string>
+    <string name="home_buy_rule_fee_title" formatted="false">Our fee: 1.25% of the total unit value per the contract</string>
+    <string name="home_buy_rule_fee_text">Paid by bank cheque at the transfer session at the developer</string>
+    <string name="home_buy_rule_withdraw_title">You can withdraw</string>
+    <string name="home_buy_rule_withdraw_text">No commitment before the promise of sale is signed at our office</string>
+    <string name="home_faq_fee_q">What is the fee, and who pays the fees?</string>
+    <string name="home_faq_fee_a" formatted="false">Our fee is 1.25% of the total unit value per the contract, paid by bank cheque at the transfer session at the developer. The developer\'s transfer fee is yours, and the amount differs by developer.</string>
+    <string name="home_faq_withdraw_q">Can I back out after showing interest?</string>
+    <string name="home_faq_withdraw_a">Yes. You can withdraw any time before signing the promise of sale, without paying us anything.</string>
 
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">Found one you like?</string>
@@ -248,7 +260,7 @@
     <string name="home_sell_step3_title">We find a serious buyer</string>
     <string name="home_sell_step3_text">Serious buyers whose details we check before they contact you; your name and number stay fully confidential</string>
     <string name="home_sell_step4_title">Transfer &amp; get paid</string>
-    <string name="home_sell_step4_text" formatted="false">The promise of sale at our office with a 10% deposit, the transfer at the developer, the rest of your money by bank cheque, and zero fee for you</string>
+    <string name="home_sell_step4_text" formatted="false">The promise of sale at our office with a 2.5% deposit, the transfer at the developer, the rest of your money by bank cheque, and zero fee for you</string>
     <string name="home_calc_kicker">Thinking of cancelling with the developer?</string>
     <string name="home_calc_title">See what cancelling would cost you</string>
     <string name="home_calc_text" formatted="false">Developers deduct 10–15% of the whole contract on cancellation and refund the rest using the same payment schedule and period. Try your numbers.</string>
@@ -1154,7 +1166,7 @@
     <!-- FAQ (drawer): iOS IMG_1022–1028 -->
     <string name="faq_title">Common questions</string>
     <string name="faq_old_price_q">What does buying at the old contract price mean?</string>
-    <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the contract schedule. Zero overprice.</string>
+    <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the original schedule. No overprice.</string>
     <string name="faq_arrears_q">I\'m behind and have fines — can I still sell?</string>
     <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer continues the contract.</string>
     <string name="faq_money_back_q">Do I really get all my money back?</string>

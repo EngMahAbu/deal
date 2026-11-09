@@ -101,7 +101,8 @@ class HomeViewModelTest {
         viewModel.onIntent(HomeIntent.QueryChanged(" Palm "))
         viewModel.onIntent(HomeIntent.QuickRegionPicked(1))
         viewModel.onIntent(HomeIntent.QuickCategoryPicked("سكني"))
-        viewModel.onIntent(HomeIntent.MaxMonthlyChanged("50,000"))
+        // Only the moved slider limits the search; the untouched one means no limit, as on the website.
+        viewModel.onIntent(HomeIntent.QuickMonthlyChanged(50_000))
 
         viewModel.effects.test {
             viewModel.onIntent(HomeIntent.SearchClicked)
@@ -112,9 +113,9 @@ class HomeViewModelTest {
                 UnitFilters(
                     query = "Palm",
                     regionIds = listOf(1),
-                    categories = listOf("سكني"),
-                    maxMonthly = 50_000
-                )
+                    categories = listOf("سكني")
+                ),
+                budget = Budget(Budget.CashRange.last, 50_000)
             ),
             requests.consume()
         )

@@ -10,8 +10,8 @@ import kotlin.math.roundToLong
 /** Buyer's fee on the contract price, from the website's settings. */
 const val BUYER_FEE_PERCENT = 1.25
 
-/** Standard deposit percent paid at promise of sale. */
-const val DEPOSIT_PERCENT = 10
+/** Standard deposit percent paid at promise of sale (the website lowered it from 10 on 2026-11-09). */
+const val DEPOSIT_PERCENT = 2.5
 
 /** The seller's discount on the paid cash; never negative. */
 val UnitListing.sellerDiscount: Long get() = max(0L, terms.discountAmount)

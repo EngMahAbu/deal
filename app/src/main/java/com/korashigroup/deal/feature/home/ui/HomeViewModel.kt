@@ -77,8 +77,19 @@ class HomeViewModel @Inject constructor(
                 copy(category = intent.category)
             }
 
-            is HomeIntent.MaxMonthlyChanged ->
-                updateQuickSearch { copy(maxMonthly = intent.text.filter(Char::isDigit)) }
+            is HomeIntent.QuickCashChanged -> updateQuickSearch { copy(cash = intent.cash) }
+
+            is HomeIntent.QuickMonthlyChanged -> updateQuickSearch {
+                copy(monthly = intent.monthly)
+            }
+
+            is HomeIntent.FaqQuestionClicked -> setState {
+                copy(
+                    buy = buy.copy(
+                        faqExpanded = intent.index.takeIf { it != buy.faqExpanded }
+                    )
+                )
+            }
 
             HomeIntent.SearchClicked -> openBuy(quickSearchRequest())
 
@@ -265,9 +276,9 @@ class HomeViewModel @Inject constructor(
             UnitFilters(
                 query = search.query.trim(),
                 regionIds = listOfNotNull(search.regionId),
-                categories = listOfNotNull(search.category),
-                maxMonthly = search.maxMonthly.toLongOrNull()?.takeIf { it > 0 }
-            )
+                categories = listOfNotNull(search.category)
+            ),
+            budget = search.budget
         )
     }
 

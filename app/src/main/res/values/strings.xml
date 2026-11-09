@@ -72,19 +72,12 @@
     <string name="home_buy_point2">بتشوف المطلوب كاش والقسط والمتبقي قبل ما تكلّم حد</string>
     <string name="home_buy_point3">لو عجبتك وحدة قولنا إنك مهتم، وإحنا هنكلم صاحبها</string>
     <string name="home_buy_point4" formatted="false">عمولتنا 1.25% من إجمالي قيمة الوحدة طبقًا للعقد، والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور</string>
-    <string name="home_buy_card1_title">بسعر زمان</string>
-    <string name="home_buy_card1_text">أرخص من سعر المطور النهارده</string>
-    <string name="home_buy_card2_title">ورق متراجع</string>
-    <string name="home_buy_card2_text">العقد والمديونية متأكدين</string>
-    <string name="home_buy_card3_title">من المالك على طول</string>
-    <string name="home_buy_card3_text">من غير سماسرة ولا أوفر</string>
 
     <!-- Home > Buy: quick search -->
     <string name="home_search_placeholder">ابحث باسم الكمبوند أو المطور</string>
     <string name="home_all_areas">كل المناطق</string>
     <string name="home_all_activities">كل الأنشطة</string>
-    <string name="home_max_monthly">أقصى قسط شهري</string>
-    <string name="home_search">ابحث</string>
+    <string name="home_search">أبحث</string>
     <string name="home_quick">بحث سريع:</string>
     <string name="home_chip_top_deals">فرص مميزة</string>
     <string name="home_chip_ready_now">استلام فوري</string>
@@ -124,10 +117,11 @@
     <!-- Home > Buy: offers you shouldn't miss -->
     <string name="home_offers_title">عروض متتفوتش</string>
     <string name="home_offers_subtitle">موثّقة ومراجَعة قبل النشر — واللي عليها خصم من صاحبها الأول</string>
-    <string name="home_offers_discounted">أقل من المدفوع (%1$s)</string>
+    <string name="home_offers_see_all">شوف الكل</string>
+    <string name="home_offers_discounted">عدد العروض (%1$s)</string>
     <string name="home_filter_area">المنطقة</string>
     <string name="home_filter_location">الموقع</string>
-    <string name="home_filter_activity">الأنشطة</string>
+    <string name="home_filter_activity">النشاط</string>
     <string name="home_filter_type">نوع الوحدة</string>
     <string name="home_filter_all_areas">كل المناطق (%1$s)</string>
     <string name="home_filter_all">كلها (%1$s)</string>
@@ -145,7 +139,7 @@
     <string name="home_buy_step2_title">قول إنك مهتم بالشراء</string>
     <string name="home_buy_step2_text">باسمك ورقمك، وإحنا نكلّمك خلال يوم عمل ونرتب مع صاحبها</string>
     <string name="home_buy_step3_title">اطمن على الورق</string>
-    <string name="home_buy_step3_text" formatted="false">العقد والمديونية متراجعين، وبيتكتب عقد وعد البيع في مقر شركتنا بعربون 10% من إجمالي قيمة الوحدة</string>
+    <string name="home_buy_step3_text" formatted="false">العقد والمديونية متراجعين، وبيتكتب عقد وعد البيع في مقر شركتنا بعربون 2.5% من إجمالي قيمة الوحدة</string>
     <string name="home_buy_step4_title">استلم باسمك</string>
     <string name="home_buy_step4_text" formatted="false">تنازل رسمي في مقر المطور، وتكمّل الأقساط بشيكات جديدة باسمك، وعمولتنا 1.25% في جلسة التنازل</string>
 
@@ -163,6 +157,24 @@
     <string name="home_buyer_rules">قواعد الشراء</string>
     <string name="home_verify_title">حد بعتلك وحدة باسمنا؟ اتأكد منها</string>
     <string name="home_verify_text">اكتب الكود اللي عليها وشوف إنها عندنا فعلاً</string>
+    <!-- Home > Buy: the website's "Buying rules" (replaced "Your money stays safe" on this tab) and its FAQ -->
+    <string name="home_buy_rules_subtitle">قواعد ثابتة تُطبَّق على كل وحدة تشتريها</string>
+    <string name="home_buy_rule_developer_title">الدفع في مقر المطوّر</string>
+    <string name="home_buy_rule_developer_text">عربون هتدفعه للبايع يوم توقيع عقد وعد البيع، علشان البايع يسدد ضريبة التصرفات العقارية للمطور ليتم التنازل</string>
+    <string name="home_buy_rule_overprice_title">صفر أوفر برايس</string>
+    <string name="home_buy_rule_overprice_text">تدفع ما دفعه المالك فقط، دون أي زيادة</string>
+    <string name="home_buy_rule_papers_title">مستندات مُراجَعة</string>
+    <string name="home_buy_rule_papers_text">احنا بنراجع تفاصيل العقد والإيصال والمديونية قبل الدفع</string>
+    <string name="home_buy_rule_owner_title">من المالك مباشرةً</string>
+    <string name="home_buy_rule_owner_text">بدون وسطاء أو سماسرة</string>
+    <string name="home_buy_rule_fee_title" formatted="false">عمولتنا 1.25% من إجمالي قيمة الوحدة طبقًا للعقد</string>
+    <string name="home_buy_rule_fee_text">والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور</string>
+    <string name="home_buy_rule_withdraw_title">حرية الانسحاب</string>
+    <string name="home_buy_rule_withdraw_text">بدون أي التزام قبل توقيع عقد وعد البيع في مقر شركتنا</string>
+    <string name="home_faq_fee_q">كام العمولة وعلى مين الرسوم؟</string>
+    <string name="home_faq_fee_a" formatted="false">عمولتنا 1.25% من إجمالي قيمة الوحدة طبقًا للعقد، والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور. ورسوم التنازل عند المطور عليك، وقيمتها بتختلف حسب المطور.</string>
+    <string name="home_faq_withdraw_q">ينفع أنسحب بعد ما أقول إني مهتم؟</string>
+    <string name="home_faq_withdraw_a">أيوه. تقدر تنسحب في أي وقت قبل توقيع عقد وعد البيع، ومن غير ما تدفع لينا حاجة.</string>
 
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">لقيت وحدة عاجباك؟</string>
@@ -251,7 +263,7 @@
     <string name="home_sell_step3_title">نوصلك بمشتري جاد</string>
     <string name="home_sell_step3_text">مشترين جادين بنراجع بياناتهم قبل ما يتواصلوا معاك، واسمك ورقمك في سرية تامة</string>
     <string name="home_sell_step4_title">تتنازل وتقبض</string>
-    <string name="home_sell_step4_text" formatted="false">عقد وعد البيع في مقر شركتنا بعربون 10%، والتنازل في مقر المطور، وتقبض باقي فلوسك بشيك مصرفي، وصفر عمولة عليك</string>
+    <string name="home_sell_step4_text" formatted="false">عقد وعد البيع في مقر شركتنا بعربون 2.5%، والتنازل في مقر المطور، وتقبض باقي فلوسك بشيك مصرفي، وصفر عمولة عليك</string>
     <string name="home_calc_kicker">لو بتفكر تلغي مع المطور</string>
     <string name="home_calc_title">احسب هتخسر كام لو لغيت</string>
     <string name="home_calc_text" formatted="false">المطور بيخصم 10–15% من سعر العقد كله لو لغيت، وبيرجعلك الباقي بنفس طريقة ومدة السداد. حط أرقامك وشوف الفرق.</string>

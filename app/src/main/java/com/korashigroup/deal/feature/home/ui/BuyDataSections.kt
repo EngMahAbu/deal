@@ -86,7 +86,7 @@ private val regionPhotos = mapOf(
     "https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=320&h=320&q=70"
 }
 
-/** White card under the hero: text search, area, activity, max monthly, Search, quick chips and the promise strip. */
+/** White card under the hero: text search, area, activity, cash and monthly sliders, Search, quick chips, promise strip. */
 @Composable
 internal fun QuickSearchCard(
     state: BuyHomeState,
@@ -140,11 +140,22 @@ internal fun QuickSearchCard(
                     modifier = Modifier.weight(1f)
                 )
             }
-            DealTextField(
-                value = search.maxMonthly,
-                onValueChange = { onIntent(HomeIntent.MaxMonthlyChanged(it)) },
-                placeholder = stringResource(R.string.home_max_monthly),
-                keyboardType = KeyboardType.Number
+            // The website's two sliders, starting at the default budget; only a moved one limits the search.
+            BudgetSlider(
+                icon = DealIcons.ClipboardList,
+                label = stringResource(R.string.home_budget_cash),
+                value = search.cash ?: Budget.Default.cash,
+                range = Budget.CashRange,
+                step = Budget.CASH_STEP,
+                onChange = { onIntent(HomeIntent.QuickCashChanged(it)) }
+            )
+            BudgetSlider(
+                icon = DealIcons.CalendarClock,
+                label = stringResource(R.string.home_budget_monthly),
+                value = search.monthly ?: Budget.Default.monthly,
+                range = Budget.MonthlyRange,
+                step = Budget.MONTHLY_STEP,
+                onChange = { onIntent(HomeIntent.QuickMonthlyChanged(it)) }
             )
             Button(
                 onClick = { onIntent(HomeIntent.SearchClicked) },
@@ -464,31 +475,58 @@ internal fun OffersSection(
                 stringResource(R.string.home_offers_title),
                 stringResource(R.string.home_offers_subtitle)
             )
+            // The website's header row: the offers count chip, then "See all".
             Row(
-                Modifier
-                    .clip(CircleShape)
-                    .background(colors.accentSoft)
-                    .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
-                    .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
-                    .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
             ) {
-                Icon(
-                    DealIcons.Flame,
-                    contentDescription = null,
-                    tint = colors.accent,
-                    modifier = Modifier.size(DealSize.iconMedium)
-                )
-                Text(
-                    stringResource(
-                        R.string.home_offers_discounted,
-                        formatNumber(state.discountedCount)
-                    ),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.accent
-                )
+                Row(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(colors.accentSoft)
+                        .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
+                        .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
+                        .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                ) {
+                    Icon(
+                        DealIcons.Flame,
+                        contentDescription = null,
+                        tint = colors.accent,
+                        modifier = Modifier.size(DealSize.iconMedium)
+                    )
+                    Text(
+                        stringResource(
+                            R.string.home_offers_discounted,
+                            formatNumber(state.discountedCount)
+                        ),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.accent
+                    )
+                }
+                Row(
+                    Modifier
+                        .clip(CircleShape)
+                        .clickable(role = Role.Button) { onIntent(HomeIntent.SeeAllUnitsClicked) }
+                        .padding(vertical = DealSpacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                ) {
+                    Text(
+                        stringResource(R.string.home_offers_see_all),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.brand
+                    )
+                    Icon(
+                        DealIcons.ArrowForward,
+                        contentDescription = null,
+                        tint = colors.brand,
+                        modifier = Modifier.size(DealSize.iconSmall)
+                    )
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
                 FilterSelect(

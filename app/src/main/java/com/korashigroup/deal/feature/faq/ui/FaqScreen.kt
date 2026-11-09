@@ -118,7 +118,8 @@ fun FaqContent(
             }
             itemsIndexed(questions, key = { index, _ -> index }) { index, question ->
                 QuestionCard(
-                    question = question,
+                    question = question.question,
+                    answer = question.answer,
                     expanded = state.expanded == index,
                     onClick = { onIntent(FaqIntent.QuestionClicked(index)) }
                 )
@@ -129,7 +130,12 @@ fun FaqContent(
 
 /** A white rounded card: the question with a chevron, and the answer under it while open. */
 @Composable
-private fun QuestionCard(question: Question, expanded: Boolean, onClick: () -> Unit) {
+internal fun QuestionCard(
+    @StringRes question: Int,
+    @StringRes answer: Int,
+    expanded: Boolean,
+    onClick: () -> Unit
+) {
     val colors = DealTheme.colors
     val shape = RoundedCornerShape(DealRadius.xxxl)
     Column(
@@ -148,7 +154,7 @@ private fun QuestionCard(question: Question, expanded: Boolean, onClick: () -> U
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             Text(
-                stringResource(question.question),
+                stringResource(question),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = colors.ink,
@@ -162,7 +168,7 @@ private fun QuestionCard(question: Question, expanded: Boolean, onClick: () -> U
         }
         if (expanded) {
             Text(
-                stringResource(question.answer),
+                stringResource(answer),
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.muted
             )

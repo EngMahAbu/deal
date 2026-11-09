@@ -57,10 +57,10 @@ val DeliveryChoices: List<String> =
 data class Budget(val cash: Long, val monthly: Long) {
     companion object {
         // The website's slider ranges and starting values.
-        val CashRange = 250_000L..6_000_000L
+        val CashRange = 250_000L..20_000_000L
         const val CASH_STEP = 50_000L
-        val MonthlyRange = 5_000L..150_000L
-        const val MONTHLY_STEP = 1_000L
+        val MonthlyRange = 5_000L..500_000L
+        const val MONTHLY_STEP = 5_000L
         val Default = Budget(cash = 2_500_000, monthly = 55_000)
     }
 }
