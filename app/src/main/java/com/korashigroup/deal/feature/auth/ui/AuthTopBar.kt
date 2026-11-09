@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,10 +32,13 @@ fun AuthTopBar(
     onBack: (() -> Unit)? = null
 ) {
     val colors = DealTheme.colors
+    // md on each side plus the IconButton's own 12dp inset puts the back arrow, title and close X on the same
+    // 24dp (xxl) edge as the form fields below.
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = DealSpacing.sm, end = DealSpacing.sm, top = DealSpacing.lg),
+            .statusBarsPadding()
+            .padding(start = DealSpacing.md, end = DealSpacing.md, top = DealSpacing.lg),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onBack != null) {
