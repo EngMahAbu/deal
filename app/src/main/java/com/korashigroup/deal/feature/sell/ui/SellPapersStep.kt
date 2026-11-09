@@ -91,6 +91,7 @@ private val SellDocument.missing: SellMissing
         SellDocument.ContractPages -> SellMissing.ContractPages
         SellDocument.PaymentSchedule -> SellMissing.PaymentSchedule
         SellDocument.UnitPlan -> SellMissing.UnitPlan
+        SellDocument.UnitLocation -> SellMissing.UnitLocation
     }
 
 @Composable

@@ -63,7 +63,7 @@ The server returns allowed `actions` and the valid amount range, so the app shou
 ## Sell requests (auth; also an access token per request)
 | Method | Path | Notes |
 |---|---|---|
-| POST | /api/sell-requests?draft= | SellFormDto → `{code, accessToken, request}` |
+| POST | /api/sell-requests?draft= | SellFormDto → `{code, accessToken, request}`. The live SellFormDto also has `ownerAltPhone` and `ownerNationality` (country code such as `EG`), which the bundled swagger.json lacks. Installments are sent as `installmentFrequency` (شهري / ربع سنوي / نصف سنوي / سنوي), `installmentValue`, `installmentsRemainingCount`, `installmentPeriodYears`. |
 | GET/PUT/DELETE | /api/sell-requests/{code} | PUT supports `?draft=true` (server-side drafts) |
 | POST/DELETE | /api/sell-requests/{code}/documents[/{documentId}] | multipart `docType` + `file`, with header `X-Request-Token: <accessToken>` from the create response (website). DocumentType values used by the website: contract 1, receipts 2, nationalId 3, statement 5, schedule 6, plan 7, location 8 |
 | POST/DELETE | /api/sell-requests/{code}/photos | multipart `file`, same `X-Request-Token` header; delete by `?url=` |

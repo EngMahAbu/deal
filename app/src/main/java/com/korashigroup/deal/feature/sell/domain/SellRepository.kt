@@ -7,6 +7,9 @@ import com.korashigroup.deal.feature.sell.data.SellFormDto
 data class SellSubmission(
     val ownerName: String,
     val ownerPhone: String,
+    val ownerAltPhone: String?,
+    /** The country code the website sends, such as "EG". */
+    val ownerNationality: String,
     val regionId: Int?,
     val region: String?,
     val subAreaId: Int?,
@@ -23,6 +26,8 @@ data class SellSubmission(
     val deliveryDate: String?,
     val contractPrice: Long,
     val paid: Long,
+    /** Null when the unit is fully paid. */
+    val installments: SellInstallments?,
     val hasFines: Boolean,
     val fines: Long,
     val marketPrice: Long,
@@ -35,6 +40,9 @@ data class SellSubmission(
     val documents: List<Pair<Int, String>>,
     val photos: List<String>
 )
+
+/** What is left to pay the developer: the website's frequency word, one installment, how many and over how many years. */
+data class SellInstallments(val frequency: String, val value: Long, val count: Int, val years: Int)
 
 /** The request is in; [failedUploads] files did not make it and can be added later from My account. */
 data class SellSent(val code: String, val failedUploads: Int)

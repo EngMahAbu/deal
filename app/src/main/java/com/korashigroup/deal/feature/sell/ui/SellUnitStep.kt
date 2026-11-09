@@ -174,6 +174,7 @@ internal fun PickerField(
     modifier: Modifier = Modifier,
     required: Boolean = true,
     enabled: Boolean = true,
+    isError: Boolean = false,
     menu: @Composable () -> Unit = {}
 ) {
     val colors = DealTheme.colors
@@ -198,7 +199,10 @@ internal fun PickerField(
                     .clip(MaterialTheme.shapes.medium)
                     .background(colors.field)
                     .border(
-                        BorderStroke(DealSize.border, colors.fieldBorder),
+                        BorderStroke(
+                            DealSize.border,
+                            if (isError) colors.danger else colors.fieldBorder
+                        ),
                         MaterialTheme.shapes.medium
                     )
                     .clickable(enabled = enabled, role = Role.DropdownList, onClick = onClick)
@@ -229,7 +233,7 @@ internal fun PickerField(
 
 /** A [PickerField] whose short list drops down under it, as the iOS menus for area, location, activity and type. */
 @Composable
-private fun <T> MenuPicker(
+internal fun <T> MenuPicker(
     label: String,
     value: String?,
     placeholder: String,
@@ -237,6 +241,7 @@ private fun <T> MenuPicker(
     itemLabel: (T) -> String,
     onSelect: (T) -> Unit,
     enabled: Boolean = true,
+    isError: Boolean = false,
     onOpen: () -> Unit = {}
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -245,6 +250,7 @@ private fun <T> MenuPicker(
         value = value,
         placeholder = placeholder,
         enabled = enabled,
+        isError = isError,
         onClick = {
             onOpen()
             if (items.isNotEmpty()) expanded = true

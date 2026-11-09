@@ -9,6 +9,7 @@ import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.sell.data.SellFormDto
+import com.korashigroup.deal.feature.sell.domain.SellInstallments
 import com.korashigroup.deal.feature.sell.domain.SellRepository
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,6 +19,7 @@ import kotlinx.coroutines.launch
 
 private const val MAX_AMOUNT_DIGITS = 12
 private const val LAST_DELIVERY_YEAR = 2029
+private const val MONTHS_PER_YEAR = 12.0
 
 /**
  * The Sell tab's form. Pre-fills user details when signed in; unauthenticated users are gated. Steps
@@ -70,6 +72,18 @@ class SellViewModel @Inject constructor(
 
             is SellIntent.MobileChanged ->
                 setState { copy(ownerMobile = MobileNumber.normalize(intent.value)) }
+
+            is SellIntent.AltPhoneChanged ->
+                setState { copy(ownerAltPhone = ownerAltPhone.typed(intent.value)) }
+
+            is SellIntent.AltPhoneCountryChanged ->
+                setState { copy(ownerAltPhone = ownerAltPhone.withCountry(intent.country)) }
+
+            is SellIntent.NationalitySelected ->
+                setState { copy(ownerNationality = intent.country) }
+
+            is SellIntent.InstallmentFrequencySelected ->
+                setState { copy(money = money.copy(installmentFrequency = intent.frequency)) }
 
             SellIntent.AreaMenuOpened -> if (currentState.options.lookupsFailed) loadLookups()
 
@@ -291,9 +305,12 @@ class SellViewModel @Inject constructor(
         val type = unit.type ?: return null
         val delivered = unit.delivered ?: return null
         val date = unit.deliveryDate
+        val installments = installmentPlan()
         return SellSubmission(
             ownerName = ownerName.trim(),
             ownerPhone = ownerMobile,
+            ownerAltPhone = ownerAltPhone.full.ifBlank { null },
+            ownerNationality = ownerNationality.name,
             regionId = unit.region?.id,
             region = unit.region?.name?.ar,
             subAreaId = unit.subArea?.id,
@@ -309,6 +326,7 @@ class SellViewModel @Inject constructor(
             deliveryDate = date?.takeUnless { delivered }?.toString(),
             contractPrice = money.contractPrice ?: 0,
             paid = money.paid ?: 0,
+            installments = installments,
             hasFines = money.hasFines,
             fines = money.fines.takeIf { money.hasFines } ?: 0,
             marketPrice = money.marketPrice ?: 0,
@@ -325,6 +343,19 @@ class SellViewModel @Inject constructor(
             },
             photos = papers.photos.map { it.uri }
         )
+    }
+
+    /**
+     * The installment answers while part of the price is still owed, with the count and the years left worked out
+     * as the website does: years = ceil(count × months between installments / 12).
+     */
+    private fun SellState.installmentPlan(): SellInstallments? {
+        if (money.remaining == null) return null
+        val frequency = money.installmentFrequency ?: return null
+        val value = money.installmentValue?.takeIf { it > 0 } ?: return null
+        val count = money.installmentsLeft ?: 0
+        val years = Math.ceil(count * frequency.months / MONTHS_PER_YEAR).toInt()
+        return SellInstallments(frequency.ar, value, count, years)
     }
 
     // The website's delivery words (its `kc` list): ready, a year up to 2028, then "2029+".
@@ -351,6 +382,7 @@ class SellViewModel @Inject constructor(
     private fun SellMoneyAnswers.withAmount(field: SellAmount, amount: Long?) = when (field) {
         SellAmount.ContractPrice -> copy(contractPrice = amount)
         SellAmount.Paid -> copy(paid = amount)
+        SellAmount.Installment -> copy(installmentValue = amount)
         SellAmount.Fines -> copy(fines = amount)
         SellAmount.MarketPrice -> copy(marketPrice = amount)
         SellAmount.Discount -> copy(discountAmount = amount)
@@ -453,9 +485,16 @@ class SellViewModel @Inject constructor(
     private fun SellState.toDraftDto(): SellFormDto {
         val date = unit.deliveryDate
         val delivered = unit.delivered
+        val installments = installmentPlan()
         return SellFormDto(
             ownerName = ownerName.trim().ifBlank { null },
             ownerPhone = ownerMobile.trim().ifBlank { null },
+            ownerAltPhone = ownerAltPhone.full.ifBlank { null },
+            ownerNationality = ownerNationality.name,
+            installmentFrequency = installments?.frequency,
+            installmentValue = (installments?.value ?: 0L).toDouble(),
+            installmentsRemainingCount = installments?.count ?: 0,
+            installmentPeriodYears = (installments?.years ?: 0).toDouble(),
             regionId = unit.region?.id,
             region = unit.region?.name?.ar,
             subAreaId = unit.subArea?.id,
@@ -496,6 +535,9 @@ class SellViewModel @Inject constructor(
         SellStep.Details -> buildList {
             if (state.ownerName.isBlank()) add(SellMissing.Name)
             if (!MobileNumber.isValid(state.ownerMobile)) add(SellMissing.Mobile)
+            // Optional, but checked once something is typed.
+            val altPhone = state.ownerAltPhone
+            if (altPhone.number.isNotEmpty() && altPhone.error != null) add(SellMissing.AltPhone)
         }
 
         SellStep.Unit -> buildList {
@@ -518,6 +560,10 @@ class SellViewModel @Inject constructor(
             if (contract == 0L) add(SellMissing.ContractPrice)
             if (paid == 0L) add(SellMissing.Paid)
             if (contract > 0 && paid > contract) add(SellMissing.PaidOverContract)
+            if (money.remaining != null) {
+                if (money.installmentFrequency == null) add(SellMissing.InstallmentType)
+                if ((money.installmentValue ?: 0) == 0L) add(SellMissing.InstallmentAmount)
+            }
             if (money.discount) {
                 val discount = money.discountAmount ?: 0
                 if (discount == 0L) add(SellMissing.DiscountAmount)
@@ -535,6 +581,7 @@ class SellViewModel @Inject constructor(
                 add(SellMissing.PaymentSchedule)
             }
             if (papers.files(SellDocument.UnitPlan).isEmpty()) add(SellMissing.UnitPlan)
+            if (papers.files(SellDocument.UnitLocation).isEmpty()) add(SellMissing.UnitLocation)
             if (papers.agreed.size < SellRule.entries.size) add(SellMissing.Rules)
         }
     }

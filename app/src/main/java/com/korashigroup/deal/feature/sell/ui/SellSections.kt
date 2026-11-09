@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.sell.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.withStyle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
 import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
+import com.korashigroup.deal.core.designsystem.component.DealPhoneField
 import com.korashigroup.deal.core.designsystem.component.DealTextField
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
@@ -48,6 +50,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.PhoneCountry
 import com.korashigroup.deal.feature.sell.domain.SellPayout
 
 /** Orange "One minute · free · no fee for you" pill, big title and the reassuring subtitle. */
@@ -413,7 +416,10 @@ private fun StepPill(step: SellStep, current: SellStep, onClick: () -> Unit) {
     }
 }
 
-/** Step 1: the owner's name as in the contract and their WhatsApp number. */
+/**
+ * Step 1, as on the website: the owner's name as in the contract, their WhatsApp number, an optional number to
+ * call (any country) and their nationality.
+ */
 @Composable
 private fun DetailsStep(state: SellState, onIntent: (SellIntent) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)) {
@@ -434,12 +440,64 @@ private fun DetailsStep(state: SellState, onIntent: (SellIntent) -> Unit) {
                 placeholder = stringResource(R.string.sell_mobile_placeholder),
                 isError = SellMissing.Mobile in state.missing,
                 keyboardType = KeyboardType.Phone,
-                imeAction = ImeAction.Done,
-                onImeAction = { onIntent(SellIntent.NextClicked) }
+                imeAction = ImeAction.Next
             )
         }
+        Column {
+            Text(
+                stringResource(R.string.sell_owner_alt_phone),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = DealTheme.colors.ink,
+                modifier = Modifier.padding(bottom = DealSpacing.sm)
+            )
+            DealPhoneField(
+                value = state.ownerAltPhone.number,
+                onValueChange = { onIntent(SellIntent.AltPhoneChanged(it)) },
+                country = state.ownerAltPhone.country,
+                onCountryChange = { onIntent(SellIntent.AltPhoneCountryChanged(it)) },
+                isError = SellMissing.AltPhone in state.missing,
+                imeAction = ImeAction.Done
+            )
+        }
+        MenuPicker(
+            label = stringResource(R.string.sell_owner_nationality),
+            value = stringResource(state.ownerNationality.nationality),
+            placeholder = "",
+            items = PhoneCountry.entries.map { it to stringResource(it.nationality) },
+            itemLabel = { it.second },
+            onSelect = { onIntent(SellIntent.NationalitySelected(it.first)) }
+        )
     }
 }
+
+/** The website's nationality words for each country it lists (its `Vc` list). */
+private val PhoneCountry.nationality: Int
+    @StringRes get() = when (this) {
+        PhoneCountry.EG -> R.string.nationality_eg
+        PhoneCountry.SA -> R.string.nationality_sa
+        PhoneCountry.AE -> R.string.nationality_ae
+        PhoneCountry.KW -> R.string.nationality_kw
+        PhoneCountry.QA -> R.string.nationality_qa
+        PhoneCountry.BH -> R.string.nationality_bh
+        PhoneCountry.OM -> R.string.nationality_om
+        PhoneCountry.JO -> R.string.nationality_jo
+        PhoneCountry.LB -> R.string.nationality_lb
+        PhoneCountry.PS -> R.string.nationality_ps
+        PhoneCountry.SY -> R.string.nationality_sy
+        PhoneCountry.IQ -> R.string.nationality_iq
+        PhoneCountry.YE -> R.string.nationality_ye
+        PhoneCountry.SD -> R.string.nationality_sd
+        PhoneCountry.LY -> R.string.nationality_ly
+        PhoneCountry.TN -> R.string.nationality_tn
+        PhoneCountry.DZ -> R.string.nationality_dz
+        PhoneCountry.MA -> R.string.nationality_ma
+        PhoneCountry.US -> R.string.nationality_us
+        PhoneCountry.GB -> R.string.nationality_gb
+        PhoneCountry.DE -> R.string.nationality_de
+        PhoneCountry.FR -> R.string.nationality_fr
+        PhoneCountry.IT -> R.string.nationality_it
+    }
 
 /** A bold field label with the red required star, as on iOS (the shared field's label has no star). */
 @Composable

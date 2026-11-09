@@ -5,9 +5,12 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.District
 import com.korashigroup.deal.core.model.LocalizedText
+import com.korashigroup.deal.core.model.PhoneCountry
 import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.User
+import com.korashigroup.deal.core.ui.PhoneInput
+import com.korashigroup.deal.feature.sell.domain.InstallmentFrequency
 import com.korashigroup.deal.feature.sell.domain.SellDeveloper
 import com.korashigroup.deal.feature.sell.domain.SellPayout
 import com.korashigroup.deal.feature.sell.domain.SellSent
@@ -27,6 +30,7 @@ enum class SellStep(@StringRes val label: Int) {
 enum class SellMissing(@StringRes val label: Int) {
     Name(R.string.sell_missing_name),
     Mobile(R.string.sell_missing_mobile),
+    AltPhone(R.string.sell_missing_alt_phone),
     Area(R.string.sell_missing_area),
     Location(R.string.sell_missing_location),
     Developer(R.string.sell_missing_developer),
@@ -37,11 +41,14 @@ enum class SellMissing(@StringRes val label: Int) {
     ContractPrice(R.string.sell_missing_contract_price),
     Paid(R.string.sell_missing_paid),
     PaidOverContract(R.string.sell_missing_paid_over_contract),
+    InstallmentType(R.string.sell_missing_installment_type),
+    InstallmentAmount(R.string.sell_missing_installment_amount),
     DiscountAmount(R.string.sell_missing_discount),
     DiscountOverPaid(R.string.sell_missing_discount_over_paid),
     ContractPages(R.string.sell_missing_contract_pages),
     PaymentSchedule(R.string.sell_missing_payment_schedule),
     UnitPlan(R.string.sell_missing_unit_plan),
+    UnitLocation(R.string.sell_missing_unit_location),
     Rules(R.string.sell_missing_rules)
 }
 
@@ -49,7 +56,7 @@ enum class SellMissing(@StringRes val label: Int) {
 data class PickedFile(val uri: String, val name: String)
 
 /**
- * The papers the review needs, as on iOS (the website also asks for a location screenshot). [docType] is the
+ * The papers the review needs, as the website asks for them. [docType] is the
  * backend's DocumentType the upload will send; [max] is how many files the card takes.
  */
 enum class SellDocument(
@@ -65,7 +72,13 @@ enum class SellDocument(
         docType = 1
     ),
     PaymentSchedule(R.string.sell_doc_schedule, R.string.sell_doc_annex_text, max = 1, docType = 6),
-    UnitPlan(R.string.sell_doc_plan, R.string.sell_doc_annex_text, max = 1, docType = 7)
+    UnitPlan(R.string.sell_doc_plan, R.string.sell_doc_annex_text, max = 1, docType = 7),
+    UnitLocation(
+        R.string.sell_doc_location,
+        R.string.sell_doc_annex_text,
+        max = 1,
+        docType = 8
+    )
 }
 
 /** The three rules the seller ticks before sending. */
@@ -93,12 +106,15 @@ data class SellPapers(
 enum class SellToggle { Fines, Discount, Negotiable, Swap }
 
 /** An amount field of the money step, in EGP. */
-enum class SellAmount { ContractPrice, Paid, Fines, MarketPrice, Discount }
+enum class SellAmount { ContractPrice, Paid, Installment, Fines, MarketPrice, Discount }
 
 /** The money step's answers. Amounts are null while empty. */
 data class SellMoneyAnswers(
     val contractPrice: Long? = null,
     val paid: Long? = null,
+    // Asked only while part of the price is still owed to the developer.
+    val installmentFrequency: InstallmentFrequency? = null,
+    val installmentValue: Long? = null,
     val hasFines: Boolean = false,
     val fines: Long? = null,
     /** The developer's price for the same unit today (optional). */
@@ -109,6 +125,22 @@ data class SellMoneyAnswers(
     val swap: Boolean = false,
     val swapTarget: String = ""
 ) {
+    /** What is still owed to the developer, or null when nothing is (or the amounts are not in yet). */
+    val remaining: Long?
+        get() {
+            val contract = contractPrice ?: return null
+            val paid = paid ?: return null
+            return (contract - paid).takeIf { paid > 0 && it > 0 }
+        }
+
+    /** The website's count: what is left over one installment, rounded; null until both are in. */
+    val installmentsLeft: Int?
+        get() {
+            val left = remaining ?: return null
+            val value = installmentValue?.takeIf { it > 0 } ?: return null
+            return Math.round(left.toDouble() / value).toInt()
+        }
+
     /** "What you'll get back"; arrears always come off, as the website's default deducts them from the price. */
     val payout: SellPayout?
         get() = SellPayout.of(
@@ -121,6 +153,7 @@ data class SellMoneyAnswers(
     fun amount(field: SellAmount): Long? = when (field) {
         SellAmount.ContractPrice -> contractPrice
         SellAmount.Paid -> paid
+        SellAmount.Installment -> installmentValue
         SellAmount.Fines -> fines
         SellAmount.MarketPrice -> marketPrice
         SellAmount.Discount -> discountAmount
@@ -171,6 +204,9 @@ data class SellState(
     val step: SellStep = SellStep.Details,
     val ownerName: String = "",
     val ownerMobile: String = "",
+    /** "The number you'd like us to call": optional, any country. */
+    val ownerAltPhone: PhoneInput = PhoneInput(),
+    val ownerNationality: PhoneCountry = PhoneCountry.Default,
     val unit: SellUnitAnswers = SellUnitAnswers(),
     val money: SellMoneyAnswers = SellMoneyAnswers(),
     val papers: SellPapers = SellPapers(),
@@ -190,6 +226,12 @@ sealed interface SellIntent {
     data class NameChanged(val value: String) : SellIntent
 
     data class MobileChanged(val value: String) : SellIntent
+
+    data class AltPhoneChanged(val value: String) : SellIntent
+
+    data class AltPhoneCountryChanged(val country: PhoneCountry) : SellIntent
+
+    data class NationalitySelected(val country: PhoneCountry) : SellIntent
 
     data object AreaMenuOpened : SellIntent
 
@@ -231,6 +273,8 @@ sealed interface SellIntent {
 
     /** [value] is what was typed; anything but digits is dropped. */
     data class AmountChanged(val field: SellAmount, val value: String) : SellIntent
+
+    data class InstallmentFrequencySelected(val frequency: InstallmentFrequency) : SellIntent
 
     data class Toggled(val toggle: SellToggle, val on: Boolean) : SellIntent
 

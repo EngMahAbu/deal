@@ -1,11 +1,13 @@
 package com.korashigroup.deal.feature.sell.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,11 +46,13 @@ import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.ui.AmountTransformation
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.util.formatNumber
+import com.korashigroup.deal.feature.sell.domain.InstallmentFrequency
 import com.korashigroup.deal.feature.sell.domain.SellPayout
 
 // The website's sample amounts in the empty fields.
 private const val EXAMPLE_CONTRACT = 5_000_000L
 private const val EXAMPLE_PAID = 1_500_000L
+private const val EXAMPLE_INSTALLMENT = 125_000L
 private const val EXAMPLE_FINES = 80_000L
 private const val EXAMPLE_MARKET = 9_000_000L
 private const val EXAMPLE_DISCOUNT = 100_000L
@@ -88,6 +92,7 @@ internal fun MoneyStep(state: SellState, onIntent: (SellIntent) -> Unit) {
             ),
             hintIsWarning = paidLooksSmall
         )
+        money.remaining?.let { InstallmentFields(it, state, onIntent) }
         ToggleCard(
             toggle = SellToggle.Fines,
             title = stringResource(R.string.sell_fines_title),
@@ -160,6 +165,88 @@ internal fun MoneyStep(state: SellState, onIntent: (SellIntent) -> Unit) {
     }
 }
 
+/**
+ * While part of the price is still owed (as on the website): what is left, the installment type and amount, and
+ * how many installments are left (left ÷ one installment). The two worked-out values are read-only.
+ */
+@Composable
+private fun InstallmentFields(remaining: Long, state: SellState, onIntent: (SellIntent) -> Unit) {
+    val money = state.money
+    val frequencies = InstallmentFrequency.entries.map { it to stringResource(it.label) }
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)) {
+        ReadOnlyField(
+            label = stringResource(R.string.sell_remaining),
+            value = formatNumber(remaining),
+            suffix = stringResource(R.string.sell_egp),
+            hint = stringResource(R.string.sell_remaining_hint)
+        )
+        MenuPicker(
+            label = stringResource(R.string.sell_installment_type),
+            value = money.installmentFrequency?.let { stringResource(it.label) },
+            placeholder = stringResource(R.string.sell_installment_type_choose),
+            items = frequencies,
+            itemLabel = { it.second },
+            onSelect = { onIntent(SellIntent.InstallmentFrequencySelected(it.first)) },
+            isError = SellMissing.InstallmentType in state.missing
+        )
+        AmountField(
+            field = SellAmount.Installment,
+            label = stringResource(R.string.sell_installment_amount),
+            example = EXAMPLE_INSTALLMENT,
+            state = state,
+            onIntent = onIntent
+        )
+        ReadOnlyField(
+            label = stringResource(R.string.sell_installments_left),
+            value = money.installmentsLeft?.let { formatNumber(it.toLong()) }
+                ?: stringResource(R.string.sell_installments_left_empty),
+            hint = stringResource(R.string.sell_installments_left_hint)
+        )
+    }
+}
+
+/** A worked-out value in the website's sand-coloured, non-editable field. */
+@Composable
+private fun ReadOnlyField(label: String, value: String, hint: String, suffix: String? = null) {
+    val colors = DealTheme.colors
+    Column {
+        FieldLabel(label, required = false)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = DealSize.fieldHeight)
+                .clip(MaterialTheme.shapes.medium)
+                .background(colors.sandSoft)
+                .border(
+                    BorderStroke(DealSize.border, colors.fieldBorder),
+                    MaterialTheme.shapes.medium
+                )
+                .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                value,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.ink,
+                modifier = Modifier.weight(1f)
+            )
+            if (suffix != null) {
+                Text(suffix, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+            }
+        }
+        Hint(hint, warning = false)
+    }
+}
+
+private val InstallmentFrequency.label: Int
+    @StringRes get() = when (this) {
+        InstallmentFrequency.Monthly -> R.string.sell_installment_monthly
+        InstallmentFrequency.Quarterly -> R.string.sell_installment_quarterly
+        InstallmentFrequency.SemiAnnual -> R.string.sell_installment_semi_annual
+        InstallmentFrequency.Annual -> R.string.sell_installment_annual
+    }
+
 /** An EGP amount: digits only, shown with commas, the currency at the end and "e.g. 1,500,000" while empty. */
 @Composable
 private fun AmountField(
@@ -174,6 +261,8 @@ private fun AmountField(
 ) {
     val missing = when (field) {
         SellAmount.ContractPrice -> SellMissing.ContractPrice in state.missing
+
+        SellAmount.Installment -> SellMissing.InstallmentAmount in state.missing
 
         SellAmount.Paid ->
             SellMissing.Paid in state.missing ||

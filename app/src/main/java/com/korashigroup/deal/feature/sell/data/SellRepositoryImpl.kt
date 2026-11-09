@@ -127,6 +127,8 @@ class SellRepositoryImpl @Inject constructor(
 private fun SellSubmission.toDto() = SellFormDto(
     ownerName = ownerName,
     ownerPhone = ownerPhone,
+    ownerAltPhone = ownerAltPhone,
+    ownerNationality = ownerNationality,
     regionId = regionId,
     region = region,
     subAreaId = subAreaId,
@@ -142,6 +144,10 @@ private fun SellSubmission.toDto() = SellFormDto(
     deliveryDate = deliveryDate,
     contractPrice = contractPrice.toDouble(),
     paidAmount = paid.toDouble(),
+    installmentFrequency = installments?.frequency,
+    installmentValue = (installments?.value ?: 0L).toDouble(),
+    installmentsRemainingCount = installments?.count ?: 0,
+    installmentPeriodYears = (installments?.years ?: 0).toDouble(),
     hasLatePenalties = hasFines,
     latePenaltiesAmount = fines.toDouble(),
     // The website's default: arrears come off the seller's payout on transfer day.
