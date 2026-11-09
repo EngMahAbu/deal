@@ -7,7 +7,6 @@ import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.core.ui.messageRes
-import com.korashigroup.deal.core.util.MobileNumber
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -18,8 +17,12 @@ class LoginViewModel @Inject constructor(private val sessionRepository: SessionR
     override fun onIntent(intent: LoginIntent) {
         when (intent) {
             is LoginIntent.MobileChanged -> setState {
+                copy(mobile = mobile.typed(intent.value), mobileError = null, formError = null)
+            }
+
+            is LoginIntent.CountryChanged -> setState {
                 copy(
-                    mobile = MobileNumber.normalize(intent.value),
+                    mobile = mobile.withCountry(intent.country),
                     mobileError = null,
                     formError = null
                 )
@@ -42,11 +45,7 @@ class LoginViewModel @Inject constructor(private val sessionRepository: SessionR
     private fun submit() {
         val state = currentState
         if (state.submitting) return
-        val mobileError = when {
-            state.mobile.isEmpty() -> R.string.auth_error_mobile_required
-            !MobileNumber.isValid(state.mobile) -> R.string.auth_error_mobile_invalid
-            else -> null
-        }
+        val mobileError = state.mobile.error
         val passwordError = R.string.auth_error_password_required.takeIf {
             state.password.isEmpty()
         }
@@ -56,7 +55,7 @@ class LoginViewModel @Inject constructor(private val sessionRepository: SessionR
         }
         setState { copy(submitting = true, formError = null) }
         viewModelScope.launch {
-            when (val result = sessionRepository.login(state.mobile, state.password)) {
+            when (val result = sessionRepository.login(state.mobile.full, state.password)) {
                 is ApiResult.Success -> {
                     setState { copy(submitting = false) }
                     sendEffect(LoginEffect.LoggedIn)

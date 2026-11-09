@@ -6,7 +6,6 @@ import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.MviViewModel
-import com.korashigroup.deal.core.util.MobileNumber
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -26,8 +25,12 @@ class RegisterViewModel @Inject constructor(private val sessionRepository: Sessi
             }
 
             is RegisterIntent.MobileChanged -> setState {
+                copy(mobile = mobile.typed(intent.value), mobileError = null, formError = null)
+            }
+
+            is RegisterIntent.CountryChanged -> setState {
                 copy(
-                    mobile = MobileNumber.normalize(intent.value),
+                    mobile = mobile.withCountry(intent.country),
                     mobileError = null,
                     formError = null
                 )
@@ -72,11 +75,7 @@ class RegisterViewModel @Inject constructor(private val sessionRepository: Sessi
         val state = currentState
         if (state.submitting) return
         val nameError = R.string.register_error_name.takeIf { state.name.trim().length < NAME_MIN }
-        val mobileError = when {
-            state.mobile.isEmpty() -> R.string.auth_error_mobile_required
-            !MobileNumber.isValid(state.mobile) -> R.string.auth_error_mobile_invalid
-            else -> null
-        }
+        val mobileError = state.mobile.error
         val passwordError = R.string.register_error_password_short.takeIf {
             state.password.length <
                 PASSWORD_MIN
@@ -110,7 +109,7 @@ class RegisterViewModel @Inject constructor(private val sessionRepository: Sessi
         viewModelScope.launch {
             val result = sessionRepository.startRegistration(
                 state.name.trim(),
-                state.mobile,
+                state.mobile.full,
                 state.password
             )
             when (result) {
@@ -145,7 +144,7 @@ class RegisterViewModel @Inject constructor(private val sessionRepository: Sessi
                 val result =
                     sessionRepository.register(
                         state.name.trim(),
-                        state.mobile,
+                        state.mobile.full,
                         state.password,
                         state.code
                     )

@@ -31,6 +31,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealPhoneField
 import com.korashigroup.deal.core.designsystem.component.DealTextField
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
@@ -38,6 +39,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.CollectEffects
+import com.korashigroup.deal.core.ui.PhoneInput
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.formatNumber
 
@@ -117,15 +119,15 @@ private fun ColumnScope.DetailsStep(
         enabled = !state.submitting,
         imeAction = ImeAction.Next
     )
-    DealTextField(
-        value = state.mobile,
+    DealPhoneField(
+        value = state.mobile.number,
         onValueChange = { onIntent(RegisterIntent.MobileChanged(it)) },
+        country = state.mobile.country,
+        onCountryChange = { onIntent(RegisterIntent.CountryChanged(it)) },
         label = stringResource(R.string.auth_mobile_label),
-        placeholder = stringResource(R.string.auth_mobile_placeholder),
         isError = state.mobileError != null,
         errorMessage = state.mobileError?.let { stringResource(it) },
         enabled = !state.submitting,
-        keyboardType = KeyboardType.Phone,
         imeAction = ImeAction.Next
     )
     DealTextField(
@@ -185,8 +187,9 @@ private fun ColumnScope.CodeStep(
         text = buildAnnotatedString {
             append(stringResource(R.string.verify_sent_to))
             append(' ')
+            // The left-to-right isolate keeps "+966…" from showing as "…966+" inside the Arabic sentence.
             withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = colors.ink)) {
-                append(state.mobile)
+                append("${LTR_ISOLATE}${state.mobile.full}${POP_ISOLATE}")
             }
         },
         style = MaterialTheme.typography.bodyLarge,
@@ -239,6 +242,10 @@ private fun FormError(error: DataError?) {
     )
 }
 
+// Unicode LEFT-TO-RIGHT ISOLATE and POP DIRECTIONAL ISOLATE, from code points so lint's BidiSpoofing check stays quiet.
+private val LTR_ISOLATE = Char(0x2066)
+private val POP_ISOLATE = Char(0x2069)
+
 @DealPreviews
 @Composable
 private fun RegisterDetailsPreview() {
@@ -250,7 +257,11 @@ private fun RegisterDetailsPreview() {
 private fun RegisterCodePreview() {
     DealPreviewSurface {
         RegisterContent(
-            RegisterState(step = RegisterStep.Code, mobile = "01104581052", resendSeconds = 57),
+            RegisterState(
+                step = RegisterStep.Code,
+                mobile = PhoneInput(number = "01104581052"),
+                resendSeconds = 57
+            ),
             onIntent = {}
         )
     }
@@ -263,7 +274,7 @@ private fun RegisterErrorsPreview() {
         RegisterContent(
             RegisterState(
                 name = "H",
-                mobile = "0115",
+                mobile = PhoneInput(number = "0115"),
                 nameError = R.string.register_error_name,
                 mobileError = R.string.auth_error_mobile_invalid,
                 formError = DataError.Validation(message = "الرقم ده عليه حساب بالفعل.")

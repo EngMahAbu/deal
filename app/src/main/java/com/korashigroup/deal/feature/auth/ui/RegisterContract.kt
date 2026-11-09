@@ -1,7 +1,9 @@
 package com.korashigroup.deal.feature.auth.ui
 
 import androidx.annotation.StringRes
+import com.korashigroup.deal.core.model.PhoneCountry
 import com.korashigroup.deal.core.network.DataError
+import com.korashigroup.deal.core.ui.PhoneInput
 
 /** The two sheets of sign-up on iOS: the details form, then the texted code. */
 enum class RegisterStep { Details, Code }
@@ -9,7 +11,7 @@ enum class RegisterStep { Details, Code }
 data class RegisterState(
     val step: RegisterStep = RegisterStep.Details,
     val name: String = "",
-    val mobile: String = "",
+    val mobile: PhoneInput = PhoneInput(),
     val password: String = "",
     val confirmPassword: String = "",
     val code: String = "",
@@ -29,6 +31,8 @@ sealed interface RegisterIntent {
     data class NameChanged(val value: String) : RegisterIntent
 
     data class MobileChanged(val value: String) : RegisterIntent
+
+    data class CountryChanged(val country: PhoneCountry) : RegisterIntent
 
     data class PasswordChanged(val value: String) : RegisterIntent
 

@@ -22,18 +22,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealPhoneField
 import com.korashigroup.deal.core.designsystem.component.DealTextField
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.CollectEffects
+import com.korashigroup.deal.core.ui.PhoneInput
 
 /**
  * Log in with mobile number and password, after the iOS sheet (screenshot IMG_1078). iOS presents it as a sheet;
@@ -88,15 +89,15 @@ fun LoginContent(
                 .padding(horizontal = DealSpacing.xxl, vertical = DealSpacing.xxl),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
         ) {
-            DealTextField(
-                value = state.mobile,
+            DealPhoneField(
+                value = state.mobile.number,
                 onValueChange = { onIntent(LoginIntent.MobileChanged(it)) },
+                country = state.mobile.country,
+                onCountryChange = { onIntent(LoginIntent.CountryChanged(it)) },
                 label = stringResource(R.string.auth_mobile_label),
-                placeholder = stringResource(R.string.auth_mobile_placeholder),
                 isError = state.mobileError != null,
                 errorMessage = state.mobileError?.let { stringResource(it) },
                 enabled = !state.submitting,
-                keyboardType = KeyboardType.Phone,
                 imeAction = ImeAction.Next
             )
             DealTextField(
@@ -169,7 +170,7 @@ private fun LoginContentErrorsPreview() {
     DealPreviewSurface {
         LoginContent(
             LoginState(
-                mobile = "0115",
+                mobile = PhoneInput(number = "0115"),
                 mobileError = R.string.auth_error_mobile_invalid,
                 formError = R.string.login_error_wrong_credentials
             ),

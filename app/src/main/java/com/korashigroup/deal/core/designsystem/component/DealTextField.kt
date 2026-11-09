@@ -26,6 +26,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
@@ -59,9 +60,16 @@ fun DealTextField(
     isPassword: Boolean = false,
     /** Muted text at the end of the field, such as a currency ("EGP"). */
     suffix: String? = null,
-    visualTransformation: VisualTransformation = VisualTransformation.None
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    /** Content at the start of the field, such as a country code; replaces [leadingIcon]. */
+    leadingContent: (@Composable () -> Unit)? = null,
+    /** Lays the text out left to right in Arabic too, for numbers such as phones. */
+    ltrInput: Boolean = false
 ) {
     val colors = DealTheme.colors
+    val textStyle = MaterialTheme.typography.labelMedium.let {
+        if (ltrInput) it.copy(textDirection = TextDirection.Ltr) else it
+    }
     // A password field brings its own show/hide eye (iOS), which replaces any trailing icon.
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val trailing: (@Composable () -> Unit)? = when {
@@ -117,12 +125,12 @@ fun DealTextField(
             enabled = enabled,
             singleLine = singleLine,
             isError = isError,
-            textStyle = MaterialTheme.typography.labelMedium,
+            textStyle = textStyle,
             placeholder = placeholder?.let {
                 {
                     Text(
                         text = it,
-                        style = MaterialTheme.typography.labelMedium,
+                        style = textStyle,
                         color = colors.ink.copy(alpha = PLACEHOLDER_ALPHA),
                         // One line with an ellipsis, like iOS ("Compound, devel…"), so a long hint never grows the field.
                         maxLines = if (singleLine) 1 else Int.MAX_VALUE,
@@ -130,7 +138,7 @@ fun DealTextField(
                     )
                 }
             },
-            leadingIcon = leadingIcon?.let {
+            leadingIcon = leadingContent ?: leadingIcon?.let {
                 { Icon(it, contentDescription = null, Modifier.size(DealSize.iconMedium)) }
             },
             trailingIcon = trailing,

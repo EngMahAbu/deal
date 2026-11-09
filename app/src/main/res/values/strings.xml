@@ -681,7 +681,6 @@
     <!-- Auth: Login (iOS IMG_1078) -->
     <string name="login_title">تسجيل الدخول</string>
     <string name="auth_mobile_label">رقم الموبايل</string>
-    <string name="auth_mobile_placeholder">01xxxxxxxxx</string>
     <string name="auth_password_label">كلمة المرور</string>
     <string name="login_forgot_password">نسيت كلمة المرور؟</string>
     <string name="login_submit">دخول</string>
@@ -689,6 +688,7 @@
     <string name="login_create_account">اعمل حساب جديد</string>
     <string name="auth_error_mobile_required">اكتب رقم الموبايل.</string>
     <string name="auth_error_mobile_invalid">اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 01.</string>
+    <string name="auth_error_mobile_invalid_international">اكتب رقم موبايل صحيح.</string>
     <string name="auth_error_password_required">اكتب كلمة المرور.</string>
     <string name="login_error_wrong_credentials">رقم الموبايل أو كلمة المرور غير صحيحة.</string>
     <!-- Create account and Confirm your number (iOS IMG_1080, IMG_1144-1148; Arabic from the website) -->
@@ -1518,4 +1518,31 @@
     <string name="thanks_whatsapp_msg_generic">مرحباً ديل، بخصوص طلبي رقم %1$s</string>
     <string name="thanks_button_home">العودة للرئيسية</string>
     <string name="thanks_button_done">تمام</string>
+    <!-- Phone field with country code (DealPhoneField); countries and order from the website -->
+    <string name="phone_country_code">كود الدولة</string>
+    <string name="phone_placeholder_egypt">01xxxxxxxxx</string>
+    <string name="phone_placeholder_international">xxxxxxxxx</string>
+    <string name="country_eg">مصر</string>
+    <string name="country_sa">السعودية</string>
+    <string name="country_ae">الإمارات</string>
+    <string name="country_kw">الكويت</string>
+    <string name="country_qa">قطر</string>
+    <string name="country_bh">البحرين</string>
+    <string name="country_om">عُمان</string>
+    <string name="country_jo">الأردن</string>
+    <string name="country_lb">لبنان</string>
+    <string name="country_ps">فلسطين</string>
+    <string name="country_sy">سوريا</string>
+    <string name="country_iq">العراق</string>
+    <string name="country_ye">اليمن</string>
+    <string name="country_sd">السودان</string>
+    <string name="country_ly">ليبيا</string>
+    <string name="country_tn">تونس</string>
+    <string name="country_dz">الجزائر</string>
+    <string name="country_ma">المغرب</string>
+    <string name="country_us">أمريكا / كندا</string>
+    <string name="country_gb">بريطانيا</string>
+    <string name="country_de">ألمانيا</string>
+    <string name="country_fr">فرنسا</string>
+    <string name="country_it">إيطاليا</string>
 </resources>

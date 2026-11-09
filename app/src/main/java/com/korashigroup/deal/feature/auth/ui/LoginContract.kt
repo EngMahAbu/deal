@@ -1,9 +1,11 @@
 package com.korashigroup.deal.feature.auth.ui
 
 import androidx.annotation.StringRes
+import com.korashigroup.deal.core.model.PhoneCountry
+import com.korashigroup.deal.core.ui.PhoneInput
 
 data class LoginState(
-    val mobile: String = "",
+    val mobile: PhoneInput = PhoneInput(),
     val password: String = "",
     @StringRes val mobileError: Int? = null,
     @StringRes val passwordError: Int? = null,
@@ -14,6 +16,8 @@ data class LoginState(
 
 sealed interface LoginIntent {
     data class MobileChanged(val value: String) : LoginIntent
+
+    data class CountryChanged(val country: PhoneCountry) : LoginIntent
 
     data class PasswordChanged(val value: String) : LoginIntent
 

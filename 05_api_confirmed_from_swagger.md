@@ -20,6 +20,8 @@ Auth: `Authorization: Bearer <JWT>`. `/api/admin/*` is the staff dashboard and i
 AuthResponse = `{accessToken, refreshToken, expiresAt, user: UserDto, isNewUser}`.
 UserDto = `{id (uuid), fullName, phone, email, role, isPhoneVerified, avatarUrl, createdAt}`.
 
+`phone` format (not in Swagger; read from the website's bundle, 2026-11-09): Egyptian numbers as 11 digits `01xxxxxxxxx`, any other country as `+<code><number>` without the local leading 0 (`+966501234567`). The website accepts `^(01\d{9}|\+[1-9]\d{7,13})$` and offers 23 country codes (Egypt first). The app builds the same value in `core/util/MobileNumber.compose`. Not yet tried against the live API with a non-Egyptian number (that needs a register, which sends a real SMS).
+
 ## Units, lookups, locations (no auth)
 | Method | Path | Notes |
 |---|---|---|
