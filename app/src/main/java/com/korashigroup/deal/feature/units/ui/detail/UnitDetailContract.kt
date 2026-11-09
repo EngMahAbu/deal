@@ -91,7 +91,7 @@ sealed interface UnitDetailEffect {
 
     data class ShareUnit(val unit: UnitListing) : UnitDetailEffect
 
-    /** Saving or booking viewing needs an account: while signed out opens Login. */
+    /** Saving, booking a viewing and asking on WhatsApp need an account: while signed out opens Login. */
     data object OpenLogin : UnitDetailEffect
 
     data class OpenThanks(val inquiryId: Int, val unitCode: String?) : UnitDetailEffect

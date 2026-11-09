@@ -104,8 +104,11 @@ class UnitDetailViewModel @Inject constructor(
 
             UnitDetailIntent.BookingSubmitClicked -> submitBooking()
 
-            UnitDetailIntent.WhatsAppClicked ->
-                unit?.let { sendEffect(UnitDetailEffect.OpenWhatsApp(it, viewing = false)) }
+            // Signed out it opens Login first, as the website does for this link.
+            UnitDetailIntent.WhatsAppClicked -> when {
+                currentState.user == null -> sendEffect(UnitDetailEffect.OpenLogin)
+                unit != null -> sendEffect(UnitDetailEffect.OpenWhatsApp(unit, viewing = false))
+            }
 
             UnitDetailIntent.OwnUnitClicked -> sendEffect(UnitDetailEffect.OpenSell)
 

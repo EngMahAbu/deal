@@ -139,6 +139,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_images)
     val CalendarPlus: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar_plus)
+    val CalendarCheck: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar_check)
     val Calendar: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar)
     val BedDouble: ImageVector

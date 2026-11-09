@@ -23,7 +23,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +48,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
@@ -293,7 +294,7 @@ private fun PillButton(
 
 /**
  * The navy price card: the discount banner, cash now (and what the owner paid), negotiable note, the rough monthly
- * installment, then Book a free viewing and Ask on WhatsApp.
+ * installment, then I'm interested in buying (opens the booking sheet) and Ask on WhatsApp.
  */
 @Composable
 internal fun PriceCard(
@@ -376,28 +377,13 @@ internal fun PriceCard(
             Amount(compactAmount(unit.monthlyInstallment), MaterialTheme.typography.headlineSmall)
         }
         Spacer(Modifier.height(DealSpacing.xxs))
-        Button(
+        DealButton(
+            text = stringResource(R.string.unit_detail_book_viewing),
             onClick = { onIntent(UnitDetailIntent.BookViewingClicked) },
-            shape = RoundedCornerShape(DealRadius.xxl),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = colors.surface,
-                contentColor = colors.brand
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(DealSize.buttonHeight)
-        ) {
-            Icon(
-                DealIcons.CalendarPlus,
-                contentDescription = null,
-                modifier = Modifier.size(DealSize.iconLarge)
-            )
-            Text(
-                stringResource(R.string.unit_detail_book_viewing),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = DealSpacing.sm)
-            )
-        }
+            variant = DealButtonVariant.Accent,
+            leadingIcon = DealIcons.CalendarCheck,
+            modifier = Modifier.fillMaxWidth()
+        )
         OutlinedButton(
             onClick = { onIntent(UnitDetailIntent.WhatsAppClicked) },
             shape = RoundedCornerShape(DealRadius.xxl),
