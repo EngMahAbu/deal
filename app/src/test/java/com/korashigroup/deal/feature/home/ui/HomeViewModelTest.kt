@@ -5,7 +5,6 @@ import app.cash.turbine.test
 import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.BuySearch
-import com.korashigroup.deal.core.model.DELIVERY_READY_NOW
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.UnitFilters
@@ -96,41 +95,9 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `quick search hands its filters to Buy`() = runTest {
-        val viewModel = viewModel()
-        viewModel.onIntent(HomeIntent.QueryChanged(" Palm "))
-        viewModel.onIntent(HomeIntent.QuickRegionPicked(1))
-        viewModel.onIntent(HomeIntent.QuickCategoryPicked("سكني"))
-        // Only the moved slider limits the search; the untouched one means no limit, as on the website.
-        viewModel.onIntent(HomeIntent.QuickMonthlyChanged(50_000))
-
-        viewModel.effects.test {
-            viewModel.onIntent(HomeIntent.SearchClicked)
-            assertEquals(HomeEffect.OpenBuy, awaitItem())
-        }
-        assertEquals(
-            BuySearch(
-                UnitFilters(
-                    query = "Palm",
-                    regionIds = listOf(1),
-                    categories = listOf("سكني")
-                ),
-                budget = Budget(Budget.CashRange.last, 50_000)
-            ),
-            requests.consume()
-        )
-        assertNull(requests.consume())
-    }
-
-    @Test
     fun `shortcuts open Buy with the website's searches`() = runTest {
         val viewModel = viewModel()
         val expected = listOf(
-            HomeIntent.QuickChipClicked(QuickChip.TopDeals) to
-                BuySearch(UnitFilters(discounted = true), UnitSort.DEALS),
-            HomeIntent.QuickChipClicked(QuickChip.ReadyNow) to
-                BuySearch(UnitFilters(delivery = listOf(DELIVERY_READY_NOW))),
-            HomeIntent.QuickChipClicked(QuickChip.LowMonthly) to BuySearch(sort = UnitSort.MONTHLY),
             HomeIntent.RegionClicked(2) to BuySearch(UnitFilters(regionIds = listOf(2))),
             HomeIntent.DiscountedClicked to
                 BuySearch(UnitFilters(discounted = true), UnitSort.DEALS),

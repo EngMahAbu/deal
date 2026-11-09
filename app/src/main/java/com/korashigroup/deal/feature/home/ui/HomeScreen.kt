@@ -121,7 +121,6 @@ private fun BuyHomeContent(
     val dataReady = !state.isLoading && state.error == null
     LazyColumn(Modifier.fillMaxSize().testTag(HOME_BUY_LIST_TAG)) {
         item(key = "hero") { BuyHero() }
-        item(key = "quick-search") { QuickSearchCard(state, onIntent) }
         item(key = "steps") { StepsSection(buySteps()) }
         if (dataReady) {
             item(key = "regions") {

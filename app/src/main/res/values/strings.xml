@@ -74,19 +74,6 @@
     <string name="home_buy_point4" formatted="false">عمولتنا 1.25% من إجمالي قيمة الوحدة طبقًا للعقد، والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور</string>
 
     <!-- Home > Buy: quick search -->
-    <string name="home_search_placeholder">ابحث باسم الكمبوند أو المطور</string>
-    <string name="home_all_areas">كل المناطق</string>
-    <string name="home_all_activities">كل الأنشطة</string>
-    <string name="home_search">أبحث</string>
-    <string name="home_quick">بحث سريع:</string>
-    <string name="home_chip_top_deals">فرص مميزة</string>
-    <string name="home_chip_ready_now">استلام فوري</string>
-    <string name="home_chip_low_monthly">أقل قسط</string>
-    <string name="home_stat_zero">صفر</string>
-    <string name="home_stat_seller_fee">عمولة على البايع</string>
-    <string name="home_stat_overprice">أوفر على المشتري</string>
-    <string name="home_stat_bank_cheque">شيك مصرفي</string>
-    <string name="home_stat_at_developer">في مقر المطور</string>
 
     <!-- Home > Buy: regions -->
     <string name="home_regions_title">فين الفرص دلوقتي؟</string>

@@ -32,7 +32,6 @@ data class BuyHomeState(
     val error: DataError? = null,
     val regions: List<Region> = emptyList(),
     val categories: List<Category> = emptyList(),
-    val quickSearch: QuickSearch = QuickSearch(),
     val regionDeals: List<RegionDeals> = emptyList(),
     val budget: Budget = Budget.Default,
     val budgetMatches: Int = 0,
@@ -45,50 +44,13 @@ data class BuyHomeState(
     val faqExpanded: Int? = 0
 )
 
-/**
- * Home's quick search card. [cash] and [monthly] are its own sliders, null until moved: as on the website, only a
- * moved slider limits the search, and the other one then means "no limit".
- */
-data class QuickSearch(
-    val query: String = "",
-    val regionId: Int? = null,
-    val category: String? = null,
-    val cash: Long? = null,
-    val monthly: Long? = null
-) {
-    /** The budget the search applies, or null when neither slider was moved. */
-    val budget: Budget?
-        get() = if (cash == null && monthly == null) {
-            null
-        } else {
-            Budget(cash ?: Budget.CashRange.last, monthly ?: Budget.MonthlyRange.last)
-        }
-}
-
-/** Shortcut chips under the quick search, as on the website. */
-enum class QuickChip { TopDeals, ReadyNow, LowMonthly }
-
 sealed interface HomeIntent {
     data class TabSelected(val tab: HomeTab) : HomeIntent
 
     data object Retry : HomeIntent
 
-    data class QueryChanged(val query: String) : HomeIntent
-
-    data class QuickRegionPicked(val regionId: Int?) : HomeIntent
-
-    data class QuickCategoryPicked(val category: String?) : HomeIntent
-
-    data class QuickCashChanged(val cash: Long) : HomeIntent
-
-    data class QuickMonthlyChanged(val monthly: Long) : HomeIntent
-
     /** Opens a FAQ question, or closes it when it is already open. */
     data class FaqQuestionClicked(val index: Int) : HomeIntent
-
-    data object SearchClicked : HomeIntent
-
-    data class QuickChipClicked(val chip: QuickChip) : HomeIntent
 
     data class RegionClicked(val regionId: Int) : HomeIntent
 

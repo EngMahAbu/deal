@@ -11,7 +11,6 @@ import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.BuySearch
 import com.korashigroup.deal.core.model.CancellationEstimate
-import com.korashigroup.deal.core.model.DELIVERY_READY_NOW
 import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.UnitFilters
 import com.korashigroup.deal.core.model.UnitListing
@@ -67,22 +66,6 @@ class HomeViewModel @Inject constructor(
 
             HomeIntent.Retry -> load()
 
-            is HomeIntent.QueryChanged -> updateQuickSearch { copy(query = intent.query) }
-
-            is HomeIntent.QuickRegionPicked -> updateQuickSearch {
-                copy(regionId = intent.regionId)
-            }
-
-            is HomeIntent.QuickCategoryPicked -> updateQuickSearch {
-                copy(category = intent.category)
-            }
-
-            is HomeIntent.QuickCashChanged -> updateQuickSearch { copy(cash = intent.cash) }
-
-            is HomeIntent.QuickMonthlyChanged -> updateQuickSearch {
-                copy(monthly = intent.monthly)
-            }
-
             is HomeIntent.FaqQuestionClicked -> setState {
                 copy(
                     buy = buy.copy(
@@ -90,10 +73,6 @@ class HomeViewModel @Inject constructor(
                     )
                 )
             }
-
-            HomeIntent.SearchClicked -> openBuy(quickSearchRequest())
-
-            is HomeIntent.QuickChipClicked -> openBuy(intent.chip.search())
 
             is HomeIntent.RegionClicked -> openBuy(
                 BuySearch(UnitFilters(regionIds = listOf(intent.regionId)))
@@ -222,10 +201,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun updateQuickSearch(change: QuickSearch.() -> QuickSearch) {
-        setState { copy(buy = buy.copy(quickSearch = buy.quickSearch.change())) }
-    }
-
     private fun updateBudget(budget: Budget) {
         setState { copy(buy = buy.copy(budget = budget)) }
         recompute()
@@ -270,18 +245,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun quickSearchRequest(): BuySearch {
-        val search = currentState.buy.quickSearch
-        return BuySearch(
-            UnitFilters(
-                query = search.query.trim(),
-                regionIds = listOfNotNull(search.regionId),
-                categories = listOfNotNull(search.category)
-            ),
-            budget = search.budget
-        )
-    }
-
     private fun openBuy(search: BuySearch) {
         buySearchRequests.request(search)
         sendEffect(HomeEffect.OpenBuy)
@@ -290,11 +253,4 @@ class HomeViewModel @Inject constructor(
     private companion object {
         const val KEY_TAB = "home_tab"
     }
-}
-
-/** The website's quick chips: top deals, ready now, lowest monthly. */
-private fun QuickChip.search(): BuySearch = when (this) {
-    QuickChip.TopDeals -> BuySearch(UnitFilters(discounted = true), UnitSort.DEALS)
-    QuickChip.ReadyNow -> BuySearch(UnitFilters(delivery = listOf(DELIVERY_READY_NOW)))
-    QuickChip.LowMonthly -> BuySearch(sort = UnitSort.MONTHLY)
 }
