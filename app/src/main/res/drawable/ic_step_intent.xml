@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How it works Step 2 illustration from aqarnew-1.ai.studio (zm) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M22,15 a7,7 0 1 0 0.001,0 z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#1E3A5F"
+        android:fillColor="#141E3A5F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M9,50 c1,-9 6,-14 13,-14 s12,5 13,14"
+        android:strokeWidth="2.2"
+        android:strokeColor="#1E3A5F"
+        android:fillColor="#141E3A5F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M43,18 a6,6 0 1 0 0.001,0 z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FF8A3D"
+        android:fillColor="#26FF8A3D"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M33,50 c1,-8 5,-12 10,-12 s10,4 11,12"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FF8A3D"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

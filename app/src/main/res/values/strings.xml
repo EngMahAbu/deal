@@ -100,6 +100,10 @@
     </plurals>
     <string name="home_region_cash_from">كاش من %1$s</string>
     <string name="home_region_up_to">خصم لحد %1$s</string>
+    <string name="home_region_cash_from_prefix">كاش من</string>
+    <string name="home_region_up_to_prefix">خصم لحد</string>
+    <string name="home_region_up_to_suffix"></string>
+    <string name="home_region_soon">قريباً</string>
     <string name="compact_thousand">%1$s ألف</string>
     <string name="compact_million">%1$s مليون</string>
     <string name="currency_egp">ج.م</string>

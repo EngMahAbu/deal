@@ -133,10 +133,10 @@ private fun sellHeroContent() = HeroContent(
 
 @Composable
 internal fun sellSteps(): List<Step> = listOf(
-    Step(DealIcons.FileText, R.string.home_sell_step1_title, R.string.home_sell_step1_text),
-    Step(DealIcons.Users, R.string.home_sell_step2_title, R.string.home_sell_step2_text),
-    Step(DealIcons.FileSearch, R.string.home_sell_step3_title, R.string.home_sell_step3_text),
-    Step(DealIcons.Home, R.string.home_sell_step4_title, R.string.home_sell_step4_text)
+    Step(DealIcons.StepBudget, R.string.home_sell_step1_title, R.string.home_sell_step1_text),
+    Step(DealIcons.StepPapers, R.string.home_sell_step2_title, R.string.home_sell_step2_text),
+    Step(DealIcons.StepIntent, R.string.home_sell_step3_title, R.string.home_sell_step3_text),
+    Step(DealIcons.StepTransfer, R.string.home_sell_step4_title, R.string.home_sell_step4_text)
 )
 
 /** A white rounded card with the hairline border used all over Home. */

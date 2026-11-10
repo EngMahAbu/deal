@@ -42,9 +42,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
@@ -72,16 +75,18 @@ import com.korashigroup.deal.feature.home.domain.RegionDeals
 private val RegionPhotoSize = 120.dp
 private val OfferCardWidth = 300.dp
 
-/** Region photos the website uses, by the region's Arabic name (its JS `gw`). Others show a plain tile. */
+/** Region photos the website uses, by the region's Arabic name (its JS `Yw`). Others show a plain tile. */
 private val regionPhotos = mapOf(
     "قاهرة" to "1572252009286-268acec5ca0a",
     "جيزة" to "1600520611035-84157ad4084d",
     "إسكندرية" to "1633624646814-3a61ed3e2847",
     "دلتا" to "1500382017468-9049fed747ef",
     "الصعيد" to "1738829235767-83963c09647c",
-    "مدن القناة" to "1587634552378-199c247a85c5",
+    "مدن القناة" to "1635851801927-44c4d1c555af",
     "الساحل الشمالي" to "1507525428034-b723cf961d3e",
-    "العين السخنة" to "1519046904884-53103b34b206"
+    "العين السخنة" to "1519046904884-53103b34b206",
+    "البحر الأحمر" to "1722264219947-725d4e20ef23",
+    "جنوب سيناء" to "1661270288617-f3168c7a18be"
 ).mapValues { (_, id) ->
     "https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=320&h=320&q=70"
 }
@@ -301,13 +306,14 @@ private fun RegionItem(deals: RegionDeals, onClick: () -> Unit) {
     Column(
         Modifier
             .width(RegionPhotoSize + DealSpacing.xxl)
-            .clickable(role = Role.Button, onClick = onClick)
-            // The website dims regions with no units yet.
-            .alpha(if (deals.count > 0) 1f else 0.7f),
+            .clickable(role = Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
-        Box(contentAlignment = Alignment.BottomCenter) {
+        Box(
+            contentAlignment = Alignment.BottomCenter,
+            modifier = Modifier.alpha(if (deals.count > 0) 1f else 0.8f)
+        ) {
             AsyncImage(
                 model = regionPhotos[deals.region.name.ar],
                 contentDescription = null,
@@ -325,12 +331,12 @@ private fun RegionItem(deals: RegionDeals, onClick: () -> Unit) {
                         deals.count,
                         formatNumber(deals.count)
                     ),
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = colors.brandInk,
+                    color = colors.onBrand,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(colors.surface)
+                        .background(colors.brand)
                         .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xxs)
                 )
             }
@@ -344,18 +350,41 @@ private fun RegionItem(deals: RegionDeals, onClick: () -> Unit) {
         )
         if (deals.count > 0) {
             Text(
-                stringResource(R.string.home_region_cash_from, compactAmount(deals.minCash)),
+                buildAnnotatedString {
+                    append(stringResource(R.string.home_region_cash_from_prefix))
+                    append(" ")
+                    withStyle(SpanStyle(color = colors.brand, fontWeight = FontWeight.Bold)) {
+                        append(compactAmount(deals.minCash))
+                    }
+                },
                 style = MaterialTheme.typography.bodyMedium,
-                color = colors.inkSoft,
+                color = colors.muted,
                 textAlign = TextAlign.Center
             )
-        }
-        if (deals.maxDiscount > 0) {
+            if (deals.maxDiscount > 0) {
+                Text(
+                    buildAnnotatedString {
+                        append(stringResource(R.string.home_region_up_to_prefix))
+                        append(" ")
+                        withStyle(SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold)) {
+                            append(compactAmount(deals.maxDiscount))
+                        }
+                        val suffix = stringResource(R.string.home_region_up_to_suffix)
+                        if (suffix.isNotEmpty()) {
+                            append(" ")
+                            append(suffix)
+                        }
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.muted,
+                    textAlign = TextAlign.Center
+                )
+            }
+        } else {
             Text(
-                stringResource(R.string.home_region_up_to, compactAmount(deals.maxDiscount)),
+                stringResource(R.string.home_region_soon),
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.accent,
+                color = colors.muted,
                 textAlign = TextAlign.Center
             )
         }
