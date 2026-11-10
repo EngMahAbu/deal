@@ -179,7 +179,28 @@ private fun CheckPoint(text: String) {
                 modifier = Modifier.padding(DealSpacing.xs).size(DealSize.iconSmall)
             )
         }
-        Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.onBrand)
+        val annotatedText = buildAnnotatedString {
+            val pattern = Regex("""(مجاناً?|\bfree\b)""", RegexOption.IGNORE_CASE)
+            var lastIndex = 0
+            for (match in pattern.findAll(text)) {
+                if (match.range.first > lastIndex) {
+                    append(text.substring(lastIndex, match.range.first))
+                }
+                withStyle(
+                    SpanStyle(
+                        color = colors.accentLight,
+                        fontWeight = FontWeight.Bold
+                    )
+                ) {
+                    append(match.value)
+                }
+                lastIndex = match.range.last + 1
+            }
+            if (lastIndex < text.length) {
+                append(text.substring(lastIndex))
+            }
+        }
+        Text(annotatedText, style = MaterialTheme.typography.bodyLarge, color = colors.onBrand)
     }
 }
 

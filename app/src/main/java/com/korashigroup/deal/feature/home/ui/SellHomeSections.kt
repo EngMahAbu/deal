@@ -120,15 +120,7 @@ private fun sellHeroContent() = HeroContent(
         R.string.home_sell_point3,
         R.string.home_sell_point4
     ),
-    tiles = listOf(
-        HeroTile(
-            DealIcons.ShieldCheck,
-            R.string.home_sell_card1_title,
-            R.string.home_sell_card1_text
-        ),
-        HeroTile(DealIcons.Receipt, R.string.home_sell_card2_title, R.string.home_sell_card2_text),
-        HeroTile(DealIcons.EyeOff, R.string.home_sell_card3_title, R.string.home_sell_card3_text)
-    )
+    tiles = emptyList()
 )
 
 @Composable
@@ -200,7 +192,6 @@ internal fun IconButtonFilled(
 private fun SellPitchCard(onListUnit: () -> Unit) {
     PitchCard(
         title = stringResource(R.string.home_sell_pitch_title),
-        text = stringResource(R.string.home_sell_pitch_text),
         button = stringResource(R.string.home_sell_list_unit),
         icon = DealIcons.Tag,
         onClick = onListUnit
@@ -213,19 +204,22 @@ private fun SellPitchCard(onListUnit: () -> Unit) {
 @Composable
 internal fun PitchCard(
     title: String,
-    text: String,
     button: String,
     icon: ImageVector,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    text: String? = null
 ) {
     val colors = DealTheme.colors
-    HomeCard {
+    HomeCard(modifier) {
         Column(
             Modifier.padding(DealSpacing.xl),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             Text(title, style = MaterialTheme.typography.titleLarge, color = colors.ink)
-            Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+            if (text != null) {
+                Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+            }
             IconButtonFilled(
                 text = button,
                 icon = icon,
