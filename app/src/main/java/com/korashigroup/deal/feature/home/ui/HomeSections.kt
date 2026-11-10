@@ -271,19 +271,22 @@ fun BuyClosingCard(onSeeAll: () -> Unit, modifier: Modifier = Modifier) {
             onClick = onSeeAll,
             shape = RoundedCornerShape(DealRadius.xxl),
             colors = ButtonDefaults.buttonColors(
-                containerColor = colors.surface,
-                contentColor = colors.brand
+                containerColor = colors.accent,
+                contentColor = colors.onBrand
             ),
             modifier = Modifier.fillMaxWidth().height(DealSize.buttonHeight)
         ) {
             Icon(
                 DealIcons.Search,
                 contentDescription = null,
+                tint = colors.onBrand,
                 modifier = Modifier.size(DealSize.iconMedium)
             )
             Text(
                 stringResource(R.string.home_buy_cta_button),
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.onBrand,
                 modifier = Modifier.padding(start = DealSpacing.sm)
             )
         }
