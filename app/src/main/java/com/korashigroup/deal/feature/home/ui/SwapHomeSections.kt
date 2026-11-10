@@ -53,9 +53,9 @@ internal const val HOME_SWAP_LIST_TAG = "home_swap_list"
 /** Width of a card in the sideways list, as on Home > Buy; the next card peeks in at the edge. */
 private val SwapCardWidth = 300.dp
 
-// The website's illustrative swap: your unit has 1.5M paid, theirs 2M, so you pay the 500K difference.
-private const val EXAMPLE_YOURS_PAID = 1_500_000L
-private const val EXAMPLE_THEIRS_PAID = 2_000_000L
+// The website's illustrative swap: your unit is 4M, theirs 4.5M, so you pay the 500K difference.
+private const val EXAMPLE_YOURS_TODAY = 4_000_000L
+private const val EXAMPLE_THEIRS_TODAY = 4_500_000L
 
 // Home > Swap my unit, in the iOS order. Only the list of swappable units is live.
 @Composable
@@ -73,7 +73,7 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
             )
         }
         item(key = "steps") { StepsSection(swapSteps()) }
-        item(key = "only-on-deal") { OnlyOnDealSection(onSwap = swap) }
+        item(key = "only-on-deal") { OnlyOnDealSection() }
         if (!buy.isLoading && buy.error == null) {
             item(key = "units") {
                 SwapUnits(state, onIntent)
@@ -145,7 +145,7 @@ private fun swapSteps(): List<Step> = listOf(
 
 /** "Only on DEAL — Want a different unit? Swap it.": the pitch, three promises and a worked example. */
 @Composable
-private fun OnlyOnDealSection(onSwap: () -> Unit) {
+private fun OnlyOnDealSection() {
     val colors = DealTheme.colors
     Column(
         Modifier.fillMaxWidth().padding(DealSpacing.lg),
@@ -162,7 +162,7 @@ private fun OnlyOnDealSection(onSwap: () -> Unit) {
             style = MaterialTheme.typography.bodyLarge,
             color = colors.inkSoft
         )
-        listOf(R.string.home_swap_why1, R.string.home_swap_why2, R.string.home_swap_why3).forEach {
+        listOf(R.string.home_swap_why1, R.string.home_swap_why2).forEach {
             Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)) {
                 Icon(
                     DealIcons.ShieldCheck,
@@ -177,14 +177,6 @@ private fun OnlyOnDealSection(onSwap: () -> Unit) {
                 )
             }
         }
-        IconButtonFilled(
-            text = stringResource(R.string.home_swap_try),
-            icon = DealIcons.Repeat,
-            container = colors.brand,
-            content = colors.onBrand,
-            onClick = onSwap,
-            modifier = Modifier.fillMaxWidth()
-        )
         SwapExampleCard()
     }
 }
@@ -236,7 +228,7 @@ private fun SwapExampleCard() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
-            PaidBox(stringResource(R.string.home_swap_yours), compactAmount(EXAMPLE_YOURS_PAID))
+            PaidBox(stringResource(R.string.home_swap_yours), compactAmount(EXAMPLE_YOURS_TODAY))
             Icon(
                 DealIcons.ArrowLeftRight,
                 contentDescription = null,
@@ -246,7 +238,7 @@ private fun SwapExampleCard() {
                     .background(colors.brand)
                     .padding(DealSpacing.md)
             )
-            PaidBox(stringResource(R.string.home_swap_theirs), compactAmount(EXAMPLE_THEIRS_PAID))
+            PaidBox(stringResource(R.string.home_swap_theirs), compactAmount(EXAMPLE_THEIRS_TODAY))
         }
         Row(
             Modifier
@@ -259,11 +251,11 @@ private fun SwapExampleCard() {
             Text(
                 stringResource(R.string.home_swap_difference),
                 style = MaterialTheme.typography.titleMedium,
-                color = colors.onBrand,
+                color = colors.onBrand.copy(alpha = 0.7f),
                 modifier = Modifier.weight(1f)
             )
             Text(
-                compactAmount(EXAMPLE_THEIRS_PAID - EXAMPLE_YOURS_PAID),
+                compactAmount(EXAMPLE_THEIRS_TODAY - EXAMPLE_YOURS_TODAY),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.onBrand
@@ -271,13 +263,13 @@ private fun SwapExampleCard() {
             Text(
                 stringResource(R.string.currency_egp),
                 style = MaterialTheme.typography.bodySmall,
-                color = colors.onBrand,
+                color = colors.onBrand.copy(alpha = 0.6f),
                 modifier = Modifier.padding(start = DealSpacing.xs)
             )
         }
         Text(
             stringResource(R.string.home_swap_example_note),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
             color = colors.inkSoft
         )
     }
@@ -338,5 +330,5 @@ private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
 @DealPreviews
 @Composable
 private fun OnlyOnDealPreview() {
-    DealPreviewSurface { Box { OnlyOnDealSection(onSwap = {}) } }
+    DealPreviewSurface { Box { OnlyOnDealSection() } }
 }

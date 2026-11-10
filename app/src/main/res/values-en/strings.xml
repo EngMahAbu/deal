@@ -223,12 +223,12 @@
     <string name="home_swap_title">Want a different unit? Swap it.</string>
     <string name="home_swap_text">Find an owner who wants to swap with you: you take their unit, they take yours.</string>
     <string name="home_swap_why1">A lower monthly if yours is too heavy — or bigger, or elsewhere</string>
-    <string name="home_swap_why2">The difference is worked out after valuing both units at today\'s price, and we help you with the valuation</string>
+    <string name="home_swap_why2">The difference is worked out after valuing both units at today\'s price, and we help you with that</string>
     <string name="home_swap_why3">Only units whose owners genuinely want to swap — with their OK on yours before any move</string>
-    <string name="home_swap_yours">Your unit — paid</string>
-    <string name="home_swap_theirs">The other unit — paid</string>
+    <string name="home_swap_yours">Your unit — today\'s price</string>
+    <string name="home_swap_theirs">The other owner\'s unit — today\'s price</string>
     <string name="home_swap_difference">You pay only the difference</string>
-    <string name="home_swap_example_note">Illustrative. Theirs has more paid in, so you pay them the difference — the other way round, they pay you. The actual figure is set after both contracts are reviewed.</string>
+    <string name="home_swap_example_note">Illustrative. Theirs is priced higher, so you pay them the difference — the other way round, they pay you. The actual figure is set after both units are valued.</string>
     <string name="home_swap_units_count">Units whose owners want to swap</string>
     <string name="home_swap_cta_title">Your unit no longer fits?</string>
     <string name="home_swap_cta_text">Tell us your unit and what you want — we find someone to swap with.</string>

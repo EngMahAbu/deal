@@ -228,10 +228,10 @@
     <string name="home_swap_why1">وحدة قسطها أقل لو القسط تقل عليك — أو أكبر، أو في منطقة تانية</string>
     <string name="home_swap_why2">الفرق بيتحسب بعد تقييم سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم</string>
     <string name="home_swap_why3">وحدات أصحابها عايزين يبدّلوا فعلاً — وموافقتهم على وحدتك مضمونة قبل أي خطوة</string>
-    <string name="home_swap_yours">وحدتك أنت — المدفوع</string>
-    <string name="home_swap_theirs">وحدة الطرف التاني — المدفوع</string>
+    <string name="home_swap_yours">وحدتك — سعرها النهارده</string>
+    <string name="home_swap_theirs">وحدة اللي هيبدل معاك — سعرها النهارده</string>
     <string name="home_swap_difference">تدفع الفرق بس</string>
-    <string name="home_swap_example_note">مثال توضيحي. وحدته مدفوع فيها أكتر، فانت اللي بتدفعله الفرق — ولو العكس هو اللي بيدفعلك. الفرق الفعلي بيتحدد بعد مراجعة العقدين.</string>
+    <string name="home_swap_example_note">مثال توضيحي. وحدته سعرها أعلى، فانت اللي بتدفعله الفرق — ولو العكس هو اللي بيدفعلك. الفرق الفعلي بيتحدد بعد تقييم الوحدتين.</string>
     <string name="home_swap_units_count">وحدات أصحابها عايزين يبدّلوا</string>
     <string name="home_swap_cta_title">وحدتك مش مناسبة ليك؟</string>
     <string name="home_swap_cta_text">قولنا وحدتك وعاوز إيه، وإحنا ندوّرلك على اللي يبدّل معاك.</string>
