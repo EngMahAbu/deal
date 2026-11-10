@@ -172,7 +172,7 @@ private fun HeroBadge(text: String) {
 private fun CheckPoint(text: String) {
     val colors = DealTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-        Surface(shape = CircleShape, color = colors.accentLight, contentColor = colors.onBrand) {
+        Surface(shape = CircleShape, color = colors.accent, contentColor = colors.onBrand) {
             Icon(
                 DealIcons.Check,
                 contentDescription = null,
