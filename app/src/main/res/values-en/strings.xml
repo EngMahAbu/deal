@@ -175,6 +175,17 @@
     <string name="home_faq_withdraw_q">Can I back out after showing interest?</string>
     <string name="home_faq_withdraw_a">Yes. You can withdraw any time before signing the promise of sale, without paying us anything.</string>
 
+    <!-- Home > Sell: rules and FAQ -->
+    <string name="home_sell_rules_subtitle">Fixed rules on every unit you sell</string>
+    <string name="home_sell_rule_fee_title">Zero fee for you</string>
+    <string name="home_sell_rule_cheque_title">Paid by bank cheque</string>
+    <string name="home_sell_rule_arrears_title">Arrears are no obstacle</string>
+    <string name="home_sell_rule_privacy_title">Your name and number stay hidden</string>
+    <string name="home_sell_rule_buyers_title">Serious buyers only</string>
+    <string name="home_sell_rule_withdraw_title">You can withdraw</string>
+    <string name="home_sell_faq_fee_q">What is the fee, and who pays the fees?</string>
+    <string name="home_sell_faq_fee_a">You pay no fee. The developer\'s transfer fee is on the buyer. The disposal tax is on you: you receive the deposit from the buyer when the promise of sale is signed, and you pay the tax to the developer.</string>
+
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">Found one you like?</string>
     <string name="home_buy_cta_text">Tell us you want to buy from its page — the papers are checked before you pay anything.</string>
@@ -1186,13 +1197,13 @@
     <string name="faq_old_price_q">What does buying at the old contract price mean?</string>
     <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the original schedule. No overprice.</string>
     <string name="faq_arrears_q">I\'m behind and have fines — can I still sell?</string>
-    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer continues the contract.</string>
+    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer settles them with the developer. Nothing to pay before.</string>
     <string name="faq_money_back_q">Do I really get all my money back?</string>
-    <string name="faq_money_back_a">You get back everything you paid the developer minus the disposal tax, with no fee on you. Paid by bank cheque on transfer day.</string>
+    <string name="faq_money_back_a">You get back everything you paid the developer minus the disposal tax, with no fee for you. You receive the deposit from the buyer when the promise of sale is signed, and you pay the tax to the developer.</string>
     <string name="faq_keep_q">If I\'m better off keeping my unit, will you say so?</string>
-    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will say so, with no obligation.</string>
+    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will tell you — no commitment.</string>
     <string name="faq_privacy_q">Will people know I\'m selling?</string>
-    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and any buyer contacts us.</string>
+    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and buyers contact us first.</string>
     <string name="faq_swap_q">How does a swap work?</string>
     <string name="faq_swap_a">Pick a unit whose owner wants to swap. Once both owners agree and both contracts are checked, the transfer happens on the same day — the pricier unit takes the difference.</string>
     <string name="faq_protected_q">How am I protected?</string>

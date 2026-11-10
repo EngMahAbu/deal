@@ -179,6 +179,17 @@
     <string name="home_faq_withdraw_q">ينفع أنسحب بعد ما أقول إني مهتم؟</string>
     <string name="home_faq_withdraw_a">أيوه. تقدر تنسحب في أي وقت قبل توقيع عقد وعد البيع، ومن غير ما تدفع لينا حاجة.</string>
 
+    <!-- Home > Sell: rules and FAQ -->
+    <string name="home_sell_rules_subtitle">قواعد ثابتة تُطبَّق على كل وحدة تبيعها</string>
+    <string name="home_sell_rule_fee_title">بدون عمولة</string>
+    <string name="home_sell_rule_cheque_title">استلام بشيك مصرفي</string>
+    <string name="home_sell_rule_arrears_title">المتأخرات ليست عائقًا</string>
+    <string name="home_sell_rule_privacy_title">سرية بياناتك</string>
+    <string name="home_sell_rule_buyers_title">مشترون جادّون فقط</string>
+    <string name="home_sell_rule_withdraw_title">حرية الانسحاب</string>
+    <string name="home_sell_faq_fee_q">كام العمولة وعلى مين الرسوم؟</string>
+    <string name="home_sell_faq_fee_a">مفيش عمولة عليك. ورسوم التنازل عند المطور على المشتري. وضريبة التصرفات العقارية عليك، وبتستلم العربون من المشتري وقت توقيع عقد وعد البيع وبتدفع الضريبة للمطور.</string>
+
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">لقيت وحدة عاجباك؟</string>
     <string name="home_buy_cta_text">قولنا إنك مهتم بالشراء من صفحتها، والورق متراجع قبل ما تدفع حاجة.</string>
@@ -1195,13 +1206,13 @@
     <string name="faq_old_price_q">يعني إيه أشتري بسعر العقد القديم؟</string>
     <string name="faq_old_price_a">بتدفع للبايع اللي هو دفعه للمطور بالظبط، وتكمّل باقي الأقساط بنفس جدول العقد. من غير أي أوفر.</string>
     <string name="faq_arrears_q">عليا أقساط متأخرة وغرامات، ينفع أبيع؟</string>
-    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يكمّل العقد.</string>
+    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يسددها للمطور. مش محتاج تدفع حاجة قبلها.</string>
     <string name="faq_money_back_q">هسترد فلوسي كلها فعلاً؟</string>
-    <string name="faq_money_back_a">بتسترد كل اللي دفعته للمطور ناقص ضريبة التصرفات العقارية، ومن غير عمولة عليك. بشيك مصرفي يوم التنازل.</string>
+    <string name="faq_money_back_a">بتسترد كل اللي دفعته للمطور ناقص ضريبة التصرفات العقارية، ومن غير عمولة عليك. بتستلم العربون من المشتري وقت توقيع عقد وعد البيع، وبتدفع الضريبة للمطور.</string>
     <string name="faq_keep_q">لو الأحسن إني أكمّل أقساطي، هتقولولي؟</string>
     <string name="faq_keep_a">أيوه. كشف الحساب بيقارن كل الاختيارات، ولو الاستمرار أحسن ليك هنقولك ده، ومن غير أي التزام.</string>
     <string name="faq_privacy_q">حد هيعرف إني ببيع وحدتي؟</string>
-    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا.</string>
+    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا الأول.</string>
     <string name="faq_swap_q">إزاي البدل بيشتغل؟</string>
     <string name="faq_swap_a">بتختار وحدة صاحبها عايز يبدّل، وبعد موافقة المالكين الاتنين ومراجعة العقدين بيتم التنازلين في نفس اليوم — وصاحب الوحدة الأغلى ياخد الفرق.</string>
     <string name="faq_protected_q">إيه اللي يضمن حقي؟</string>
