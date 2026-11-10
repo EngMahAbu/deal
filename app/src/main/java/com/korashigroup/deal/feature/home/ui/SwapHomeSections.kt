@@ -304,9 +304,10 @@ private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
     val colors = DealTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
         Text(
-            stringResource(R.string.home_swap_units_count, formatNumber(state.swapUnits.size)),
-            style = MaterialTheme.typography.bodyLarge,
-            color = colors.ink,
+            stringResource(R.string.home_swap_units_count),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.brand,
             modifier = Modifier.padding(horizontal = DealSpacing.lg)
         )
         LazyRow(
@@ -319,7 +320,8 @@ private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
                     onClick = { onIntent(HomeIntent.UnitClicked(unit.id)) },
                     onFavouriteClick = { onIntent(HomeIntent.FavouriteClicked(unit.id)) },
                     saved = unit.id in state.savedIds,
-                    inBudget = unit.id in state.buy.inBudgetIds,
+                    inBudget = false,
+                    showDiscount = false,
                     modifier = Modifier.width(SwapCardWidth)
                 )
             }

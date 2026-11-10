@@ -80,6 +80,7 @@ fun UnitCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     inBudget: Boolean = false,
+    showDiscount: Boolean = true,
     onFavouriteClick: (() -> Unit)? = null,
     saved: Boolean = false,
     onCompareClick: (() -> Unit)? = null,
@@ -126,10 +127,11 @@ fun UnitCard(
                 onFavouriteClick = onFavouriteClick,
                 saved = saved,
                 onCompareClick = onCompareClick,
-                isCompared = isCompared
+                isCompared = isCompared,
+                showDiscount = showDiscount
             )
             Spacer(Modifier.weight(1f).heightIn(min = DealSpacing.lg))
-            CardFacts(unit, onClick, Modifier)
+            CardFacts(unit, onClick, showDiscount, Modifier)
         }
     }
 }
@@ -143,7 +145,8 @@ private fun TopBar(
     onFavouriteClick: (() -> Unit)?,
     saved: Boolean,
     onCompareClick: (() -> Unit)?,
-    isCompared: Boolean
+    isCompared: Boolean,
+    showDiscount: Boolean = true
 ) {
     val colors = DealTheme.colors
     Row(
@@ -156,7 +159,7 @@ private fun TopBar(
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
         ) {
-            if (unit.hasSellerDiscount) {
+            if (showDiscount && unit.hasSellerDiscount) {
                 Badge(
                     text = stringResource(
                         R.string.unit_card_deal_off,
@@ -227,7 +230,12 @@ private fun TopBar(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardFacts(unit: UnitListing, onClick: () -> Unit, modifier: Modifier) {
+private fun CardFacts(
+    unit: UnitListing,
+    onClick: () -> Unit,
+    showDiscount: Boolean,
+    modifier: Modifier
+) {
     val language = appLanguage()
     val onPhoto = DealTheme.colors.onBrand
     Column(
@@ -248,13 +256,16 @@ private fun CardFacts(unit: UnitListing, onClick: () -> Unit, modifier: Modifier
             color = onPhoto.copy(alpha = 0.8f)
         )
         Text(
-            stringResource(R.string.price_egp, formatNumber(unit.cashRequired)),
+            stringResource(
+                R.string.price_egp,
+                formatNumber(if (showDiscount) unit.cashRequired else unit.price.paidCash)
+            ),
             style = MaterialTheme.typography.headlineSmall,
             color = onPhoto,
             maxLines = 1
         )
         // On its own line, as on the website: beside the price it has no room on a phone-width card.
-        if (unit.hasSellerDiscount) {
+        if (showDiscount && unit.hasSellerDiscount) {
             Text(
                 stringResource(R.string.price_egp, formatNumber(unit.price.paidCash)),
                 style = MaterialTheme.typography.bodyMedium,
