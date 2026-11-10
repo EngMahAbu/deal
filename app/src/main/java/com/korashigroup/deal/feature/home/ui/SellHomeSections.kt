@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -311,22 +312,26 @@ private fun WhySellSection(onStatement: () -> Unit) {
         Kicker(stringResource(R.string.home_why_kicker))
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
-            modifier = Modifier.padding(horizontal = DealSpacing.lg)
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DealSpacing.lg)
         ) {
             Text(
                 stringResource(R.string.home_why_title),
                 style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
                 color = colors.brandInk
             )
+            Spacer(Modifier.width(DealSpacing.xs))
             Image(
                 painterResource(R.drawable.logo_deal),
                 contentDescription = stringResource(R.string.app_name),
-                modifier = Modifier.height(DealSize.headerLogoHeight)
+                modifier = Modifier.height(DealSize.iconLarge)
             )
+            Spacer(Modifier.width(DealSpacing.xs))
             Text(
                 stringResource(R.string.home_why_title_end),
                 style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
                 color = colors.brandInk
             )
         }
@@ -335,7 +340,7 @@ private fun WhySellSection(onStatement: () -> Unit) {
             Triple(DealIcons.SquareDollar, R.string.home_why1_title, R.string.home_why1_text),
             Triple(DealIcons.Headphones, R.string.home_why2_title, R.string.home_why2_text),
             Triple(DealIcons.EyeOff, R.string.home_why3_title, R.string.home_why3_text),
-            Triple(DealIcons.Weight, R.string.home_why4_title, R.string.home_why4_text)
+            Triple(DealIcons.Scale, R.string.home_why4_title, R.string.home_why4_text)
         )
         reasons.chunked(2).forEach { pair ->
             Row(
@@ -383,7 +388,7 @@ private fun StatementCard(onStatement: () -> Unit) {
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        DealIcons.ClipboardList,
+                        DealIcons.ClipboardCheck,
                         contentDescription = null,
                         tint = colors.onBrand,
                         modifier = Modifier
@@ -396,11 +401,11 @@ private fun StatementCard(onStatement: () -> Unit) {
                         stringResource(R.string.home_why_free),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = colors.accentInk,
+                        color = colors.accent,
                         modifier = Modifier
-                            .clip(CircleShape)
+                            .clip(RoundedCornerShape(DealRadius.md))
                             .background(colors.accentSoft)
-                            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.xs)
+                            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs)
                     )
                 }
                 Text(

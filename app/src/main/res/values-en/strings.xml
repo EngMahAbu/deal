@@ -276,12 +276,12 @@
     <string name="home_calc_share">Send this to someone you trust</string>
     <string name="home_calc_share_text">My unit is %1$s and I\'ve paid %2$s.\nCancelling returns %3$s–%4$s over years — I\'d lose %5$s–%6$s.\nSelling through DEAL: %2$s cash.\nWhat do you think?</string>
     <string name="home_why_kicker">If you can\'t keep up</string>
-    <string name="home_why_title">To exit ahead and at peace</string>
+    <string name="home_why_title">Why sell through</string>
     <string name="home_why_title_end">?</string>
     <string name="home_why_photo_caption">One advisor with you from the first call until you’re paid</string>
-    <string name="home_why_free">Request a free statement</string>
-    <string name="home_why_statement_title">A free statement for your unit</string>
-    <string name="home_why_statement_text">Know your exact position before taking any decision</string>
+    <string name="home_why_free">Free</string>
+    <string name="home_why_statement_title">Start with a statement</string>
+    <string name="home_why_statement_text">We review your contract, payments and balance and tell you in numbers: sell, swap or keep going. No commitment.</string>
     <string name="home_get_statement">Get my statement</string>
     <string name="home_why1_title">Behind on payments? Fine</string>
     <string name="home_why1_text">We still sell it. Arrears and fines come out of your payout on transfer day — nothing to pay now.</string>
@@ -290,7 +290,7 @@
     <string name="home_why3_title">A quiet sale</string>
     <string name="home_why3_text">No signs, no broker calls. Your name and number are never published — buyers talk to us.</string>
     <string name="home_why4_title">No pressure</string>
-    <string name="home_why4_text">If the statement shows you\'re better off keeping it, we\'ll say so. Your call, in your time.</string>
+    <string name="home_why4_text">If you\'re better off keeping your unit, we\'ll tell you. It\'s your call.</string>
     <string name="home_compare_kicker">Before you decide</string>
     <string name="home_compare_title">Compare for yourself.. and make your decision</string>
     <string name="home_compare_best">Best &amp; Safest For You</string>

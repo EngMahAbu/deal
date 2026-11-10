@@ -29,6 +29,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_repeat)
     val ClipboardList: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_clipboard_list)
+    val ClipboardCheck: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_clipboard_check)
     val Bell: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_bell)
     val Menu: ImageVector
@@ -137,6 +139,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_share)
     val Weight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_weight)
+    val Scale: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_scale)
     val ArrowDownRight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_down_right)
     val Star: ImageVector
