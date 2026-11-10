@@ -196,7 +196,7 @@
     <string name="home_swap_line1">Swap your unit</string>
     <string name="home_swap_line2">for one that fits you better.</string>
     <string name="home_swap_lead">Want a different unit?</string>
-    <string name="home_swap_body">Pick a unit whose owner wants to swap and see the new monthly before you decide. We help you value both units at today\'s price, and you swap the same day — the owner of the pricier unit gets the difference from the other side.</string>
+    <string name="home_swap_body">Pick a unit whose owner wants to swap and see the new monthly before you decide.\n\nWe help you value both units at today\'s price, and you swap the same day — the owner of the pricier unit gets the difference from the other side.</string>
     <string name="home_swap_point1">Tell us your unit and what you want: the area, the type and the instalment that suits you</string>
     <string name="home_swap_point2">We show you the difference in what\'s paid and the new instalment before you decide</string>
     <string name="home_swap_point3">No swap happens without both owners\' approval, and we review both contracts</string>

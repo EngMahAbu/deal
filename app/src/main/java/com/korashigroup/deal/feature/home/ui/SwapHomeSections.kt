@@ -67,9 +67,8 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
         item(key = "pitch") {
             PitchCard(
                 title = stringResource(R.string.home_swap_pitch_title),
-                text = stringResource(R.string.home_swap_pitch_text),
                 button = stringResource(R.string.home_swap_try),
-                icon = DealIcons.ArrowLeftRight,
+                icon = DealIcons.Repeat,
                 onClick = swap
             )
         }
@@ -87,7 +86,7 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
         item(key = "start") {
             IconButtonFilled(
                 text = stringResource(R.string.home_swap_start),
-                icon = DealIcons.ArrowLeftRight,
+                icon = DealIcons.Repeat,
                 container = DealTheme.colors.brand,
                 content = DealTheme.colors.onBrand,
                 onClick = swap,
@@ -110,7 +109,7 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
             ) {
                 IconButtonFilled(
                     text = stringResource(R.string.home_swap_start),
-                    icon = DealIcons.ArrowLeftRight,
+                    icon = DealIcons.Repeat,
                     container = colors.surface,
                     content = colors.brand,
                     onClick = swap,
@@ -132,25 +131,8 @@ private fun swapHeroContent() = HeroContent(
     line2 = R.string.home_swap_line2,
     lead = R.string.home_swap_lead,
     body = R.string.home_swap_body,
-    points = listOf(
-        R.string.home_swap_point1,
-        R.string.home_swap_point2,
-        R.string.home_swap_point3,
-        R.string.home_swap_point4
-    ),
-    tiles = listOf(
-        HeroTile(
-            DealIcons.ArrowLeftRight,
-            R.string.home_swap_card1_title,
-            R.string.home_swap_card1_text
-        ),
-        HeroTile(
-            DealIcons.ShieldCheck,
-            R.string.home_swap_card2_title,
-            R.string.home_swap_card2_text
-        ),
-        HeroTile(DealIcons.Building, R.string.home_swap_card3_title, R.string.home_swap_card3_text)
-    )
+    points = emptyList(),
+    tiles = emptyList()
 )
 
 @Composable
@@ -197,7 +179,7 @@ private fun OnlyOnDealSection(onSwap: () -> Unit) {
         }
         IconButtonFilled(
             text = stringResource(R.string.home_swap_try),
-            icon = DealIcons.ArrowLeftRight,
+            icon = DealIcons.Repeat,
             container = colors.brand,
             content = colors.onBrand,
             onClick = onSwap,

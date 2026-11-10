@@ -113,7 +113,7 @@ internal fun HomeHero(content: HeroContent, modifier: Modifier = Modifier) {
             Text(
                 buildAnnotatedString {
                     append(stringResource(content.line1))
-                    append(" ")
+                    append("\n")
                     withStyle(
                         SpanStyle(
                             color = colors.accentLight,
