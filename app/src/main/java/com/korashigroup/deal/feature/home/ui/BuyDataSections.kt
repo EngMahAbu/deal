@@ -504,58 +504,31 @@ internal fun OffersSection(
                 stringResource(R.string.home_offers_title),
                 stringResource(R.string.home_offers_subtitle)
             )
-            // The website's header row: the offers count chip, then "See all".
             Row(
+                Modifier
+                    .clip(CircleShape)
+                    .background(colors.accentSoft)
+                    .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
+                    .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
+                    .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
             ) {
-                Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(colors.accentSoft)
-                        .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
-                        .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
-                        .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-                ) {
-                    Icon(
-                        DealIcons.Flame,
-                        contentDescription = null,
-                        tint = colors.accent,
-                        modifier = Modifier.size(DealSize.iconMedium)
-                    )
-                    Text(
-                        stringResource(
-                            R.string.home_offers_discounted,
-                            formatNumber(state.discountedCount)
-                        ),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.accent
-                    )
-                }
-                Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button) { onIntent(HomeIntent.SeeAllUnitsClicked) }
-                        .padding(vertical = DealSpacing.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-                ) {
-                    Text(
-                        stringResource(R.string.home_offers_see_all),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.brand
-                    )
-                    Icon(
-                        DealIcons.ArrowForward,
-                        contentDescription = null,
-                        tint = colors.brand,
-                        modifier = Modifier.size(DealSize.iconSmall)
-                    )
-                }
+                Icon(
+                    DealIcons.Flame,
+                    contentDescription = null,
+                    tint = colors.accent,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+                Text(
+                    stringResource(
+                        R.string.home_offers_discounted,
+                        formatNumber(state.discountedCount)
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.accent
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
                 FilterSelect(
@@ -623,10 +596,13 @@ internal fun OffersSection(
                 )
             }
         }
-        OutlinedButton(
+        Button(
             onClick = { onIntent(HomeIntent.SeeAllUnitsClicked) },
             shape = RoundedCornerShape(DealRadius.xxl),
-            border = BorderStroke(DealSize.border, colors.lineStrong),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = colors.accent,
+                contentColor = colors.onBrand
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = DealSpacing.lg)
@@ -635,7 +611,8 @@ internal fun OffersSection(
             Text(
                 stringResource(R.string.home_see_all_units),
                 style = MaterialTheme.typography.titleMedium,
-                color = colors.ink
+                fontWeight = FontWeight.Bold,
+                color = colors.onBrand
             )
         }
     }

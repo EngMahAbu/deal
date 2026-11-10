@@ -5,10 +5,15 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +36,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.feature.faq.ui.QuestionCard
 
-private class BuyRule(val icon: ImageVector, @StringRes val title: Int, @StringRes val text: Int)
+private class BuyRule(val icon: ImageVector, @StringRes val title: Int)
 
 /** The website's Buy FAQ, in its order: two of the drawer FAQ's questions and two of its own. */
 private val buyFaq = listOf(
@@ -46,36 +51,12 @@ private val buyFaq = listOf(
 internal fun BuyRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val rules = listOf(
-        BuyRule(
-            DealIcons.Landmark,
-            R.string.home_buy_rule_developer_title,
-            R.string.home_buy_rule_developer_text
-        ),
-        BuyRule(
-            DealIcons.Ban,
-            R.string.home_buy_rule_overprice_title,
-            R.string.home_buy_rule_overprice_text
-        ),
-        BuyRule(
-            DealIcons.FileText,
-            R.string.home_buy_rule_papers_title,
-            R.string.home_buy_rule_papers_text
-        ),
-        BuyRule(
-            DealIcons.UserCheck,
-            R.string.home_buy_rule_owner_title,
-            R.string.home_buy_rule_owner_text
-        ),
-        BuyRule(
-            DealIcons.Percent,
-            R.string.home_buy_rule_fee_title,
-            R.string.home_buy_rule_fee_text
-        ),
-        BuyRule(
-            DealIcons.Undo,
-            R.string.home_buy_rule_withdraw_title,
-            R.string.home_buy_rule_withdraw_text
-        )
+        BuyRule(DealIcons.Landmark, R.string.home_buy_rule_developer_title),
+        BuyRule(DealIcons.Ban, R.string.home_buy_rule_overprice_title),
+        BuyRule(DealIcons.FileText, R.string.home_buy_rule_papers_title),
+        BuyRule(DealIcons.UserCheck, R.string.home_buy_rule_owner_title),
+        BuyRule(DealIcons.Percent, R.string.home_buy_rule_fee_title),
+        BuyRule(DealIcons.Undo, R.string.home_buy_rule_withdraw_title)
     )
     Column(
         modifier.fillMaxWidth().padding(DealSpacing.lg),
@@ -94,49 +75,60 @@ internal fun BuyRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier
             color = colors.muted,
             textAlign = TextAlign.Center
         )
-        rules.forEach { RuleRow(it) }
+        rules.chunked(2).forEach { pair ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            ) {
+                pair.forEach { rule ->
+                    RuleCard(
+                        rule = rule,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+            }
+        }
         VerifyCard(onVerify)
     }
 }
 
 @Composable
-private fun RuleRow(rule: BuyRule) {
+private fun RuleCard(rule: BuyRule, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
-    val shape = RoundedCornerShape(DealRadius.xxxl)
-    Row(
-        Modifier
-            .fillMaxWidth()
+    val shape = RoundedCornerShape(DealRadius.card)
+    Column(
+        modifier
             .clip(shape)
             .background(colors.surface)
             .border(BorderStroke(DealSize.border, colors.line), shape)
-            .padding(DealSpacing.xl),
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+            .padding(DealSpacing.lg),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        horizontalAlignment = Alignment.Start
     ) {
-        Icon(
-            rule.icon,
-            contentDescription = null,
-            tint = colors.brand,
+        Box(
             modifier = Modifier
+                .size(DealSpacing.huge)
                 .clip(RoundedCornerShape(DealRadius.xl))
-                .background(colors.brandSoft)
-                .padding(DealSpacing.md)
-        )
-        Column(
-            Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+                .background(colors.brandSoft),
+            contentAlignment = Alignment.Center
         ) {
-            Text(
-                stringResource(rule.title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
-            Text(
-                stringResource(rule.text),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.inkSoft
+            Icon(
+                rule.icon,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconMedium)
             )
         }
+        Text(
+            stringResource(rule.title),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink
+        )
     }
 }
 
