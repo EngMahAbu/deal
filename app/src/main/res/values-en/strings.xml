@@ -232,6 +232,26 @@
     <string name="home_swap_units_count">Units whose owners want to swap</string>
     <string name="home_swap_cta_title">Your unit no longer fits?</string>
     <string name="home_swap_cta_text">Tell us your unit and what you want — we find someone to swap with.</string>
+    <string name="home_swap_rules_title">Swap rules</string>
+    <string name="home_swap_rules_subtitle">Fixed rules on every swap</string>
+    <string name="home_swap_rule_dues_title">Both units\' dues</string>
+    <string name="home_swap_rule_cheque_title">The difference by bank cheque</string>
+    <string name="home_swap_rule_fee_title" formatted="false">Our 1.25% from each side</string>
+    <string name="home_swap_rule_valuation_title">Valuing both units</string>
+    <string name="home_swap_rule_tax_title">Disposal tax and transfer fee</string>
+    <string name="home_swap_rule_privacy_title">Your details stay hidden</string>
+    <string name="home_swap_faq_work_q">How does a swap work?</string>
+    <string name="home_swap_faq_work_a">Pick a unit whose owner wants to swap. Once both owners agree and both contracts are checked, the transfer takes place between both sides on the same day at each developer. Each of you carries on the plan of the unit you took.</string>
+    <string name="home_swap_faq_diff_q">How is the difference worked out?</string>
+    <string name="home_swap_faq_diff_a">It\'s worked out after valuing both units at today\'s price, and we help you with that. The owner of the pricier unit gets the difference from the other side by bank cheque at the transfer session.</string>
+    <string name="home_swap_faq_tax_q">Who pays the disposal tax and the transfer fee?</string>
+    <string name="home_swap_faq_tax_a">Both sides pay the disposal tax and the transfer fee: the disposal tax at each side\'s own developer, and the transfer fee is paid by the transferee to the transferor at the transferor\'s developer.</string>
+    <string name="home_swap_faq_fee_q">What is the fee?</string>
+    <string name="home_swap_faq_fee_a" formatted="false">Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them, by bank cheque at the transfer session.</string>
+    <string name="home_swap_faq_privacy_q">Will people know I\'m swapping?</string>
+    <string name="home_swap_faq_privacy_a">Nobody sees your name or number.</string>
+    <string name="home_swap_faq_protected_q">How am I protected?</string>
+    <string name="home_swap_faq_protected_a">No swap without both owners agreeing. We check both contracts, both units\' dues are in writing before you decide, and the transfers take place on the same day at each developer.</string>
 
     <!-- Home > Sell my unit (iOS app wording) -->
     <string name="home_sell_badge">Official transfer at the developer</string>

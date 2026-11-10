@@ -153,15 +153,9 @@ class DealAppNavigationTest {
         rule.onNode(hasText(text(R.string.buy_have_unit)) and hasClickAction()).performClick()
         tab(TopLevelDestination.Sell).assertIsSelected()
 
-        // Home > Buy and Home > Sell have no rules buttons any more (website sync); Home > Swap keeps them.
-        tab(TopLevelDestination.Home).performClick()
-        rule.onNode(
-            isSelectable() and hasText(text(R.string.home_tab_swap)) and
-                !hasAnyAncestor(hasTestTag(BOTTOM_BAR_TAG))
-        ).performClick()
-        rule.onNodeWithTag(HOME_SWAP_LIST_TAG)
-            .performScrollToNode(hasText(text(R.string.home_seller_rules)))
-        rule.onNode(hasText(text(R.string.home_seller_rules)) and hasClickAction()).performClick()
+        // Home tabs have no rules buttons any more (website sync); rules are opened via the menu.
+        rule.onNodeWithContentDescription(text(R.string.header_menu)).performClick()
+        rule.onNodeWithText(text(R.string.protection_title)).performClick()
         // The page title shows in its top bar and as its heading.
         rule.onAllNodesWithText(text(R.string.protection_title)).assertCountEquals(2)
     }

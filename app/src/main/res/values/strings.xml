@@ -235,6 +235,26 @@
     <string name="home_swap_units_count">وحدات أصحابها عايزين يبدّلوا</string>
     <string name="home_swap_cta_title">وحدتك مش مناسبة ليك؟</string>
     <string name="home_swap_cta_text">قولنا وحدتك وعاوز إيه، وإحنا ندوّرلك على اللي يبدّل معاك.</string>
+    <string name="home_swap_rules_title">قواعد البدل</string>
+    <string name="home_swap_rules_subtitle">قواعد ثابتة تُطبَّق على كل عملية بدل</string>
+    <string name="home_swap_rule_dues_title">مديونية الوحدتين</string>
+    <string name="home_swap_rule_cheque_title">فرق السعر بشيك مصرفي</string>
+    <string name="home_swap_rule_fee_title" formatted="false">عمولتنا 1.25% على الطرفين من كل طرف</string>
+    <string name="home_swap_rule_valuation_title">تقييم الوحدتين</string>
+    <string name="home_swap_rule_tax_title">ضريبة التصرفات العقارية ورسوم التنازل</string>
+    <string name="home_swap_rule_privacy_title">سرية بياناتك</string>
+    <string name="home_swap_faq_work_q">إزاي البدل بيشتغل؟</string>
+    <string name="home_swap_faq_work_a">بتختار وحدة صاحبها عايز يبدّل، وبعد موافقة المالكين الاتنين ومراجعة العقدين بيتم التنازل بين الطرفين في نفس اليوم عند كل مطور. وكل واحد بيكمّل أقساط الوحدة اللي خدها.</string>
+    <string name="home_swap_faq_diff_q">الفرق بيتحسب إزاي؟</string>
+    <string name="home_swap_faq_diff_a">بيتحسب بعد تقييم سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم. واللي وحدته أعلى بياخد الفرق من الطرف التاني بشيك مصرفي في جلسة التنازل.</string>
+    <string name="home_swap_faq_tax_q">مين بيدفع ضريبة التصرفات العقارية ورسوم التنازل؟</string>
+    <string name="home_swap_faq_tax_a">التصرفات العقارية ورسوم التنازل يسددها الطرفين: ضريبة التصرفات العقارية عند المطور الخاص بكل طرف، ورسوم التنازل يسددها المتنازل إليه إلى المتنازل عند المطور التابع للمتنازل.</string>
+    <string name="home_swap_faq_fee_q">كام العمولة؟</string>
+    <string name="home_swap_faq_fee_a" formatted="false">عمولتنا 1.25% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه، بشيك مصرفي في جلسة التنازل.</string>
+    <string name="home_swap_faq_privacy_q">حد هيعرف إني ببدّل وحدتي؟</string>
+    <string name="home_swap_faq_privacy_a">اسمك ورقمك مش بيظهروا لأي طرف.</string>
+    <string name="home_swap_faq_protected_q">إيه اللي يضمن حقي؟</string>
+    <string name="home_swap_faq_protected_a">مفيش بدل غير بموافقة المالكين الاتنين. بنراجع العقدين، ومديونية الوحدتين بتتكتب قبل ما تقرر، والتنازل بيتم في نفس اليوم عند كل مطور.</string>
     <!-- Home > Sell my unit (iOS app; Arabic from the website) -->
     <string name="home_sell_badge">تنازل رسمي في مقر المطور</string>
     <string name="home_sell_line1">البايع ياخد كل اللي دفعه،</string>

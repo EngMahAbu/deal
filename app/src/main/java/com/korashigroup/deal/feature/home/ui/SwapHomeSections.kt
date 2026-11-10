@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.home.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,13 +29,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
@@ -47,6 +54,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.unit.UnitCard
 import com.korashigroup.deal.core.util.formatNumber
+import com.korashigroup.deal.feature.faq.ui.QuestionCard
 
 internal const val HOME_SWAP_LIST_TAG = "home_swap_list"
 
@@ -93,13 +101,13 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
                 modifier = Modifier.fillMaxWidth().padding(DealSpacing.lg)
             )
         }
-        item(key = "safety") {
-            SafetySection(
-                onSellerRules = { onIntent(HomeIntent.SellerRulesClicked) },
-                onBuyerRules = { onIntent(HomeIntent.BuyerRulesClicked) },
-                onVerify = { onIntent(HomeIntent.VerifyUnitClicked) },
-                swap = true
+        item(key = "rules") {
+            SwapRulesSection(
+                onVerify = { onIntent(HomeIntent.VerifyUnitClicked) }
             )
+        }
+        item(key = "faq") {
+            SwapFaqSection()
         }
         item(key = "closing") {
             val colors = DealTheme.colors
@@ -110,8 +118,8 @@ internal fun SwapHomeContent(state: HomeState, onIntent: (HomeIntent) -> Unit) {
                 IconButtonFilled(
                     text = stringResource(R.string.home_swap_start),
                     icon = DealIcons.Repeat,
-                    container = colors.surface,
-                    content = colors.brand,
+                    container = colors.accent,
+                    content = colors.onBrand,
                     onClick = swap,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -325,6 +333,130 @@ private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
                     modifier = Modifier.width(SwapCardWidth)
                 )
             }
+        }
+    }
+}
+
+private data class SwapRule(val icon: ImageVector, @StringRes val title: Int)
+
+@Composable
+internal fun SwapRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val rules = listOf(
+        SwapRule(DealIcons.FileText, R.string.home_swap_rule_dues_title),
+        SwapRule(DealIcons.Landmark, R.string.home_swap_rule_cheque_title),
+        SwapRule(DealIcons.Percent, R.string.home_swap_rule_fee_title),
+        SwapRule(DealIcons.Scale, R.string.home_swap_rule_valuation_title),
+        SwapRule(DealIcons.Receipt, R.string.home_swap_rule_tax_title),
+        SwapRule(DealIcons.EyeOff, R.string.home_swap_rule_privacy_title)
+    )
+    Column(
+        modifier.fillMaxWidth().padding(DealSpacing.lg),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Text(
+            stringResource(R.string.home_swap_rules_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = colors.brandInk,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            stringResource(R.string.home_swap_rules_subtitle),
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.muted,
+            textAlign = TextAlign.Center
+        )
+        rules.chunked(2).forEach { pair ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            ) {
+                pair.forEach { rule ->
+                    SwapRuleCard(
+                        rule = rule,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+            }
+        }
+        VerifyCard(onVerify)
+    }
+}
+
+@Composable
+private fun SwapRuleCard(rule: SwapRule, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.card)
+    Column(
+        modifier
+            .clip(shape)
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .padding(DealSpacing.lg),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        horizontalAlignment = Alignment.Start
+    ) {
+        Box(
+            modifier = Modifier
+                .size(DealSpacing.huge)
+                .clip(RoundedCornerShape(DealRadius.xl))
+                .background(colors.brandSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                rule.icon,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+        }
+        Text(
+            stringResource(rule.title),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink
+        )
+    }
+}
+
+private val swapFaq = listOf(
+    R.string.home_swap_faq_work_q to R.string.home_swap_faq_work_a,
+    R.string.home_swap_faq_diff_q to R.string.home_swap_faq_diff_a,
+    R.string.home_swap_faq_tax_q to R.string.home_swap_faq_tax_a,
+    R.string.home_swap_faq_fee_q to R.string.home_swap_faq_fee_a,
+    R.string.home_swap_faq_privacy_q to R.string.home_swap_faq_privacy_a,
+    R.string.home_swap_faq_protected_q to R.string.home_swap_faq_protected_a
+)
+
+/** "Common questions" on Home > Swap: one answer open at a time, the first one open at start. */
+@Composable
+internal fun SwapFaqSection(modifier: Modifier = Modifier) {
+    var expanded by rememberSaveable { mutableStateOf<Int?>(0) }
+    Column(
+        modifier.fillMaxWidth().padding(DealSpacing.lg),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Text(
+            stringResource(R.string.faq_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = DealTheme.colors.brandInk,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+        swapFaq.forEachIndexed { index, (question, answer) ->
+            QuestionCard(
+                question = question,
+                answer = answer,
+                expanded = expanded == index,
+                onClick = {
+                    expanded = if (expanded == index) null else index
+                }
+            )
         }
     }
 }
