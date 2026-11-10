@@ -232,14 +232,16 @@ internal fun CompareSection(onListUnit: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
         Column(
-            Modifier.padding(horizontal = DealSpacing.lg),
+            Modifier.fillMaxWidth().padding(horizontal = DealSpacing.lg),
+            horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             Kicker(stringResource(R.string.home_compare_kicker))
             Text(
                 stringResource(R.string.home_compare_title),
                 style = MaterialTheme.typography.headlineLarge,
-                color = colors.brandInk
+                color = colors.brandInk,
+                textAlign = TextAlign.Center
             )
         }
         UsCard()
@@ -285,14 +287,18 @@ internal fun CompareSection(onListUnit: () -> Unit) {
                 CompareRow(R.string.home_compare_options, R.string.home_compare_no, bad = true)
             )
         )
-        IconButtonFilled(
-            text = stringResource(R.string.home_sell_list_unit_now),
-            icon = DealIcons.Tag,
-            container = colors.accent,
-            content = colors.onBrand,
-            onClick = onListUnit,
-            modifier = Modifier.align(Alignment.CenterHorizontally)
-        )
+        Box(
+            Modifier.fillMaxWidth().padding(top = DealSpacing.md),
+            contentAlignment = Alignment.Center
+        ) {
+            IconButtonFilled(
+                text = stringResource(R.string.home_sell_list_unit_now),
+                icon = DealIcons.Tag,
+                container = colors.accent,
+                content = colors.onBrand,
+                onClick = onListUnit
+            )
+        }
     }
 }
 
@@ -324,24 +330,12 @@ private fun UsCard() {
                 .padding(top = DealSpacing.md),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.home_compare_us),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = colors.brandInk,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    stringResource(R.string.home_compare_zero_fee),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.onBrand,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(colors.brand)
-                        .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs)
-                )
-            }
+            Text(
+                stringResource(R.string.home_compare_us),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.brand
+            )
             rows.forEach {
                 CompareLine(it, mark = colors.brand, markSoft = colors.brand, check = true)
             }
@@ -349,7 +343,7 @@ private fun UsCard() {
         Row(
             Modifier
                 .align(Alignment.TopCenter)
-                .offset(y = -DealSpacing.lg)
+                .offset(y = -DealSpacing.md)
                 .clip(CircleShape)
                 .background(colors.brand)
                 .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.xs),
@@ -383,7 +377,8 @@ private fun OptionCard(title: Int, rows: List<CompareRow>) {
             Text(
                 stringResource(title),
                 style = MaterialTheme.typography.headlineSmall,
-                color = colors.brandInk
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
             )
             rows.forEach {
                 CompareLine(it, mark = colors.danger, markSoft = colors.dangerSoft, check = false)
@@ -421,14 +416,16 @@ private fun CompareLine(row: CompareRow, mark: Color, markSoft: Color, check: Bo
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(row.label),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.muted
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = if (check) FontWeight.Bold else FontWeight.Normal,
+                color = if (check) colors.brandInk else colors.muted
             )
+            val typography = MaterialTheme.typography
             Text(
                 stringResource(row.value),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink,
+                style = if (check) typography.titleMedium else typography.bodyLarge,
+                fontWeight = if (check) FontWeight.Bold else FontWeight.Normal,
+                color = if (check) colors.ink else colors.inkSoft,
                 textAlign = TextAlign.Start
             )
         }
