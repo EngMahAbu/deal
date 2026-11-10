@@ -123,6 +123,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_receipt)
     val SquareDollar: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_dollar)
+    val Wallet: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_wallet)
     val Share: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_share)
     val Weight: ImageVector

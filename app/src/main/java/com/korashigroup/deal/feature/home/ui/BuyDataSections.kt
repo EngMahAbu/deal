@@ -142,7 +142,7 @@ internal fun QuickSearchCard(
             }
             // The website's two sliders, starting at the default budget; only a moved one limits the search.
             BudgetSlider(
-                icon = DealIcons.ClipboardList,
+                icon = DealIcons.Wallet,
                 label = stringResource(R.string.home_budget_cash),
                 value = search.cash ?: Budget.Default.cash,
                 range = Budget.CashRange,
@@ -201,7 +201,7 @@ private fun QuickChips(onIntent: (HomeIntent) -> Unit) {
         QuickChipButton(stringResource(R.string.home_chip_ready_now), DealIcons.Key) {
             onIntent(HomeIntent.QuickChipClicked(QuickChip.ReadyNow))
         }
-        QuickChipButton(stringResource(R.string.home_chip_low_monthly), DealIcons.ClipboardList) {
+        QuickChipButton(stringResource(R.string.home_chip_low_monthly), DealIcons.Wallet) {
             onIntent(HomeIntent.QuickChipClicked(QuickChip.LowMonthly))
         }
     }
@@ -219,13 +219,13 @@ private fun QuickChipButton(text: String, icon: ImageVector, onClick: () -> Unit
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
     ) {
-        Text(text, style = MaterialTheme.typography.titleSmall, color = colors.onBrand)
         Icon(
             icon,
             contentDescription = null,
             tint = colors.onBrand,
             modifier = Modifier.size(DealSize.iconMedium)
         )
+        Text(text, style = MaterialTheme.typography.titleSmall, color = colors.onBrand)
     }
 }
 
@@ -391,7 +391,7 @@ internal fun BudgetSection(
             color = colors.brandInk
         )
         BudgetSlider(
-            icon = DealIcons.ClipboardList,
+            icon = DealIcons.Wallet,
             label = stringResource(R.string.home_budget_cash),
             value = state.budget.cash,
             range = Budget.CashRange,

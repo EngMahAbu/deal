@@ -86,7 +86,7 @@ fun DealHeader(
             // Signed out, iOS shows a plain sign-in icon here instead of the avatar.
             IconButton(onClick = onSignInClick) {
                 Icon(
-                    DealIcons.LogOut,
+                    DealIcons.LogIn,
                     contentDescription = stringResource(R.string.header_sign_in),
                     tint = colors.brand,
                     modifier = Modifier.size(DealSize.iconLarge)

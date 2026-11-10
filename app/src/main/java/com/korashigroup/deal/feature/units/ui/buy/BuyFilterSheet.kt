@@ -312,7 +312,7 @@ private fun BudgetSection(sheet: FilterSheet, onIntent: (BuyIntent) -> Unit) {
             }
             // Off, the sliders stay visible but greyed out, and keep their values for when it is switched on.
             BudgetSlider(
-                icon = DealIcons.ClipboardList,
+                icon = DealIcons.Wallet,
                 label = stringResource(R.string.filters_cash),
                 value = sheet.budget.cash,
                 range = Budget.CashRange,
