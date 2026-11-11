@@ -3,6 +3,7 @@ package com.korashigroup.deal.feature.sell.ui.request
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,16 +29,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
@@ -53,12 +65,26 @@ import com.korashigroup.deal.core.util.formatNumber
 import com.korashigroup.deal.feature.sell.domain.SellRequestDetail
 import com.korashigroup.deal.feature.sell.domain.SellRequestFile
 
-private const val PHOTO_RATIO = 1.1f
-private const val PHOTO_COLUMNS = 2
+private const val PHOTO_ASPECT_RATIO = 4f / 3f
+private const val PHOTO_COLUMNS = 3
+private const val MAX_PHOTOS = 12
+private const val DASH_LENGTH = 16f
 private const val BYTES_PER_KB = 1024L
 private const val KB_PER_MB = 1024L
 private val TrackerIcon = DealSize.headerButton
 private val TrackerLineMin = DealSpacing.xxl
+
+private fun Modifier.dashedBorder(color: Color, radius: Dp): Modifier = drawBehind {
+    val stroke = DealSize.border.toPx() * 1.5f
+    drawRoundRect(
+        color = color,
+        cornerRadius = CornerRadius(radius.toPx()),
+        style = Stroke(
+            width = stroke,
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_LENGTH, DASH_LENGTH))
+        )
+    )
+}
 
 /** The white rounded card the request page is made of. */
 @Composable
@@ -115,7 +141,11 @@ internal fun NeedsInfoBox(reason: String) {
  * comes with its screens; until then the rows only show what is done.
  */
 @Composable
-internal fun DetailsProgressCard(figures: SellRequestFigures) {
+internal fun DetailsProgressCard(
+    figures: SellRequestFigures,
+    onOpenStep: (Int) -> Unit,
+    onContinue: () -> Unit
+) {
     val colors = DealTheme.colors
     val percent = figures.detailsPercent
     RequestCard {
@@ -145,23 +175,33 @@ internal fun DetailsProgressCard(figures: SellRequestFigures) {
                 .fillMaxWidth()
                 .height(DealSpacing.sm)
         )
-        SellRequestPart.entries.forEach { part ->
+        SellRequestPart.entries.forEachIndexed { index, part ->
             PartRow(
-                part,
-                done =
-                    part != SellRequestPart.Faster && figures.isDone(part)
+                part = part,
+                done = part != SellRequestPart.Faster && figures.isDone(part),
+                onClick = { onOpenStep(index) }
             )
         }
+        DealButton(
+            text = stringResource(R.string.request_continue_now),
+            onClick = onContinue,
+            variant = DealButtonVariant.Primary,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(DealSize.fieldHeight)
+        )
         Text(
             stringResource(R.string.request_by_phone),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.muted
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
 
 @Composable
-private fun PartRow(part: SellRequestPart, done: Boolean) {
+private fun PartRow(part: SellRequestPart, done: Boolean, onClick: () -> Unit) {
     val colors = DealTheme.colors
     val shape = RoundedCornerShape(DealRadius.xxl)
     val (icon, label) = when (part) {
@@ -171,12 +211,18 @@ private fun PartRow(part: SellRequestPart, done: Boolean) {
         SellRequestPart.Faster -> DealIcons.Zap to R.string.request_part_faster
         SellRequestPart.Docs -> DealIcons.FileUp to R.string.request_part_docs
     }
+    val actionText = when {
+        done -> stringResource(R.string.request_action_edit)
+        part == SellRequestPart.Faster -> stringResource(R.string.request_action_open)
+        else -> stringResource(R.string.request_part_add)
+    }
     Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(if (done) colors.paper else colors.surface)
             .border(BorderStroke(DealSize.border, colors.line), shape)
+            .clickable { onClick() }
             .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
@@ -198,51 +244,173 @@ private fun PartRow(part: SellRequestPart, done: Boolean) {
             color = if (done) colors.muted else colors.ink,
             modifier = Modifier.weight(1f)
         )
+        Text(
+            actionText,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = if (done || part == SellRequestPart.Faster) colors.muted else colors.ink,
+            textDecoration = if (!done &&
+                part != SellRequestPart.Faster
+            ) {
+                TextDecoration.Underline
+            } else {
+                null
+            }
+        )
     }
 }
 
-/** The request's photos, two to a row, the first with Cover. */
+/** The request's photos card, matching website component j5. */
 @Composable
-internal fun PhotosCard(photos: List<String>) {
+internal fun PhotosCard(
+    photos: List<String>,
+    canEdit: Boolean,
+    onAddPhoto: () -> Unit = {},
+    onRemovePhoto: (Int) -> Unit = {}
+) {
     val colors = DealTheme.colors
-    RequestCard(stringResource(R.string.request_photos)) {
-        photos.chunked(PHOTO_COLUMNS).forEachIndexed { rowIndex, row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-                row.forEachIndexed { i, url ->
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .aspectRatio(PHOTO_RATIO)
-                            .clip(RoundedCornerShape(DealRadius.xl))
-                            .background(colors.line)
+    RequestCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                stringResource(R.string.sell_photos_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Text(
+                stringResource(R.string.sell_photos_ratio_count, photos.size, MAX_PHOTOS),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.muted
+            )
+        }
+        Text(
+            stringResource(
+                if (canEdit) {
+                    R.string.sell_photos_subtitle_editable
+                } else {
+                    R.string.sell_photos_subtitle_locked
+                }
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.muted
+        )
+
+        val showAdd = canEdit && photos.size < MAX_PHOTOS
+        if (photos.isNotEmpty() || showAdd) {
+            val tiles: List<Int?> = photos.indices.map<Int, Int?> { it } +
+                if (showAdd) listOf(null) else emptyList()
+            Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
+                tiles.chunked(PHOTO_COLUMNS).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
                     ) {
-                        AsyncImage(
-                            model = url,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                        if (rowIndex == 0 && i == 0) {
-                            Text(
-                                stringResource(R.string.sell_photos_cover),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.onBrand,
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(DealSpacing.sm)
-                                    .clip(RoundedCornerShape(DealRadius.lg))
-                                    .background(colors.accent)
-                                    .padding(
-                                        horizontal = DealSpacing.md,
-                                        vertical = DealSpacing.xxs
+                        row.forEach { index ->
+                            val tileModifier = Modifier
+                                .weight(1f)
+                                .aspectRatio(PHOTO_ASPECT_RATIO)
+                            if (index == null) {
+                                Box(
+                                    modifier = tileModifier
+                                        .clip(RoundedCornerShape(DealRadius.lg))
+                                        .background(colors.surface)
+                                        .dashedBorder(colors.lineStrong, DealRadius.lg)
+                                        .clickable(role = Role.Button, onClick = onAddPhoto),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+                                    ) {
+                                        Icon(
+                                            DealIcons.ImagePlus,
+                                            contentDescription = null,
+                                            tint = colors.brand,
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                        Text(
+                                            stringResource(R.string.sell_photos_add),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = colors.brand
+                                        )
+                                    }
+                                }
+                            } else {
+                                Box(
+                                    modifier = tileModifier
+                                        .clip(RoundedCornerShape(DealRadius.lg))
+                                        .background(colors.line)
+                                ) {
+                                    AsyncImage(
+                                        model = photos[index],
+                                        contentDescription = null,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
                                     )
-                            )
+                                    if (index == 0) {
+                                        Text(
+                                            stringResource(R.string.sell_photos_cover),
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontSize = 11.sp
+                                            ),
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color.White,
+                                            modifier = Modifier
+                                                .align(Alignment.BottomStart)
+                                                .padding(DealSpacing.xs)
+                                                .clip(RoundedCornerShape(DealRadius.md))
+                                                .background(colors.accent)
+                                                .padding(
+                                                    horizontal = DealSpacing.sm,
+                                                    vertical = 2.dp
+                                                )
+                                        )
+                                    }
+                                    if (canEdit) {
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(DealSpacing.xs)
+                                                .size(28.dp)
+                                                .clip(CircleShape)
+                                                .background(colors.ink.copy(alpha = 0.7f))
+                                                .clickable(role = Role.Button, onClick = {
+                                                    onRemovePhoto(index)
+                                                }),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                DealIcons.Close,
+                                                contentDescription = stringResource(
+                                                    R.string.sell_photos_remove
+                                                ),
+                                                tint = Color.White,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        repeat(PHOTO_COLUMNS - row.size) {
+                            Spacer(Modifier.weight(1f))
                         }
                     }
                 }
-                if (row.size < PHOTO_COLUMNS) Spacer(Modifier.weight(1f))
             }
+        }
+
+        if (canEdit) {
+            Text(
+                stringResource(R.string.sell_photos_limit_caption),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted
+            )
         }
     }
 }
@@ -326,7 +494,7 @@ internal fun TrackerCard(request: SellRequestDetail) {
             formatDate(request.createdAt, appLanguage()).orEmpty()
         ),
         TrackerStep(
-            DealIcons.FileSearch,
+            DealIcons.Search,
             R.string.request_step_statement,
             stringResource(
                 if (request.figures.detailsPercent < SellRequestFigures.DETAILS_COMPLETE) {
@@ -347,12 +515,12 @@ internal fun TrackerCard(request: SellRequestDetail) {
             stringResource(R.string.request_step_viewing_text)
         ),
         TrackerStep(
-            DealIcons.Banknote,
+            DealIcons.Handshake,
             R.string.request_step_payout,
             stringResource(R.string.request_step_payout_text)
         )
     )
-    val current = request.stage.trackerIndex
+    val current = maxOf(request.stage.trackerIndex, 1)
     val allDone = request.stage == SellRequestStage.Transferred
     RequestCard(stringResource(R.string.request_tracker_title)) {
         Column {
@@ -515,6 +683,12 @@ internal fun ReceiveCard(request: SellRequestDetail) {
                 }
             }
         }
+        Text(
+            stringResource(R.string.request_receive_tax_disclaimer),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted,
+            modifier = Modifier.padding(top = DealSpacing.sm)
+        )
     }
 }
 

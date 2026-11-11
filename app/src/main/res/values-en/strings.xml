@@ -1050,6 +1050,10 @@
     <string name="sell_photos_cover">Cover</string>
     <string name="sell_photos_count">%1$s of %2$s — the first one shows on the card</string>
     <string name="sell_photos_remove">Remove photo</string>
+    <string name="sell_photos_limit_caption">Up to 12 photos — JPG, PNG or WEBP</string>
+    <string name="sell_photos_subtitle_editable">Buyers see these once the unit is listed — the first photo is the cover.</string>
+    <string name="sell_photos_subtitle_locked">The unit is listed — to change photos, contact us.</string>
+    <string name="sell_photos_ratio_count">%1$d/%2$d</string>
     <string name="sell_docs_private">We need these to review your unit. They are never shown to buyers or published.</string>
     <string name="sell_docs_private_title">These documents are required so we can review your unit. Your name and phone number are never shown to buyers or published.</string>
     <string name="sell_docs_private_text">Your details and documents are completely confidential and protected</string>
@@ -1135,8 +1139,8 @@
     <string name="request_step_statement_soon">Within 24h</string>
     <string name="request_step_listed">Listed to buyers</string>
     <string name="request_step_listed_text">After review</string>
-    <string name="request_step_viewing">Viewing &amp; agreement</string>
-    <string name="request_step_viewing_text">We arrange it with you</string>
+    <string name="request_step_viewing">A buyer is interested in your unit</string>
+    <string name="request_step_viewing_text">We agree the transfer date with you</string>
     <string name="request_step_payout">Transfer &amp; payout</string>
     <string name="request_step_payout_text">At the developer, by bank cheque</string>
     <string name="request_receive_title">You\'ll receive</string>
@@ -1152,6 +1156,108 @@
     <string name="request_tag_negotiable">Negotiable</string>
     <string name="request_tag_swap">Open to swap</string>
     <string name="request_tag_private">Private listing</string>
+    <string name="request_all_requests">All my unit requests</string>
+    <string name="request_talk_to_advisor">Talk to your advisor</string>
+    <string name="request_advisor_whatsapp_msg">About my request %1$s</string>
+    <string name="request_continue_now">Continue now</string>
+    <string name="request_action_edit">Edit</string>
+    <string name="request_action_open">Open</string>
+    <string name="request_receive_tax_disclaimer">This is before the real-estate disposal tax, which you pay to the developer.</string>
+
+    <!-- Sell Request Wizard -->
+    <string name="wizard_title">Complete your unit details</string>
+    <string name="wizard_later">Later</string>
+    <string name="wizard_missing">Missing:</string>
+    <string name="wizard_step_specs">Specs</string>
+    <string name="wizard_step_installments">Installments</string>
+    <string name="wizard_step_dues">Dues &amp; fees</string>
+    <string name="wizard_step_faster">Sell faster?</string>
+    <string name="wizard_step_docs">Documents</string>
+    <string name="wizard_save_next">Save &amp; next</string>
+    <string name="wizard_save_next_skip">Save &amp; next (or skip)</string>
+    <string name="wizard_save">Save</string>
+    <string name="wizard_back">Back</string>
+
+    <string name="wizard_section_size_rooms">Size &amp; rooms</string>
+    <string name="wizard_size">Size</string>
+    <string name="wizard_size_placeholder">150</string>
+    <string name="wizard_bedrooms">Bedrooms</string>
+    <string name="wizard_bathrooms">Bathrooms</string>
+    <string name="wizard_floor">Floor</string>
+    <string name="wizard_floor_hint">e.g. 3rd</string>
+    <string name="wizard_phase">Phase</string>
+    <string name="wizard_phase_hint">e.g. Phase 2</string>
+    <string name="wizard_unit_no">Building / unit no.</string>
+    <string name="wizard_unit_no_hint">e.g. B14 - 302</string>
+    <string name="wizard_unit_no_note">Not shown to buyers</string>
+    <string name="wizard_garden">Garden</string>
+    <string name="wizard_roof">Roof</string>
+    <string name="wizard_if_any">If any</string>
+    <string name="wizard_m2">m²</string>
+    <string name="wizard_section_condition">Condition</string>
+    <string name="wizard_finishing">Finishing</string>
+    <string name="wizard_finishing_choose">Choose finishing</string>
+    <string name="wizard_delivery">Delivery</string>
+    <string name="wizard_delivery_choose">Choose delivery</string>
+    <string name="wizard_facing">Facing</string>
+    <string name="wizard_facing_choose">Choose facing</string>
+    <string name="wizard_section_included">Included</string>
+    <string name="wizard_parking">Parking</string>
+    <string name="wizard_club">Club</string>
+    <string name="wizard_storage">Storage</string>
+
+    <string name="wizard_balance_left">Left to developer: %1$s EGP</string>
+    <string name="wizard_section_remaining_installments">Remaining installments</string>
+    <string name="wizard_installment_amount">Installment amount</string>
+    <string name="wizard_next_installment">Next installment</string>
+    <string name="wizard_month">Month</string>
+    <string name="wizard_year">Year</string>
+    <string name="wizard_paid_every">Paid every</string>
+    <string name="wizard_choose">Choose</string>
+    <string name="wizard_installments_left">Installments left</string>
+    <string name="wizard_installments_left_hint">Based on the balance, probably about %1$s</string>
+    <string name="wizard_installment_calc_ok">That totals %1$s, and the balance is %2$s.</string>
+    <string name="wizard_installment_calc_mismatch">That totals %1$s, and the balance is %2$s. These don\'t match — check the amount or count.</string>
+    <string name="wizard_section_extra_figures">Extra figures</string>
+    <string name="wizard_down_payment">Original down payment</string>
+    <string name="wizard_market_price">Developer\'s price today</string>
+    <string name="wizard_market_price_hint">Don\'t know it? Leave it — we\'ll find out</string>
+
+    <string name="wizard_section_dues">Dues</string>
+    <string name="wizard_overdue_fines">Any overdue installments or fines?</string>
+    <string name="wizard_overdue_fines_hint">Be upfront — it speeds up review</string>
+    <string name="wizard_overdue_amount">Total overdue + fines</string>
+    <string name="wizard_deduct_penalties">Deduct from my payout; buyer settles it with the developer</string>
+    <string name="wizard_maintenance_deposit">Maintenance deposit paid?</string>
+    <string name="wizard_section_fees_tax">Fees &amp; tax</string>
+    <string name="wizard_fees_tax_hint">Not sure? Leave \"Don\'t know\" and your advisor will check the contract.</string>
+    <string name="wizard_transfer_fee_note">Transfer fee is on the buyer — it varies by developer</string>
+    <string name="wizard_tax_category">Tax category</string>
+    <string name="wizard_tax_bearer">Tax paid by</string>
+
+    <string name="wizard_section_faster">All optional — but it helps your unit sell faster</string>
+    <string name="wizard_discount_label">Take a discount off what I paid</string>
+    <string name="wizard_discount_hint">Your unit gets the discount badge and shows on the home page</string>
+    <string name="wizard_discount_amount">Discount amount</string>
+    <string name="wizard_negotiable">Open to offers</string>
+    <string name="wizard_negotiable_hint">Buyers can offer a little less — you decide</string>
+    <string name="wizard_cash_two">Accept cash in two payments?</string>
+    <string name="wizard_cash_two_hint">e.g. part on signing, rest by cheque in 60 days</string>
+    <string name="wizard_cash_two_notes_placeholder" formatted="false">e.g. 60% on signing, 40% cheque in 60 days</string>
+    <string name="wizard_swap">Open to swapping?</string>
+    <string name="wizard_swap_hint">For another unit, settling the difference</string>
+    <string name="wizard_swap_placeholder">What do you want instead?</string>
+
+    <string name="wizard_section_docs">Documents speed up review</string>
+    <string name="wizard_docs_privacy">Your documents are never shown to buyers or published. We use them for review only, and delete them if you withdraw.</string>
+    <string name="wizard_doc_contract">Contract</string>
+    <string name="wizard_doc_contract_hint">Photo or PDF</string>
+    <string name="wizard_doc_receipts">Statement or last receipt</string>
+    <string name="wizard_doc_receipts_hint">From the developer</string>
+    <string name="wizard_doc_id">National ID</string>
+    <string name="wizard_doc_id_hint">To confirm ownership</string>
+    <string name="wizard_doc_upload_button">Upload file</string>
+    <string name="wizard_doc_uploaded">Uploaded</string>
 
     <!-- Swap tab -->
     <string name="swap_badge">Only here</string>

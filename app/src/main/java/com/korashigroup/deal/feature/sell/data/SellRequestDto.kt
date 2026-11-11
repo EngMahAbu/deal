@@ -34,7 +34,28 @@ data class SellRequestFormDto(
     val deliveryStatus: String? = null,
     val installmentValue: Double = 0.0,
     val installmentFrequency: String? = null,
-    val duesConfirmed: Boolean = false
+    val duesConfirmed: Boolean = false,
+    val bedrooms: Int = 0,
+    val bathrooms: Int = 0,
+    val floor: String? = null,
+    val phaseName: String? = null,
+    val unitNumber: String? = null,
+    val gardenAreaM2: Double = 0.0,
+    val roofAreaM2: Double = 0.0,
+    val viewOrientation: String? = null,
+    val parkingIncluded: Boolean = false,
+    val clubhouseIncluded: Boolean = false,
+    val hasStorageRoom: Boolean = false,
+    val downPaymentOriginal: Double = 0.0,
+    val currentMarketPrice: Double = 0.0,
+    val installmentsRemainingCount: Int = 0,
+    val nextInstallmentDate: String? = null,
+    val maintenanceDepositPaid: Boolean = false,
+    val taxCategory: String? = null,
+    val taxBearer: String? = null,
+    val acceptsCashInstallments: Boolean = false,
+    val cashInstallmentNotes: String? = null,
+    val swapTargetType: String? = null
 )
 
 /** Swagger's `SellRequestDocumentDto`. */
