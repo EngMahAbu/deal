@@ -1038,8 +1038,9 @@
     <string name="sell_photos_title">Unit photos</string>
     <string name="sell_photos_add">Add photos</string>
     <string name="sell_photos_cover">Cover</string>
-    <string name="sell_photos_count">%1$s of %2$s — the first photo is the one shown on the card</string>
+    <string name="sell_photos_count">%1$s of %2$s — the first one shows on the card</string>
     <string name="sell_photos_remove">Remove photo</string>
+    <string name="sell_docs_private">We need these to review your unit. They are never shown to buyers or published.</string>
     <string name="sell_docs_private_title">These documents are required so we can review your unit. Your name and phone number are never shown to buyers or published.</string>
     <string name="sell_docs_private_text">Your details and documents are completely confidential and protected</string>
     <string name="sell_doc_contract">First 4 pages of the contract</string>
@@ -1051,10 +1052,10 @@
     <string name="sell_doc_remove">Remove file</string>
     <string name="sell_rules_title">3 rules to agree to</string>
     <string name="sell_rules_all">All rules</string>
-    <string name="sell_rule_owner">I\'m the owner</string>
-    <string name="sell_rule_owner_text">the contract is in my name or I hold a formal POA. No brokers.</string>
+    <string name="sell_rule_owner">I\'m the owner, not a broker or middleman</string>
+    <string name="sell_rule_owner_text">the contract is in my name or I hold a formal POA. If I turn out to be a middleman, the unit is removed for good.</string>
     <string name="sell_rule_overprice">No overprice</string>
-    <string name="sell_rule_overprice_text">I\'ll take only what I paid, and no side deposits</string>
+    <string name="sell_rule_overprice_text">I\'ll take only what I paid, not a pound more</string>
     <string name="sell_rule_dues">I\'ll declare dues</string>
     <string name="sell_rule_dues_text">any overdue installments or fines</string>
     <string name="sell_signed_out_title">Sign in first to list your unit</string>

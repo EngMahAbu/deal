@@ -1048,9 +1048,10 @@
     <string name="sell_photos_cover">الغلاف</string>
     <string name="sell_photos_count">%1$s من %2$s — أول صورة هي اللي بتظهر على الكارت</string>
     <string name="sell_photos_remove">شيل الصورة</string>
+    <string name="sell_docs_private">المستندات دي لازم عشان نراجع وحدتك، ومش بتظهر لأي مشتري ولا بتتنشر.</string>
     <string name="sell_docs_private_title">المستندات دي لازم عشان نراجع وحدتك. اسمك ورقمك مش بيظهروا لأي مشتري ولا بيتنشروا.</string>
     <string name="sell_docs_private_text">بياناتك ومستنداتك سرية ومحمية تماماً</string>
-    <string name="sell_doc_contract">أول 4 صفحات في العقد</string>
+    <string name="sell_doc_contract">أول 4 صور في العقد</string>
     <string name="sell_doc_contract_text">الصفحات اللي فيها بياناتك وبيانات الوحدة والسعر</string>
     <string name="sell_doc_schedule">جدول سداد الأقساط</string>
     <string name="sell_doc_plan">صورة بلان الوحدة</string>
@@ -1059,10 +1060,10 @@
     <string name="sell_doc_remove">شيل الملف</string>
     <string name="sell_rules_title">3 قواعد لازم توافق عليها</string>
     <string name="sell_rules_all">كل القواعد</string>
-    <string name="sell_rule_owner">أنا المالك</string>
-    <string name="sell_rule_owner_text">العقد باسمي أو معايا توكيل رسمي. مش سمسار ولا وسيط.</string>
+    <string name="sell_rule_owner">أنا المالك ومش سمسار ولا وسيط</string>
+    <string name="sell_rule_owner_text">العقد باسمي أو معايا توكيل رسمي. لو اتضح إني وسيط، الوحدة بتتشال نهائياً.</string>
     <string name="sell_rule_overprice">مفيش أوفر برايس</string>
-    <string name="sell_rule_overprice_text">هاخد اللي دفعته بس، ومن غير أي عربون جانبي</string>
+    <string name="sell_rule_overprice_text">هاخد اللي دفعته بس، مش جنيه زيادة</string>
     <string name="sell_rule_dues">هقول على المديونية</string>
     <string name="sell_rule_dues_text">أي أقساط متأخرة أو غرامات</string>
     <string name="sell_signed_out_title">سجّل دخول الأول عشان تعرض وحدتك</string>

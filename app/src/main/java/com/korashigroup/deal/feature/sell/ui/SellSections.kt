@@ -211,7 +211,8 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                     DealButton(
                         text = stringResource(R.string.action_back),
                         onClick = { onIntent(SellIntent.BackClicked) },
-                        variant = DealButtonVariant.Accent
+                        variant = DealButtonVariant.Accent,
+                        contentPadding = PaddingValues(horizontal = DealSpacing.xl)
                     )
                 }
                 if (state.step != SellStep.Photos) {
@@ -222,14 +223,14 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                         modifier = Modifier.weight(1f)
                     )
                 } else {
-                    val allRulesAgreed = state.papers.agreed.size >= SellRule.entries.size
                     DealButton(
                         text = stringResource(
                             if (state.sending) R.string.sell_sending else R.string.sell_send
                         ),
                         onClick = { onIntent(SellIntent.SendClicked) },
                         leadingIcon = DealIcons.Send,
-                        enabled = !state.sending && allRulesAgreed,
+                        enabled = !state.sending,
+                        contentPadding = PaddingValues(horizontal = DealSpacing.md),
                         modifier = Modifier.weight(1f)
                     )
                 }

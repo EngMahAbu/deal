@@ -45,7 +45,8 @@ fun DealButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     leadingIcon: ImageVector? = null,
-    trailingIcon: ImageVector? = null
+    trailingIcon: ImageVector? = null,
+    contentPadding: PaddingValues = PaddingValues(horizontal = DealSpacing.xxl)
 ) {
     val colors = DealTheme.colors
     val (container, content) = when (variant) {
@@ -85,7 +86,7 @@ fun DealButton(
             disabledContentColor = content
         ),
         border = border,
-        contentPadding = PaddingValues(horizontal = DealSpacing.xxxl),
+        contentPadding = contentPadding,
         interactionSource = interactionSource
     ) {
         Row(
