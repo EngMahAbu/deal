@@ -928,6 +928,8 @@
     <string name="sell_unit_type">Unit type</string>
     <string name="sell_unit_type_choose">Choose a unit type</string>
     <string name="sell_unit_type_activity_first">Choose the activity first</string>
+    <string name="sell_delivery_label">Delivery</string>
+    <string name="sell_delivery_choose">Choose delivery</string>
     <string name="sell_search">Search…</string>
     <string name="sell_no_matches">No matches</string>
     <string name="sell_delivered_title">Already received / handed over?</string>

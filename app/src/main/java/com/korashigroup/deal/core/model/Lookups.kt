@@ -25,3 +25,18 @@ data class Category(val name: LocalizedText, val types: List<LocalizedText>)
 data class SubArea(val id: Int, val name: LocalizedText, val districtsCount: Int)
 
 data class District(val id: Int, val name: LocalizedText)
+
+data class Developer(
+    val id: Int = 0,
+    val name: LocalizedText,
+    val compoundsCount: Int = 0,
+    val matches: List<String> = emptyList(),
+    val compounds: List<LocalizedText> = emptyList()
+)
+
+data class Compound(
+    val id: Int = 0,
+    val name: LocalizedText,
+    val regionId: Int? = null,
+    val subAreaId: Int? = null
+)

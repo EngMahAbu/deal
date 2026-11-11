@@ -936,6 +936,8 @@
     <string name="sell_unit_type">نوع الوحدة</string>
     <string name="sell_unit_type_choose">اختار نوع الوحدة</string>
     <string name="sell_unit_type_activity_first">اختار النشاط الأول</string>
+    <string name="sell_delivery_label">الاستلام</string>
+    <string name="sell_delivery_choose">اختار موعد الاستلام</string>
     <string name="sell_search">دوّر…</string>
     <string name="sell_no_matches">مفيش نتايج</string>
     <string name="sell_delivered_title">اتسلمت ولا لسه؟</string>

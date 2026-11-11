@@ -176,9 +176,27 @@ data class SellOptions(
     val categories: List<Category> = emptyList(),
     val subAreas: List<SubArea> = emptyList(),
     val districts: List<District> = emptyList(),
+    val developers: List<SellDeveloper> = emptyList(),
+    val compounds: List<LocalizedText> = emptyList(),
     /** Lookups could not be loaded; opening the Area menu tries again. */
     val lookupsFailed: Boolean = false
 )
+
+data class SellDeliveryOption(val ar: String, val en: String, val alreadyDelivered: Boolean) {
+    fun label(language: String): String = if (language == "ar") {
+        if (alreadyDelivered) "اتسلمت خلاص" else ar
+    } else {
+        if (alreadyDelivered) "Already handed over" else "Delivery $en"
+    }
+}
+
+val sellDeliveryOptions: List<SellDeliveryOption> = buildList {
+    add(SellDeliveryOption(ar = "استلام فوري", en = "Ready", alreadyDelivered = true))
+    for (year in 2026..2035) {
+        add(SellDeliveryOption(ar = "استلام $year", en = "$year", alreadyDelivered = false))
+    }
+    add(SellDeliveryOption(ar = "استلام 2036+", en = "2036+", alreadyDelivered = false))
+}
 
 /** The unit step's answers. Names are kept in both languages: the Arabic one is what the form will send. */
 data class SellUnitAnswers(
@@ -191,10 +209,12 @@ data class SellUnitAnswers(
     val compoundTyped: Boolean = false,
     val category: Category? = null,
     val type: LocalizedText? = null,
-    /** Yes (Delivered) / No (Under construction); null until one is picked. */
+    /** Whether already delivered. */
     val delivered: Boolean? = null,
     /** Expected handover when not delivered yet. */
-    val deliveryDate: YearMonth? = null
+    val deliveryDate: YearMonth? = null,
+    /** Delivery status string: "استلام فوري", "استلام 2026", etc. */
+    val deliveryStatus: String? = null
 )
 
 data class SellState(
@@ -255,6 +275,8 @@ sealed interface SellIntent {
     data class ActivitySelected(val category: Category) : SellIntent
 
     data class UnitTypeSelected(val type: LocalizedText) : SellIntent
+
+    data class DeliverySelected(val option: SellDeliveryOption) : SellIntent
 
     data class DeliveredSelected(val delivered: Boolean) : SellIntent
 

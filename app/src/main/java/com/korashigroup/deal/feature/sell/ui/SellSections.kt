@@ -211,7 +211,7 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                     DealButton(
                         text = stringResource(R.string.action_back),
                         onClick = { onIntent(SellIntent.BackClicked) },
-                        variant = DealButtonVariant.Ghost
+                        variant = DealButtonVariant.Accent
                     )
                 }
                 if (state.step != SellStep.Photos) {
