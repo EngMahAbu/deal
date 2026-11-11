@@ -371,7 +371,7 @@
     <string name="buy_deals">لقطات</string>
     <string name="buy_count">%1$s وحدة</string>
     <string name="buy_showing">عرض %1$s–%2$s</string>
-    <string name="buy_savings_note">التوفير محسوب على سعر المطور النهارده، وهو تقديري.</string>
+    <string name="buy_savings_note">التوفير محسوب على سعر المطور وقت نشر الإعلان، وهو تقديري.</string>
     <string name="buy_clear_all">امسح الكل</string>
     <string name="buy_remove_filter">شيل %1$s</string>
     <string name="buy_empty_title">مفيش وحدة بالمواصفات دي النهارده</string>

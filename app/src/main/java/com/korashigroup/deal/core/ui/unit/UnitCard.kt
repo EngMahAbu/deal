@@ -165,7 +165,7 @@ private fun TopBar(
                         R.string.unit_card_deal_off,
                         compactAmount(unit.sellerDiscount)
                     ),
-                    icon = DealIcons.Flame,
+                    icon = DealIcons.FlameFilled,
                     container = colors.accent
                 )
             }
@@ -191,7 +191,7 @@ private fun TopBar(
                     onClick = onFavouriteClick,
                     shape = CircleShape,
                     color = colors.surface,
-                    contentColor = if (saved) colors.danger else colors.ink,
+                    contentColor = if (saved) colors.accent else colors.inkSoft,
                     modifier = Modifier.size(DealSize.headerButton)
                 ) {
                     Icon(

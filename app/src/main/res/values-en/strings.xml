@@ -369,7 +369,7 @@
     <string name="buy_deals">Deals</string>
     <string name="buy_count">%1$s units</string>
     <string name="buy_showing">showing %1$s–%2$s</string>
-    <string name="buy_savings_note">Savings are calculated against today\'s developer market price and are an estimate.</string>
+    <string name="buy_savings_note">Savings are against the developer\'s price when the listing went up — an estimate.</string>
     <string name="buy_clear_all">Clear all</string>
     <string name="buy_remove_filter">Remove %1$s</string>
     <string name="buy_empty_title">Nothing matches this search today</string>

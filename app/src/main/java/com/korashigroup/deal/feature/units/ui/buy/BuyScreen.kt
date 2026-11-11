@@ -667,11 +667,12 @@ private fun SavingsNote() {
     Text(
         stringResource(R.string.buy_savings_note),
         style = MaterialTheme.typography.bodySmall,
-        color = DealTheme.colors.inkSoft,
+        color = DealTheme.colors.inkSoft.copy(alpha = 0.75f),
         textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md)
+            .padding(horizontal = DealSpacing.lg)
+            .padding(top = DealSpacing.xl, bottom = DealSpacing.md)
     )
 }
 
