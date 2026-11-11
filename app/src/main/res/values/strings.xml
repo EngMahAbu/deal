@@ -838,8 +838,10 @@
     <string name="compare_floating_pill">قارن (%1$d)</string>
     <string name="compare_title">مقارنة الوحدات</string>
     <string name="compare_subtitle">قارن بين مواصفات وأسعار الوحدات جنباً إلى جنب</string>
-    <string name="compare_empty_title">لا توجد وحدات في المقارنة</string>
-    <string name="compare_empty_subtitle">اضغط على زر المقارنة على بطاقات الوحدات لمقارنتها هنا</string>
+    <string name="compare_empty_title">قائمة المقارنة فارغة</string>
+    <string name="compare_empty_subtitle">تظهر هنا الوحدات التي تضيفها أنت بنفسك للمقارنة. اضغط على أيقونة (قارن) على أي وحدة لإضافتها ومقارنتها جنباً إلى جنب (حتى 4 وحدات)، أو استكشف مقارنات السوق الجاهزة في صفحتها المستقلة.</string>
+    <string name="compare_browse_action">تصفّح الوحدات لإضافتها</string>
+    <string name="compare_explore_market">استكشف مقارنات السوق الجاهزة</string>
     <string name="compare_add_unit">أضف وحدة</string>
     <string name="compare_add_unit_slot">أضف وحدة للمقارنة</string>
     <string name="compare_clear_all">مسح الكل</string>
@@ -858,6 +860,10 @@
     <string name="account_list_a_unit">اعرض وحدة</string>
     <string name="account_request_code_placeholder">أدخل كود الطلب — مثلاً WHD-12345</string>
     <string name="account_request_code_search">ابحث بكود الطلب</string>
+    <string name="account_request_not_found">مش لاقيين الرقم ده. كلمنا واتساب ونساعدك.</string>
+    <string name="account_request_server_error">مش قادرين نوصل للسيرفر دلوقتي، جرّب تاني.</string>
+    <string name="account_request_updated">آخر تحديث</string>
+    <string name="account_tracked_device_only">التفاصيل بتظهر بس على الجهاز اللي اتبعت منه الطلب، أو كلم مستشارك.</string>
     <string name="account_no_requests_title">لسه مقدمتش طلبات وحدات</string>
     <string name="account_no_requests_text">اعرض وحدتك في دقيقة وتابع كل خطوات المراجعة والمشترين من هنا</string>
     <string name="account_list_your_unit">اعرض وحدتك</string>
@@ -1299,13 +1305,14 @@
     <string name="about_whatsapp_text">مرحباً، عندي سؤال</string>
 
     <!-- Offers & negotiation -->
-    <string name="offers_intro">كل عرض محادثة بالأرقام بس: عرض، رد، اتفاق. الطرفين مش بيشوفوا بيانات بعض — فريقنا بيتواصل معاكم انتوا الاتنين لما تتفقوا.</string>
+    <string name="offers_intro">كل عرض محادثة بأرقام بس: عرض، رد، موافقة. الطرفين مش شايفين بيانات بعض — فريقنا بيكلّمكم لما تتفقوا.</string>
     <string name="offers_tab_mine">عروضي</string>
-    <string name="offers_tab_received">عروض على وحدتي</string>
-    <string name="offers_mine_empty_title">لسه مفيش عروض</string>
-    <string name="offers_mine_empty_text">لما تقدّم عرض على وحدة بتقبل التفاوض، هيظهر هنا.</string>
-    <string name="offers_received_empty_title">مفيش عروض على وحدتك</string>
-    <string name="offers_received_empty_text">لو وحدتك بتقبل التفاوض، العروض هتوصلك هنا وفي الجرس اللي فوق.</string>
+    <string name="offers_tab_received">العروض على وحداتك</string>
+    <string name="offers_mine_empty_title">لسه ما عملتش أي عرض</string>
+    <string name="offers_mine_empty_text">على أي وحدة مكتوب عليها "قابل للتفاوض" هتلاقي زرار "فاوض على السعر".</string>
+    <string name="offers_received_empty_title">مفيش عروض على وحداتك</string>
+    <string name="offers_received_empty_text">لو وحدتك قابلة للتفاوض، العروض هتوصلك هنا وفي الجرس فوق.</string>
+    <string name="offers_browse_units">شوف الوحدات</string>
     <string name="offers_status_your_turn">دورك ترد</string>
     <string name="offers_status_waiting_owner">مستنيين رد صاحب الوحدة</string>
     <string name="offers_status_waiting_buyer">مستنيين رد %1$s</string>

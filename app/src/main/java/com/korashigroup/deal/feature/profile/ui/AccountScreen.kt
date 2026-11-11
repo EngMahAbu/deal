@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -28,6 +31,7 @@ import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.ui.CollectEffects
 import com.korashigroup.deal.feature.profile.domain.AccountSummary
 import com.korashigroup.deal.feature.profile.domain.SellRequestSummary
+import kotlinx.coroutines.launch
 
 /**
  * The Account tab, "My account", after the iOS app (screenshots IMG_0993–0995): the user card with Log out, three
@@ -45,26 +49,41 @@ fun AccountScreen(
     viewModel: AccountViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onIntent(AccountIntent.Refresh) }
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             AccountEffect.OpenLogin -> onOpenLogin()
+
+            AccountEffect.ScrollToSellRequests -> {
+                coroutineScope.launch {
+                    listState.animateScrollToItem(4)
+                }
+            }
+
             AccountEffect.OpenSellRequests -> onOpenSellRequests()
+
             AccountEffect.OpenFavourites -> onOpenFavourites()
+
             AccountEffect.OpenComparisons -> onOpenComparisons()
+
             AccountEffect.OpenOffers -> onOpenOffers()
+
             AccountEffect.OpenSell -> onOpenSell()
+
             is AccountEffect.OpenSellRequest -> onOpenSellRequest(effect.code)
         }
     }
-    AccountContent(state, viewModel::onIntent)
+    AccountContent(state, viewModel::onIntent, listState = listState)
 }
 
 @Composable
 fun AccountContent(
     state: AccountState,
     onIntent: (AccountIntent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    listState: LazyListState = rememberLazyListState()
 ) {
     val page = Modifier.fillMaxSize().background(DealTheme.colors.paper)
     if (!state.sessionChecked) {
@@ -73,6 +92,7 @@ fun AccountContent(
     }
     val user = state.user
     LazyColumn(
+        state = listState,
         modifier = modifier.then(page),
         contentPadding = PaddingValues(
             horizontal = DealSpacing.pageHorizontal,
@@ -90,7 +110,7 @@ fun AccountContent(
         }
         item { CountTiles(state, onIntent) }
         item { OffersCard(onClick = { onIntent(AccountIntent.OffersClicked) }) }
-        item { SellRequestsHeader(state.requestCode, onIntent) }
+        item { SellRequestsHeader(state, onIntent) }
         // Signed out there are no requests to list, so the empty card shows.
         val requests = if (user == null) emptyList() else state.summary?.sellRequests
         when {

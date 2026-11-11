@@ -287,7 +287,7 @@ internal fun OffersCard(onClick: () -> Unit) {
 }
 
 @Composable
-internal fun SellRequestsHeader(requestCode: String, onIntent: (AccountIntent) -> Unit) {
+internal fun SellRequestsHeader(state: AccountState, onIntent: (AccountIntent) -> Unit) {
     val colors = DealTheme.colors
     Column(
         Modifier.padding(top = DealSpacing.md),
@@ -321,7 +321,7 @@ internal fun SellRequestsHeader(requestCode: String, onIntent: (AccountIntent) -
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             DealTextField(
-                value = requestCode,
+                value = state.requestCode,
                 onValueChange = { onIntent(AccountIntent.RequestCodeChanged(it)) },
                 placeholder = stringResource(R.string.account_request_code_placeholder),
                 imeAction = ImeAction.Search,
@@ -330,16 +330,108 @@ internal fun SellRequestsHeader(requestCode: String, onIntent: (AccountIntent) -
             )
             IconButton(
                 onClick = { onIntent(AccountIntent.RequestCodeSearch) },
+                enabled = !state.searchLoading,
                 modifier = Modifier
                     .size(DealSize.fieldHeight)
                     .clip(MaterialTheme.shapes.medium)
                     .background(colors.accent)
             ) {
+                if (state.searchLoading) {
+                    androidx.compose.material3.CircularProgressIndicator(
+                        modifier = Modifier.size(DealSize.iconSmall),
+                        color = colors.onBrand,
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Icon(
+                        DealIcons.Search,
+                        contentDescription = stringResource(R.string.account_request_code_search),
+                        tint = colors.onBrand
+                    )
+                }
+            }
+        }
+        if (state.searchError != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(colors.dangerSoft)
+                    .border(2.dp, colors.danger, MaterialTheme.shapes.medium)
+                    .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+            ) {
                 Icon(
-                    DealIcons.Search,
-                    contentDescription = stringResource(R.string.account_request_code_search),
-                    tint = colors.onBrand
+                    DealIcons.AlertTriangle,
+                    contentDescription = null,
+                    tint = colors.danger,
+                    modifier = Modifier.size(DealSize.iconMedium)
                 )
+                Text(
+                    text = if (state.searchError == "NOT_FOUND") {
+                        stringResource(R.string.account_request_not_found)
+                    } else {
+                        stringResource(R.string.account_request_server_error)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.danger
+                )
+            }
+        }
+        val tracked = state.trackedRequest
+        if (tracked != null) {
+            AccountCard {
+                Column(
+                    Modifier.padding(DealSpacing.xl),
+                    verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                    ) {
+                        Text(
+                            text = tracked.code,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.muted
+                        )
+                        StageBadge(
+                            stringResource(tracked.stage.label),
+                            colors.brandSoft,
+                            colors.brandInk
+                        )
+                    }
+                    if (tracked.compound.isNotBlank()) {
+                        Text(
+                            text = tracked.compound,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.ink
+                        )
+                    }
+                    val meta = buildString {
+                        if (tracked.developer.isNotBlank()) {
+                            append(tracked.developer)
+                            append(" · ")
+                        }
+                        append(stringResource(R.string.account_request_updated))
+                        append(" ")
+                        append(formatDate(tracked.updatedAt, appLanguage()).orEmpty())
+                    }
+                    Text(
+                        text = meta,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.muted
+                    )
+                    Text(
+                        text = stringResource(R.string.account_tracked_device_only),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.muted,
+                        modifier = Modifier.padding(top = DealSpacing.xs)
+                    )
+                }
             }
         }
     }

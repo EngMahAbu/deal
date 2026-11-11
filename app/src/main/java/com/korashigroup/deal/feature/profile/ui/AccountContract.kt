@@ -3,6 +3,7 @@ package com.korashigroup.deal.feature.profile.ui
 import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.feature.profile.domain.AccountSummary
+import com.korashigroup.deal.feature.profile.domain.TrackedSellRequest
 
 data class AccountState(
     /** False until the stored session has been read, so a signed-in user never sees the signed-out card flash. */
@@ -12,7 +13,10 @@ data class AccountState(
     val summaryLoading: Boolean = false,
     val summaryError: DataError? = null,
     val requestCode: String = "",
-    val compareCount: Int = 0
+    val compareCount: Int = 0,
+    val searchLoading: Boolean = false,
+    val searchError: String? = null,
+    val trackedRequest: TrackedSellRequest? = null
 )
 
 sealed interface AccountIntent {
@@ -42,6 +46,8 @@ sealed interface AccountIntent {
 
 sealed interface AccountEffect {
     data object OpenLogin : AccountEffect
+
+    data object ScrollToSellRequests : AccountEffect
 
     data object OpenSellRequests : AccountEffect
 

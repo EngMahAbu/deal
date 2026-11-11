@@ -834,8 +834,10 @@
     <string name="compare_floating_pill">Compare (%1$d)</string>
     <string name="compare_title">Compare units</string>
     <string name="compare_subtitle">Compare specs and prices side by side</string>
-    <string name="compare_empty_title">No units to compare</string>
-    <string name="compare_empty_subtitle">Tap the compare button on unit cards to compare them here</string>
+    <string name="compare_empty_title">Your compare list is empty</string>
+    <string name="compare_empty_subtitle">Only units you explicitly choose to compare will appear here. Tap "Compare" on any unit to compare up to 4 units side by side, or explore curated market comparisons.</string>
+    <string name="compare_browse_action">Browse units to compare</string>
+    <string name="compare_explore_market">Explore Market Comparisons</string>
     <string name="compare_add_unit">Add unit</string>
     <string name="compare_add_unit_slot">Add unit to compare</string>
     <string name="compare_clear_all">Clear all</string>
@@ -854,6 +856,10 @@
     <string name="account_list_a_unit">List a unit</string>
     <string name="account_request_code_placeholder">Enter request code — e.g. WHD-12345</string>
     <string name="account_request_code_search">Search by request code</string>
+    <string name="account_request_not_found">Couldn\'t find that. WhatsApp us and we\'ll help.</string>
+    <string name="account_request_server_error">Can\'t reach the server right now. Try again.</string>
+    <string name="account_request_updated">Updated</string>
+    <string name="account_tracked_device_only">Full details show only on the device the request was sent from — or ask your advisor.</string>
     <string name="account_no_requests_title">No unit requests submitted yet</string>
     <string name="account_no_requests_text">List your unit in a minute and track all review and buyer steps from here</string>
     <string name="account_list_your_unit">List your unit</string>
@@ -1289,13 +1295,14 @@
     <string name="about_whatsapp_text">Hi, I have a question</string>
 
     <!-- Offers & negotiation -->
-    <string name="offers_intro">Every offer is a conversation in numbers only: offer, reply, agree. The two sides don\'t see each other\'s details — our team contacts you both when you agree.</string>
+    <string name="offers_intro">Each offer is a numbers-only conversation. Neither side sees the other\'s details — we call you both once you agree.</string>
     <string name="offers_tab_mine">My offers</string>
-    <string name="offers_tab_received">Offers on my unit</string>
-    <string name="offers_mine_empty_title">No offers yet</string>
-    <string name="offers_mine_empty_text">When you make an offer on a unit that accepts negotiation, it shows up here.</string>
-    <string name="offers_received_empty_title">No offers on your unit</string>
-    <string name="offers_received_empty_text">If your unit accepts negotiation, offers will reach you here and in the bell above.</string>
+    <string name="offers_tab_received">Offers on my units</string>
+    <string name="offers_mine_empty_title">You haven\'t made an offer yet</string>
+    <string name="offers_mine_empty_text">Units marked \"negotiable\" have a \"Negotiate the price\" button.</string>
+    <string name="offers_received_empty_title">No offers on your units</string>
+    <string name="offers_received_empty_text">If your unit is negotiable, offers arrive here and in the bell.</string>
+    <string name="offers_browse_units">Browse units</string>
     <string name="offers_status_your_turn">Your turn</string>
     <string name="offers_status_waiting_owner">Waiting for the owner</string>
     <string name="offers_status_waiting_buyer">Waiting for %1$s</string>

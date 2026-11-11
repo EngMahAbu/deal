@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -24,21 +25,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
 import com.korashigroup.deal.core.designsystem.component.EmptyState
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.CollectEffects
@@ -51,6 +56,7 @@ fun CompareScreen(
     onClose: () -> Unit,
     onOpenUnit: (String) -> Unit,
     onOpenBuy: () -> Unit,
+    onOpenComparisons: () -> Unit = {},
     viewModel: CompareViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -73,6 +79,7 @@ fun CompareScreen(
     CompareContent(
         state = state,
         onClose = onClose,
+        onOpenComparisons = onOpenComparisons,
         onIntent = viewModel::onIntent
     )
 
@@ -89,6 +96,7 @@ fun CompareScreen(
 fun CompareContent(
     state: CompareState,
     onClose: () -> Unit,
+    onOpenComparisons: () -> Unit = {},
     onIntent: (CompareIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -153,7 +161,8 @@ fun CompareContent(
             )
 
             state.units.isEmpty() -> EmptyCompareState(
-                onBrowse = { onIntent(CompareIntent.BrowseClicked) }
+                onBrowse = { onIntent(CompareIntent.BrowseClicked) },
+                onExploreMarket = onOpenComparisons
             )
 
             else -> CompareTable(
@@ -167,41 +176,64 @@ fun CompareContent(
 }
 
 @Composable
-private fun EmptyCompareState(onBrowse: () -> Unit, modifier: Modifier = Modifier) {
+private fun EmptyCompareState(
+    onBrowse: () -> Unit,
+    onExploreMarket: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val colors = DealTheme.colors
     Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(DealSpacing.xxxl),
+            .padding(horizontal = DealSpacing.xxl, vertical = DealSpacing.xl),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.lg),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(
-                DealIcons.ArrowLeftRight,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(DealSpacing.huge)
-            )
+            Box(
+                modifier = Modifier
+                    .size(80.dp)
+                    .clip(RoundedCornerShape(DealRadius.xl))
+                    .background(colors.brandSoft),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    DealIcons.Scale,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(40.dp)
+                )
+            }
             Text(
                 stringResource(R.string.compare_empty_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
                 color = colors.ink,
                 textAlign = TextAlign.Center
             )
             Text(
                 stringResource(R.string.compare_empty_subtitle),
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.muted,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.inkSoft,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(DealSpacing.sm))
             DealButton(
-                text = stringResource(R.string.comparisons_browse_action),
+                text = stringResource(R.string.compare_browse_action),
                 onClick = onBrowse,
+                variant = DealButtonVariant.Primary,
+                leadingIcon = DealIcons.Search,
+                modifier = Modifier.fillMaxWidth()
+            )
+            DealButton(
+                text = stringResource(R.string.compare_explore_market),
+                onClick = onExploreMarket,
+                variant = DealButtonVariant.Accent,
+                leadingIcon = DealIcons.Sparkles,
+                trailingIcon = DealIcons.ArrowForward,
                 modifier = Modifier.fillMaxWidth()
             )
         }

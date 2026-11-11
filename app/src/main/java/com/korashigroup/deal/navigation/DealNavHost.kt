@@ -160,7 +160,11 @@ private fun NavGraphBuilder.details(
         )
     }
     composable<OffersRoute> {
-        OffersScreen(onClose = back, onOpenUnit = { navigate(UnitDetailRoute(it)) })
+        OffersScreen(
+            onClose = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+        )
     }
     composable<UnitDetailRoute> { entry ->
         // Fixed when the screen opens, so pushing a similar unit on top does not relabel this one.
@@ -243,7 +247,8 @@ private fun NavGraphBuilder.profileScreens(
         CompareScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenComparisons = { navigate(ComparisonsRoute) }
         )
     }
     composable<FaqRoute> { FaqScreen(onClose = back) }
