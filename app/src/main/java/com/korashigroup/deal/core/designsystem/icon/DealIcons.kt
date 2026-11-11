@@ -61,6 +61,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_shield_check)
     val Check: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_check)
+    val Minus: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_minus)
     val UserCheck: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_user_check)
     val FileText: ImageVector

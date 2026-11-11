@@ -1,37 +1,48 @@
 package com.korashigroup.deal.feature.comparisons.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
-import com.korashigroup.deal.core.designsystem.component.DealFilterChip
 import com.korashigroup.deal.core.designsystem.component.EmptyState
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
+import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.CollectEffects
@@ -41,21 +52,26 @@ import com.korashigroup.deal.core.ui.unit.previewUnitPlain
 import com.korashigroup.deal.feature.comparisons.domain.MarketComparison
 
 /**
- * "Market comparisons", after the iOS app (screenshots IMG_1010–1018): six ready-made comparisons of four live
- * units each, one card per fact with the best unit marked. iOS shows it as a sheet with Close; here it is a full
- * screen with the same bar.
+ * "Market comparisons", synced with the live website:
+ * Header with Sparkles icon, title, subtitle and "Open in My Compare ->" button.
+ * 6 preset chips with emojis.
+ * Selected comparison summary card with tag and orange "Customize" button.
+ * Horizontal comparison table with pinned specifications column and scrollable unit columns.
+ * Bottom "Browse and pick units to compare" CTA.
  */
 @Composable
 fun ComparisonsScreen(
     onClose: () -> Unit,
     onOpenUnit: (String) -> Unit,
     onOpenBuy: () -> Unit,
+    onOpenCompare: () -> Unit,
     viewModel: ComparisonsViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
             is ComparisonsEffect.OpenUnit -> onOpenUnit(effect.unitId)
+            ComparisonsEffect.OpenCompare -> onOpenCompare()
             ComparisonsEffect.OpenBuy -> onOpenBuy()
         }
     }
@@ -74,6 +90,7 @@ fun ComparisonsContent(
     val page = Modifier.padding(horizontal = DealSpacing.pageHorizontal)
     val rows = comparisonRows()
     val sideScroll = PaddingValues(horizontal = DealSpacing.pageHorizontal)
+
     Column(
         modifier
             .fillMaxSize()
@@ -96,36 +113,49 @@ fun ComparisonsContent(
                     )
                 }
             },
-            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = colors.paper,
                 titleContentColor = colors.ink
             )
         )
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            // No side padding here: the sideways rows scroll edge to edge, every other item takes [page].
             contentPadding = PaddingValues(vertical = DealSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
         ) {
-            item(key = "header") { Header(page) }
+            item(key = "header") {
+                ComparisonsHeader(
+                    onOpenMyCompare = { onIntent(ComparisonsIntent.OpenInMyCompare) },
+                    modifier = page
+                )
+            }
+
             item(key = "chips") {
                 LazyRow(
                     contentPadding = sideScroll,
                     horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
                 ) {
                     items(MarketComparison.entries, key = { it.name }) { comparison ->
-                        DealFilterChip(
-                            label = stringResource(comparison.texts.title),
+                        ComparisonPresetChip(
+                            comparison = comparison,
                             selected = comparison == state.selected,
-                            onSelectedChange = {
+                            onClick = {
                                 onIntent(ComparisonsIntent.ComparisonSelected(comparison))
-                            },
-                            leadingIcon = comparison.texts.icon
+                            }
                         )
                     }
                 }
             }
-            item(key = "heading") { ComparisonHeading(state.selected, page) }
+
+            item(key = "summary") {
+                ComparisonSummaryCard(
+                    comparison = state.selected,
+                    onCustomize = { onIntent(ComparisonsIntent.CustomizeClicked) },
+                    modifier = page
+                )
+            }
+
             when {
                 state.isLoading -> item(key = "loading") {
                     LoadingIndicator(page.padding(vertical = DealSpacing.giant))
@@ -144,50 +174,101 @@ fun ComparisonsContent(
                 }
 
                 else -> {
-                    item(key = "units") {
-                        LazyRow(
-                            contentPadding = sideScroll,
-                            horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
-                        ) {
-                            itemsIndexed(state.units, key = { _, unit -> unit.id }) { index, unit ->
-                                ComparedUnitCard(
-                                    number = index + 1,
-                                    unit = unit,
-                                    onClick = { onIntent(ComparisonsIntent.UnitClicked(unit.id)) }
-                                )
-                            }
-                        }
-                    }
-                    items(rows, key = { it.label }) { row ->
-                        ComparisonRowCard(row, state.units, page)
+                    item(key = "table") {
+                        MarketCompareTable(
+                            units = state.units,
+                            rows = rows,
+                            onUnitClick = { onIntent(ComparisonsIntent.UnitClicked(it)) },
+                            modifier = page
+                        )
                     }
                 }
             }
+
             item(key = "browse") {
                 BrowseCard(
                     onBrowse = { onIntent(ComparisonsIntent.BrowseClicked) },
                     modifier = page.padding(top = DealSpacing.sm)
                 )
             }
+
             item(key = "bottom") { Spacer(Modifier.height(DealSpacing.xxl)) }
         }
     }
 }
 
 @Composable
-private fun Header(modifier: Modifier = Modifier) {
+private fun ComparisonsHeader(onOpenMyCompare: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-        Text(
-            stringResource(R.string.comparisons_heading),
-            style = MaterialTheme.typography.headlineLarge,
-            color = colors.ink
-        )
-        Text(
-            stringResource(R.string.comparisons_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
-            color = colors.muted
-        )
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colors.brandSoft),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = DealIcons.Sparkles,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.comparisons_heading),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.ink
+                )
+                Text(
+                    text = stringResource(R.string.comparisons_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSoft
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(DealRadius.xl))
+                .background(colors.brand)
+                .clickable(role = Role.Button, onClick = onOpenMyCompare)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = DealIcons.Scale,
+                contentDescription = null,
+                tint = colors.onBrand,
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = stringResource(R.string.comparisons_open_my_compare),
+                color = colors.onBrand,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold
+            )
+            Icon(
+                imageVector = DealIcons.ArrowForward,
+                contentDescription = null,
+                tint = colors.onBrand,
+                modifier = Modifier.size(14.dp)
+            )
+        }
     }
 }
 

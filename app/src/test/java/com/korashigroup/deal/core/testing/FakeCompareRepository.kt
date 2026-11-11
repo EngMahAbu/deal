@@ -34,4 +34,8 @@ class FakeCompareRepository(initialIds: Set<String> = emptySet()) : CompareRepos
     override suspend fun clearCompare() {
         _compareIds.value = emptySet()
     }
+
+    override suspend fun setCompare(unitIds: Collection<String>) {
+        _compareIds.value = unitIds.take(CompareRepository.MAX_COMPARE_UNITS).toSet()
+    }
 }

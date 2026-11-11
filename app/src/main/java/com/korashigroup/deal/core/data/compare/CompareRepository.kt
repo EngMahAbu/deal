@@ -27,6 +27,9 @@ interface CompareRepository {
     /** Clears all units from the comparison tray. */
     suspend fun clearCompare()
 
+    /** Replaces all units in the comparison tray with [unitIds] (capped at [MAX_COMPARE_UNITS]). */
+    suspend fun setCompare(unitIds: Collection<String>)
+
     companion object {
         const val MAX_COMPARE_UNITS = 4
     }

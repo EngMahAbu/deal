@@ -240,7 +240,8 @@ private fun NavGraphBuilder.profileScreens(
         ComparisonsScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenCompare = { navigate(CompareRoute) }
         )
     }
     composable<CompareRoute> {

@@ -16,11 +16,28 @@ import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.util.formatNumber
 import kotlin.math.roundToLong
 
+enum class ComparisonRowType {
+    CashNow,
+    MonthlyInstallment,
+    RemainingDeveloper,
+    ContractPrice,
+    PricePerM2,
+    Saving,
+    Area,
+    Rooms,
+    Delivery,
+    Finishing,
+    ContractVerified,
+    NoLatePenalties,
+    TransferFeePolicy
+}
+
 /**
- * One card of the comparison: a title and each unit's value. Rows with a [score] mark the unit with the best one
- * (lowest, or highest when [higherIsBetter]); the others are facts only. The rows and rules are the website's.
+ * One row of the comparison table: type, label, icon, value formatter, optional scoring logic to determine
+ * the "Best" cell, and whether higher is better.
  */
 internal class ComparisonRow(
+    val type: ComparisonRowType,
     @StringRes val label: Int,
     val icon: ImageVector,
     val value: @Composable (UnitListing) -> String,
@@ -33,38 +50,49 @@ private const val YEAR_LENGTH = 4
 @Composable
 internal fun comparisonRows(): List<ComparisonRow> = listOf(
     ComparisonRow(
-        R.string.comparisons_row_cash,
-        DealIcons.Banknote,
+        type = ComparisonRowType.CashNow,
+        label = R.string.comparisons_row_cash,
+        icon = DealIcons.Banknote,
         value = { money(it.cashRequired) },
-        score = { it.cashRequired }
+        score = { it.cashRequired },
+        higherIsBetter = false
     ),
     ComparisonRow(
-        R.string.comparisons_row_monthly,
-        DealIcons.Calendar,
+        type = ComparisonRowType.MonthlyInstallment,
+        label = R.string.comparisons_row_monthly,
+        icon = DealIcons.Calendar,
         value = { money(it.monthlyInstallment) },
-        score = { it.monthlyInstallment }
+        score = { it.monthlyInstallment },
+        higherIsBetter = false
     ),
     ComparisonRow(
-        R.string.comparisons_row_remaining,
-        DealIcons.Landmark,
+        type = ComparisonRowType.RemainingDeveloper,
+        label = R.string.comparisons_row_remaining,
+        icon = DealIcons.Landmark,
         value = { money(it.price.remaining) },
-        score = { it.price.remaining }
+        score = { it.price.remaining },
+        higherIsBetter = false
     ),
     ComparisonRow(
-        R.string.comparisons_row_contract,
-        DealIcons.FileText,
+        type = ComparisonRowType.ContractPrice,
+        label = R.string.comparisons_row_contract,
+        icon = DealIcons.FileText,
         value = { money(it.price.originalContract) },
-        score = { it.price.originalContract }
+        score = { it.price.originalContract },
+        higherIsBetter = false
     ),
     ComparisonRow(
-        R.string.comparisons_row_price_per_m2,
-        DealIcons.SquareDashed,
+        type = ComparisonRowType.PricePerM2,
+        label = R.string.comparisons_row_price_per_m2,
+        icon = DealIcons.SquareDashed,
         value = { money(it.pricePerM2) },
-        score = { it.pricePerM2 }
+        score = { it.pricePerM2 },
+        higherIsBetter = false
     ),
     ComparisonRow(
-        R.string.comparisons_row_saving,
-        DealIcons.ArrowDownRight,
+        type = ComparisonRowType.Saving,
+        label = R.string.comparisons_row_saving,
+        icon = DealIcons.ArrowDownRight,
         value = {
             stringResource(
                 R.string.comparisons_saving_value,
@@ -76,8 +104,9 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         higherIsBetter = true
     ),
     ComparisonRow(
-        R.string.comparisons_row_area,
-        DealIcons.Ruler,
+        type = ComparisonRowType.Area,
+        label = R.string.comparisons_row_area,
+        icon = DealIcons.Ruler,
         value = {
             stringResource(R.string.unit_card_area, formatNumber(it.specs.areaM2.roundToLong()))
         },
@@ -85,8 +114,9 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         higherIsBetter = true
     ),
     ComparisonRow(
-        R.string.comparisons_row_rooms,
-        DealIcons.BedDouble,
+        type = ComparisonRowType.Rooms,
+        label = R.string.comparisons_row_rooms,
+        icon = DealIcons.BedDouble,
         value = {
             stringResource(
                 R.string.comparisons_rooms_value,
@@ -95,31 +125,40 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
             )
         }
     ),
-    ComparisonRow(R.string.comparisons_row_delivery, DealIcons.Key, value = { deliveryYear(it) }),
     ComparisonRow(
-        R.string.comparisons_row_finishing,
-        DealIcons.Paintbrush,
+        type = ComparisonRowType.Delivery,
+        label = R.string.comparisons_row_delivery,
+        icon = DealIcons.Key,
+        value = { deliveryYear(it) }
+    ),
+    ComparisonRow(
+        type = ComparisonRowType.Finishing,
+        label = R.string.comparisons_row_finishing,
+        icon = DealIcons.Paintbrush,
         value = { it.specs.finishing.get(appLanguage()) }
     ),
     ComparisonRow(
-        R.string.comparisons_row_contract_reviewed,
-        DealIcons.ShieldCheck,
+        type = ComparisonRowType.ContractVerified,
+        label = R.string.comparisons_row_contract_reviewed,
+        icon = DealIcons.ShieldCheck,
         value = { yesNo(it.verification.verifiedContract) }
     ),
     ComparisonRow(
-        R.string.comparisons_row_no_penalties,
-        DealIcons.AlertTriangle,
+        type = ComparisonRowType.NoLatePenalties,
+        label = R.string.comparisons_row_no_penalties,
+        icon = DealIcons.AlertTriangle,
         value = { yesNo(!it.terms.hasLatePenalties) }
     ),
     ComparisonRow(
-        R.string.comparisons_row_transfer_fees,
-        DealIcons.ArrowLeftRight,
+        type = ComparisonRowType.TransferFeePolicy,
+        label = R.string.comparisons_row_transfer_fees,
+        icon = DealIcons.ArrowLeftRight,
         value = { it.terms.transferFeePolicy.get(appLanguage()) }
     )
 )
 
 /** The website divides by 1 when the area is missing, so the price per m² is then the whole contract price. */
-private val UnitListing.pricePerM2: Long
+internal val UnitListing.pricePerM2: Long
     get() = (price.originalContract / (if (specs.areaM2 > 0) specs.areaM2 else 1.0)).roundToLong()
 
 @Composable
@@ -130,11 +169,11 @@ private fun money(amount: Long): String =
 private fun yesNo(yes: Boolean): String =
     stringResource(if (yes) R.string.comparisons_yes else R.string.comparisons_no)
 
-private fun countOrDash(count: Int): String = if (count > 0) formatNumber(count) else "—"
+internal fun countOrDash(count: Int): String = if (count > 0) formatNumber(count) else "—"
 
 /** "Ready", or the delivery year (the website's helper `Ts`); the year comes from the date when there is one. */
 @Composable
-private fun deliveryYear(unit: UnitListing): String = when {
+internal fun deliveryYear(unit: UnitListing): String = when {
     unit.isReadyNow -> stringResource(R.string.comparisons_ready)
     !unit.delivery.date.isNullOrBlank() -> unit.delivery.date.take(YEAR_LENGTH)
     else -> unit.delivery.status.get(appLanguage()).replace("استلام ", "")

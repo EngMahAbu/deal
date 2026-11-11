@@ -789,25 +789,29 @@
     <string name="account_tile_saved">المحفوظة</string>
     <string name="account_tile_comparisons">مقارنات السوق</string>
 
-    <!-- Market comparisons (iOS IMG_1010–1018; Arabic copy from the website's comparisons page) -->
+    <!-- Market comparisons -->
     <string name="comparisons_heading">مقارنات السوق الجاهزة</string>
-    <string name="comparisons_subtitle">مقارنات جاهزة تجمع أبرز الفرص العقارية وجهاً لوجه، لمساعدتك في اتخاذ أفضل قرار.</string>
+    <string name="comparisons_subtitle">مقارنات تحليلية جاهزة تجمع أبرز الفرص العقارية وجهاً لوجه لمساعدتك في اتخاذ أفضل قرار استثماري.</string>
+    <string name="comparisons_open_my_compare">فتح في صفحتي للمقارنة</string>
+    <string name="comparisons_customize">تعديل وإضافة وحدات على هذه المقارنة</string>
+    <string name="comparisons_specifications">معايير المقارنة</string>
+    <string name="comparisons_units_count">(%1$d وحدات)</string>
     <string name="comparisons_top_savings">أعلى 4 فرص توفيراً في السوق</string>
     <string name="comparisons_top_savings_tag">الأعلى توفيراً</string>
     <string name="comparisons_top_savings_subtitle">وحدات معروضة بأعلى فارق سعري وتوفير حقيقي مقارنة بسعر المطور الحالي</string>
-    <string name="comparisons_new_cairo">شقق القاهرة الجديدة والتجمع</string>
+    <string name="comparisons_new_cairo">مقارنة شقق القاهرة الجديدة والتجمع</string>
     <string name="comparisons_new_cairo_tag">القاهرة الجديدة</string>
     <string name="comparisons_new_cairo_subtitle">مقارنة دقيقة لأبرز الشقق في كمبوندات التجمع الخامس واللوتس والمستقبل</string>
-    <string name="comparisons_west_cairo">الشيخ زايد و6 أكتوبر</string>
+    <string name="comparisons_west_cairo">مقارنة وحدات الشيخ زايد و6 أكتوبر</string>
     <string name="comparisons_west_cairo_tag">غرب القاهرة</string>
     <string name="comparisons_west_cairo_subtitle">مقارنة شقق وبنتهاوس في أرقى كمبوندات غرب القاهرة وسعر المتر لكل مشروع</string>
-    <string name="comparisons_ready_soon">الاستلام الفوري و2026</string>
+    <string name="comparisons_ready_soon">مقارنة وحدات الاستلام الفوري و2026</string>
     <string name="comparisons_ready_soon_tag">استلام فوري</string>
     <string name="comparisons_ready_soon_subtitle">وحدات جاهزة للسكن الفوري أو الاستلام القريب جداً للاستثمار والتأجير السريع</string>
-    <string name="comparisons_low_cash">أقل كاش مطلوب</string>
+    <string name="comparisons_low_cash">مقارنة أقل كاش مطلوب (مقدم خفيف)</string>
     <string name="comparisons_low_cash_tag">أقل كاش</string>
     <string name="comparisons_low_cash_subtitle">وحدات مميزة يمكنك امتلاكها بأقل سيولة كاش واستكمال الباقي بأقساط مريحة</string>
-    <string name="comparisons_spacious">التاون هاوس والدوبلكس</string>
+    <string name="comparisons_spacious">مقارنة التاون هاوس والدوبلكس الفاخر</string>
     <string name="comparisons_spacious_tag">مساحات كبيرة</string>
     <string name="comparisons_spacious_subtitle">مقارنة المساحات الكبيرة والوحدات العائلية الفاخرة ذات الحديقة أو الرووف</string>
     <string name="comparisons_view_unit">عرض تفاصيل الوحدة</string>
