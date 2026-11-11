@@ -1145,7 +1145,13 @@
     <!-- Swap tab -->
     <string name="swap_badge">Only here</string>
     <string name="swap_title">Swap for a unit whose instalment you can manage</string>
-    <string name="swap_subtitle">Find an owner who wants to swap with you: you take their unit, they take yours, and each carries on the other\'s plan. Only units whose owners want to swap are shown, and only the difference changes hands.</string>
+    <string name="swap_subtitle">Find an owner who wants to swap with you: you take their unit, they take yours, and each carries on the other\'s plan. Only units whose owners want to swap are shown, and only the difference between the units changes hands.</string>
+    <string name="swap_step1_title">Tell us your unit and what you want</string>
+    <string name="swap_step1_text">What you paid, your monthly, area and type, and we value the unit\'s total price today</string>
+    <string name="swap_step2_title">We get the other owner\'s OK</string>
+    <string name="swap_step2_text">We show them your unit, check both contracts, and work out the difference after setting both units\' price today</string>
+    <string name="swap_step3_title">Swap on the same day</string>
+    <string name="swap_step3_text" formatted="false">The transfer is between both sides at each developer. Each carries on the plan they took, and the owner of the pricier unit gets the difference by bank cheque the same day. Both sides pay the disposal tax and the transfer fee: the disposal tax at each side\'s own developer, and the transfer fee is paid by the transferee to the transferor at the transferor\'s developer. Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them at the transfer session</string>
     <string name="swap_your_unit">Your unit</string>
     <string name="swap_paid">Paid so far</string>
     <string name="swap_paid_hint">To work out the difference</string>

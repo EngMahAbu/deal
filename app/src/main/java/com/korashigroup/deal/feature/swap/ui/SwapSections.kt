@@ -7,10 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -20,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -58,7 +57,6 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.ui.AmountTransformation
-import com.korashigroup.deal.core.ui.StepCard
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.messageRes
@@ -98,21 +96,21 @@ internal fun SwapIntro() {
             Modifier
                 .clip(RoundedCornerShape(DealRadius.pill))
                 .background(colors.brandSoft)
-                .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs),
+                .padding(horizontal = DealSize.chipHorizontalPadding, vertical = DealSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
         ) {
             Icon(
-                DealIcons.ArrowLeftRight,
+                DealIcons.Repeat,
                 contentDescription = null,
-                tint = colors.brand,
+                tint = colors.ink,
                 modifier = Modifier.size(DealSize.iconSmall)
             )
             Text(
                 stringResource(R.string.swap_badge),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = colors.brand
+                color = colors.ink
             )
         }
         Text(
@@ -130,39 +128,76 @@ internal fun SwapIntro() {
     }
 }
 
-/** Two steps side by side and the third across the width, as on iOS. */
+/** Three swap steps matching the website: vertical cards with navy number circle, bold title and muted text. */
 @Composable
 internal fun SwapSteps() {
     Column(
         Modifier.padding(horizontal = DealSpacing.pageHorizontal),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        Row(
-            Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        SwapStepCard(
+            number = 1,
+            title = stringResource(R.string.swap_step1_title),
+            text = stringResource(R.string.swap_step1_text)
+        )
+        SwapStepCard(
+            number = 2,
+            title = stringResource(R.string.swap_step2_title),
+            text = stringResource(R.string.swap_step2_text)
+        )
+        SwapStepCard(
+            number = 3,
+            title = stringResource(R.string.swap_step3_title),
+            text = stringResource(R.string.swap_step3_text)
+        )
+    }
+}
+
+@Composable
+private fun SwapStepCard(number: Int, title: String, text: String, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.card)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .padding(DealSpacing.lg),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(colors.brand),
+            contentAlignment = Alignment.Center
         ) {
-            StepCard(
-                number = 1,
-                icon = DealIcons.FileText,
-                title = stringResource(R.string.home_swap_step1_title),
-                text = stringResource(R.string.home_swap_step1_text),
-                modifier = Modifier.weight(1f).fillMaxHeight()
-            )
-            StepCard(
-                number = 2,
-                icon = DealIcons.Users,
-                title = stringResource(R.string.home_swap_step3_title),
-                text = stringResource(R.string.home_swap_step3_text),
-                modifier = Modifier.weight(1f).fillMaxHeight()
+            Text(
+                text = number.toString(),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.onBrand,
+                textAlign = TextAlign.Center
             )
         }
-        StepCard(
-            number = 3,
-            icon = DealIcons.Home,
-            title = stringResource(R.string.home_swap_step4_title),
-            text = stringResource(R.string.home_swap_step4_text),
-            modifier = Modifier.fillMaxWidth()
-        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.muted
+            )
+        }
     }
 }
 
