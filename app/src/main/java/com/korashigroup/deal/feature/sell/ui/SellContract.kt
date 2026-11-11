@@ -203,7 +203,7 @@ data class SellState(
     val draftToken: String? = null,
     val step: SellStep = SellStep.Details,
     val ownerName: String = "",
-    val ownerMobile: String = "",
+    val ownerMobile: PhoneInput = PhoneInput(),
     /** "The number you'd like us to call": optional, any country. */
     val ownerAltPhone: PhoneInput = PhoneInput(),
     val ownerNationality: PhoneCountry = PhoneCountry.Default,
@@ -226,6 +226,8 @@ sealed interface SellIntent {
     data class NameChanged(val value: String) : SellIntent
 
     data class MobileChanged(val value: String) : SellIntent
+
+    data class MobileCountryChanged(val country: PhoneCountry) : SellIntent
 
     data class AltPhoneChanged(val value: String) : SellIntent
 

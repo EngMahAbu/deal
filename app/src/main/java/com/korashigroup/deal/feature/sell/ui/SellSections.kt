@@ -8,6 +8,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -98,7 +99,7 @@ internal fun SellIntro() {
 @Composable
 internal fun SellPoints() {
     Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-        PointCard(DealIcons.Banknote, R.string.sell_point_paid_title, R.string.sell_point_paid_text)
+        PointCard(DealIcons.Coins, R.string.sell_point_paid_title, R.string.sell_point_paid_text)
         PointCard(
             DealIcons.TrendingDown,
             R.string.sell_point_faster_title,
@@ -217,6 +218,7 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                     DealButton(
                         text = stringResource(R.string.sell_next),
                         onClick = { onIntent(SellIntent.NextClicked) },
+                        trailingIcon = DealIcons.ArrowForward,
                         modifier = Modifier.weight(1f)
                     )
                 } else {
@@ -434,12 +436,12 @@ private fun DetailsStep(state: SellState, onIntent: (SellIntent) -> Unit) {
         }
         Column {
             RequiredLabel(stringResource(R.string.sell_owner_mobile))
-            DealTextField(
-                value = state.ownerMobile,
+            DealPhoneField(
+                value = state.ownerMobile.number,
                 onValueChange = { onIntent(SellIntent.MobileChanged(it)) },
-                placeholder = stringResource(R.string.sell_mobile_placeholder),
+                country = state.ownerMobile.country,
+                onCountryChange = { onIntent(SellIntent.MobileCountryChanged(it)) },
                 isError = SellMissing.Mobile in state.missing,
-                keyboardType = KeyboardType.Phone,
                 imeAction = ImeAction.Next
             )
         }
@@ -522,23 +524,26 @@ private fun WhatsAppButton(onClick: () -> Unit) {
         onClick = onClick,
         shape = RoundedCornerShape(DealRadius.xl),
         border = BorderStroke(DealSize.border, colors.line),
+        contentPadding = PaddingValues(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Icon(
-            DealIcons.MessageCircle,
-            contentDescription = null,
-            tint = colors.ink,
-            modifier = Modifier.size(DealSize.iconMedium)
-        )
-        Text(
-            stringResource(R.string.sell_whatsapp),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = colors.ink,
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = DealSpacing.sm)
-        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                DealIcons.MessageCircle,
+                contentDescription = null,
+                tint = colors.inkSoft,
+                modifier = Modifier.size(DealSize.iconSmall)
+            )
+            Text(
+                stringResource(R.string.sell_whatsapp),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.inkSoft
+            )
+        }
     }
 }
 

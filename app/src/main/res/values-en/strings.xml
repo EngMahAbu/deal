@@ -893,7 +893,7 @@
     <string name="sell_missing_alt_phone">The number you\'d like us to call isn\'t valid</string>
     <string name="sell_mobile_placeholder">01xxxxxxxxx</string>
     <string name="sell_next">Next</string>
-    <string name="sell_whatsapp">Don\'t want to fill the form? Message us on WhatsApp</string>
+    <string name="sell_whatsapp">For any inquiries, message us on WhatsApp</string>
     <string name="sell_whatsapp_text">I\'d like to list my unit</string>
     <string name="sell_get_back_title">What you\'ll get back</string>
     <string name="sell_get_back_empty">Enter the contract price and amount paid</string>

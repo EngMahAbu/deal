@@ -6,6 +6,7 @@ import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
+import com.korashigroup.deal.core.ui.PhoneInput
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.sell.data.SellFormDto
@@ -53,10 +54,11 @@ class SellViewModel @Inject constructor(
                         } else {
                             ownerName
                         },
-                        ownerMobile = if (ownerMobile.isBlank() &&
+                        ownerMobile = if (ownerMobile.number.isBlank() &&
                             user != null
                         ) {
-                            user.phone
+                            val (country, local) = MobileNumber.split(user.phone)
+                            PhoneInput(country, local)
                         } else {
                             ownerMobile
                         }
@@ -71,7 +73,10 @@ class SellViewModel @Inject constructor(
             is SellIntent.NameChanged -> setState { copy(ownerName = intent.value) }
 
             is SellIntent.MobileChanged ->
-                setState { copy(ownerMobile = MobileNumber.normalize(intent.value)) }
+                setState { copy(ownerMobile = ownerMobile.typed(intent.value)) }
+
+            is SellIntent.MobileCountryChanged ->
+                setState { copy(ownerMobile = ownerMobile.withCountry(intent.country)) }
 
             is SellIntent.AltPhoneChanged ->
                 setState { copy(ownerAltPhone = ownerAltPhone.typed(intent.value)) }
@@ -249,7 +254,10 @@ class SellViewModel @Inject constructor(
                     user = user,
                     options = options.copy(subAreas = emptyList(), districts = emptyList()),
                     ownerName = user?.fullName.orEmpty(),
-                    ownerMobile = user?.phone.orEmpty()
+                    ownerMobile = user?.phone?.let {
+                        val (country, local) = MobileNumber.split(it)
+                        PhoneInput(country, local)
+                    } ?: PhoneInput()
                 )
             }
 
@@ -308,7 +316,7 @@ class SellViewModel @Inject constructor(
         val installments = installmentPlan()
         return SellSubmission(
             ownerName = ownerName.trim(),
-            ownerPhone = ownerMobile,
+            ownerPhone = ownerMobile.full,
             ownerAltPhone = ownerAltPhone.full.ifBlank { null },
             ownerNationality = ownerNationality.name,
             regionId = unit.region?.id,
@@ -488,7 +496,7 @@ class SellViewModel @Inject constructor(
         val installments = installmentPlan()
         return SellFormDto(
             ownerName = ownerName.trim().ifBlank { null },
-            ownerPhone = ownerMobile.trim().ifBlank { null },
+            ownerPhone = ownerMobile.full.ifBlank { null },
             ownerAltPhone = ownerAltPhone.full.ifBlank { null },
             ownerNationality = ownerNationality.name,
             installmentFrequency = installments?.frequency,
@@ -534,7 +542,11 @@ class SellViewModel @Inject constructor(
     private fun missingIn(state: SellState): List<SellMissing> = when (state.step) {
         SellStep.Details -> buildList {
             if (state.ownerName.isBlank()) add(SellMissing.Name)
-            if (!MobileNumber.isValid(state.ownerMobile)) add(SellMissing.Mobile)
+            if (state.ownerMobile.number.isBlank() ||
+                state.ownerMobile.error != null
+            ) {
+                add(SellMissing.Mobile)
+            }
             // Optional, but checked once something is typed.
             val altPhone = state.ownerAltPhone
             if (altPhone.number.isNotEmpty() && altPhone.error != null) add(SellMissing.AltPhone)
