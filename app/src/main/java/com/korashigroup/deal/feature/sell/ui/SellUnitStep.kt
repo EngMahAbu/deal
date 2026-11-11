@@ -90,15 +90,6 @@ internal fun UnitStep(state: SellState, onIntent: (SellIntent) -> Unit) {
             itemLabel = { it.name.get(language) },
             onSelect = { onIntent(SellIntent.LocationSelected(it)) }
         )
-        if (options.districts.isNotEmpty()) {
-            PickerField(
-                label = stringResource(R.string.sell_neighbourhood),
-                required = false,
-                value = unit.district?.name?.get(language),
-                placeholder = stringResource(R.string.sell_neighbourhood_choose),
-                onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Neighbourhood)) }
-            )
-        }
         PickerField(
             label = stringResource(R.string.sell_developer),
             // The Arabic names carry the English one in brackets, so iOS shows them in both languages.

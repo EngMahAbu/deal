@@ -916,10 +916,10 @@
     <string name="sell_neighbourhood_choose">Pick one if you know it</string>
     <string name="sell_neighbourhood_none">Not specified</string>
     <string name="sell_developer">Developer</string>
-    <string name="sell_developer_choose">Choose developer</string>
+    <string name="sell_developer_choose">Choose the developer</string>
     <string name="sell_compound">Compound / Project</string>
     <string name="sell_compound_choose">Choose compound / project</string>
-    <string name="sell_compound_developer_first">Choose developer first</string>
+    <string name="sell_compound_developer_first">Choose the developer first</string>
     <string name="sell_compound_other">✏️ Other compound (manual entry)</string>
     <string name="sell_compound_other_selected">Other compound</string>
     <string name="sell_compound_type">Type the compound name</string>
