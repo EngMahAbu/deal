@@ -20,16 +20,19 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -37,6 +40,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
@@ -44,6 +51,7 @@ import com.korashigroup.deal.core.designsystem.component.DealButton
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
@@ -56,9 +64,11 @@ import com.korashigroup.deal.core.util.SupportContacts
 import com.korashigroup.deal.feature.profile.ui.userInitial
 
 /**
- * The full-screen app drawer opened from the header menu button, after the iOS app (IMG_0928–0930, IMG_1143):
- * logo and close, the account card (or sign in), the menu rows and a WhatsApp button pinned at the bottom.
- * [current] is the row of the tab the drawer was opened from, shown highlighted.
+ * The full-screen app drawer synced with the live website:
+ * Logo, language switcher and close button on top.
+ * User card (with name, phone and Sign out text+icon) or Sign in button.
+ * 11 navigation menu items in exact website order with brand icons.
+ * Bottom "WhatsApp us" button with leading WhatsApp bubble icon.
  */
 @Composable
 fun MenuScreen(
@@ -114,9 +124,9 @@ fun MenuContent(
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(
                 horizontal = DealSpacing.pageHorizontal,
-                vertical = DealSpacing.lg
+                vertical = DealSpacing.md
             ),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
         ) {
             item(key = "account") {
                 val user = state.user
@@ -126,7 +136,7 @@ fun MenuContent(
                     } else {
                         UserCard(user, onLogout = { onIntent(MenuIntent.LogoutClicked) })
                     }
-                    Spacer(Modifier.height(DealSpacing.md))
+                    Spacer(Modifier.height(DealSpacing.sm))
                 }
             }
             items(MenuItem.entries, key = { it.name }) { item ->
@@ -140,10 +150,10 @@ fun MenuContent(
         DealButton(
             text = stringResource(R.string.menu_whatsapp),
             onClick = { onIntent(MenuIntent.WhatsAppClicked) },
-            trailingIcon = DealIcons.MessageCircle,
+            leadingIcon = DealIcons.MessageCircle,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(DealSpacing.pageHorizontal)
+                .padding(horizontal = DealSpacing.pageHorizontal, vertical = DealSpacing.md)
         )
     }
 
@@ -190,7 +200,7 @@ private fun TopRow(onLanguage: () -> Unit, onClose: () -> Unit) {
     }
 }
 
-/** The other language's name in that language (عربي in English, English in Arabic) with a globe, as on iOS. */
+/** The other language's name in that language (عربي in English, English in Arabic) with a globe, matching website. */
 @Composable
 private fun LanguagePill(onClick: () -> Unit) {
     val colors = DealTheme.colors
@@ -222,29 +232,31 @@ private fun LanguagePill(onClick: () -> Unit) {
     }
 }
 
-/** Avatar initial, name and phone, with a red log-out button at the end (signed in). */
+/** User info with avatar, name, phone, and text+icon "Sign out" button matching website. */
 @Composable
 private fun UserCard(user: User, onLogout: () -> Unit) {
     val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.xxl)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraLarge)
-            .background(colors.sandSoft)
-            .padding(DealSpacing.lg),
+            .clip(shape)
+            .background(colors.surface)
+            .border(1.dp, colors.line, shape)
+            .padding(DealSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
         Box(
             Modifier
-                .size(DealSize.drawerAvatar)
+                .size(36.dp)
                 .clip(CircleShape)
                 .background(colors.brand),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 userInitial(user),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.onBrand
             )
@@ -252,18 +264,39 @@ private fun UserCard(user: User, onLogout: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 user.fullName,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = colors.ink
+                color = colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
-            Text(user.phone, style = MaterialTheme.typography.bodyLarge, color = colors.muted)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Text(
+                    user.phone,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.muted
+                )
+            }
         }
-        IconButton(onClick = onLogout) {
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(DealRadius.lg))
+                .clickable(role = Role.Button, onClick = onLogout)
+                .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+        ) {
             Icon(
                 DealIcons.LogOut,
-                contentDescription = stringResource(R.string.account_logout),
-                tint = colors.danger,
-                modifier = Modifier.size(DealSize.iconLarge)
+                contentDescription = null,
+                tint = colors.muted,
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = stringResource(R.string.menu_sign_out),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.muted
             )
         }
     }
@@ -273,27 +306,29 @@ private fun UserCard(user: User, onLogout: () -> Unit) {
 @Composable
 private fun SignInCard(onClick: () -> Unit) {
     val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.xxl)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraLarge)
-            .background(colors.sandSoft)
+            .clip(shape)
+            .background(colors.surface)
+            .border(1.dp, colors.line, shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(DealSpacing.xxl),
+            .padding(DealSpacing.lg),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.md, Alignment.CenterHorizontally)
     ) {
+        Icon(
+            DealIcons.User,
+            contentDescription = null,
+            tint = colors.brand,
+            modifier = Modifier.size(20.dp)
+        )
         Text(
             stringResource(R.string.menu_sign_in),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = colors.brand
-        )
-        Icon(
-            DealIcons.LogIn,
-            contentDescription = null,
-            tint = colors.brand,
-            modifier = Modifier.size(DealSize.iconLarge)
         )
     }
 }
@@ -301,44 +336,45 @@ private fun SignInCard(onClick: () -> Unit) {
 @Composable
 private fun MenuRow(item: MenuItem, selected: Boolean, onClick: () -> Unit) {
     val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.xl)
     Row(
         Modifier
             .fillMaxWidth()
-            .height(DealSize.drawerRowHeight)
-            .clip(MaterialTheme.shapes.extraLarge)
+            .clip(shape)
             .background(if (selected) colors.brandSoft else colors.paper)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = DealSpacing.lg),
+            .padding(horizontal = DealSpacing.lg, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
         Icon(
             item.icon,
             contentDescription = null,
             tint = colors.brand,
-            modifier = Modifier.size(DealSize.iconLarge)
+            modifier = Modifier.size(20.dp)
         )
         Text(
             stringResource(item.label),
-            style = MaterialTheme.typography.titleMedium,
-            color = colors.ink
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            fontSize = 15.sp,
+            color = if (selected) colors.brand else colors.ink
         )
     }
 }
 
 private val MenuItem.label: Int
     get() = when (this) {
-        MenuItem.Home -> R.string.tab_home
+        MenuItem.Home -> R.string.menu_home
         MenuItem.ListUnit -> R.string.menu_list_unit
-        MenuItem.Swap -> R.string.tab_swap
-        MenuItem.Buy -> R.string.tab_buy
+        MenuItem.Swap -> R.string.menu_swap
+        MenuItem.Buy -> R.string.menu_buy
         MenuItem.Protection -> R.string.protection_title
         MenuItem.Contact -> R.string.menu_contact
-        MenuItem.Comparisons -> R.string.account_tile_comparisons
-        MenuItem.Offers -> R.string.menu_offers
-        MenuItem.Saved -> R.string.account_tile_saved
+        MenuItem.Comparisons -> R.string.menu_market_comparisons
+        MenuItem.Saved -> R.string.menu_saved
         MenuItem.MyAccount -> R.string.menu_my_account
-        MenuItem.Faq -> R.string.menu_faq
+        MenuItem.Offers -> R.string.menu_offers
         MenuItem.About -> R.string.menu_about
     }
 
@@ -351,17 +387,16 @@ private val MenuItem.icon: ImageVector
         MenuItem.Protection -> DealIcons.ShieldCheck
         MenuItem.Contact -> DealIcons.Phone
         MenuItem.Comparisons -> DealIcons.Sparkles
-        MenuItem.Offers -> DealIcons.CircleArrows
         MenuItem.Saved -> DealIcons.Heart
         MenuItem.MyAccount -> DealIcons.ClipboardList
-        MenuItem.Faq -> DealIcons.CircleHelp
+        MenuItem.Offers -> DealIcons.HandCoins
         MenuItem.About -> DealIcons.Info
     }
 
 private val previewUser = User(
     id = "1",
-    fullName = "Sara Ahmed",
-    phone = "01000000000",
+    fullName = "Houda Test",
+    phone = "01153593194",
     email = null,
     roleCode = 1,
     isPhoneVerified = true,

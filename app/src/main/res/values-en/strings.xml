@@ -573,7 +573,7 @@
 
     <!-- Your protection, upgraded to 3 tabs (Buy, Sell, Swap) matching website component x5. -->
     <string name="action_close">Close</string>
-    <string name="protection_title">Rights &amp; Duties</string>
+    <string name="protection_title">Rights &amp; duties</string>
     <string name="protection_subtitle">Simple rules that protect the seller and the buyer. The full legal version is in the %1$s.</string>
     <string name="protection_subtitle_buy">Simple rules that protect you when you buy a unit. The full legal version is in the %1$s.</string>
     <string name="protection_subtitle_sell">Simple rules that protect you when you sell your unit. The full legal version is in the %1$s.</string>
@@ -1337,14 +1337,20 @@
     <string name="swap_sent_whatsapp">In a hurry? WhatsApp us</string>
 
     <!-- App drawer -->
+    <string name="menu_home">Home</string>
     <string name="menu_list_unit">List your unit</string>
+    <string name="menu_swap">Swap</string>
+    <string name="menu_buy">Buy</string>
     <string name="menu_contact">Contact</string>
+    <string name="menu_market_comparisons">Market Comparisons</string>
+    <string name="menu_saved">Saved</string>
     <string name="menu_my_account">My account</string>
-    <string name="menu_whatsapp">WhatsApp us</string>
-    <string name="menu_sign_in">Sign in with your mobile</string>
-    <string name="menu_offers">Offers &amp; negotiation</string>
+    <string name="menu_offers">Offers</string>
     <string name="menu_faq">FAQ</string>
     <string name="menu_about">About us</string>
+    <string name="menu_whatsapp">WhatsApp us</string>
+    <string name="menu_sign_in">Sign in with your mobile</string>
+    <string name="menu_sign_out">Sign out</string>
     <string name="menu_language_switch">عربي</string>
     <string name="menu_language_switch_description">Switch the language to Arabic</string>
     <!-- FAQ (drawer): iOS IMG_1022–1028 -->

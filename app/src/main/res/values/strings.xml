@@ -1345,14 +1345,20 @@
     <string name="swap_sent_whatsapp">مستعجل؟ كلمنا واتساب</string>
 
     <!-- App drawer -->
+    <string name="menu_home">الرئيسية</string>
     <string name="menu_list_unit">اعرض وحدتك</string>
-    <string name="menu_contact">تواصل معنا</string>
+    <string name="menu_swap">بدّل وحدتك</string>
+    <string name="menu_buy">اشتري</string>
+    <string name="menu_contact">كلمنا</string>
+    <string name="menu_market_comparisons">مقارنات السوق</string>
+    <string name="menu_saved">المفضلة</string>
     <string name="menu_my_account">حسابي</string>
-    <string name="menu_whatsapp">كلّمنا واتساب</string>
-    <string name="menu_sign_in">سجّل دخول برقم موبايلك</string>
     <string name="menu_offers">العروض والتفاوض</string>
     <string name="menu_faq">الأسئلة الشائعة</string>
-    <string name="menu_about">من نحن</string>
+    <string name="menu_about">احنا مين</string>
+    <string name="menu_whatsapp">كلمنا واتساب</string>
+    <string name="menu_sign_in">سجّل دخول برقم موبايلك</string>
+    <string name="menu_sign_out">خروج</string>
     <!-- The language the switch moves to, written in that language -->
     <string name="menu_language_switch">English</string>
     <string name="menu_language_switch_description">تغيير اللغة إلى الإنجليزية</string>
