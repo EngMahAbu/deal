@@ -110,15 +110,6 @@ internal fun MoneyStep(state: SellState, onIntent: (SellIntent) -> Unit) {
                 required = false
             )
         }
-        AmountField(
-            field = SellAmount.MarketPrice,
-            label = stringResource(R.string.sell_market_price),
-            example = EXAMPLE_MARKET,
-            state = state,
-            onIntent = onIntent,
-            required = false,
-            hint = stringResource(R.string.sell_market_price_hint)
-        )
         FasterTitle()
         ToggleCard(
             toggle = SellToggle.Discount,
@@ -435,6 +426,7 @@ internal fun GetBackContent(payout: SellPayout?) {
         val details = buildList {
             add(stringResource(R.string.sell_egp))
             add(stringResource(R.string.sell_get_back_no_fee))
+            add(stringResource(R.string.sell_get_back_before_tax))
             if (payout.discount > 0) {
                 add(
                     stringResource(

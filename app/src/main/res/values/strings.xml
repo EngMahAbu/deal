@@ -906,7 +906,7 @@
     <string name="sell_get_back_title">هتسترد كام؟</string>
     <string name="sell_get_back_empty">اكتب سعر العقد والمدفوع وهنحسبلك</string>
     <string name="sell_next_steps_title">إيه اللي هيحصل بعد كده؟</string>
-    <string name="sell_next_steps_text">هنكلمك خلال يوم عمل واحد. وتقدر تكمّل باقي البيانات من \"حسابي\" أو مع المستشار بتاعك على التليفون.</string>
+    <string name="sell_next_steps_text">بنراجع طلبك والمستندات، وهنكلمك لو في بيانات ناقصة. وتقدر تتابع طلبك من \"حسابي\".</string>
     <string name="sell_missing_area">المنطقة</string>
     <string name="sell_missing_location">الموقع</string>
     <string name="sell_missing_developer">المطور</string>
@@ -1029,6 +1029,7 @@
     <string name="sell_swap_target_placeholder">مثلاً: شقة أصغر بقسط أقل في أكتوبر</string>
     <string name="sell_swap_target_hint">اختياري — اكتبها بكلامك: نوع الوحدة أو المنطقة أو قد إيه القسط</string>
     <string name="sell_get_back_no_fee">من غير عمولة</string>
+    <string name="sell_get_back_before_tax">قبل ضريبة التصرفات</string>
     <string name="sell_get_back_after_discount">بعد خصمك %1$s</string>
     <string name="sell_get_back_after_fines">بعد المتأخرات %1$s</string>
     <string name="sell_get_back_separator">" · "</string>

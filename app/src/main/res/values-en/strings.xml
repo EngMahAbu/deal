@@ -898,7 +898,7 @@
     <string name="sell_get_back_title">What you\'ll get back</string>
     <string name="sell_get_back_empty">Enter the contract price and amount paid</string>
     <string name="sell_next_steps_title">What happens next?</string>
-    <string name="sell_next_steps_text">We\'ll call within one business day. Finish the details from \"My account\" or with your advisor on the phone.</string>
+    <string name="sell_next_steps_text">We review your request and documents, and call you if anything is missing. Follow from \"My account\".</string>
     <string name="sell_missing_area">Area</string>
     <string name="sell_missing_location">Location</string>
     <string name="sell_missing_developer">Developer</string>
@@ -1021,6 +1021,7 @@
     <string name="sell_swap_target_placeholder">e.g. a smaller flat with a lower monthly in October</string>
     <string name="sell_swap_target_hint">Optional — in your words: type, area, or the monthly you want</string>
     <string name="sell_get_back_no_fee">no fee</string>
+    <string name="sell_get_back_before_tax">before disposal tax</string>
     <string name="sell_get_back_after_discount">after your %1$s discount</string>
     <string name="sell_get_back_after_fines">after %1$s arrears</string>
     <string name="sell_get_back_separator">" · "</string>
