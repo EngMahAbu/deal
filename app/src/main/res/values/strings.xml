@@ -362,8 +362,11 @@
     <!-- Buy (units for sale); Arabic from the website -->
     <string name="buy_title">وحدات للبيع</string>
     <string name="buy_subtitle">ادفع اللي صاحبها دفعه بس، وكمّل الأقساط مع المطور.</string>
-    <string name="buy_have_unit">عندك وحدة للبيع؟</string>
-    <string name="buy_search_hint">ابحث بكمبوند، مطور، منطقة أو كود</string>
+    <string name="buy_have_unit">عندك وحدة عايز تبيعها؟</string>
+    <string name="search_label">ابحث</string>
+    <string name="search_compounds">الكمبوندات</string>
+    <string name="search_developers">المطورين</string>
+    <string name="buy_search_hint">كمبوند، مطور، منطقة أو كود</string>
     <string name="buy_filter">فلتر</string>
     <string name="buy_deals">لقطات</string>
     <string name="buy_count">%1$s وحدة</string>

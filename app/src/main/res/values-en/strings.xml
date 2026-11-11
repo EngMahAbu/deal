@@ -359,8 +359,11 @@
 
     <!-- Buy (units for sale); English as in the iOS app -->
     <string name="buy_title">Units for sale</string>
-    <string name="buy_subtitle">Pay only what the owner paid, and carry on the instalments with the developer.</string>
-    <string name="buy_have_unit">Have a unit to sell?</string>
+    <string name="buy_subtitle">Pay only what the owner paid, then continue the instalments with the developer.</string>
+    <string name="buy_have_unit">Selling a unit?</string>
+    <string name="search_label">Search</string>
+    <string name="search_compounds">Compounds</string>
+    <string name="search_developers">Developers</string>
     <string name="buy_search_hint">Compound, developer, area or code</string>
     <string name="buy_filter">Filter</string>
     <string name="buy_deals">Deals</string>
@@ -423,12 +426,12 @@
     <string name="filters_extra_no_penalties">No late penalties</string>
     <string name="sort_newest">Newest</string>
     <string name="sort_deals">Biggest discount</string>
-    <string name="sort_savings">Biggest saving</string>
+    <string name="sort_savings">Biggest savings</string>
     <string name="sort_cash">Lowest cash</string>
-    <string name="sort_monthly">Lowest installment</string>
-    <string name="sort_delivery">Nearest delivery</string>
+    <string name="sort_monthly">Lowest monthly</string>
+    <string name="sort_delivery">Soonest delivery</string>
     <string name="sort_popular">Most viewed</string>
-    <string name="sort_area">Largest area</string>
+    <string name="sort_area">Largest</string>
     <string name="pill_district">District %1$s</string>
     <string name="pill_bedrooms">%1$s beds</string>
     <string name="pill_area_range">%1$s–%2$s m²</string>

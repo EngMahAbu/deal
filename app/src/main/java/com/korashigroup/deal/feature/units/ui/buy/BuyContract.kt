@@ -62,6 +62,10 @@ sealed interface BuyIntent {
 
     data object DealsToggled : BuyIntent
 
+    data object ReadyNowToggled : BuyIntent
+
+    data object LowMonthlyToggled : BuyIntent
+
     data object NegotiableToggled : BuyIntent
 
     data class SortPicked(val sort: UnitSort) : BuyIntent
@@ -152,6 +156,8 @@ data class FilterOptions(
     val frequencies: List<String> = emptyList(),
     /** Developers of the listed units, most units first, as on the website. */
     val developers: List<DeveloperOption> = emptyList(),
+    /** Compounds of the listed units, most units first, as on the website. */
+    val compounds: List<CompoundOption> = emptyList(),
     /** Sub-areas of each region loaded so far; the sheet loads a region's when it is picked. */
     val subAreasByRegion: Map<Int, List<SubArea>> = emptyMap(),
     /** Units per sub-area id. */
@@ -184,6 +190,65 @@ data class FilterOptions(
 
 /** A developer in the sheet: [name].ar is the filter value, [count] its listed units. */
 data class DeveloperOption(val name: LocalizedText, val count: Int)
+
+/** A compound in search autocomplete: [name] is the compound name, [count] its listed units. */
+data class CompoundOption(val name: LocalizedText, val count: Int)
+
+/** Normalizes Arabic characters (alef variants, teh marbuta, alef maksura, diacritics) for search matching. */
+internal fun normalizeArabic(text: String): String = text.lowercase()
+    .replace(Regex("[أإآ]"), "ا")
+    .replace('ة', 'ه')
+    .replace('ى', 'ي')
+    .replace(Regex("[\\u064B-\\u0652]"), "")
+    .trim()
+
+/** Autocomplete matches for compounds matching [query], up to 5 items, matching the website logic. */
+internal fun FilterOptions.compoundsMatching(query: String): List<CompoundOption> {
+    val q = normalizeArabic(query)
+    if (q.isEmpty()) return compounds.take(5)
+    return compounds
+        .filter {
+            val hay = normalizeArabic("${it.name.ar} ${it.name.en}")
+            hay.contains(q)
+        }
+        .sortedWith(
+            compareBy<CompoundOption> {
+                val hay = normalizeArabic("${it.name.ar} ${it.name.en}")
+                if (hay.startsWith(q)) 0 else 1
+            }.thenByDescending { it.count }
+        )
+        .take(5)
+}
+
+/** Autocomplete matches for developers matching [query], up to 5 items, matching the website logic. */
+internal fun FilterOptions.developersForSearch(query: String): List<DeveloperOption> {
+    val q = normalizeArabic(query)
+    if (q.isEmpty()) return developers.take(5)
+    return developers
+        .filter {
+            val hay = normalizeArabic("${it.name.ar} ${it.name.en}")
+            hay.contains(q)
+        }
+        .sortedWith(
+            compareBy<DeveloperOption> {
+                val hay = normalizeArabic("${it.name.ar} ${it.name.en}")
+                if (hay.startsWith(q)) 0 else 1
+            }.thenByDescending { it.count }
+        )
+        .take(5)
+}
+
+/** Formats units count in Arabic dual/plural rules or English, matching the website. */
+internal fun formatUnitsCount(count: Int, isArabic: Boolean): String = if (isArabic) {
+    when {
+        count == 1 -> "وحدة واحدة"
+        count == 2 -> "وحدتين"
+        count in 3..10 -> "$count وحدات"
+        else -> "$count وحدة"
+    }
+} else {
+    "$count ${if (count == 1) "unit" else "units"}"
+}
 
 /** The sheet's draft, applied only by "Show N units". [matchCount] is what the button would show. */
 data class FilterSheet(

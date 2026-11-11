@@ -11,6 +11,7 @@ import com.korashigroup.deal.core.data.units.BuySearchRequests
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.BuySearch
+import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.model.Lookups
 import com.korashigroup.deal.core.model.SearchAlertInquiry
 import com.korashigroup.deal.core.model.UnitFilters
@@ -107,6 +108,16 @@ class BuyViewModel @Inject constructor(
             }
 
             BuyIntent.DealsToggled -> updateFilters { copy(discounted = !discounted) }
+
+            BuyIntent.ReadyNowToggled -> updateFilters {
+                val readyNow = "استلام فوري"
+                val next = if (readyNow in delivery) delivery - readyNow else delivery + readyNow
+                copy(delivery = next)
+            }
+
+            BuyIntent.LowMonthlyToggled -> update {
+                copy(sort = if (sort == UnitSort.MONTHLY) UnitSort.NEWEST else UnitSort.MONTHLY)
+            }
 
             BuyIntent.NegotiableToggled -> updateFilters { copy(negotiable = !negotiable) }
 
@@ -328,6 +339,7 @@ class BuyViewModel @Inject constructor(
                                 finishings = lookups?.finishings.orEmpty(),
                                 frequencies = lookups?.frequencies.orEmpty(),
                                 developers = developerOptions(units),
+                                compounds = compoundOptions(units),
                                 subAreasByRegion = options.subAreasByRegion,
                                 subAreaCounts = units.mapNotNull { it.place.subAreaId }
                                     .groupingBy { it }
@@ -560,7 +572,40 @@ private fun <T> List<T>.toggle(item: T): List<T> = if (item in this) this - item
 private const val AREA_MAX_DIGITS = 6
 
 /** The website's developer list: each developer of the units with its unit count, most first. */
-private fun developerOptions(units: List<UnitListing>): List<DeveloperOption> = units
-    .groupBy { it.developer.ar }
-    .map { (_, group) -> DeveloperOption(group.first().developer, group.size) }
-    .sortedByDescending { it.count }
+private fun developerOptions(units: List<UnitListing>): List<DeveloperOption> {
+    val groups = LinkedHashMap<String, MutableList<UnitListing>>()
+    for (unit in units) {
+        val rawAr = unit.developer.ar.trim()
+        if (rawAr.isBlank()) continue
+        val baseKey = normalizeArabic(rawAr.split('(')[0]).trim()
+        groups.getOrPut(baseKey) { mutableListOf() }.add(unit)
+    }
+    return groups.values
+        .map { group ->
+            val first = group.first()
+            val name = if (first.developer.ar.contains("سوديك")) {
+                LocalizedText(first.developer.ar, first.developer.ar)
+            } else {
+                first.developer
+            }
+            DeveloperOption(name, group.size)
+        }
+        .sortedByDescending { it.count }
+}
+
+/** The website's compound list: each compound of the units with its unit count, most first. */
+private fun compoundOptions(units: List<UnitListing>): List<CompoundOption> {
+    val groups = LinkedHashMap<String, MutableList<UnitListing>>()
+    for (unit in units) {
+        val rawAr = unit.compound.ar.trim()
+        if (rawAr.isBlank()) continue
+        val baseKey = normalizeArabic(rawAr.split('(')[0]).trim()
+        groups.getOrPut(baseKey) { mutableListOf() }.add(unit)
+    }
+    return groups.values
+        .map { group ->
+            val first = group.first()
+            CompoundOption(first.compound, group.size)
+        }
+        .sortedByDescending { it.count }
+}
