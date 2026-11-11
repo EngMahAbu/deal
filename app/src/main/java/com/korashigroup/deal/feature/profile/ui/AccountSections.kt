@@ -192,8 +192,6 @@ internal fun CountTiles(state: AccountState, onIntent: (AccountIntent) -> Unit) 
             icon = DealIcons.Tag,
             count = if (signedOut) 0 else summary?.sellRequests?.size,
             label = stringResource(R.string.account_tile_sell_requests),
-            // iOS shows this tile softer: it points to the list further down the same screen.
-            soft = true,
             onClick = { onIntent(AccountIntent.SellRequestsClicked) },
             modifier = tile
         )
@@ -205,7 +203,7 @@ internal fun CountTiles(state: AccountState, onIntent: (AccountIntent) -> Unit) 
             modifier = tile
         )
         CountTile(
-            icon = DealIcons.ArrowLeftRight,
+            icon = DealIcons.Scale,
             count = state.compareCount,
             label = stringResource(R.string.account_tile_comparing),
             onClick = { onIntent(AccountIntent.ComparisonsClicked) },
@@ -246,7 +244,7 @@ private fun CountTile(
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = if (soft) colors.muted else colors.inkSoft,
+            color = if (soft) colors.muted else colors.muted,
             textAlign = TextAlign.Center,
             minLines = 2
         )
@@ -262,33 +260,26 @@ internal fun OffersCard(onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
+            Icon(
+                DealIcons.Handshake,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconLarge)
+            )
             Column(
                 Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
             ) {
                 Text(
                     text = stringResource(R.string.account_offers_title),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = colors.ink
                 )
                 Text(
                     text = stringResource(R.string.account_offers_text),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = colors.muted
-                )
-            }
-            Box(
-                Modifier
-                    .size(DealSize.iconLarge + DealSpacing.md)
-                    .border(DealSize.border * 2, colors.brand, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    DealIcons.ArrowLeftRight,
-                    contentDescription = null,
-                    tint = colors.brand,
-                    modifier = Modifier.size(DealSize.iconSmall)
                 )
             }
         }
@@ -321,7 +312,7 @@ internal fun SellRequestsHeader(requestCode: String, onIntent: (AccountIntent) -
             DealButton(
                 text = stringResource(R.string.account_list_a_unit),
                 onClick = { onIntent(AccountIntent.ListUnitClicked) },
-                variant = DealButtonVariant.Ghost,
+                variant = DealButtonVariant.Accent,
                 leadingIcon = DealIcons.Tag
             )
         }
@@ -342,13 +333,12 @@ internal fun SellRequestsHeader(requestCode: String, onIntent: (AccountIntent) -
                 modifier = Modifier
                     .size(DealSize.fieldHeight)
                     .clip(MaterialTheme.shapes.medium)
-                    .background(colors.surface)
-                    .border(DealSize.border, colors.fieldBorder, MaterialTheme.shapes.medium)
+                    .background(colors.accent)
             ) {
                 Icon(
                     DealIcons.Search,
                     contentDescription = stringResource(R.string.account_request_code_search),
-                    tint = colors.brand
+                    tint = colors.onBrand
                 )
             }
         }
@@ -527,11 +517,17 @@ private fun DetailsBar(percent: Int) {
     }
 }
 
-/** Under the list, as on iOS. */
+/** Under the list, as on the website. */
 @Composable
-internal fun SellRequestsNote() {
+internal fun SellRequestsNote(isSignedIn: Boolean = true) {
     Text(
-        text = stringResource(R.string.account_requests_device_note),
+        text = stringResource(
+            if (isSignedIn) {
+                R.string.account_requests_device_note
+            } else {
+                R.string.account_requests_signed_out_note
+            }
+        ),
         style = MaterialTheme.typography.bodyMedium,
         color = DealTheme.colors.muted,
         textAlign = TextAlign.Center,

@@ -106,7 +106,7 @@ fun AccountContent(
                         onIntent(AccountIntent.SellRequestClicked(request.code))
                     })
                 }
-                item { SellRequestsNote() }
+                item { SellRequestsNote(isSignedIn = user != null) }
             }
         }
     }

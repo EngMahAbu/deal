@@ -783,7 +783,7 @@
     <string name="action_hide_password">إخفاء كلمة المرور</string>
     <!-- My account (iOS IMG_0993-0995) -->
     <string name="account_title">حسابي</string>
-    <string name="account_member_since">عضو منذ %1$s</string>
+    <string name="account_member_since">عضو من %1$s</string>
     <string name="account_logout">تسجيل الخروج</string>
     <string name="account_tile_sell_requests">طلبات البيع</string>
     <string name="account_tile_saved">المحفوظة</string>
@@ -852,11 +852,11 @@
     <string name="unit_detail_compare">قارن</string>
     <string name="unit_detail_compared">في المقارنة</string>
     <string name="account_offers_title">العروض والتفاوض</string>
-    <string name="account_offers_text">عروضك على الوحدات، والعروض على وحداتك</string>
+    <string name="account_offers_text">عروضك على الوحدات، والعروض اللي وصلت على وحداتك</string>
     <string name="account_sell_requests_title">طلبات البيع</string>
-    <string name="account_sell_requests_text">تابع مراجعة وحدتك ونشرها خطوة بخطوة</string>
+    <string name="account_sell_requests_text">تابع مراجعة وعرض وحدتك خطوة بخطوة</string>
     <string name="account_list_a_unit">اعرض وحدة</string>
-    <string name="account_request_code_placeholder">اكتب كود الطلب، مثلاً WH…</string>
+    <string name="account_request_code_placeholder">أدخل كود الطلب — مثلاً WHD-12345</string>
     <string name="account_request_code_search">ابحث بكود الطلب</string>
     <string name="account_no_requests_title">لسه مقدمتش طلبات وحدات</string>
     <string name="account_no_requests_text">اعرض وحدتك في دقيقة وتابع كل خطوات المراجعة والمشترين من هنا</string>
@@ -1102,9 +1102,10 @@
     <string name="account_stage_transferred">اتقبضت</string>
     <string name="account_stage_closed">مقفول</string>
     <string name="account_action_needed">محتاجين منك حاجة</string>
-    <string name="account_request_meta">%1$s · هتسترد %2$s</string>
+    <string name="account_request_meta">%1$s · هتسترد %2$s قبل ضريبة التصرفات</string>
     <string name="account_request_details">البيانات %1$s%%</string>
-    <string name="account_requests_device_note">دي الطلبات اللي اتبعتت من الجهاز ده</string>
+    <string name="account_requests_device_note">دي طلبات حسابك، واللي اتبعتت من الجهاز ده</string>
+    <string name="account_requests_signed_out_note">دي الطلبات اللي اتبعتت من الجهاز ده — سجّل دخول عشان تشوف طلباتك من أي جهاز</string>
     <string name="request_title">طلب البيع</string>
     <string name="request_needs_info">فريق المراجعة محتاج منك:</string>
     <string name="request_progress_title">كمّل بياناتك عشان المراجعة تبدأ</string>
