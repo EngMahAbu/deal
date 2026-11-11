@@ -442,6 +442,7 @@
     <string name="pill_price_range">%1$s–%2$s ج.م</string>
     <string name="pill_price_min">من %1$s ج.م</string>
     <string name="pill_price_max">لحد %1$s ج.م</string>
+    <string name="pill_discounted">أقل من المدفوع</string>
     <string name="pill_swap">تقبل مبادلة</string>
     <string name="pill_no_fee">بدون رسوم تنازل</string>
     <string name="pill_no_penalties">بدون غرامات</string>

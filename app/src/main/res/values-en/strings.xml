@@ -386,10 +386,10 @@
     <string name="buy_alert_error">Failed to set alert, please try again.</string>
     <string name="filters_title">Filters</string>
     <string name="filters_close">Close</string>
-    <string name="filters_budget">Search by your budget</string>
+    <string name="filters_budget">Search by budget</string>
     <string name="filters_budget_toggle">Only show what I can afford</string>
-    <string name="filters_cash">How much cash do you have?</string>
-    <string name="filters_monthly">How much can you pay per month?</string>
+    <string name="filters_cash">Cash you have</string>
+    <string name="filters_monthly">Monthly you can pay</string>
     <string name="filters_area">Area</string>
     <string name="filters_location">Location</string>
     <string name="filters_category">Category</string>
@@ -440,6 +440,7 @@
     <string name="pill_price_range">EGP %1$s–%2$s</string>
     <string name="pill_price_min">From EGP %1$s</string>
     <string name="pill_price_max">Up to EGP %1$s</string>
+    <string name="pill_discounted">Below what was paid</string>
     <string name="pill_swap">Swap</string>
     <string name="pill_no_fee">No transfer fee</string>
     <string name="pill_no_penalties">No penalties</string>

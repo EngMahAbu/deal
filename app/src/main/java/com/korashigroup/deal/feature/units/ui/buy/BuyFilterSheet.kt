@@ -100,6 +100,7 @@ fun FilterSheetContent(
     val filters = sheet.filters
     Column(modifier.fillMaxWidth().testTag(FILTER_SHEET_TAG)) {
         SheetHeader(
+            hasFilters = sheet.hasFilters,
             onClear = { onIntent(BuyIntent.SheetCleared) },
             onClose = { onIntent(BuyIntent.SheetDismissed) }
         )
@@ -178,7 +179,7 @@ fun FilterSheetContent(
 }
 
 @Composable
-private fun SheetHeader(onClear: () -> Unit, onClose: () -> Unit) {
+private fun SheetHeader(hasFilters: Boolean, onClear: () -> Unit, onClose: () -> Unit) {
     val colors = DealTheme.colors
     Row(
         Modifier.fillMaxWidth().padding(horizontal = DealSpacing.xxl, vertical = DealSpacing.lg),
@@ -192,12 +193,14 @@ private fun SheetHeader(onClear: () -> Unit, onClose: () -> Unit) {
             color = colors.ink,
             modifier = Modifier.weight(1f)
         )
-        TextButton(onClick = onClear) {
-            Text(
-                stringResource(R.string.buy_clear_all),
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.brand
-            )
+        if (hasFilters) {
+            TextButton(onClick = onClear) {
+                Text(
+                    stringResource(R.string.buy_clear_all),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.brand
+                )
+            }
         }
         Box(
             Modifier

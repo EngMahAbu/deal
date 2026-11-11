@@ -70,15 +70,18 @@ class BuyViewModelTest {
 
         viewModel.onIntent(BuyIntent.DealsToggled)
         assertEquals(13, viewModel.state.value.results.size)
-        // The deals chip has no pill and no badge, as in the iOS app.
-        assertTrue(viewModel.state.value.activeFilters.isEmpty())
+        assertEquals(listOf(ActiveFilter.Discounted), viewModel.state.value.activeFilters)
 
         viewModel.onIntent(BuyIntent.NegotiableToggled)
         assertEquals(4, viewModel.state.value.results.size)
-        assertEquals(listOf(ActiveFilter.Negotiable), viewModel.state.value.activeFilters)
+        assertEquals(
+            listOf(ActiveFilter.Discounted, ActiveFilter.Negotiable),
+            viewModel.state.value.activeFilters
+        )
 
         viewModel.onIntent(BuyIntent.DealsToggled)
         assertEquals(18, viewModel.state.value.results.size)
+        assertEquals(listOf(ActiveFilter.Negotiable), viewModel.state.value.activeFilters)
     }
 
     @Test

@@ -258,4 +258,29 @@ data class FilterSheet(
     val developerQuery: String = "",
     val locationQuery: String = "",
     val matchCount: Int = 0
-)
+) {
+    val hasFilters: Boolean
+        get() = budgetOn ||
+            filters.regionIds.isNotEmpty() ||
+            filters.subAreaIds.isNotEmpty() ||
+            filters.subAreas.isNotEmpty() ||
+            filters.districtIds.isNotEmpty() ||
+            filters.categories.isNotEmpty() ||
+            filters.types.isNotEmpty() ||
+            filters.developers.isNotEmpty() ||
+            filters.bedrooms != null ||
+            filters.areaMin != null ||
+            filters.areaMax != null ||
+            filters.priceMin != null ||
+            filters.priceMax != null ||
+            filters.delivery.isNotEmpty() ||
+            filters.finishing.isNotEmpty() ||
+            filters.frequency.isNotEmpty() ||
+            filters.views.isNotEmpty() ||
+            filters.discounted ||
+            filters.negotiable ||
+            filters.swappable ||
+            filters.noTransferFee ||
+            filters.noPenalties ||
+            filters.maxMonthly != null
+}

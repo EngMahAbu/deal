@@ -478,6 +478,8 @@ class BuyViewModel @Inject constructor(
 
                 is ActiveFilter.View -> add(UnitView.fromKey(filter.name)?.ar ?: filter.name)
 
+                ActiveFilter.Discounted -> add("أقل من المدفوع")
+
                 ActiveFilter.Negotiable -> add("قابل للتفاوض")
 
                 ActiveFilter.Swappable -> add("قابل للتبديل")
