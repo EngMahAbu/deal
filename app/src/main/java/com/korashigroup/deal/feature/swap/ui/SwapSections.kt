@@ -3,29 +3,38 @@ package com.korashigroup.deal.feature.swap.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,12 +49,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
-import com.korashigroup.deal.core.designsystem.component.DealFilterChip
 import com.korashigroup.deal.core.designsystem.component.DealTextField
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
@@ -56,6 +65,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.ui.AmountTransformation
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
@@ -74,14 +84,13 @@ private val SwapCardWidth = 300.dp
 
 private val LoadingHeight = 240.dp
 
-private const val ON_BORDER_ALPHA = 0.3f
-
 // Cards in the page column keep the page margins; cards in the unit list do not.
 private val PageCard = Modifier.padding(horizontal = DealSpacing.pageHorizontal)
 
-// The website's placeholders for the three amounts.
+// The website's placeholders for the four amounts.
 private const val EXAMPLE_PAID = 1_500_000L
 private const val EXAMPLE_MONTHLY = 55_000L
+private const val EXAMPLE_PRICE = 4_000_000L
 private const val EXAMPLE_ARREARS = 80_000L
 
 /** "Only here" pill, big title and the explanation. */
@@ -201,10 +210,19 @@ private fun SwapStepCard(number: Int, title: String, text: String, modifier: Mod
     }
 }
 
-/** "Your unit": paid so far, monthly now and the arrears switch. */
+/** Combined "Your unit" and "What do you want instead?" form card matching the website. */
 @Composable
-internal fun YourUnitCard(mine: MyUnit, onIntent: (SwapIntent) -> Unit) {
-    WhiteCard(PageCard) {
+internal fun SwapFormCard(state: SwapState, onIntent: (SwapIntent) -> Unit) {
+    val colors = DealTheme.colors
+    val language = appLanguage()
+    val mine = state.mine
+    val wish = state.wish
+    val anyAreaText = stringResource(R.string.swap_any_area)
+    val anyHomeText = stringResource(R.string.swap_any_home)
+    val anyTypeText = stringResource(R.string.swap_any_type)
+
+    WhiteCard(PageCard, padding = DealSpacing.xl, spacing = DealSpacing.lg) {
+        // Section: Your unit
         CardTitle(stringResource(R.string.swap_your_unit))
         AmountField(
             label = stringResource(R.string.swap_paid),
@@ -220,13 +238,20 @@ internal fun YourUnitCard(mine: MyUnit, onIntent: (SwapIntent) -> Unit) {
             hint = stringResource(R.string.swap_monthly_hint),
             onChange = { onIntent(SwapIntent.MonthlyChanged(it)) }
         )
+        AmountField(
+            label = stringResource(R.string.swap_price),
+            value = mine.price,
+            example = EXAMPLE_PRICE,
+            hint = stringResource(R.string.swap_price_hint),
+            onChange = { onIntent(SwapIntent.PriceChanged(it)) }
+        )
         ToggleCard(
             title = stringResource(R.string.swap_arrears_title),
             text = stringResource(R.string.swap_arrears_text),
             on = mine.hasArrears,
             onToggle = { onIntent(SwapIntent.ArrearsToggled(it)) },
-            soft = DealTheme.colors.dangerSoft,
-            strong = DealTheme.colors.danger
+            soft = colors.dangerSoft,
+            strong = colors.danger
         ) {
             AmountField(
                 label = stringResource(R.string.swap_arrears_amount),
@@ -235,20 +260,18 @@ internal fun YourUnitCard(mine: MyUnit, onIntent: (SwapIntent) -> Unit) {
                 onChange = { onIntent(SwapIntent.ArrearsChanged(it)) }
             )
         }
-    }
-}
 
-/** "What do you want instead?": the lower-monthly switch, then area and type chips. */
-@Composable
-internal fun WantCard(state: SwapState, onIntent: (SwapIntent) -> Unit) {
-    val language = appLanguage()
-    val wish = state.wish
-    WhiteCard(PageCard) {
+        HorizontalDivider(
+            color = colors.line,
+            modifier = Modifier.padding(vertical = DealSpacing.xs)
+        )
+
+        // Section: What do you want instead?
         CardTitle(stringResource(R.string.swap_want_title))
         ToggleCard(
             title = stringResource(R.string.swap_lower_monthly),
             text = stringResource(
-                if (state.mine.monthly > 0) {
+                if (mine.monthly > 0) {
                     R.string.swap_lower_monthly_sorted
                 } else {
                     R.string.swap_lower_monthly_enter
@@ -256,49 +279,63 @@ internal fun WantCard(state: SwapState, onIntent: (SwapIntent) -> Unit) {
             ),
             on = wish.lowerMonthly,
             onToggle = { onIntent(SwapIntent.LowerMonthlyToggled(it)) },
-            soft = DealTheme.colors.brandSoft,
-            strong = DealTheme.colors.brand
+            soft = colors.brandSoft,
+            strong = colors.brand
         )
-        ChipRow {
-            item(key = "any-area") {
-                DealFilterChip(
-                    label = stringResource(R.string.swap_any_area),
-                    selected = wish.regionId == null,
-                    onSelectedChange = { onIntent(SwapIntent.RegionPicked(null)) }
-                )
+        SwapPicker(
+            label = stringResource(R.string.swap_area_label),
+            value = state.regions.firstOrNull { it.id == wish.regionId }?.let {
+                if (language == "ar") it.name.ar else it.name.en
+            } ?: anyAreaText,
+            items = listOf<Region?>(null) + state.regions,
+            itemLabel = { region ->
+                if (region == null) {
+                    anyAreaText
+                } else if (language == "ar") {
+                    region.name.ar
+                } else {
+                    region.name.en
+                }
+            },
+            onSelect = { region ->
+                onIntent(SwapIntent.RegionPicked(region?.id))
             }
-            items(state.regions, key = { it.id }) { region ->
-                DealFilterChip(
-                    label = region.name.get(language),
-                    selected = wish.regionId == region.id,
-                    onSelectedChange = { onIntent(SwapIntent.RegionPicked(region.id)) }
-                )
+        )
+        val typeOptions: List<SwapTypeFilter> = listOf(
+            SwapTypeFilter.AnyHome,
+            SwapTypeFilter.AnyType
+        ) + state.types.map { SwapTypeFilter.Type(it.ar) }
+        SwapPicker(
+            label = stringResource(R.string.swap_type_label),
+            value = when (val t = wish.type) {
+                SwapTypeFilter.AnyHome -> anyHomeText
+
+                SwapTypeFilter.AnyType -> anyTypeText
+
+                is SwapTypeFilter.Type -> {
+                    state.types.firstOrNull { it.ar == t.ar }?.let {
+                        if (language == "ar") it.ar else it.en
+                    } ?: t.ar
+                }
+            },
+            items = typeOptions,
+            itemLabel = { filter ->
+                when (filter) {
+                    SwapTypeFilter.AnyHome -> anyHomeText
+
+                    SwapTypeFilter.AnyType -> anyTypeText
+
+                    is SwapTypeFilter.Type -> {
+                        state.types.firstOrNull { it.ar == filter.ar }?.let {
+                            if (language == "ar") it.ar else it.en
+                        } ?: filter.ar
+                    }
+                }
+            },
+            onSelect = { filter ->
+                onIntent(SwapIntent.TypePicked(filter))
             }
-        }
-        ChipRow {
-            item(key = "any-home") {
-                DealFilterChip(
-                    label = stringResource(R.string.swap_any_home),
-                    selected = wish.type == SwapTypeFilter.AnyHome,
-                    onSelectedChange = { onIntent(SwapIntent.TypePicked(SwapTypeFilter.AnyHome)) }
-                )
-            }
-            item(key = "any-type") {
-                DealFilterChip(
-                    label = stringResource(R.string.swap_any_type),
-                    selected = wish.type == SwapTypeFilter.AnyType,
-                    onSelectedChange = { onIntent(SwapIntent.TypePicked(SwapTypeFilter.AnyType)) }
-                )
-            }
-            items(state.types, key = { it.ar }) { type ->
-                val filter = SwapTypeFilter.Type(type.ar)
-                DealFilterChip(
-                    label = type.get(language),
-                    selected = wish.type == filter,
-                    onSelectedChange = { onIntent(SwapIntent.TypePicked(filter)) }
-                )
-            }
-        }
+        )
     }
 }
 
@@ -493,6 +530,7 @@ private fun CardTitle(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold,
         color = DealTheme.colors.ink
     )
 }
@@ -517,7 +555,7 @@ private fun AmountField(
         DealTextField(
             value = if (value > 0) value.toString() else "",
             onValueChange = onChange,
-            placeholder = formatNumber(example),
+            placeholder = stringResource(R.string.sell_example, formatNumber(example)),
             keyboardType = KeyboardType.Number,
             imeAction = ImeAction.Done,
             suffix = stringResource(R.string.currency_egp),
@@ -541,7 +579,7 @@ private fun ToggleCard(
     content: (@Composable () -> Unit)? = null
 ) {
     val colors = DealTheme.colors
-    val shape = RoundedCornerShape(DealRadius.xxl)
+    val shape = RoundedCornerShape(DealRadius.card)
     Column(
         Modifier
             .fillMaxWidth()
@@ -550,11 +588,11 @@ private fun ToggleCard(
             .border(
                 BorderStroke(
                     DealSize.border,
-                    if (on) strong.copy(alpha = ON_BORDER_ALPHA) else colors.line
+                    if (on) strong.copy(alpha = 0.2f) else colors.line
                 ),
                 shape
             )
-            .padding(DealSpacing.xl),
+            .padding(DealSpacing.lg),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
     ) {
         Row(
@@ -569,7 +607,12 @@ private fun ToggleCard(
                     fontWeight = FontWeight.Bold,
                     color = colors.ink
                 )
-                Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+                Text(
+                    text,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.muted,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
             }
             Switch(
                 checked = on,
@@ -579,8 +622,8 @@ private fun ToggleCard(
                     checkedTrackColor = strong,
                     checkedBorderColor = strong,
                     uncheckedThumbColor = colors.onBrand,
-                    uncheckedTrackColor = colors.line,
-                    uncheckedBorderColor = colors.line
+                    uncheckedTrackColor = colors.fieldBorder,
+                    uncheckedBorderColor = colors.fieldBorder
                 )
             )
         }
@@ -589,8 +632,86 @@ private fun ToggleCard(
 }
 
 @Composable
-private fun ChipRow(content: LazyListScope.() -> Unit) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm), content = content)
+private fun <T> SwapPicker(
+    label: String,
+    value: String,
+    items: List<T>,
+    itemLabel: @Composable (T) -> String,
+    onSelect: (T) -> Unit
+) {
+    val colors = DealTheme.colors
+    var expanded by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink
+        )
+        Box {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = DealSize.fieldHeight)
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(colors.field)
+                    .border(
+                        BorderStroke(DealSize.border, colors.fieldBorder),
+                        MaterialTheme.shapes.medium
+                    )
+                    .clickable(role = Role.DropdownList) { expanded = true }
+                    .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            ) {
+                Text(
+                    value,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Normal,
+                    color = colors.ink,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Icon(
+                    DealIcons.ChevronDown,
+                    contentDescription = null,
+                    tint = colors.inkSoft,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+            }
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                containerColor = colors.surface,
+                modifier = Modifier.heightIn(max = 280.dp)
+            ) {
+                items.forEach { item ->
+                    val text = itemLabel(item)
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = if (text ==
+                                    value
+                                ) {
+                                    FontWeight.Bold
+                                } else {
+                                    FontWeight.Normal
+                                },
+                                color = if (text == value) colors.brand else colors.ink
+                            )
+                        },
+                        onClick = {
+                            expanded = false
+                            onSelect(item)
+                        }
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable

@@ -53,6 +53,8 @@ sealed interface SwapIntent {
 
     data class MonthlyChanged(val text: String) : SwapIntent
 
+    data class PriceChanged(val text: String) : SwapIntent
+
     data class ArrearsToggled(val on: Boolean) : SwapIntent
 
     data class ArrearsChanged(val text: String) : SwapIntent

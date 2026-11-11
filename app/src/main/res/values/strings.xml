@@ -1162,9 +1162,11 @@
     <string name="swap_step3_text" formatted="false">التنازل بين الطرفين عند كل مطور. كل واحد بيكمّل أقساط اللي خده، وصاحب الوحدة الأعلى سعرًا بياخد الفرق بشيك مصرفي في نفس اليوم. والتصرفات العقارية ورسوم التنازل يسددها الطرفين: ضريبة التصرفات العقارية عند المطور الخاص بكل طرف، ورسوم التنازل يسددها المتنازل إليه إلى المتنازل عند المطور التابع للمتنازل. عمولتنا 1.25% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه في جلسة التنازل</string>
     <string name="swap_your_unit">وحدتك</string>
     <string name="swap_paid">دفعت فيها كام؟</string>
-    <string name="swap_paid_hint">عشان نحسب الفرق</string>
+    <string name="swap_paid_hint">عشان نراجعه مع العقد</string>
     <string name="swap_monthly">قسطك الشهري دلوقتي كام؟</string>
     <string name="swap_monthly_hint">لو بتدفع كل 3 شهور، اقسم على 3</string>
+    <string name="swap_price">سعر العقد بتاع وحدتك</string>
+    <string name="swap_price_hint" formatted="false">عمولتنا 1.25% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه</string>
     <string name="swap_arrears_title">عليك متأخرات؟</string>
     <string name="swap_arrears_text">بتتسدد من فلوس وحدتك يوم التنازل</string>
     <string name="swap_arrears_amount">حوالي كام؟</string>
@@ -1172,6 +1174,8 @@
     <string name="swap_lower_monthly">قسطها أقل من قسطي</string>
     <string name="swap_lower_monthly_sorted">بنرتّبها من الأقل قسط</string>
     <string name="swap_lower_monthly_enter">اكتب قسطك الأول</string>
+    <string name="swap_area_label">المنطقة</string>
+    <string name="swap_type_label">نوع الوحدة</string>
     <string name="swap_any_area">أي منطقة</string>
     <string name="swap_any_home">أي سكني</string>
     <string name="swap_any_type">أي نوع</string>

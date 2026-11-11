@@ -95,8 +95,7 @@ fun SwapContent(state: SwapState, onIntent: (SwapIntent) -> Unit, modifier: Modi
         ) {
             item(key = "intro") { SwapIntro() }
             item(key = "steps") { SwapSteps() }
-            item(key = "your-unit") { YourUnitCard(state.mine, onIntent) }
-            item(key = "want") { WantCard(state, onIntent) }
+            item(key = "form") { SwapFormCard(state, onIntent) }
             item(key = "units") { SwapUnits(state, onIntent) }
             // Room for the floating support buttons over the last card.
             item(key = "bottom-space") {

@@ -1154,9 +1154,11 @@
     <string name="swap_step3_text" formatted="false">The transfer is between both sides at each developer. Each carries on the plan they took, and the owner of the pricier unit gets the difference by bank cheque the same day. Both sides pay the disposal tax and the transfer fee: the disposal tax at each side\'s own developer, and the transfer fee is paid by the transferee to the transferor at the transferor\'s developer. Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them at the transfer session</string>
     <string name="swap_your_unit">Your unit</string>
     <string name="swap_paid">Paid so far</string>
-    <string name="swap_paid_hint">To work out the difference</string>
+    <string name="swap_paid_hint">To check it against your contract</string>
     <string name="swap_monthly">Your monthly instalment now</string>
     <string name="swap_monthly_hint">If you pay quarterly, divide by 3</string>
+    <string name="swap_price">Your unit\'s contract price</string>
+    <string name="swap_price_hint" formatted="false">Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them</string>
     <string name="swap_arrears_title">Any arrears?</string>
     <string name="swap_arrears_text">Settled from your unit’s money on transfer day</string>
     <string name="swap_arrears_amount">Roughly how much?</string>
@@ -1164,6 +1166,8 @@
     <string name="swap_lower_monthly">Lower monthly than mine</string>
     <string name="swap_lower_monthly_sorted">Sorted from the lowest monthly</string>
     <string name="swap_lower_monthly_enter">Enter your monthly first</string>
+    <string name="swap_area_label">Area</string>
+    <string name="swap_type_label">Unit type</string>
     <string name="swap_any_area">Any area</string>
     <string name="swap_any_home">Any home</string>
     <string name="swap_any_type">Any type</string>

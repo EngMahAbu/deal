@@ -14,6 +14,7 @@ import kotlin.math.max
 data class MyUnit(
     val paid: Long = 0,
     val monthly: Long = 0,
+    val price: Long = 0,
     val hasArrears: Boolean = false,
     val arrears: Long = 0
 ) {
@@ -86,7 +87,7 @@ private fun UnitListing.matchesType(
     filter: SwapTypeFilter,
     residentialTypes: Set<String>
 ): Boolean = when (filter) {
-    SwapTypeFilter.AnyHome -> type.ar.isBlank() || type.ar in residentialTypes
+    SwapTypeFilter.AnyHome -> category == "سكني" || type.ar.isBlank() || type.ar in residentialTypes
     SwapTypeFilter.AnyType -> true
     is SwapTypeFilter.Type -> type.ar == filter.ar
 }
