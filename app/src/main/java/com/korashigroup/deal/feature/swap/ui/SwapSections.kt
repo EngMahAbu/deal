@@ -407,7 +407,9 @@ private fun SwapUnit(match: SwapMatch, saved: Boolean, onIntent: (SwapIntent) ->
             unit = unit,
             onClick = { onIntent(SwapIntent.UnitClicked(unit.id)) },
             onFavouriteClick = { onIntent(SwapIntent.FavouriteClicked(unit.id)) },
-            saved = saved
+            saved = saved,
+            // As on the website's swap cards: no seller-discount chip, and the price shown is what was paid.
+            showDiscount = false
         )
         SwapFacts(
             wants = unit.terms.swapTarget.get(appLanguage()),
