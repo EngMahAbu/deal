@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -119,32 +120,7 @@ internal fun QuickSearchCard(
                 placeholder = stringResource(R.string.home_search_placeholder),
                 leadingIcon = DealIcons.Search
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-                val allAreas = stringResource(R.string.home_all_areas)
-                DealSelectField(
-                    selectedLabel =
-                        state.regions.firstOrNull { it.id == search.regionId }?.name?.get(language)
-                            ?: allAreas,
-                    options = listOf(SelectOption<Int?>(null, allAreas)) +
-                        state.regions.map { SelectOption<Int?>(it.id, it.name.get(language)) },
-                    onSelect = { onIntent(HomeIntent.QuickRegionPicked(it)) },
-                    modifier = Modifier.weight(1f)
-                )
-                val allActivities = stringResource(R.string.home_all_activities)
-                DealSelectField(
-                    selectedLabel =
-                        state.categories.firstOrNull {
-                            it.name.ar == search.category
-                        }?.name?.get(language)
-                            ?: allActivities,
-                    options = listOf(SelectOption<String?>(null, allActivities)) +
-                        state.categories.map {
-                            SelectOption<String?>(it.name.ar, it.name.get(language))
-                        },
-                    onSelect = { onIntent(HomeIntent.QuickCategoryPicked(it)) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            QuickSearchSelects(state, onIntent)
             // The website's two sliders, starting at the default budget; only a moved one limits the search.
             BudgetSlider(
                 icon = DealIcons.Wallet,
@@ -190,6 +166,63 @@ internal fun QuickSearchCard(
             QuickChips(onIntent)
         }
         PromiseStrip()
+    }
+}
+
+/**
+ * The website's two-column grid of dropdowns: area, then (once an area is picked) its sub-areas beside it, then
+ * activity, which wraps to the next row at half width.
+ */
+@Composable
+private fun QuickSearchSelects(state: BuyHomeState, onIntent: (HomeIntent) -> Unit) {
+    val language = appLanguage()
+    val search = state.quickSearch
+    val region = state.regions.firstOrNull { it.id == search.regionId }
+    val allAreas = stringResource(R.string.home_all_areas)
+    val regionSelect: @Composable (Modifier) -> Unit = { modifier ->
+        DealSelectField(
+            selectedLabel = region?.name?.get(language) ?: allAreas,
+            options = listOf(SelectOption<Int?>(null, allAreas)) +
+                state.regions.map { SelectOption<Int?>(it.id, it.name.get(language)) },
+            onSelect = { onIntent(HomeIntent.QuickRegionPicked(it)) },
+            modifier = modifier
+        )
+    }
+    val allActivities = stringResource(R.string.home_all_activities)
+    val categorySelect: @Composable (Modifier) -> Unit = { modifier ->
+        DealSelectField(
+            selectedLabel =
+                state.categories.firstOrNull { it.name.ar == search.category }?.name?.get(language)
+                    ?: allActivities,
+            options = listOf(SelectOption<String?>(null, allActivities)) +
+                state.categories.map { SelectOption<String?>(it.name.ar, it.name.get(language)) },
+            onSelect = { onIntent(HomeIntent.QuickCategoryPicked(it)) },
+            modifier = modifier
+        )
+    }
+    if (region == null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+            regionSelect(Modifier.weight(1f))
+            categorySelect(Modifier.weight(1f))
+        }
+        return
+    }
+    val allSubAreas = stringResource(R.string.home_all_sub_areas, region.name.get(language))
+    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        regionSelect(Modifier.weight(1f))
+        DealSelectField(
+            selectedLabel =
+                state.quickSubAreas.firstOrNull { it.id == search.subAreaId }?.name?.get(language)
+                    ?: allSubAreas,
+            options = listOf(SelectOption<Int?>(null, allSubAreas)) +
+                state.quickSubAreas.map { SelectOption<Int?>(it.id, it.name.get(language)) },
+            onSelect = { onIntent(HomeIntent.QuickSubAreaPicked(it)) },
+            modifier = Modifier.weight(1f)
+        )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        categorySelect(Modifier.weight(1f))
+        Spacer(Modifier.weight(1f))
     }
 }
 

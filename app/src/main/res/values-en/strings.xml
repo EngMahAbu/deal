@@ -76,6 +76,7 @@
     <string name="home_search_placeholder">Search by compound or developer name</string>
     <string name="home_all_areas">All areas</string>
     <string name="home_all_activities">All activities</string>
+    <string name="home_all_sub_areas">All %1$s areas</string>
     <string name="home_search">Search</string>
     <string name="home_quick">Quick:</string>
     <string name="home_chip_top_deals">Top deals</string>
