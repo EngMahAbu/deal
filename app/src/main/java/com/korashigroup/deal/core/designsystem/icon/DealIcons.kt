@@ -185,6 +185,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_coins)
     val SquarePen: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_pen)
+    val FilePenLine: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_pen_line)
     val Clock: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_clock)
     val CircleCheck: ImageVector

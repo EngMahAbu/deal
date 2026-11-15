@@ -20,7 +20,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -163,19 +162,20 @@ internal fun RuleCard(number: Int, rule: Rule, modifier: Modifier = Modifier) {
             .padding(DealSpacing.xl),
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
     ) {
+        // The website's orange tile (bg-accent-soft, text-accent) and orange number.
         Icon(
             rule.icon,
             contentDescription = null,
-            tint = colors.brand,
+            tint = colors.accent,
             modifier = Modifier
                 .clip(RoundedCornerShape(DealRadius.xl))
-                .background(colors.brandSoft)
+                .background(colors.accentSoft)
                 .padding(DealSpacing.lg)
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)) {
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = colors.brand, fontWeight = FontWeight.Bold)) {
+                    withStyle(SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold)) {
                         append("$number. ")
                     }
                     append(rule.title)
@@ -189,27 +189,30 @@ internal fun RuleCard(number: Int, rule: Rule, modifier: Modifier = Modifier) {
     }
 }
 
-/** Button linking to promise of sale terms and conditions. */
+/** Button linking to promise of sale terms: the website's solid orange button with the file-pen icon. */
 @Composable
 internal fun PromiseDetailsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        OutlinedButton(
+        Button(
             onClick = onClick,
-            shape = RoundedCornerShape(DealRadius.pill),
-            border = BorderStroke(DealSize.border, colors.line),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.brand)
+            shape = RoundedCornerShape(DealRadius.xl),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = colors.accent,
+                contentColor = colors.onBrand
+            ),
+            contentPadding = PaddingValues(horizontal = DealSpacing.xxxl),
+            modifier = Modifier.height(DealSize.buttonHeight)
         ) {
             Icon(
-                DealIcons.FileText,
+                DealIcons.FilePenLine,
                 contentDescription = null,
-                tint = colors.brand,
                 modifier = Modifier.size(DealSize.iconMedium)
             )
             Text(
                 stringResource(R.string.protection_promise_details),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(start = DealSpacing.sm)
             )
         }
@@ -272,15 +275,16 @@ internal fun DayStepCard(number: Int, step: Rule, modifier: Modifier = Modifier)
             .padding(DealSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
     ) {
+        // As on the website: orange icon at the start, big orange number at the end.
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Icon(step.icon, contentDescription = null, tint = colors.accent)
+            Box(Modifier.weight(1f))
             Text(
                 number.toString(),
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
-                color = colors.lineStrong,
-                modifier = Modifier.weight(1f)
+                color = colors.accent
             )
-            Icon(step.icon, contentDescription = null, tint = colors.brand)
         }
         Text(
             step.title,
@@ -328,29 +332,32 @@ internal fun ContactCard(
             Modifier.fillMaxWidth().padding(top = DealSpacing.md),
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
-            OutlinedButton(
+            // The website's pair: solid orange WhatsApp (btn-ghost) and solid navy main action (btn-primary).
+            Button(
                 onClick = onWhatsApp,
-                shape = RoundedCornerShape(DealRadius.xxl),
-                border = BorderStroke(DealSize.border, colors.line),
+                shape = RoundedCornerShape(DealRadius.xl),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.accent,
+                    contentColor = colors.onBrand
+                ),
                 contentPadding = PaddingValues(horizontal = DealSpacing.sm),
                 modifier = Modifier.weight(1f).height(DealSize.buttonHeight)
             ) {
                 Icon(
                     DealIcons.MessageCircle,
                     contentDescription = null,
-                    tint = colors.ink,
                     modifier = Modifier.size(DealSize.iconMedium)
                 )
                 Text(
                     stringResource(R.string.home_whatsapp),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = colors.ink,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(start = DealSpacing.sm)
                 )
             }
             Button(
                 onClick = onMainAction,
-                shape = RoundedCornerShape(DealRadius.xxl),
+                shape = RoundedCornerShape(DealRadius.xl),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.brand,
                     contentColor = colors.onBrand
@@ -366,8 +373,10 @@ internal fun ContactCard(
                             ProtectionTab.Swap -> R.string.protection_swap_cta
                         }
                     ),
-                    style = MaterialTheme.typography.titleSmall,
-                    textAlign = TextAlign.Center
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1
                 )
             }
         }
