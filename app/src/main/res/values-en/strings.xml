@@ -325,7 +325,8 @@
     <string name="home_why4_text">If you\'re better off keeping your unit, we\'ll tell you. It\'s your call.</string>
     <string name="home_compare_kicker">Before you decide</string>
     <string name="home_compare_title">Compare for yourself.. and make your decision</string>
-    <string name="home_compare_best">Best &amp; Safest For You</string>
+    <string name="home_compare_best_short">Best</string>
+    <string name="home_compare_counter">%1$s/%2$s</string>
     <string name="home_compare_zero_fee">Zero Fee</string>
     <string name="home_compare_us">Sell through us</string>
     <string name="home_compare_developer">Cancel with the developer</string>

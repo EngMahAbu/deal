@@ -327,7 +327,8 @@
     <string name="home_why4_text">لو الأحسن ليك إنك تكمّل أقساطك، هنقولك كده. القرار قرارك.</string>
     <string name="home_compare_kicker">قبل ما تقرر</string>
     <string name="home_compare_title">قارن بنفسك.. وخد قرارك</string>
-    <string name="home_compare_best">الأفضل ليك والأكثر أماناً</string>
+    <string name="home_compare_best_short">الأفضل</string>
+    <string name="home_compare_counter">%1$s/%2$s</string>
     <string name="home_compare_zero_fee">بدون عمولة</string>
     <string name="home_compare_us">تبيع عن طريقنا</string>
     <string name="home_compare_developer">تلغي مع المطور</string>
