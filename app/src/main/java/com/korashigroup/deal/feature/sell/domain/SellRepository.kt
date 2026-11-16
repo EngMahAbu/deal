@@ -47,6 +47,9 @@ data class SellInstallments(val frequency: String, val value: Long, val count: I
 /** The request is in; [failedUploads] files did not make it and can be added later from My account. */
 data class SellSent(val code: String, val failedUploads: Int)
 
+/** The content URIs that reached the server, and how many did not. */
+data class SellUploads(val uploaded: Set<String>, val failed: Int)
+
 /** Draft save result holding the code and optional access token. */
 data class SellDraftResult(val code: String, val accessToken: String?)
 
@@ -58,10 +61,17 @@ interface SellRepository {
         token: String? = null
     ): ApiResult<SellDraftResult>
 
-    /** Creates or finalizes the request, then uploads its documents and photos, as the website does. */
-    suspend fun send(
-        submission: SellSubmission,
-        draftCode: String? = null,
-        draftToken: String? = null
-    ): ApiResult<SellSent>
+    /**
+     * Uploads the given files to the draft [code]. Never fails as a whole: a file that cannot be read or sent is
+     * counted in [SellUploads.failed] and left out of [SellUploads.uploaded].
+     */
+    suspend fun uploadFiles(
+        code: String,
+        token: String?,
+        documents: List<Pair<Int, String>>,
+        photos: List<String>
+    ): SellUploads
+
+    /** Turns the draft [code] into a real request. The server rejects it unless the required papers are already up. */
+    suspend fun submit(code: String, token: String?, submission: SellSubmission): ApiResult<Unit>
 }

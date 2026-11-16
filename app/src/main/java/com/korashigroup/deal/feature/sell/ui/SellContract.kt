@@ -238,6 +238,10 @@ data class SellState(
     val sending: Boolean = false,
     /** Why the last send failed, shown under the buttons. */
     @StringRes val sendError: Int? = null,
+    /** The server's own reasons (such as which papers are missing), shown under [sendError]. Always Arabic. */
+    val sendErrorDetails: List<String> = emptyList(),
+    /** Content URIs already on the draft, so a retry after a failed send does not upload them twice. */
+    val uploadedFiles: Set<String> = emptySet(),
     /** Set once the request is in: the form gives way to "We got your request". */
     val sent: SellSent? = null
 )

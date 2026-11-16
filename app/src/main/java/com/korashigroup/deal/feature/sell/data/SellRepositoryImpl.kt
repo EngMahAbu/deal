@@ -8,8 +8,8 @@ import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.safeApiCall
 import com.korashigroup.deal.feature.sell.domain.SellDraftResult
 import com.korashigroup.deal.feature.sell.domain.SellRepository
-import com.korashigroup.deal.feature.sell.domain.SellSent
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
+import com.korashigroup.deal.feature.sell.domain.SellUploads
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -32,9 +32,9 @@ import retrofit2.Retrofit
 private const val FALLBACK_TYPE = "application/octet-stream"
 
 /**
- * The website's send (its `createRequest`): create or update the draft request, upload the documents together,
- * then the photos one by one. Only the create/update can fail the send; a file that fails to upload is counted,
- * not fatal.
+ * The website's send (its `createRequest`) in three calls the ViewModel runs in order: save the form as a draft,
+ * upload the papers and photos to it, then submit it. The server checks the required papers on submit, so they
+ * must be up first. A file that fails to upload is counted, not fatal; the submit then says what is missing.
  */
 class SellRepositoryImpl @Inject constructor(
     private val api: SellApi,
@@ -68,39 +68,44 @@ class SellRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun send(
-        submission: SellSubmission,
-        draftCode: String?,
-        draftToken: String?
-    ): ApiResult<SellSent> {
-        val form = submission.toDto()
-        val (code, token) = if (!draftCode.isNullOrBlank()) {
-            val updateResult = safeApiCall(json) {
-                api.update(draftCode, form, draft = false, token = draftToken)
-            }
-            if (updateResult is ApiResult.Failure) return updateResult
-            Pair(draftCode, draftToken)
-        } else {
-            val createResult = safeApiCall(json) { api.create(form, draft = false) }
-            if (createResult is ApiResult.Failure) return createResult
-            val resp = (createResult as ApiResult.Success).data
-            val c = resp.code ?: return ApiResult.Failure(DataError.Unknown)
-            Pair(c, resp.accessToken)
-        }
-
-        val failedDocuments = coroutineScope {
-            submission.documents.map { (docType, uri) ->
+    override suspend fun uploadFiles(
+        code: String,
+        token: String?,
+        documents: List<Pair<Int, String>>,
+        photos: List<String>
+    ): SellUploads {
+        val documentResults = coroutineScope {
+            documents.map { (docType, uri) ->
                 async {
-                    upload(uri) { part ->
+                    uri to upload(uri) { part ->
                         api.uploadDocument(code, token, docType.toString().toRequestBody(), part)
                     }
                 }
-            }.awaitAll().count { !it }
+            }.awaitAll()
         }
-        val failedPhotos = submission.photos.count { uri ->
-            !upload(uri) { api.uploadPhoto(code, token, it) }
+        // One by one, as the website does, so the first photo stays the card photo.
+        val photoResults = photos.map { uri ->
+            uri to
+                upload(uri) { api.uploadPhoto(code, token, it) }
         }
-        return ApiResult.Success(SellSent(code, failedDocuments + failedPhotos))
+        val all = documentResults + photoResults
+        return SellUploads(
+            uploaded = all.filter { it.second }.mapTo(mutableSetOf()) { it.first },
+            failed = all.count { !it.second }
+        )
+    }
+
+    override suspend fun submit(
+        code: String,
+        token: String?,
+        submission: SellSubmission
+    ): ApiResult<Unit> = when (
+        val result = safeApiCall(json) {
+            api.update(code, submission.toDto(), draft = false, token = token)
+        }
+    ) {
+        is ApiResult.Success -> ApiResult.Success(Unit)
+        is ApiResult.Failure -> result
     }
 
     /** Reads the picked file and sends it as the `file` part; false when it could not be read or sent. */

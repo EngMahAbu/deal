@@ -5,6 +5,7 @@ import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.network.ApiResult
+import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.core.ui.PhoneInput
 import com.korashigroup.deal.core.ui.messageRes
@@ -12,6 +13,7 @@ import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.sell.data.SellFormDto
 import com.korashigroup.deal.feature.sell.domain.SellInstallments
 import com.korashigroup.deal.feature.sell.domain.SellRepository
+import com.korashigroup.deal.feature.sell.domain.SellSent
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
 import com.korashigroup.deal.feature.sell.domain.sellDevelopers
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -299,7 +301,7 @@ class SellViewModel @Inject constructor(
 
     /**
      * The website checks every step again before sending and opens the first one with gaps; with none, the
-     * request is created and its papers uploaded.
+     * draft is saved, its papers uploaded, and only then submitted.
      */
     private fun send() {
         if (currentState.sending) return
@@ -319,21 +321,52 @@ class SellViewModel @Inject constructor(
             return
         }
         val submission = currentState.toSubmission() ?: return
-        setState { copy(sending = true, sendError = null, missing = emptyList()) }
+        setState {
+            copy(
+                sending = true,
+                sendError = null,
+                sendErrorDetails = emptyList(),
+                missing = emptyList()
+            )
+        }
         viewModelScope.launch {
-            when (
-                val result = sellRepository.send(
-                    submission,
-                    currentState.draftCode,
-                    currentState.draftToken
-                )
-            ) {
-                is ApiResult.Success -> setState { copy(sending = false, sent = result.data) }
-
-                is ApiResult.Failure -> setState {
-                    copy(sending = false, sendError = result.error.messageRes())
-                }
+            // The server checks the papers when the request is submitted, so: draft first, then files, then submit.
+            val draft = sellRepository.saveDraft(
+                currentState.toDraftDto(),
+                currentState.draftCode,
+                currentState.draftToken
+            )
+            if (draft is ApiResult.Failure) {
+                sendFailed(draft.error)
+                return@launch
             }
+            val code = (draft as ApiResult.Success).data.code
+            val token = draft.data.accessToken ?: currentState.draftToken
+            setState { copy(draftCode = code, draftToken = token) }
+
+            val done = currentState.uploadedFiles
+            val uploads = sellRepository.uploadFiles(
+                code,
+                token,
+                documents = submission.documents.filterNot { it.second in done },
+                photos = submission.photos.filterNot { it in done }
+            )
+            setState { copy(uploadedFiles = uploadedFiles + uploads.uploaded) }
+
+            when (val result = sellRepository.submit(code, token, submission)) {
+                is ApiResult.Success -> setState {
+                    copy(sending = false, sent = SellSent(code, uploads.failed))
+                }
+
+                is ApiResult.Failure -> sendFailed(result.error)
+            }
+        }
+    }
+
+    private fun sendFailed(error: DataError) {
+        val details = (error as? DataError.Validation)?.fieldErrors?.values?.flatten().orEmpty()
+        setState {
+            copy(sending = false, sendError = error.messageRes(), sendErrorDetails = details)
         }
     }
 

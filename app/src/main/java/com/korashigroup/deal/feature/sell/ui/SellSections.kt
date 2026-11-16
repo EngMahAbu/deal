@@ -235,7 +235,7 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
                     )
                 }
             }
-            state.sendError?.let { SendError(stringResource(it)) }
+            state.sendError?.let { SendError(stringResource(it), state.sendErrorDetails) }
             if (state.step == SellStep.Photos) {
                 TermsLine(onTerms = { onIntent(SellIntent.TermsClicked) })
             }
@@ -244,12 +244,13 @@ internal fun SellFormCard(state: SellState, onIntent: (SellIntent) -> Unit) {
     }
 }
 
-/** Why the request did not go, in the website's red box under the buttons. */
+/** Why the request did not go, in the website's red box under the buttons, with the server's reasons as bullets. */
 @Composable
-private fun SendError(text: String) {
+private fun SendError(text: String, details: List<String>) {
     val colors = DealTheme.colors
+    val body = if (details.isEmpty()) text else text + details.joinToString("") { "\n• $it" }
     Text(
-        text,
+        body,
         style = MaterialTheme.typography.bodyMedium,
         color = colors.danger,
         modifier = Modifier

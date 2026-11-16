@@ -341,11 +341,13 @@ private fun DocumentCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
                 ) {
+                    // A long title would otherwise take the whole row and squeeze the required star out.
                     Text(
                         stringResource(document.title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = colors.ink
+                        color = colors.ink,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Text(
                         " *",
