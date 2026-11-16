@@ -44,6 +44,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
@@ -77,6 +79,7 @@ private val emptyIconSize = 44.dp
 fun OffersScreen(
     onClose: () -> Unit,
     onOpenUnit: (String) -> Unit,
+    onOpenBuy: () -> Unit = {},
     viewModel: OffersViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -98,7 +101,7 @@ fun OffersScreen(
             is OffersEffect.OpenUnit -> onOpenUnit(effect.unitId)
         }
     }
-    OffersContent(state, now, onClose, viewModel::onIntent)
+    OffersContent(state, now, onClose, onOpenBuy, viewModel::onIntent)
 }
 
 private val POLL_INTERVAL = 1.minutes
@@ -109,6 +112,7 @@ fun OffersContent(
     state: OffersState,
     now: Instant,
     onClose: () -> Unit,
+    onOpenBuy: () -> Unit,
     onIntent: (OffersIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -122,7 +126,7 @@ fun OffersContent(
         CenterAlignedTopAppBar(
             title = {
                 Text(
-                    stringResource(R.string.menu_offers),
+                    stringResource(R.string.account_offers_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -173,7 +177,7 @@ fun OffersContent(
                 }
 
                 list.offers.isEmpty() -> item(key = "empty-${state.tab}") {
-                    EmptyCard(state.tab, page)
+                    EmptyCard(state.tab, onOpenBuy, page)
                 }
 
                 else -> items(list.offers, key = { it.id }) { offer ->
@@ -202,21 +206,21 @@ private fun Header(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             Icon(
-                DealIcons.CircleArrows,
+                DealIcons.Handshake,
                 contentDescription = null,
                 tint = colors.brand,
-                modifier = Modifier.size(titleIconSize)
+                modifier = Modifier.size(28.dp)
             )
             Text(
-                stringResource(R.string.menu_offers),
-                style = MaterialTheme.typography.displaySmall,
-                fontWeight = FontWeight.Bold,
-                color = colors.brand
+                stringResource(R.string.account_offers_title),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = colors.ink
             )
         }
         Text(
             stringResource(R.string.offers_intro),
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = colors.muted
         )
     }
@@ -289,7 +293,7 @@ private fun TabToggle(
 }
 
 @Composable
-private fun EmptyCard(tab: OffersTab, modifier: Modifier = Modifier) {
+private fun EmptyCard(tab: OffersTab, onOpenBuy: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val mine = tab == OffersTab.Mine
     Column(
@@ -305,15 +309,15 @@ private fun EmptyCard(tab: OffersTab, modifier: Modifier = Modifier) {
         Icon(
             DealIcons.Inbox,
             contentDescription = null,
-            tint = colors.ink,
+            tint = colors.muted,
             modifier = Modifier.size(emptyIconSize)
         )
         Text(
             stringResource(
                 if (mine) R.string.offers_mine_empty_title else R.string.offers_received_empty_title
             ),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
             color = colors.ink,
             textAlign = TextAlign.Center
         )
@@ -321,9 +325,16 @@ private fun EmptyCard(tab: OffersTab, modifier: Modifier = Modifier) {
             stringResource(
                 if (mine) R.string.offers_mine_empty_text else R.string.offers_received_empty_text
             ),
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = colors.muted,
             textAlign = TextAlign.Center
         )
+        if (mine) {
+            DealButton(
+                text = stringResource(R.string.offers_browse_units),
+                onClick = onOpenBuy,
+                variant = DealButtonVariant.Primary
+            )
+        }
     }
 }

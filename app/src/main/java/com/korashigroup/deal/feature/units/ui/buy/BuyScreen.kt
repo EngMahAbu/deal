@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,10 +23,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,24 +41,36 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealSelectField
-import com.korashigroup.deal.core.designsystem.component.DealTextField
 import com.korashigroup.deal.core.designsystem.component.EmptyState
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
@@ -63,6 +84,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitSort
 import com.korashigroup.deal.core.ui.CollectEffects
+import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.ui.unit.UnitCard
 import com.korashigroup.deal.core.util.formatNumber
@@ -114,7 +136,8 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
             .testTag(BUY_LIST_TAG)
     ) {
         item(key = "header") { Header(onSellClick = { onIntent(BuyIntent.SellClicked) }) }
-        item(key = "search") { SearchCard(state, onIntent) }
+        item(key = "search") { SearchSection(state, onIntent) }
+        item(key = "chips") { BuyQuickChips(state, onIntent) }
         when {
             state.isLoading -> item(key = "loading") {
                 LoadingIndicator(Modifier.height(CardWidth))
@@ -129,7 +152,6 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
             }
 
             else -> {
-                item(key = "sort") { SortRow(state, onIntent) }
                 if (state.activeFilters.isNotEmpty()) {
                     item(key = "pills") {
                         ActiveFilterPills(
@@ -139,6 +161,7 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
                         )
                     }
                 }
+                item(key = "sort") { SortRow(state, onIntent) }
                 if (state.results.isEmpty()) {
                     item(key = "empty") {
                         EmptyState(
@@ -164,8 +187,8 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
                         )
                     }
                 } else {
-                    item(key = "note") { SavingsNote() }
                     item(key = "cards") { UnitCards(state, onIntent) }
+                    item(key = "note") { SavingsNote() }
                 }
             }
         }
@@ -180,31 +203,28 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
 private fun Header(onSellClick: () -> Unit) {
     val colors = DealTheme.colors
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = DealSpacing.lg)
+            .padding(top = DealSpacing.md, bottom = DealSpacing.sm),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
-        // Page title under the app header, as on every tab in the iOS app.
-        Text(
-            stringResource(R.string.tab_buy),
-            style = MaterialTheme.typography.titleLarge,
-            color = colors.ink,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
-        )
         Text(
             stringResource(R.string.buy_title),
             style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.ExtraBold,
             color = colors.ink
         )
         Text(
             stringResource(R.string.buy_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = colors.inkSoft
         )
+        Spacer(Modifier.height(DealSpacing.xs))
         Text(
             stringResource(R.string.buy_have_unit),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
             color = colors.brand,
             modifier = Modifier.clickable(role = Role.Button, onClick = onSellClick)
         )
@@ -212,122 +232,385 @@ private fun Header(onSellClick: () -> Unit) {
 }
 
 @Composable
-private fun SearchCard(state: BuyState, onIntent: (BuyIntent) -> Unit) {
+private fun SearchSection(
+    state: BuyState,
+    onIntent: (BuyIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val colors = DealTheme.colors
+    val focusManager = LocalFocusManager.current
+    var isFocused by remember { mutableStateOf(false) }
+    var searchBoxSize by remember { mutableStateOf(IntSize.Zero) }
+    val isArabic = appLanguage() == "ar"
+    val lang = appLanguage()
+
+    val matchingCompounds = remember(state.options.compounds, state.query, isFocused) {
+        if (isFocused) state.options.compoundsMatching(state.query) else emptyList()
+    }
+    val matchingDevelopers = remember(state.options.developers, state.query, isFocused) {
+        if (isFocused) state.options.developersForSearch(state.query) else emptyList()
+    }
+    val hasSuggestions = matchingCompounds.isNotEmpty() || matchingDevelopers.isNotEmpty()
     val filterCount = state.activeFilters.size
-    Column(
-        Modifier
+
+    Box(
+        modifier = modifier
             .fillMaxWidth()
-            .padding(DealSpacing.lg)
-            .clip(RoundedCornerShape(DealRadius.xxxl))
-            .background(colors.surface)
-            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxxl))
-            .padding(DealSpacing.lg),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.xs)
+            .onGloballyPositioned { coordinates ->
+                searchBoxSize = coordinates.size
+            }
     ) {
         Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(DealRadius.xl))
+                .background(colors.surface)
+                .border(
+                    BorderStroke(DealSize.border, colors.line),
+                    RoundedCornerShape(DealRadius.xl)
+                )
+                .padding(6.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            DealTextField(
-                value = state.query,
-                onValueChange = { onIntent(BuyIntent.QueryChanged(it)) },
-                placeholder = stringResource(R.string.buy_search_hint),
-                leadingIcon = DealIcons.Search,
-                modifier = Modifier.weight(1f)
-            )
+            // Search Input Column
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(
+                        start = DealSpacing.md,
+                        end = DealSpacing.xs,
+                        top = 2.dp,
+                        bottom = 2.dp
+                    ),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    stringResource(R.string.search_label),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.inkSoft.copy(alpha = 0.7f)
+                )
+                Spacer(Modifier.height(2.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        DealIcons.Search,
+                        contentDescription = null,
+                        tint = colors.inkSoft.copy(alpha = 0.7f),
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(DealSpacing.sm))
+                    Box(modifier = Modifier.weight(1f)) {
+                        if (state.query.isEmpty()) {
+                            Text(
+                                stringResource(R.string.buy_search_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.inkSoft.copy(alpha = 0.7f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        BasicTextField(
+                            value = state.query,
+                            onValueChange = { onIntent(BuyIntent.QueryChanged(it)) },
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.ink
+                            ),
+                            cursorBrush = SolidColor(colors.brand),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            keyboardActions = KeyboardActions(onSearch = {
+                                isFocused = false
+                                focusManager.clearFocus()
+                            }),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .onFocusChanged { isFocused = it.isFocused }
+                        )
+                    }
+                    if (state.query.isNotEmpty()) {
+                        Icon(
+                            DealIcons.Close,
+                            contentDescription = stringResource(R.string.buy_clear_all),
+                            tint = colors.inkSoft,
+                            modifier = Modifier
+                                .size(16.dp)
+                                .clickable(role = Role.Button) {
+                                    onIntent(BuyIntent.QueryChanged(""))
+                                }
+                        )
+                    }
+                }
+            }
+
+            // Filter Button
             Button(
-                onClick = { onIntent(BuyIntent.FilterClicked) },
-                shape = RoundedCornerShape(DealRadius.xxl),
+                onClick = {
+                    isFocused = false
+                    focusManager.clearFocus()
+                    onIntent(BuyIntent.FilterClicked)
+                },
+                shape = RoundedCornerShape(DealRadius.lg),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.brand,
                     contentColor = colors.onBrand
                 ),
-                contentPadding = PaddingValues(horizontal = DealSpacing.lg),
-                modifier = Modifier.height(DealSize.fieldHeight)
+                contentPadding = PaddingValues(horizontal = DealSpacing.lg, vertical = 0.dp),
+                modifier = Modifier.height(44.dp)
             ) {
                 Icon(
                     DealIcons.SlidersHorizontal,
                     contentDescription = null,
-                    modifier = Modifier.size(DealSize.iconMedium)
+                    modifier = Modifier.size(18.dp)
                 )
+                Spacer(Modifier.width(DealSpacing.sm))
                 Text(
                     stringResource(R.string.buy_filter),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = DealSpacing.sm)
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
                 )
                 if (filterCount > 0) {
-                    Text(
-                        formatNumber(filterCount),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.brand,
-                        textAlign = TextAlign.Center,
+                    Spacer(Modifier.width(DealSpacing.sm))
+                    Box(
+                        contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(DealSize.iconLarge)
+                            .size(20.dp)
                             .clip(CircleShape)
-                            .background(colors.surface)
-                    )
+                            .background(Color.White)
+                    ) {
+                        Text(
+                            formatNumber(filterCount),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.brand
+                        )
+                    }
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-            ToggleChip(
-                text = "${stringResource(
-                    R.string.buy_deals
-                )}  ${formatNumber(state.discountedCount)}",
-                icon = DealIcons.Flame,
-                selected = state.filters.discounted,
-                selectedColor = colors.accent,
-                softColor = colors.accentSoft,
-                onClick = { onIntent(BuyIntent.DealsToggled) }
-            )
-            ToggleChip(
-                text = stringResource(R.string.unit_card_negotiable),
-                icon = DealIcons.TrendingDown,
-                selected = state.filters.negotiable,
-                selectedColor = colors.success,
-                softColor = colors.successSoft,
-                onClick = { onIntent(BuyIntent.NegotiableToggled) }
-            )
+
+        // Search Suggestions Popup
+        if (isFocused && hasSuggestions && searchBoxSize.width > 0) {
+            val density = LocalDensity.current
+            val boxWidthDp = with(density) { searchBoxSize.width.toDp() }
+            val boxHeightPx = searchBoxSize.height
+            val popupOffset = IntOffset(0, boxHeightPx + with(density) { 6.dp.roundToPx() })
+
+            Popup(
+                alignment = Alignment.TopStart,
+                offset = popupOffset,
+                properties = PopupProperties(focusable = false),
+                onDismissRequest = { isFocused = false }
+            ) {
+                Card(
+                    shape = RoundedCornerShape(DealRadius.xl),
+                    colors = CardDefaults.cardColors(containerColor = colors.surface),
+                    border = BorderStroke(DealSize.border, colors.line),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+                    modifier = Modifier
+                        .width(boxWidthDp)
+                        .heightIn(max = 300.dp)
+                ) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(DealSpacing.sm)
+                    ) {
+                        if (matchingCompounds.isNotEmpty()) {
+                            Text(
+                                stringResource(R.string.search_compounds),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.inkSoft.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(
+                                    horizontal = DealSpacing.md,
+                                    vertical = DealSpacing.xs
+                                )
+                            )
+                            matchingCompounds.forEach { compound ->
+                                val label = compound.name.get(lang)
+                                SuggestionRow(
+                                    icon = DealIcons.Landmark,
+                                    title = label,
+                                    countText = formatUnitsCount(compound.count, isArabic),
+                                    onClick = {
+                                        onIntent(BuyIntent.QueryChanged(label))
+                                        isFocused = false
+                                        focusManager.clearFocus()
+                                    }
+                                )
+                            }
+                        }
+
+                        if (matchingDevelopers.isNotEmpty()) {
+                            if (matchingCompounds.isNotEmpty()) {
+                                Spacer(Modifier.height(DealSpacing.xs))
+                            }
+                            Text(
+                                stringResource(R.string.search_developers),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.inkSoft.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(
+                                    horizontal = DealSpacing.md,
+                                    vertical = DealSpacing.xs
+                                )
+                            )
+                            matchingDevelopers.forEach { dev ->
+                                val label = dev.name.get(lang)
+                                SuggestionRow(
+                                    icon = DealIcons.Building,
+                                    title = label,
+                                    countText = formatUnitsCount(dev.count, isArabic),
+                                    onClick = {
+                                        onIntent(BuyIntent.QueryChanged(label))
+                                        isFocused = false
+                                        focusManager.clearFocus()
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
-/** A quick filter chip: soft tint with a coloured border when off, filled with that colour when on (iOS app). */
 @Composable
-private fun ToggleChip(
-    text: String,
+private fun SuggestionRow(
     icon: ImageVector,
-    selected: Boolean,
-    selectedColor: Color,
-    softColor: Color,
+    title: String,
+    countText: String,
     onClick: () -> Unit
 ) {
     val colors = DealTheme.colors
-    val content = if (selected) colors.onBrand else selectedColor
     Row(
-        Modifier
-            .clip(CircleShape)
-            .background(if (selected) selectedColor else softColor)
-            .border(BorderStroke(DealSize.border, selectedColor), CircleShape)
-            .clickable(role = Role.Checkbox, onClick = onClick)
-            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.md))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = content
-        )
         Icon(
             icon,
             contentDescription = null,
-            tint = content,
-            modifier = Modifier.size(DealSize.iconMedium)
+            tint = colors.inkSoft,
+            modifier = Modifier.size(16.dp)
         )
+        Spacer(Modifier.width(DealSpacing.md))
+        Text(
+            title,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        Spacer(Modifier.width(DealSpacing.sm))
+        Text(
+            countText,
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.inkSoft
+        )
+    }
+}
+
+@Composable
+private fun BuyQuickChips(
+    state: BuyState,
+    onIntent: (BuyIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val isReadyNow = "استلام فوري" in state.filters.delivery
+    val isLowMonthly = state.sort == UnitSort.MONTHLY
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (state.discountedCount > 0) {
+            BuyChip(
+                icon = DealIcons.Flame,
+                label = stringResource(R.string.home_chip_top_deals),
+                count = formatNumber(state.discountedCount),
+                selected = state.filters.discounted,
+                onClick = { onIntent(BuyIntent.DealsToggled) }
+            )
+        }
+        BuyChip(
+            icon = DealIcons.Key,
+            label = stringResource(R.string.home_chip_ready_now),
+            count = null,
+            selected = isReadyNow,
+            onClick = { onIntent(BuyIntent.ReadyNowToggled) }
+        )
+        BuyChip(
+            icon = DealIcons.Wallet,
+            label = stringResource(R.string.home_chip_low_monthly),
+            count = null,
+            selected = isLowMonthly,
+            onClick = { onIntent(BuyIntent.LowMonthlyToggled) }
+        )
+    }
+}
+
+@Composable
+private fun BuyChip(
+    icon: ImageVector,
+    label: String,
+    count: String?,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val colors = DealTheme.colors
+    val containerColor = if (selected) colors.accent else colors.surface
+    val borderColor = if (selected) colors.accent else colors.line
+    val contentColor = if (selected) colors.onBrand else colors.inkSoft
+
+    Row(
+        modifier = Modifier
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(containerColor)
+            .border(BorderStroke(DealSize.border, borderColor), CircleShape)
+            .clickable(role = Role.Checkbox, onClick = onClick)
+            .padding(horizontal = DealSpacing.lg),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(Modifier.width(DealSpacing.sm))
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = contentColor
+        )
+        if (count != null) {
+            Spacer(Modifier.width(DealSpacing.xs))
+            Text(
+                count,
+                style = MaterialTheme.typography.labelSmall,
+                color = contentColor.copy(alpha = 0.75f)
+            )
+        }
     }
 }
 
@@ -336,11 +619,23 @@ private fun SortRow(state: BuyState, onIntent: (BuyIntent) -> Unit) {
     val colors = DealTheme.colors
     val total = state.results.size
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = DealSpacing.lg),
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        // The iOS menu has no "biggest discount"; it only appears while Home's Top deals chip set it.
+        val count = stringResource(R.string.buy_count, formatNumber(total))
+        val showing = if (total > 0) {
+            " · " + stringResource(R.string.buy_showing, formatNumber(1), formatNumber(state.shown))
+        } else {
+            ""
+        }
+        Text(
+            count + showing,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.inkSoft
+        )
         val options = UnitSort.entries
             .filter { it != UnitSort.DEALS || it == state.sort }
             .map { SelectOption(it, stringResource(it.label)) }
@@ -350,18 +645,10 @@ private fun SortRow(state: BuyState, onIntent: (BuyIntent) -> Unit) {
             onSelect = { onIntent(BuyIntent.SortPicked(it)) },
             modifier = Modifier.width(SortFieldWidth)
         )
-        Spacer(Modifier.weight(1f))
-        val count = stringResource(R.string.buy_count, formatNumber(total))
-        val showing = if (total > 0) {
-            " · " + stringResource(R.string.buy_showing, formatNumber(1), formatNumber(state.shown))
-        } else {
-            ""
-        }
-        Text(count + showing, style = MaterialTheme.typography.bodyLarge, color = colors.ink)
     }
 }
 
-private val SortFieldWidth = 140.dp
+private val SortFieldWidth = 150.dp
 
 private val UnitSort.label: Int
     get() = when (this) {
@@ -379,9 +666,13 @@ private val UnitSort.label: Int
 private fun SavingsNote() {
     Text(
         stringResource(R.string.buy_savings_note),
-        style = MaterialTheme.typography.bodyMedium,
-        color = DealTheme.colors.inkSoft,
-        modifier = Modifier.padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md)
+        style = MaterialTheme.typography.bodySmall,
+        color = DealTheme.colors.inkSoft.copy(alpha = 0.75f),
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = DealSpacing.lg)
+            .padding(top = DealSpacing.xl, bottom = DealSpacing.md)
     )
 }
 

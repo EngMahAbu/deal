@@ -24,6 +24,16 @@ data class SellRequestSummary(
 /** What the My account tiles and the sell requests list show. */
 data class AccountSummary(val sellRequests: List<SellRequestSummary>, val savedCount: Int)
 
+/** A public sell request looked up by code via tracking endpoint. */
+data class TrackedSellRequest(
+    val code: String,
+    val stage: SellRequestStage = SellRequestStage.Received,
+    val compound: String = "",
+    val developer: String = "",
+    val updatedAt: String? = null
+)
+
 interface AccountRepository {
     suspend fun getSummary(): ApiResult<AccountSummary>
+    suspend fun trackRequest(code: String): ApiResult<TrackedSellRequest>
 }

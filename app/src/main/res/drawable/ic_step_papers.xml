@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How it works Step 3 illustration from aqarnew-1.ai.studio (Rm) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M14,8 h22 a4,4 0 0 1 4,4 v32 a4,4 0 0 1 -4,4 h-22 a4,4 0 0 1 -4,-4 v-32 a4,4 0 0 1 4,-4 z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#1E3A5F"
+        android:fillColor="#141E3A5F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M17,18 h16 M17,25 h16 M17,32 h9"
+        android:strokeWidth="2.2"
+        android:strokeColor="#1E3A5F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M42,30 a10,10 0 1 0 0.001,0 z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FF8A3D"
+        android:fillColor="#26FF8A3D"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M49,47 l7,7"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FF8A3D"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M38,40 l3,3 5,-6"
+        android:strokeWidth="2.2"
+        android:strokeColor="#1E3A5F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -29,6 +29,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_repeat)
     val ClipboardList: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_clipboard_list)
+    val ClipboardCheck: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_clipboard_check)
     val Bell: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_bell)
     val Menu: ImageVector
@@ -41,6 +43,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_phone)
     val Flame: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_flame)
+    val FlameFilled: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_flame_filled)
     val Heart: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_heart)
     val HeartFilled: ImageVector
@@ -57,6 +61,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_shield_check)
     val Check: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_check)
+    val Minus: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_minus)
     val UserCheck: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_user_check)
     val FileText: ImageVector
@@ -123,10 +129,26 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_receipt)
     val SquareDollar: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_dollar)
+    val Wallet: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_wallet)
+    val StepBudget: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_step_budget)
+    val StepIntent: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_step_intent)
+    val StepPapers: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_step_papers)
+    val StepTransfer: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_step_transfer)
     val Share: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_share)
     val Weight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_weight)
+    val Scale: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_scale)
+    val Handshake: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_handshake)
+    val HandCoins: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_hand_coins)
     val ArrowDownRight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_down_right)
     val Star: ImageVector
@@ -159,8 +181,12 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_circle_x)
     val Banknote: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_banknote)
+    val Coins: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_coins)
     val SquarePen: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_pen)
+    val FilePenLine: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_pen_line)
     val Clock: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_clock)
     val CircleCheck: ImageVector
@@ -185,4 +211,10 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_megaphone)
     val Mail: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_mail)
+    val ImagePlus: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_image_plus)
+    val Upload: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_upload)
+    val ScrollText: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_scroll_text)
 }

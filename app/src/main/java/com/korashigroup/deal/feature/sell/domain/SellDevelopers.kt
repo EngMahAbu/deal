@@ -1,9 +1,10 @@
 package com.korashigroup.deal.feature.sell.domain
 
+import com.korashigroup.deal.core.model.Developer
 import com.korashigroup.deal.core.model.LocalizedText
 
 /** A developer the sell form offers, with its known compounds. The Arabic names are what the form sends. */
-data class SellDeveloper(val name: LocalizedText, val compounds: List<LocalizedText>)
+typealias SellDeveloper = Developer
 
 /**
  * The website's developer and compound list for the sell form (its `Lm` table, 2026-10-27). The API has no

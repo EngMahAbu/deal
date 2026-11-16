@@ -1,5 +1,7 @@
 package com.korashigroup.deal.core.data.lookups
 
+import com.korashigroup.deal.core.model.Compound
+import com.korashigroup.deal.core.model.Developer
 import com.korashigroup.deal.core.model.District
 import com.korashigroup.deal.core.model.Lookups
 import com.korashigroup.deal.core.model.Region
@@ -33,6 +35,12 @@ class LookupsRepositoryImpl @Inject constructor(
     private val subAreas = ConcurrentHashMap<Int, List<SubArea>>()
     private val districts = ConcurrentHashMap<Int, List<District>>()
 
+    private val developersMutex = Mutex()
+
+    @Volatile
+    private var developers: List<Developer>? = null
+    private val developerCompounds = ConcurrentHashMap<Int, List<Compound>>()
+
     // The mutex makes screens that open together share one request instead of each fetching the same data.
     override suspend fun getLookups(forceRefresh: Boolean): ApiResult<Lookups> =
         lookupsMutex.withLock {
@@ -58,5 +66,23 @@ class LookupsRepositoryImpl @Inject constructor(
         districts[subAreaId]?.let { return ApiResult.Success(it) }
         return safeApiCall(json) { api.getDistricts(subAreaId).map { it.toDistrict() } }
             .onSuccess { districts[subAreaId] = it }
+    }
+
+    override suspend fun getDevelopers(query: String?): ApiResult<List<Developer>> {
+        if (query.isNullOrBlank()) {
+            developersMutex.withLock {
+                val cached = developers
+                if (cached != null) return ApiResult.Success(cached)
+                return safeApiCall(json) { api.getDevelopers().map { it.toDomain() } }
+                    .onSuccess { developers = it }
+            }
+        }
+        return safeApiCall(json) { api.getDevelopers(query).map { it.toDomain() } }
+    }
+
+    override suspend fun getDeveloperCompounds(developerId: Int): ApiResult<List<Compound>> {
+        developerCompounds[developerId]?.let { return ApiResult.Success(it) }
+        return safeApiCall(json) { api.getDeveloperCompounds(developerId).map { it.toDomain() } }
+            .onSuccess { developerCompounds[developerId] = it }
     }
 }

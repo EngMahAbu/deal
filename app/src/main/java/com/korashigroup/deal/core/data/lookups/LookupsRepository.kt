@@ -1,5 +1,7 @@
 package com.korashigroup.deal.core.data.lookups
 
+import com.korashigroup.deal.core.model.Compound
+import com.korashigroup.deal.core.model.Developer
 import com.korashigroup.deal.core.model.District
 import com.korashigroup.deal.core.model.Lookups
 import com.korashigroup.deal.core.model.Region
@@ -15,4 +17,8 @@ interface LookupsRepository {
     suspend fun getSubAreas(regionId: Int): ApiResult<List<SubArea>>
 
     suspend fun getDistricts(subAreaId: Int): ApiResult<List<District>>
+
+    suspend fun getDevelopers(query: String? = null): ApiResult<List<Developer>>
+
+    suspend fun getDeveloperCompounds(developerId: Int): ApiResult<List<Compound>>
 }

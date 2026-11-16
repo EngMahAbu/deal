@@ -3,8 +3,8 @@ package com.korashigroup.deal.feature.menu.ui
 import com.korashigroup.deal.core.model.User
 
 /**
- * The drawer's rows, in the iOS order (IMG_0928–0930), complete so the drawer needs no later changes (owner,
- * 2026-10-28). Rows whose screens are not built yet open placeholder pages.
+ * The drawer's rows in the website's order:
+ * Home, List your unit, Swap, Buy, Rights & duties, Contact, Market Comparisons, Saved, My account, Offers, About us.
  */
 enum class MenuItem {
     Home,
@@ -14,10 +14,9 @@ enum class MenuItem {
     Protection,
     Contact,
     Comparisons,
-    Offers,
     Saved,
     MyAccount,
-    Faq,
+    Offers,
     About
 }
 

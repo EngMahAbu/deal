@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.home.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -8,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +32,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,6 +60,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.util.SupportContacts
+import com.korashigroup.deal.feature.faq.ui.QuestionCard
 
 /** Advisor photo the website uses in "Why sell through DEAL" (its settings' peopleImage). */
 private const val SELL_PEOPLE_IMAGE =
@@ -60,31 +68,30 @@ private const val SELL_PEOPLE_IMAGE =
 
 internal const val HOME_SELL_LIST_TAG = "home_sell_list"
 
-// Home > Sell my unit, in the iOS order. Everything is static except the cancellation calculator.
+// Home > Sell my unit, synchronized with the website order.
 @Composable
 internal fun SellHomeContent(estimate: CancellationEstimate, onIntent: (HomeIntent) -> Unit) {
     val listUnit = { onIntent(HomeIntent.ListUnitClicked) }
     val statement = { onIntent(HomeIntent.StatementClicked) }
+    val call = { onIntent(HomeIntent.HotlineClicked) }
     LazyColumn(Modifier.fillMaxSize().testTag(HOME_SELL_LIST_TAG)) {
         item(key = "hero") { HomeHero(sellHeroContent()) }
         item(key = "pitch") { SellPitchCard(onListUnit = listUnit) }
-        item(key = "benefits") {
-            SellBenefitsCard(
-                onListUnit = listUnit,
+        item(key = "compare") { CompareSection(onListUnit = listUnit) }
+        item(key = "statement") {
+            SellStatementStrip(
                 onStatement = statement,
-                onCall = { onIntent(HomeIntent.HotlineClicked) }
+                onCall = call
             )
         }
         item(key = "steps") { StepsSection(sellSteps()) }
         item(key = "calculator") { CancellationSection(estimate, onIntent) }
         item(key = "why") { WhySellSection(onStatement = statement) }
-        item(key = "compare") { CompareSection(onListUnit = listUnit) }
-        item(key = "safety") {
-            SafetySection(
-                onSellerRules = { onIntent(HomeIntent.SellerRulesClicked) },
-                onBuyerRules = { onIntent(HomeIntent.BuyerRulesClicked) },
-                onVerify = { onIntent(HomeIntent.VerifyUnitClicked) }
-            )
+        item(key = "rules") {
+            SellRulesSection(onVerify = { onIntent(HomeIntent.VerifyUnitClicked) })
+        }
+        item(key = "faq") {
+            SellFaqSection()
         }
         item(key = "closing") {
             SellClosingCard(
@@ -120,23 +127,15 @@ private fun sellHeroContent() = HeroContent(
         R.string.home_sell_point3,
         R.string.home_sell_point4
     ),
-    tiles = listOf(
-        HeroTile(
-            DealIcons.ShieldCheck,
-            R.string.home_sell_card1_title,
-            R.string.home_sell_card1_text
-        ),
-        HeroTile(DealIcons.Receipt, R.string.home_sell_card2_title, R.string.home_sell_card2_text),
-        HeroTile(DealIcons.EyeOff, R.string.home_sell_card3_title, R.string.home_sell_card3_text)
-    )
+    tiles = emptyList()
 )
 
 @Composable
 internal fun sellSteps(): List<Step> = listOf(
-    Step(DealIcons.FileText, R.string.home_sell_step1_title, R.string.home_sell_step1_text),
-    Step(DealIcons.Users, R.string.home_sell_step2_title, R.string.home_sell_step2_text),
-    Step(DealIcons.FileSearch, R.string.home_sell_step3_title, R.string.home_sell_step3_text),
-    Step(DealIcons.Home, R.string.home_sell_step4_title, R.string.home_sell_step4_text)
+    Step(DealIcons.StepBudget, R.string.home_sell_step1_title, R.string.home_sell_step1_text),
+    Step(DealIcons.StepPapers, R.string.home_sell_step2_title, R.string.home_sell_step2_text),
+    Step(DealIcons.StepIntent, R.string.home_sell_step3_title, R.string.home_sell_step3_text),
+    Step(DealIcons.StepTransfer, R.string.home_sell_step4_title, R.string.home_sell_step4_text)
 )
 
 /** A white rounded card with the hairline border used all over Home. */
@@ -200,7 +199,6 @@ internal fun IconButtonFilled(
 private fun SellPitchCard(onListUnit: () -> Unit) {
     PitchCard(
         title = stringResource(R.string.home_sell_pitch_title),
-        text = stringResource(R.string.home_sell_pitch_text),
         button = stringResource(R.string.home_sell_list_unit),
         icon = DealIcons.Tag,
         onClick = onListUnit
@@ -213,19 +211,22 @@ private fun SellPitchCard(onListUnit: () -> Unit) {
 @Composable
 internal fun PitchCard(
     title: String,
-    text: String,
     button: String,
     icon: ImageVector,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    text: String? = null
 ) {
     val colors = DealTheme.colors
-    HomeCard {
+    HomeCard(modifier) {
         Column(
             Modifier.padding(DealSpacing.xl),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             Text(title, style = MaterialTheme.typography.titleLarge, color = colors.ink)
-            Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+            if (text != null) {
+                Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+            }
             IconButtonFilled(
                 text = button,
                 icon = icon,
@@ -238,159 +239,68 @@ internal fun PitchCard(
     }
 }
 
-/** Three benefit tiles, List your unit, Free statement and the hotline row for a developer's warning. */
+/** "Free statement" button and warning hotline strip directly after the comparison section. */
 @Composable
-private fun SellBenefitsCard(onListUnit: () -> Unit, onStatement: () -> Unit, onCall: () -> Unit) {
-    val colors = DealTheme.colors
-    HomeCard {
-        Column(
-            Modifier.padding(DealSpacing.xl),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
-        ) {
-            Row(
-                Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
-            ) {
-                BenefitTile(
-                    DealIcons.FileText,
-                    colors.accent,
-                    colors.accentSoft,
-                    R.string.home_sell_benefit1_title,
-                    R.string.home_sell_benefit1_text
-                )
-                BenefitTile(
-                    DealIcons.EyeOff,
-                    colors.brand,
-                    colors.brandSoft,
-                    R.string.home_sell_benefit2_title,
-                    R.string.home_sell_benefit2_text
-                )
-                BenefitTile(
-                    DealIcons.ClipboardList,
-                    colors.success,
-                    colors.successSoft,
-                    R.string.home_sell_benefit3_title,
-                    R.string.home_sell_benefit3_text
-                )
-            }
-            HorizontalDivider(color = colors.line)
-            IconButtonFilled(
-                text = stringResource(R.string.home_sell_list_unit),
-                icon = DealIcons.Tag,
-                container = colors.accent,
-                content = colors.onBrand,
-                onClick = onListUnit,
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedButton(
-                onClick = onStatement,
-                shape = RoundedCornerShape(DealRadius.xxl),
-                border = BorderStroke(DealSize.border, colors.line),
-                modifier = Modifier.fillMaxWidth().height(DealSize.buttonHeight)
-            ) {
-                Icon(
-                    DealIcons.ClipboardList,
-                    contentDescription = null,
-                    tint = colors.ink,
-                    modifier = Modifier.size(DealSize.iconMedium)
-                )
-                Text(
-                    stringResource(R.string.home_sell_free_statement),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.ink,
-                    modifier = Modifier.padding(start = DealSpacing.sm)
-                )
-            }
-            WarningCallRow(onCall)
-        }
-    }
-}
-
-@Composable
-private fun RowScope.BenefitTile(
-    icon: ImageVector,
-    tint: Color,
-    tintSoft: Color,
-    title: Int,
-    text: Int
+internal fun SellStatementStrip(
+    onStatement: () -> Unit,
+    onCall: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
-    Column(
-        Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .clip(RoundedCornerShape(DealRadius.xxxl))
-            .background(colors.paper)
-            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxxl))
-            .padding(DealSpacing.md),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier
-                .clip(RoundedCornerShape(DealRadius.xl))
-                .background(tintSoft)
-                .padding(DealSpacing.md)
-        )
-        Text(
-            stringResource(title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            stringResource(text),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.muted,
-            textAlign = TextAlign.Center
-        )
-    }
-}
-
-@Composable
-private fun WarningCallRow(onCall: () -> Unit) {
-    val colors = DealTheme.colors
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(DealRadius.xxl))
-            .background(colors.infoSoft)
-            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxl))
-            .clickable(role = Role.Button, onClick = onCall)
-            .padding(DealSpacing.lg),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
-    ) {
-        Text(
-            stringResource(R.string.home_sell_warning),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink,
-            modifier = Modifier.weight(1f)
-        )
-        Icon(
-            DealIcons.Headphones,
-            contentDescription = null,
-            tint = colors.brand,
-            modifier = Modifier.size(DealSize.iconLarge)
-        )
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                stringResource(R.string.home_sell_call, SupportContacts.HOTLINE),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.brand
+    HomeCard(modifier) {
+        Column(
+            Modifier.padding(DealSpacing.xl),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            IconButtonFilled(
+                text = stringResource(R.string.home_sell_free_statement),
+                icon = DealIcons.ClipboardList,
+                container = colors.accent,
+                content = colors.onBrand,
+                onClick = onStatement
             )
-            Text(
-                stringResource(R.string.home_sell_before_cancel),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted
-            )
+            FlowRow(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(DealRadius.xl))
+                    .background(colors.brandSoft.copy(alpha = 0.6f))
+                    .border(
+                        BorderStroke(DealSize.border, colors.brand.copy(alpha = 0.2f)),
+                        RoundedCornerShape(DealRadius.xl)
+                    )
+                    .clickable(role = Role.Button, onClick = onCall)
+                    .padding(horizontal = DealSpacing.md, vertical = DealSpacing.sm),
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    stringResource(R.string.home_sell_warning),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                    color = colors.ink
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                ) {
+                    Icon(
+                        DealIcons.Headphones,
+                        contentDescription = null,
+                        tint = colors.brand,
+                        modifier = Modifier.size(DealSize.iconSmall)
+                    )
+                    Text(
+                        stringResource(R.string.home_sell_call, SupportContacts.HOTLINE),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.brand
+                    )
+                }
+                Text(
+                    stringResource(R.string.home_sell_before_cancel),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.muted
+                )
+            }
         }
     }
 }
@@ -407,22 +317,26 @@ private fun WhySellSection(onStatement: () -> Unit) {
         Kicker(stringResource(R.string.home_why_kicker))
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
-            modifier = Modifier.padding(horizontal = DealSpacing.lg)
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DealSpacing.lg)
         ) {
             Text(
                 stringResource(R.string.home_why_title),
                 style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
                 color = colors.brandInk
             )
+            Spacer(Modifier.width(DealSpacing.xs))
             Image(
                 painterResource(R.drawable.logo_deal),
                 contentDescription = stringResource(R.string.app_name),
-                modifier = Modifier.height(DealSize.headerLogoHeight)
+                modifier = Modifier.height(DealSize.iconLarge)
             )
+            Spacer(Modifier.width(DealSpacing.xs))
             Text(
                 stringResource(R.string.home_why_title_end),
                 style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
                 color = colors.brandInk
             )
         }
@@ -431,7 +345,7 @@ private fun WhySellSection(onStatement: () -> Unit) {
             Triple(DealIcons.SquareDollar, R.string.home_why1_title, R.string.home_why1_text),
             Triple(DealIcons.Headphones, R.string.home_why2_title, R.string.home_why2_text),
             Triple(DealIcons.EyeOff, R.string.home_why3_title, R.string.home_why3_text),
-            Triple(DealIcons.Weight, R.string.home_why4_title, R.string.home_why4_text)
+            Triple(DealIcons.Scale, R.string.home_why4_title, R.string.home_why4_text)
         )
         reasons.chunked(2).forEach { pair ->
             Row(
@@ -479,7 +393,7 @@ private fun StatementCard(onStatement: () -> Unit) {
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        DealIcons.ClipboardList,
+                        DealIcons.ClipboardCheck,
                         contentDescription = null,
                         tint = colors.onBrand,
                         modifier = Modifier
@@ -492,11 +406,11 @@ private fun StatementCard(onStatement: () -> Unit) {
                         stringResource(R.string.home_why_free),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = colors.accentInk,
+                        color = colors.accent,
                         modifier = Modifier
-                            .clip(CircleShape)
+                            .clip(RoundedCornerShape(DealRadius.md))
                             .background(colors.accentSoft)
-                            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.xs)
+                            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs)
                     )
                 }
                 Text(
@@ -568,6 +482,131 @@ private fun RowScope.ReasonCard(icon: ImageVector, title: Int, text: Int) {
     }
 }
 
+private class SellRule(val icon: ImageVector, @StringRes val title: Int)
+
+/** "Selling rules": the six rules every sale follows, then the verify-a-unit card. */
+@Composable
+internal fun SellRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val rules = listOf(
+        SellRule(DealIcons.Wallet, R.string.home_sell_rule_fee_title),
+        SellRule(DealIcons.Landmark, R.string.home_sell_rule_cheque_title),
+        SellRule(DealIcons.Receipt, R.string.home_sell_rule_arrears_title),
+        SellRule(DealIcons.EyeOff, R.string.home_sell_rule_privacy_title),
+        SellRule(DealIcons.UserCheck, R.string.home_sell_rule_buyers_title),
+        SellRule(DealIcons.Undo, R.string.home_sell_rule_withdraw_title)
+    )
+    Column(
+        modifier.fillMaxWidth().padding(DealSpacing.lg),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Text(
+            stringResource(R.string.home_seller_rules),
+            style = MaterialTheme.typography.headlineLarge,
+            color = colors.brandInk,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            stringResource(R.string.home_sell_rules_subtitle),
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.muted,
+            textAlign = TextAlign.Center
+        )
+        rules.chunked(2).forEach { pair ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            ) {
+                pair.forEach { rule ->
+                    SellRuleCard(
+                        rule = rule,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+            }
+        }
+        VerifyCard(onVerify)
+    }
+}
+
+@Composable
+private fun SellRuleCard(rule: SellRule, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.card)
+    Column(
+        modifier
+            .clip(shape)
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .padding(DealSpacing.lg),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        horizontalAlignment = Alignment.Start
+    ) {
+        Box(
+            modifier = Modifier
+                .size(DealSpacing.huge)
+                .clip(RoundedCornerShape(DealRadius.xl))
+                .background(colors.brandSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                rule.icon,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+        }
+        Text(
+            stringResource(rule.title),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink
+        )
+    }
+}
+
+private val sellFaq = listOf(
+    R.string.faq_arrears_q to R.string.faq_arrears_a,
+    R.string.faq_money_back_q to R.string.faq_money_back_a,
+    R.string.faq_keep_q to R.string.faq_keep_a,
+    R.string.faq_privacy_q to R.string.faq_privacy_a,
+    R.string.home_sell_faq_fee_q to R.string.home_sell_faq_fee_a,
+    R.string.faq_protected_q to R.string.faq_protected_a
+)
+
+/** "Common questions" on Home > Sell: one answer open at a time, the first one open at start. */
+@Composable
+internal fun SellFaqSection(modifier: Modifier = Modifier) {
+    var expanded by rememberSaveable { mutableStateOf<Int?>(0) }
+    Column(
+        modifier.fillMaxWidth().padding(DealSpacing.lg),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+    ) {
+        Text(
+            stringResource(R.string.faq_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = DealTheme.colors.brandInk,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+        sellFaq.forEachIndexed { index, (question, answer) ->
+            QuestionCard(
+                question = question,
+                answer = answer,
+                expanded = expanded == index,
+                onClick = {
+                    expanded = if (expanded == index) null else index
+                }
+            )
+        }
+    }
+}
+
 @Composable
 private fun SellClosingCard(onStatement: () -> Unit, onWhatsApp: () -> Unit) {
     val colors = DealTheme.colors
@@ -577,9 +616,9 @@ private fun SellClosingCard(onStatement: () -> Unit, onWhatsApp: () -> Unit) {
     ) {
         IconButtonFilled(
             text = stringResource(R.string.home_get_statement),
-            icon = DealIcons.ClipboardList,
-            container = colors.surface,
-            content = colors.brand,
+            icon = DealIcons.ClipboardCheck,
+            container = colors.accent,
+            content = colors.onBrand,
             onClick = onStatement,
             modifier = Modifier.fillMaxWidth()
         )
@@ -611,7 +650,9 @@ private fun SellPitchPreview() {
     DealPreviewSurface {
         Column {
             SellPitchCard(onListUnit = {})
-            SellBenefitsCard(onListUnit = {}, onStatement = {}, onCall = {})
+            SellStatementStrip(onStatement = {}, onCall = {})
+            SellRulesSection(onVerify = {})
+            SellFaqSection()
         }
     }
 }

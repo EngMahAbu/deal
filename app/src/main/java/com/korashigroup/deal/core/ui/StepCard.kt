@@ -17,9 +17,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
@@ -51,21 +53,23 @@ fun StepCard(
             Icon(
                 icon,
                 contentDescription = null,
-                tint = colors.brand,
+                tint = Color.Unspecified,
                 modifier = Modifier
                     .padding(DealSpacing.xs)
                     .clip(CircleShape)
                     .background(colors.sand)
-                    .padding(DealSpacing.xl)
+                    .padding(DealSpacing.md)
+                    .size(48.dp)
             )
             Text(
                 number.toString(),
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.onBrand,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
-                    .size(DealSize.iconLarge)
+                    .align(Alignment.TopEnd)
+                    .size(DealSize.spinner)
                     .clip(CircleShape)
                     .background(colors.accent)
             )

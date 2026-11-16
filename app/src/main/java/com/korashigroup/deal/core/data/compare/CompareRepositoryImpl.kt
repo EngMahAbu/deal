@@ -80,6 +80,14 @@ class CompareRepositoryImpl @Inject constructor(@ApplicationContext private val 
         }
     }
 
+    override suspend fun setCompare(unitIds: Collection<String>) {
+        val updated = unitIds.take(CompareRepository.MAX_COMPARE_UNITS).toSet()
+        _compareIds.value = updated
+        dataStore.edit { prefs ->
+            prefs[COMPARE_IDS_KEY] = updated
+        }
+    }
+
     private companion object {
         const val DATASTORE_FILE = "deal_compare_prefs"
         val COMPARE_IDS_KEY = stringSetPreferencesKey("compare_unit_ids")

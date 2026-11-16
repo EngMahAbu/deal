@@ -1,5 +1,7 @@
 package com.korashigroup.deal.feature.comparisons.domain
 
+import androidx.annotation.StringRes
+import com.korashigroup.deal.R
 import com.korashigroup.deal.core.model.DELIVERY_READY_NOW
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
@@ -23,14 +25,49 @@ private val NEW_CAIRO_WORDS =
     listOf("التجمع", "القاهرة الجديدة", "مستقبل", "New Cairo", "Settlement", "Mostakbal")
 private val WEST_CAIRO_WORDS = listOf("زايد", "أكتوبر", "Zayed", "October")
 
-/** The six ready-made comparisons, in the website's order (its `g5` page). */
-enum class MarketComparison {
-    TopSavings,
-    NewCairo,
-    WestCairo,
-    ReadySoon,
-    LowCash,
-    Spacious
+/** The six ready-made comparisons, in the website's order (its `g5` / `Q5` page). */
+enum class MarketComparison(
+    val emoji: String,
+    @StringRes val titleRes: Int,
+    @StringRes val tagRes: Int,
+    @StringRes val subtitleRes: Int
+) {
+    TopSavings(
+        emoji = "🔥",
+        titleRes = R.string.comparisons_top_savings,
+        tagRes = R.string.comparisons_top_savings_tag,
+        subtitleRes = R.string.comparisons_top_savings_subtitle
+    ),
+    NewCairo(
+        emoji = "📍",
+        titleRes = R.string.comparisons_new_cairo,
+        tagRes = R.string.comparisons_new_cairo_tag,
+        subtitleRes = R.string.comparisons_new_cairo_subtitle
+    ),
+    WestCairo(
+        emoji = "🏢",
+        titleRes = R.string.comparisons_west_cairo,
+        tagRes = R.string.comparisons_west_cairo_tag,
+        subtitleRes = R.string.comparisons_west_cairo_subtitle
+    ),
+    ReadySoon(
+        emoji = "⚡",
+        titleRes = R.string.comparisons_ready_soon,
+        tagRes = R.string.comparisons_ready_soon_tag,
+        subtitleRes = R.string.comparisons_ready_soon_subtitle
+    ),
+    LowCash(
+        emoji = "💰",
+        titleRes = R.string.comparisons_low_cash,
+        tagRes = R.string.comparisons_low_cash_tag,
+        subtitleRes = R.string.comparisons_low_cash_subtitle
+    ),
+    Spacious(
+        emoji = "🏡",
+        titleRes = R.string.comparisons_spacious,
+        tagRes = R.string.comparisons_spacious_tag,
+        subtitleRes = R.string.comparisons_spacious_subtitle
+    )
 }
 
 /** The units [this] comparison shows, picked from the full list with the website's rules. */

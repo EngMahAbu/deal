@@ -4,7 +4,9 @@ import com.korashigroup.deal.core.data.inquiries.InquiriesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.data.verify.VerifyRepository
+import com.korashigroup.deal.core.model.Compound
 import com.korashigroup.deal.core.model.ContactInquiry
+import com.korashigroup.deal.core.model.Developer
 import com.korashigroup.deal.core.model.District
 import com.korashigroup.deal.core.model.InquiryCreated
 import com.korashigroup.deal.core.model.Lookups
@@ -80,6 +82,15 @@ class FakeLookupsRepository(
     override suspend fun getDistricts(subAreaId: Int): ApiResult<List<District>> = result {
         emptyList()
     }
+
+    override suspend fun getDevelopers(query: String?): ApiResult<List<Developer>> = result {
+        emptyList()
+    }
+
+    override suspend fun getDeveloperCompounds(developerId: Int): ApiResult<List<Compound>> =
+        result {
+            emptyList()
+        }
 }
 
 class FakeVerifyRepository(

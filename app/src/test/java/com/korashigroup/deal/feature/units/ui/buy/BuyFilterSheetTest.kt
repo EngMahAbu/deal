@@ -145,11 +145,13 @@ class BuyFilterSheetTest {
         viewModel.onIntent(BuyIntent.NegotiableToggled)
         viewModel.onIntent(BuyIntent.FilterClicked)
         viewModel.onIntent(BuyIntent.SheetBudgetToggled(true))
+        assertTrue(sheet.hasFilters)
 
         viewModel.onIntent(BuyIntent.SheetCleared)
 
         assertFalse(sheet.filters.negotiable)
         assertFalse(sheet.budgetOn)
+        assertFalse(sheet.hasFilters)
         assertEquals(55, sheet.matchCount)
         assertEquals(18, state.results.size)
     }

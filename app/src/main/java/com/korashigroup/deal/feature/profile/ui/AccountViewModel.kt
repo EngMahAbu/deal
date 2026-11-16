@@ -3,6 +3,7 @@ package com.korashigroup.deal.feature.profile.ui
 import androidx.lifecycle.viewModelScope
 import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
+import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.onFailure
 import com.korashigroup.deal.core.network.onSuccess
 import com.korashigroup.deal.core.ui.MviViewModel
@@ -59,7 +60,7 @@ class AccountViewModel @Inject constructor(
 
             AccountIntent.LogoutClicked -> viewModelScope.launch { sessionRepository.logout() }
 
-            AccountIntent.SellRequestsClicked -> sendEffect(AccountEffect.OpenSellRequests)
+            AccountIntent.SellRequestsClicked -> sendEffect(AccountEffect.ScrollToSellRequests)
 
             AccountIntent.SavedClicked -> sendEffect(AccountEffect.OpenFavourites)
 
@@ -69,11 +70,41 @@ class AccountViewModel @Inject constructor(
 
             AccountIntent.ListUnitClicked -> sendEffect(AccountEffect.OpenSell)
 
-            is AccountIntent.RequestCodeChanged -> setState { copy(requestCode = intent.value) }
+            is AccountIntent.RequestCodeChanged -> setState {
+                copy(requestCode = intent.value, searchError = null, trackedRequest = null)
+            }
 
             AccountIntent.RequestCodeSearch -> {
                 val code = currentState.requestCode.trim().uppercase()
-                if (code.isNotEmpty()) sendEffect(AccountEffect.OpenSellRequest(code))
+                if (code.isEmpty() || currentState.searchLoading) return
+                val owned = currentState.summary?.sellRequests?.firstOrNull {
+                    it.code.equals(code, ignoreCase = true)
+                }
+                if (owned != null) {
+                    sendEffect(AccountEffect.OpenSellRequest(owned.code))
+                    return
+                }
+                viewModelScope.launch {
+                    setState {
+                        copy(
+                            searchLoading = true,
+                            searchError = null,
+                            trackedRequest = null
+                        )
+                    }
+                    accountRepository.trackRequest(code)
+                        .onSuccess { tracked ->
+                            setState { copy(searchLoading = false, trackedRequest = tracked) }
+                        }
+                        .onFailure { error ->
+                            val errorKey = if (error is DataError.NotFound) {
+                                "NOT_FOUND"
+                            } else {
+                                "SERVER_ERROR"
+                            }
+                            setState { copy(searchLoading = false, searchError = errorKey) }
+                        }
+                }
             }
 
             is AccountIntent.SellRequestClicked -> sendEffect(

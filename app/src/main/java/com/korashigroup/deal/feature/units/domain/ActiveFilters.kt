@@ -40,6 +40,8 @@ sealed interface ActiveFilter {
 
     data class View(val name: String) : ActiveFilter
 
+    data object Discounted : ActiveFilter
+
     data object Negotiable : ActiveFilter
 
     data object Swappable : ActiveFilter
@@ -118,6 +120,7 @@ fun activeFilters(
     }
     filters.frequency.forEach { add(ActiveFilter.Frequency(it)) }
     filters.views.forEach { add(ActiveFilter.View(it)) }
+    if (filters.discounted) add(ActiveFilter.Discounted)
     if (filters.negotiable) add(ActiveFilter.Negotiable)
     if (filters.swappable) add(ActiveFilter.Swappable)
     if (filters.noTransferFee) add(ActiveFilter.NoTransferFee)
@@ -146,6 +149,7 @@ fun UnitFilters.without(filter: ActiveFilter): UnitFilters = when (filter) {
     is ActiveFilter.Finishing -> copy(finishing = finishing - filter.key)
     is ActiveFilter.Frequency -> copy(frequency = frequency - filter.name)
     is ActiveFilter.View -> copy(views = views - filter.name)
+    ActiveFilter.Discounted -> copy(discounted = false)
     ActiveFilter.Negotiable -> copy(negotiable = false)
     ActiveFilter.Swappable -> copy(swappable = false)
     ActiveFilter.NoTransferFee -> copy(noTransferFee = false)

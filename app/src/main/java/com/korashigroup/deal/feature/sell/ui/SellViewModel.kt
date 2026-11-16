@@ -6,12 +6,14 @@ import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
+import com.korashigroup.deal.core.ui.PhoneInput
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.sell.data.SellFormDto
 import com.korashigroup.deal.feature.sell.domain.SellInstallments
 import com.korashigroup.deal.feature.sell.domain.SellRepository
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
+import com.korashigroup.deal.feature.sell.domain.sellDevelopers
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -53,10 +55,11 @@ class SellViewModel @Inject constructor(
                         } else {
                             ownerName
                         },
-                        ownerMobile = if (ownerMobile.isBlank() &&
+                        ownerMobile = if (ownerMobile.number.isBlank() &&
                             user != null
                         ) {
-                            user.phone
+                            val (country, local) = MobileNumber.split(user.phone)
+                            PhoneInput(country, local)
                         } else {
                             ownerMobile
                         }
@@ -71,7 +74,10 @@ class SellViewModel @Inject constructor(
             is SellIntent.NameChanged -> setState { copy(ownerName = intent.value) }
 
             is SellIntent.MobileChanged ->
-                setState { copy(ownerMobile = MobileNumber.normalize(intent.value)) }
+                setState { copy(ownerMobile = ownerMobile.typed(intent.value)) }
+
+            is SellIntent.MobileCountryChanged ->
+                setState { copy(ownerMobile = ownerMobile.withCountry(intent.country)) }
 
             is SellIntent.AltPhoneChanged ->
                 setState { copy(ownerAltPhone = ownerAltPhone.typed(intent.value)) }
@@ -94,15 +100,46 @@ class SellViewModel @Inject constructor(
             is SellIntent.NeighbourhoodSelected ->
                 setState { copy(unit = unit.copy(district = intent.district), sheet = null) }
 
-            is SellIntent.DeveloperSelected -> setState {
-                val sameDeveloper = intent.developer == unit.developer
+            is SellIntent.DeveloperSelected -> {
+                val sameDeveloper =
+                    intent.developer.name.ar == currentState.unit.developer?.name?.ar
+                setState {
+                    copy(
+                        unit = unit.copy(
+                            developer = intent.developer,
+                            compound = unit.compound.takeIf { sameDeveloper },
+                            compoundTyped = unit.compoundTyped && sameDeveloper
+                        ),
+                        options = options.copy(compounds = intent.developer.compounds),
+                        sheet = null
+                    )
+                }
+                if (intent.developer.id != 0) {
+                    viewModelScope.launch {
+                        val result = lookupsRepository.getDeveloperCompounds(intent.developer.id)
+                        if (result is ApiResult.Success) {
+                            val apiCompounds = result.data.map { it.name }
+                            setState {
+                                copy(
+                                    options = options.copy(
+                                        compounds = apiCompounds.ifEmpty {
+                                            intent.developer.compounds
+                                        }
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            is SellIntent.DeliverySelected -> setState {
                 copy(
                     unit = unit.copy(
-                        developer = intent.developer,
-                        compound = unit.compound.takeIf { sameDeveloper },
-                        compoundTyped = unit.compoundTyped && sameDeveloper
-                    ),
-                    sheet = null
+                        delivered = intent.option.alreadyDelivered,
+                        deliveryStatus = intent.option.ar,
+                        deliveryDate = null
+                    )
                 )
             }
 
@@ -249,7 +286,10 @@ class SellViewModel @Inject constructor(
                     user = user,
                     options = options.copy(subAreas = emptyList(), districts = emptyList()),
                     ownerName = user?.fullName.orEmpty(),
-                    ownerMobile = user?.phone.orEmpty()
+                    ownerMobile = user?.phone?.let {
+                        val (country, local) = MobileNumber.split(it)
+                        PhoneInput(country, local)
+                    } ?: PhoneInput()
                 )
             }
 
@@ -308,7 +348,7 @@ class SellViewModel @Inject constructor(
         val installments = installmentPlan()
         return SellSubmission(
             ownerName = ownerName.trim(),
-            ownerPhone = ownerMobile,
+            ownerPhone = ownerMobile.full,
             ownerAltPhone = ownerAltPhone.full.ifBlank { null },
             ownerNationality = ownerNationality.name,
             regionId = unit.region?.id,
@@ -322,7 +362,7 @@ class SellViewModel @Inject constructor(
             category = category.name.ar,
             type = type.ar,
             alreadyDelivered = delivered,
-            deliveryStatus = deliveryStatus(delivered, date?.year),
+            deliveryStatus = unit.deliveryStatus ?: deliveryStatus(delivered, date?.year),
             deliveryDate = date?.takeUnless { delivered }?.toString(),
             contractPrice = money.contractPrice ?: 0,
             paid = money.paid ?: 0,
@@ -399,18 +439,28 @@ class SellViewModel @Inject constructor(
         if (lookupsJob?.isActive == true) return
         setState { copy(options = options.copy(lookupsFailed = false)) }
         lookupsJob = viewModelScope.launch {
-            when (val result = lookupsRepository.getLookups()) {
+            val lookupsResult = lookupsRepository.getLookups()
+            val developersResult = lookupsRepository.getDevelopers()
+            val developers = (developersResult as? ApiResult.Success)?.data.orEmpty()
+            when (lookupsResult) {
                 is ApiResult.Success -> setState {
                     copy(
                         options = options.copy(
-                            regions = result.data.regions,
-                            categories = result.data.categories
+                            regions = lookupsResult.data.regions,
+                            categories = lookupsResult.data.categories,
+                            developers = developers.ifEmpty { sellDevelopers },
+                            lookupsFailed = false
                         )
                     )
                 }
 
                 is ApiResult.Failure -> setState {
-                    copy(options = options.copy(lookupsFailed = true))
+                    copy(
+                        options = options.copy(
+                            developers = developers.ifEmpty { sellDevelopers },
+                            lookupsFailed = true
+                        )
+                    )
                 }
             }
         }
@@ -488,7 +538,7 @@ class SellViewModel @Inject constructor(
         val installments = installmentPlan()
         return SellFormDto(
             ownerName = ownerName.trim().ifBlank { null },
-            ownerPhone = ownerMobile.trim().ifBlank { null },
+            ownerPhone = ownerMobile.full.ifBlank { null },
             ownerAltPhone = ownerAltPhone.full.ifBlank { null },
             ownerNationality = ownerNationality.name,
             installmentFrequency = installments?.frequency,
@@ -506,7 +556,9 @@ class SellViewModel @Inject constructor(
             propertyCategory = unit.category?.name?.ar,
             propertyType = unit.type?.ar,
             alreadyDelivered = delivered,
-            deliveryStatus = delivered?.let { deliveryStatus(it, date?.year) },
+            deliveryStatus = delivered?.let {
+                unit.deliveryStatus ?: deliveryStatus(it, date?.year)
+            },
             deliveryDate = date?.takeUnless { delivered == true }?.toString(),
             contractPrice = (money.contractPrice ?: 0L).toDouble(),
             paidAmount = (money.paid ?: 0L).toDouble(),
@@ -534,7 +586,11 @@ class SellViewModel @Inject constructor(
     private fun missingIn(state: SellState): List<SellMissing> = when (state.step) {
         SellStep.Details -> buildList {
             if (state.ownerName.isBlank()) add(SellMissing.Name)
-            if (!MobileNumber.isValid(state.ownerMobile)) add(SellMissing.Mobile)
+            if (state.ownerMobile.number.isBlank() ||
+                state.ownerMobile.error != null
+            ) {
+                add(SellMissing.Mobile)
+            }
             // Optional, but checked once something is typed.
             val altPhone = state.ownerAltPhone
             if (altPhone.number.isNotEmpty() && altPhone.error != null) add(SellMissing.AltPhone)
@@ -548,7 +604,7 @@ class SellViewModel @Inject constructor(
             if (unit.compound?.ar.isNullOrBlank()) add(SellMissing.Compound)
             if (unit.category == null) add(SellMissing.Activity)
             if (unit.category != null && unit.type == null) add(SellMissing.UnitType)
-            if (unit.delivered == null || (!unit.delivered && unit.deliveryDate == null)) {
+            if (unit.delivered == null || unit.deliveryStatus.isNullOrBlank()) {
                 add(SellMissing.Delivery)
             }
         }

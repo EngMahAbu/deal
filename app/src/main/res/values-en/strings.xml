@@ -76,6 +76,7 @@
     <string name="home_search_placeholder">Search by compound or developer name</string>
     <string name="home_all_areas">All areas</string>
     <string name="home_all_activities">All activities</string>
+    <string name="home_all_sub_areas">All %1$s areas</string>
     <string name="home_search">Search</string>
     <string name="home_quick">Quick:</string>
     <string name="home_chip_top_deals">Top deals</string>
@@ -96,6 +97,10 @@
     </plurals>
     <string name="home_region_cash_from">Cash from %1$s</string>
     <string name="home_region_up_to">Up to %1$s</string>
+    <string name="home_region_cash_from_prefix">Cash from</string>
+    <string name="home_region_up_to_prefix">Up to</string>
+    <string name="home_region_up_to_suffix">off</string>
+    <string name="home_region_soon">Soon</string>
     <string name="compact_thousand">%1$sK</string>
     <string name="compact_million">%1$sM</string>
     <string name="currency_egp">EGP</string>
@@ -171,6 +176,17 @@
     <string name="home_faq_withdraw_q">Can I back out after showing interest?</string>
     <string name="home_faq_withdraw_a">Yes. You can withdraw any time before signing the promise of sale, without paying us anything.</string>
 
+    <!-- Home > Sell: rules and FAQ -->
+    <string name="home_sell_rules_subtitle">Fixed rules on every unit you sell</string>
+    <string name="home_sell_rule_fee_title">Zero fee for you</string>
+    <string name="home_sell_rule_cheque_title">Paid by bank cheque</string>
+    <string name="home_sell_rule_arrears_title">Arrears are no obstacle</string>
+    <string name="home_sell_rule_privacy_title">Your name and number stay hidden</string>
+    <string name="home_sell_rule_buyers_title">Serious buyers only</string>
+    <string name="home_sell_rule_withdraw_title">You can withdraw</string>
+    <string name="home_sell_faq_fee_q">What is the fee, and who pays the fees?</string>
+    <string name="home_sell_faq_fee_a">You pay no fee. The developer\'s transfer fee is on the buyer. The disposal tax is on you: you receive the deposit from the buyer when the promise of sale is signed, and you pay the tax to the developer.</string>
+
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">Found one you like?</string>
     <string name="home_buy_cta_text">Tell us you want to buy from its page — the papers are checked before you pay anything.</string>
@@ -181,7 +197,7 @@
     <string name="home_swap_line1">Swap your unit</string>
     <string name="home_swap_line2">for one that fits you better.</string>
     <string name="home_swap_lead">Want a different unit?</string>
-    <string name="home_swap_body">Pick a unit whose owner wants to swap and see the new monthly before you decide. We help you value both units at today\'s price, and you swap the same day — the owner of the pricier unit gets the difference from the other side.</string>
+    <string name="home_swap_body">Pick a unit whose owner wants to swap and see the new monthly before you decide.\n\nWe help you value both units at today\'s price, and you swap the same day — the owner of the pricier unit gets the difference from the other side.</string>
     <string name="home_swap_point1">Tell us your unit and what you want: the area, the type and the instalment that suits you</string>
     <string name="home_swap_point2">We show you the difference in what\'s paid and the new instalment before you decide</string>
     <string name="home_swap_point3">No swap happens without both owners\' approval, and we review both contracts</string>
@@ -208,15 +224,35 @@
     <string name="home_swap_title">Want a different unit? Swap it.</string>
     <string name="home_swap_text">Find an owner who wants to swap with you: you take their unit, they take yours.</string>
     <string name="home_swap_why1">A lower monthly if yours is too heavy — or bigger, or elsewhere</string>
-    <string name="home_swap_why2">The difference is worked out after valuing both units at today\'s price, and we help you with the valuation</string>
+    <string name="home_swap_why2">The difference is worked out after valuing both units at today\'s price, and we help you with that</string>
     <string name="home_swap_why3">Only units whose owners genuinely want to swap — with their OK on yours before any move</string>
-    <string name="home_swap_yours">Your unit — paid</string>
-    <string name="home_swap_theirs">The other unit — paid</string>
+    <string name="home_swap_yours">Your unit — today\'s price</string>
+    <string name="home_swap_theirs">The other owner\'s unit — today\'s price</string>
     <string name="home_swap_difference">You pay only the difference</string>
-    <string name="home_swap_example_note">Illustrative. Theirs has more paid in, so you pay them the difference — the other way round, they pay you. The actual figure is set after both contracts are reviewed.</string>
+    <string name="home_swap_example_note">Illustrative. Theirs is priced higher, so you pay them the difference — the other way round, they pay you. The actual figure is set after both units are valued.</string>
     <string name="home_swap_units_count">Units whose owners want to swap</string>
     <string name="home_swap_cta_title">Your unit no longer fits?</string>
     <string name="home_swap_cta_text">Tell us your unit and what you want — we find someone to swap with.</string>
+    <string name="home_swap_rules_title">Swap rules</string>
+    <string name="home_swap_rules_subtitle">Fixed rules on every swap</string>
+    <string name="home_swap_rule_dues_title">Both units\' dues</string>
+    <string name="home_swap_rule_cheque_title">The difference by bank cheque</string>
+    <string name="home_swap_rule_fee_title" formatted="false">Our 1.25% from each side</string>
+    <string name="home_swap_rule_valuation_title">Valuing both units</string>
+    <string name="home_swap_rule_tax_title">Disposal tax and transfer fee</string>
+    <string name="home_swap_rule_privacy_title">Your details stay hidden</string>
+    <string name="home_swap_faq_work_q">How does a swap work?</string>
+    <string name="home_swap_faq_work_a">Pick a unit whose owner wants to swap. Once both owners agree and both contracts are checked, the transfer takes place between both sides on the same day at each developer. Each of you carries on the plan of the unit you took.</string>
+    <string name="home_swap_faq_diff_q">How is the difference worked out?</string>
+    <string name="home_swap_faq_diff_a">It\'s worked out after valuing both units at today\'s price, and we help you with that. The owner of the pricier unit gets the difference from the other side by bank cheque at the transfer session.</string>
+    <string name="home_swap_faq_tax_q">Who pays the disposal tax and the transfer fee?</string>
+    <string name="home_swap_faq_tax_a">Both sides pay the disposal tax and the transfer fee: the disposal tax at each side\'s own developer, and the transfer fee is paid by the transferee to the transferor at the transferor\'s developer.</string>
+    <string name="home_swap_faq_fee_q">What is the fee?</string>
+    <string name="home_swap_faq_fee_a" formatted="false">Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them, by bank cheque at the transfer session.</string>
+    <string name="home_swap_faq_privacy_q">Will people know I\'m swapping?</string>
+    <string name="home_swap_faq_privacy_a">Nobody sees your name or number.</string>
+    <string name="home_swap_faq_protected_q">How am I protected?</string>
+    <string name="home_swap_faq_protected_a">No swap without both owners agreeing. We check both contracts, both units\' dues are in writing before you decide, and the transfers take place on the same day at each developer.</string>
 
     <!-- Home > Sell my unit (iOS app wording) -->
     <string name="home_sell_badge">Official transfer at the developer</string>
@@ -272,12 +308,12 @@
     <string name="home_calc_share">Send this to someone you trust</string>
     <string name="home_calc_share_text">My unit is %1$s and I\'ve paid %2$s.\nCancelling returns %3$s–%4$s over years — I\'d lose %5$s–%6$s.\nSelling through DEAL: %2$s cash.\nWhat do you think?</string>
     <string name="home_why_kicker">If you can\'t keep up</string>
-    <string name="home_why_title">To exit ahead and at peace</string>
+    <string name="home_why_title">Why sell through</string>
     <string name="home_why_title_end">?</string>
     <string name="home_why_photo_caption">One advisor with you from the first call until you’re paid</string>
-    <string name="home_why_free">Request a free statement</string>
-    <string name="home_why_statement_title">A free statement for your unit</string>
-    <string name="home_why_statement_text">Know your exact position before taking any decision</string>
+    <string name="home_why_free">Free</string>
+    <string name="home_why_statement_title">Start with a statement</string>
+    <string name="home_why_statement_text">We review your contract, payments and balance and tell you in numbers: sell, swap or keep going. No commitment.</string>
     <string name="home_get_statement">Get my statement</string>
     <string name="home_why1_title">Behind on payments? Fine</string>
     <string name="home_why1_text">We still sell it. Arrears and fines come out of your payout on transfer day — nothing to pay now.</string>
@@ -286,7 +322,7 @@
     <string name="home_why3_title">A quiet sale</string>
     <string name="home_why3_text">No signs, no broker calls. Your name and number are never published — buyers talk to us.</string>
     <string name="home_why4_title">No pressure</string>
-    <string name="home_why4_text">If the statement shows you\'re better off keeping it, we\'ll say so. Your call, in your time.</string>
+    <string name="home_why4_text">If you\'re better off keeping your unit, we\'ll tell you. It\'s your call.</string>
     <string name="home_compare_kicker">Before you decide</string>
     <string name="home_compare_title">Compare for yourself.. and make your decision</string>
     <string name="home_compare_best">Best &amp; Safest For You</string>
@@ -324,14 +360,17 @@
 
     <!-- Buy (units for sale); English as in the iOS app -->
     <string name="buy_title">Units for sale</string>
-    <string name="buy_subtitle">Pay only what the owner paid, and carry on the instalments with the developer.</string>
-    <string name="buy_have_unit">Have a unit to sell?</string>
+    <string name="buy_subtitle">Pay only what the owner paid, then continue the instalments with the developer.</string>
+    <string name="buy_have_unit">Selling a unit?</string>
+    <string name="search_label">Search</string>
+    <string name="search_compounds">Compounds</string>
+    <string name="search_developers">Developers</string>
     <string name="buy_search_hint">Compound, developer, area or code</string>
     <string name="buy_filter">Filter</string>
     <string name="buy_deals">Deals</string>
     <string name="buy_count">%1$s units</string>
     <string name="buy_showing">showing %1$s–%2$s</string>
-    <string name="buy_savings_note">Savings are calculated against today\'s developer market price and are an estimate.</string>
+    <string name="buy_savings_note">Savings are against the developer\'s price when the listing went up — an estimate.</string>
     <string name="buy_clear_all">Clear all</string>
     <string name="buy_remove_filter">Remove %1$s</string>
     <string name="buy_empty_title">Nothing matches this search today</string>
@@ -348,10 +387,10 @@
     <string name="buy_alert_error">Failed to set alert, please try again.</string>
     <string name="filters_title">Filters</string>
     <string name="filters_close">Close</string>
-    <string name="filters_budget">Search by your budget</string>
+    <string name="filters_budget">Search by budget</string>
     <string name="filters_budget_toggle">Only show what I can afford</string>
-    <string name="filters_cash">How much cash do you have?</string>
-    <string name="filters_monthly">How much can you pay per month?</string>
+    <string name="filters_cash">Cash you have</string>
+    <string name="filters_monthly">Monthly you can pay</string>
     <string name="filters_area">Area</string>
     <string name="filters_location">Location</string>
     <string name="filters_category">Category</string>
@@ -388,12 +427,12 @@
     <string name="filters_extra_no_penalties">No late penalties</string>
     <string name="sort_newest">Newest</string>
     <string name="sort_deals">Biggest discount</string>
-    <string name="sort_savings">Biggest saving</string>
+    <string name="sort_savings">Biggest savings</string>
     <string name="sort_cash">Lowest cash</string>
-    <string name="sort_monthly">Lowest installment</string>
-    <string name="sort_delivery">Nearest delivery</string>
+    <string name="sort_monthly">Lowest monthly</string>
+    <string name="sort_delivery">Soonest delivery</string>
     <string name="sort_popular">Most viewed</string>
-    <string name="sort_area">Largest area</string>
+    <string name="sort_area">Largest</string>
     <string name="pill_district">District %1$s</string>
     <string name="pill_bedrooms">%1$s beds</string>
     <string name="pill_area_range">%1$s–%2$s m²</string>
@@ -402,6 +441,7 @@
     <string name="pill_price_range">EGP %1$s–%2$s</string>
     <string name="pill_price_min">From EGP %1$s</string>
     <string name="pill_price_max">Up to EGP %1$s</string>
+    <string name="pill_discounted">Below what was paid</string>
     <string name="pill_swap">Swap</string>
     <string name="pill_no_fee">No transfer fee</string>
     <string name="pill_no_penalties">No penalties</string>
@@ -534,7 +574,7 @@
 
     <!-- Your protection, upgraded to 3 tabs (Buy, Sell, Swap) matching website component x5. -->
     <string name="action_close">Close</string>
-    <string name="protection_title">Rights &amp; Duties</string>
+    <string name="protection_title">Rights &amp; duties</string>
     <string name="protection_subtitle">Simple rules that protect the seller and the buyer. The full legal version is in the %1$s.</string>
     <string name="protection_subtitle_buy">Simple rules that protect you when you buy a unit. The full legal version is in the %1$s.</string>
     <string name="protection_subtitle_sell">Simple rules that protect you when you sell your unit. The full legal version is in the %1$s.</string>
@@ -746,57 +786,63 @@
     <string name="account_tile_saved">Saved</string>
     <string name="account_tile_comparisons">Market comparisons</string>
 
-    <!-- Market comparisons (iOS IMG_1010–1018) -->
-    <string name="comparisons_heading">Ready market comparisons</string>
-    <string name="comparisons_subtitle">Ready-made comparisons that put the best property opportunities side by side, to help you make the best decision.</string>
-    <string name="comparisons_top_savings">Top 4 savings in the market</string>
-    <string name="comparisons_top_savings_tag">Highest savings</string>
-    <string name="comparisons_top_savings_subtitle">Units listed with the biggest price gap and real savings against the developer\'s current price</string>
-    <string name="comparisons_new_cairo">New Cairo &amp; Fifth Settlement apartments</string>
+    <!-- Market comparisons -->
+    <string name="comparisons_heading">Market Comparisons</string>
+    <string name="comparisons_subtitle">Curated head-to-head property comparisons to help you evaluate key market opportunities.</string>
+    <string name="comparisons_open_my_compare">Open in My Compare</string>
+    <string name="comparisons_customize">Customize this comparison</string>
+    <string name="comparisons_specifications">Specifications</string>
+    <string name="comparisons_units_count">(%1$d units)</string>
+    <string name="comparisons_top_savings">Top 4 Highest Savings Deals</string>
+    <string name="comparisons_top_savings_tag">Max Savings</string>
+    <string name="comparisons_top_savings_subtitle">Units offering the highest absolute savings compared to the current developer price list</string>
+    <string name="comparisons_new_cairo">New Cairo &amp; 5th Settlement Apartments</string>
     <string name="comparisons_new_cairo_tag">New Cairo</string>
-    <string name="comparisons_new_cairo_subtitle">Standout apartments in Fifth Settlement, Lotus and Mostakbal City compounds, side by side</string>
-    <string name="comparisons_west_cairo">Sheikh Zayed &amp; 6th of October</string>
+    <string name="comparisons_new_cairo_subtitle">Side-by-side comparison of prime apartments in New Cairo and surrounding compounds</string>
+    <string name="comparisons_west_cairo">Sheikh Zayed &amp; 6th October Comparison</string>
     <string name="comparisons_west_cairo_tag">West Cairo</string>
-    <string name="comparisons_west_cairo_subtitle">Apartments and penthouses in west Cairo\'s top compounds, with the price per square metre of each</string>
-    <string name="comparisons_ready_soon">Ready now &amp; 2026 delivery</string>
-    <string name="comparisons_ready_soon_tag">Ready to move</string>
-    <string name="comparisons_ready_soon_subtitle">Units ready to live in now or delivered very soon, to move in or rent out quickly</string>
-    <string name="comparisons_low_cash">Lowest cash needed</string>
-    <string name="comparisons_low_cash_tag">Low cash</string>
-    <string name="comparisons_low_cash_subtitle">Great units you can own with the least cash now and comfortable instalments for the rest</string>
-    <string name="comparisons_spacious">Townhouses &amp; duplexes</string>
+    <string name="comparisons_west_cairo_subtitle">Compare west Cairo apartments &amp; penthouses across top compounds and price per meter</string>
+    <string name="comparisons_ready_soon">Immediate &amp; 2026 Delivery Comparison</string>
+    <string name="comparisons_ready_soon_tag">Ready to Move</string>
+    <string name="comparisons_ready_soon_subtitle">Ready to move or near-term delivery units ideal for immediate living or fast rental yields</string>
+    <string name="comparisons_low_cash">Lowest Cash Downpayment Comparison</string>
+    <string name="comparisons_low_cash_tag">Low Cash</string>
+    <string name="comparisons_low_cash_subtitle">High-value properties accessible with minimal upfront cash and manageable installment terms</string>
+    <string name="comparisons_spacious">Townhouses &amp; Duplexes Comparison</string>
     <string name="comparisons_spacious_tag">Spacious</string>
-    <string name="comparisons_spacious_subtitle">Big family homes with a private garden or roof</string>
-    <string name="comparisons_view_unit">View unit details</string>
-    <string name="comparisons_row_cash">You pay in cash now</string>
-    <string name="comparisons_row_monthly">Your monthly instalment, roughly</string>
-    <string name="comparisons_row_remaining">Left for the developer</string>
-    <string name="comparisons_row_contract">Original contract price</string>
-    <string name="comparisons_row_price_per_m2">Price per square metre</string>
-    <string name="comparisons_row_saving">Your saving against the developer\'s price</string>
+    <string name="comparisons_spacious_subtitle">Spacious townhouses and duplexes with private gardens or rooftops</string>
+    <string name="comparisons_view_unit">View Unit</string>
+    <string name="comparisons_row_cash">Cash now</string>
+    <string name="comparisons_row_monthly">Monthly installment</string>
+    <string name="comparisons_row_remaining">Remaining to developer</string>
+    <string name="comparisons_row_contract">Total contract price</string>
+    <string name="comparisons_row_price_per_m2">Price per m²</string>
+    <string name="comparisons_row_saving">Saving vs developer</string>
     <string name="comparisons_row_area">Area</string>
-    <string name="comparisons_row_rooms">Bedrooms · Bathrooms</string>
+    <string name="comparisons_row_rooms">Beds · baths</string>
     <string name="comparisons_row_delivery">Delivery</string>
-    <string name="comparisons_row_finishing">Finishing level</string>
-    <string name="comparisons_row_contract_reviewed">Contract reviewed &amp; account statement</string>
+    <string name="comparisons_row_finishing">Finishing</string>
+    <string name="comparisons_row_contract_reviewed">Contract verified</string>
     <string name="comparisons_row_no_penalties">No late penalties</string>
-    <string name="comparisons_row_transfer_fees">Developer transfer fees</string>
+    <string name="comparisons_row_transfer_fees">Transfer fee policy</string>
     <string name="comparisons_money">%1$s EGP</string>
     <string name="comparisons_saving_value">%1$s EGP · %2$s%%</string>
-    <string name="comparisons_rooms_value">%1$s bedrooms · %2$s bathrooms</string>
+    <string name="comparisons_rooms_value">%1$s beds · %2$s baths</string>
     <string name="comparisons_ready">Ready</string>
     <string name="comparisons_yes">Yes</string>
     <string name="comparisons_no">No</string>
     <string name="comparisons_best">Best</string>
     <string name="comparisons_empty">No units to compare right now</string>
-    <string name="comparisons_browse_title">Want to compare specific units of your own choice?</string>
-    <string name="comparisons_browse_action">Browse units and choose yourself</string>
+    <string name="comparisons_browse_title">Want to compare your own custom selection of units?</string>
+    <string name="comparisons_browse_action">Browse and pick units to compare</string>
     <string name="account_tile_comparing">Comparing</string>
     <string name="compare_floating_pill">Compare (%1$d)</string>
     <string name="compare_title">Compare units</string>
     <string name="compare_subtitle">Compare specs and prices side by side</string>
-    <string name="compare_empty_title">No units to compare</string>
-    <string name="compare_empty_subtitle">Tap the compare button on unit cards to compare them here</string>
+    <string name="compare_empty_title">Your compare list is empty</string>
+    <string name="compare_empty_subtitle">Only units you explicitly choose to compare will appear here. Tap "Compare" on any unit to compare up to 4 units side by side, or explore curated market comparisons.</string>
+    <string name="compare_browse_action">Browse units to compare</string>
+    <string name="compare_explore_market">Explore Market Comparisons</string>
     <string name="compare_add_unit">Add unit</string>
     <string name="compare_add_unit_slot">Add unit to compare</string>
     <string name="compare_clear_all">Clear all</string>
@@ -808,13 +854,17 @@
     <string name="compare_specs_header">Specs and prices</string>
     <string name="unit_detail_compare">Compare</string>
     <string name="unit_detail_compared">Comparing</string>
-    <string name="account_offers_title">Offers &amp; negotiation</string>
-    <string name="account_offers_text">Your offers on units, and the offers on your units</string>
+    <string name="account_offers_title">Offers</string>
+    <string name="account_offers_text">Your offers, and offers on your units</string>
     <string name="account_sell_requests_title">Sell requests</string>
     <string name="account_sell_requests_text">Follow your unit review and listing step by step</string>
     <string name="account_list_a_unit">List a unit</string>
-    <string name="account_request_code_placeholder">Enter request code, e.g. WH…</string>
+    <string name="account_request_code_placeholder">Enter request code — e.g. WHD-12345</string>
     <string name="account_request_code_search">Search by request code</string>
+    <string name="account_request_not_found">Couldn\'t find that. WhatsApp us and we\'ll help.</string>
+    <string name="account_request_server_error">Can\'t reach the server right now. Try again.</string>
+    <string name="account_request_updated">Updated</string>
+    <string name="account_tracked_device_only">Full details show only on the device the request was sent from — or ask your advisor.</string>
     <string name="account_no_requests_title">No unit requests submitted yet</string>
     <string name="account_no_requests_text">List your unit in a minute and track all review and buyer steps from here</string>
     <string name="account_list_your_unit">List your unit</string>
@@ -858,12 +908,12 @@
     <string name="sell_missing_alt_phone">The number you\'d like us to call isn\'t valid</string>
     <string name="sell_mobile_placeholder">01xxxxxxxxx</string>
     <string name="sell_next">Next</string>
-    <string name="sell_whatsapp">Don\'t want to fill the form? Message us on WhatsApp</string>
+    <string name="sell_whatsapp">For any inquiries, message us on WhatsApp</string>
     <string name="sell_whatsapp_text">I\'d like to list my unit</string>
     <string name="sell_get_back_title">What you\'ll get back</string>
     <string name="sell_get_back_empty">Enter the contract price and amount paid</string>
     <string name="sell_next_steps_title">What happens next?</string>
-    <string name="sell_next_steps_text">We\'ll call within one business day. Finish the details from \"My account\" or with your advisor on the phone.</string>
+    <string name="sell_next_steps_text">We review your request and documents, and call you if anything is missing. Follow from \"My account\".</string>
     <string name="sell_missing_area">Area</string>
     <string name="sell_missing_location">Location</string>
     <string name="sell_missing_developer">Developer</string>
@@ -881,10 +931,10 @@
     <string name="sell_neighbourhood_choose">Pick one if you know it</string>
     <string name="sell_neighbourhood_none">Not specified</string>
     <string name="sell_developer">Developer</string>
-    <string name="sell_developer_choose">Choose developer</string>
+    <string name="sell_developer_choose">Choose the developer</string>
     <string name="sell_compound">Compound / Project</string>
     <string name="sell_compound_choose">Choose compound / project</string>
-    <string name="sell_compound_developer_first">Choose developer first</string>
+    <string name="sell_compound_developer_first">Choose the developer first</string>
     <string name="sell_compound_other">✏️ Other compound (manual entry)</string>
     <string name="sell_compound_other_selected">Other compound</string>
     <string name="sell_compound_type">Type the compound name</string>
@@ -893,6 +943,8 @@
     <string name="sell_unit_type">Unit type</string>
     <string name="sell_unit_type_choose">Choose a unit type</string>
     <string name="sell_unit_type_activity_first">Choose the activity first</string>
+    <string name="sell_delivery_label">Delivery</string>
+    <string name="sell_delivery_choose">Choose delivery</string>
     <string name="sell_search">Search…</string>
     <string name="sell_no_matches">No matches</string>
     <string name="sell_delivered_title">Already received / handed over?</string>
@@ -984,6 +1036,7 @@
     <string name="sell_swap_target_placeholder">e.g. a smaller flat with a lower monthly in October</string>
     <string name="sell_swap_target_hint">Optional — in your words: type, area, or the monthly you want</string>
     <string name="sell_get_back_no_fee">no fee</string>
+    <string name="sell_get_back_before_tax">before disposal tax</string>
     <string name="sell_get_back_after_discount">after your %1$s discount</string>
     <string name="sell_get_back_after_fines">after %1$s arrears</string>
     <string name="sell_get_back_separator">" · "</string>
@@ -1000,8 +1053,13 @@
     <string name="sell_photos_title">Unit photos</string>
     <string name="sell_photos_add">Add photos</string>
     <string name="sell_photos_cover">Cover</string>
-    <string name="sell_photos_count">%1$s of %2$s — the first photo is the one shown on the card</string>
+    <string name="sell_photos_count">%1$s of %2$s — the first one shows on the card</string>
     <string name="sell_photos_remove">Remove photo</string>
+    <string name="sell_photos_limit_caption">Up to 12 photos — JPG, PNG or WEBP</string>
+    <string name="sell_photos_subtitle_editable">Buyers see these once the unit is listed — the first photo is the cover.</string>
+    <string name="sell_photos_subtitle_locked">The unit is listed — to change photos, contact us.</string>
+    <string name="sell_photos_ratio_count">%1$d/%2$d</string>
+    <string name="sell_docs_private">We need these to review your unit. They are never shown to buyers or published.</string>
     <string name="sell_docs_private_title">These documents are required so we can review your unit. Your name and phone number are never shown to buyers or published.</string>
     <string name="sell_docs_private_text">Your details and documents are completely confidential and protected</string>
     <string name="sell_doc_contract">First 4 pages of the contract</string>
@@ -1013,10 +1071,10 @@
     <string name="sell_doc_remove">Remove file</string>
     <string name="sell_rules_title">3 rules to agree to</string>
     <string name="sell_rules_all">All rules</string>
-    <string name="sell_rule_owner">I\'m the owner</string>
-    <string name="sell_rule_owner_text">the contract is in my name or I hold a formal POA. No brokers.</string>
+    <string name="sell_rule_owner">I\'m the owner, not a broker or middleman</string>
+    <string name="sell_rule_owner_text">the contract is in my name or I hold a formal POA. If I turn out to be a middleman, the unit is removed for good.</string>
     <string name="sell_rule_overprice">No overprice</string>
-    <string name="sell_rule_overprice_text">I\'ll take only what I paid, and no side deposits</string>
+    <string name="sell_rule_overprice_text">I\'ll take only what I paid, not a pound more</string>
     <string name="sell_rule_dues">I\'ll declare dues</string>
     <string name="sell_rule_dues_text">any overdue installments or fines</string>
     <string name="sell_signed_out_title">Sign in first to list your unit</string>
@@ -1051,9 +1109,10 @@
     <string name="account_stage_transferred">Paid out</string>
     <string name="account_stage_closed">Closed</string>
     <string name="account_action_needed">Action needed</string>
-    <string name="account_request_meta">%1$s · You\'ll get %2$s</string>
+    <string name="account_request_meta">%1$s · You\'ll get %2$s before disposal tax</string>
     <string name="account_request_details">Details %1$s%%</string>
-    <string name="account_requests_device_note">These are the requests sent from this device</string>
+    <string name="account_requests_device_note">Requests on your account, plus any sent from this device</string>
+    <string name="account_requests_signed_out_note">These are the requests sent from this device — sign in to see them on any device</string>
     <string name="request_title">Sell request</string>
     <string name="request_needs_info">The review team needs:</string>
     <string name="request_progress_title">Complete your details to start review</string>
@@ -1085,8 +1144,8 @@
     <string name="request_step_statement_soon">Within 24h</string>
     <string name="request_step_listed">Listed to buyers</string>
     <string name="request_step_listed_text">After review</string>
-    <string name="request_step_viewing">Viewing &amp; agreement</string>
-    <string name="request_step_viewing_text">We arrange it with you</string>
+    <string name="request_step_viewing">A buyer is interested in your unit</string>
+    <string name="request_step_viewing_text">We agree the transfer date with you</string>
     <string name="request_step_payout">Transfer &amp; payout</string>
     <string name="request_step_payout_text">At the developer, by bank cheque</string>
     <string name="request_receive_title">You\'ll receive</string>
@@ -1102,16 +1161,126 @@
     <string name="request_tag_negotiable">Negotiable</string>
     <string name="request_tag_swap">Open to swap</string>
     <string name="request_tag_private">Private listing</string>
+    <string name="request_all_requests">All my unit requests</string>
+    <string name="request_talk_to_advisor">Talk to your advisor</string>
+    <string name="request_advisor_whatsapp_msg">About my request %1$s</string>
+    <string name="request_continue_now">Continue now</string>
+    <string name="request_action_edit">Edit</string>
+    <string name="request_action_open">Open</string>
+    <string name="request_receive_tax_disclaimer">This is before the real-estate disposal tax, which you pay to the developer.</string>
+
+    <!-- Sell Request Wizard -->
+    <string name="wizard_title">Complete your unit details</string>
+    <string name="wizard_later">Later</string>
+    <string name="wizard_missing">Missing:</string>
+    <string name="wizard_step_specs">Specs</string>
+    <string name="wizard_step_installments">Installments</string>
+    <string name="wizard_step_dues">Dues &amp; fees</string>
+    <string name="wizard_step_faster">Sell faster?</string>
+    <string name="wizard_step_docs">Documents</string>
+    <string name="wizard_save_next">Save &amp; next</string>
+    <string name="wizard_save_next_skip">Save &amp; next (or skip)</string>
+    <string name="wizard_save">Save</string>
+    <string name="wizard_back">Back</string>
+
+    <string name="wizard_section_size_rooms">Size &amp; rooms</string>
+    <string name="wizard_size">Size</string>
+    <string name="wizard_size_placeholder">150</string>
+    <string name="wizard_bedrooms">Bedrooms</string>
+    <string name="wizard_bathrooms">Bathrooms</string>
+    <string name="wizard_floor">Floor</string>
+    <string name="wizard_floor_hint">e.g. 3rd</string>
+    <string name="wizard_phase">Phase</string>
+    <string name="wizard_phase_hint">e.g. Phase 2</string>
+    <string name="wizard_unit_no">Building / unit no.</string>
+    <string name="wizard_unit_no_hint">e.g. B14 - 302</string>
+    <string name="wizard_unit_no_note">Not shown to buyers</string>
+    <string name="wizard_garden">Garden</string>
+    <string name="wizard_roof">Roof</string>
+    <string name="wizard_if_any">If any</string>
+    <string name="wizard_m2">m²</string>
+    <string name="wizard_section_condition">Condition</string>
+    <string name="wizard_finishing">Finishing</string>
+    <string name="wizard_finishing_choose">Choose finishing</string>
+    <string name="wizard_delivery">Delivery</string>
+    <string name="wizard_delivery_choose">Choose delivery</string>
+    <string name="wizard_facing">Facing</string>
+    <string name="wizard_facing_choose">Choose facing</string>
+    <string name="wizard_section_included">Included</string>
+    <string name="wizard_parking">Parking</string>
+    <string name="wizard_club">Club</string>
+    <string name="wizard_storage">Storage</string>
+
+    <string name="wizard_balance_left">Left to developer: %1$s EGP</string>
+    <string name="wizard_section_remaining_installments">Remaining installments</string>
+    <string name="wizard_installment_amount">Installment amount</string>
+    <string name="wizard_next_installment">Next installment</string>
+    <string name="wizard_month">Month</string>
+    <string name="wizard_year">Year</string>
+    <string name="wizard_paid_every">Paid every</string>
+    <string name="wizard_choose">Choose</string>
+    <string name="wizard_installments_left">Installments left</string>
+    <string name="wizard_installments_left_hint">Based on the balance, probably about %1$s</string>
+    <string name="wizard_installment_calc_ok">That totals %1$s, and the balance is %2$s.</string>
+    <string name="wizard_installment_calc_mismatch">That totals %1$s, and the balance is %2$s. These don\'t match — check the amount or count.</string>
+    <string name="wizard_section_extra_figures">Extra figures</string>
+    <string name="wizard_down_payment">Original down payment</string>
+    <string name="wizard_market_price">Developer\'s price today</string>
+    <string name="wizard_market_price_hint">Don\'t know it? Leave it — we\'ll find out</string>
+
+    <string name="wizard_section_dues">Dues</string>
+    <string name="wizard_overdue_fines">Any overdue installments or fines?</string>
+    <string name="wizard_overdue_fines_hint">Be upfront — it speeds up review</string>
+    <string name="wizard_overdue_amount">Total overdue + fines</string>
+    <string name="wizard_deduct_penalties">Deduct from my payout; buyer settles it with the developer</string>
+    <string name="wizard_maintenance_deposit">Maintenance deposit paid?</string>
+    <string name="wizard_section_fees_tax">Fees &amp; tax</string>
+    <string name="wizard_fees_tax_hint">Not sure? Leave \"Don\'t know\" and your advisor will check the contract.</string>
+    <string name="wizard_transfer_fee_note">Transfer fee is on the buyer — it varies by developer</string>
+    <string name="wizard_tax_category">Tax category</string>
+    <string name="wizard_tax_bearer">Tax paid by</string>
+
+    <string name="wizard_section_faster">All optional — but it helps your unit sell faster</string>
+    <string name="wizard_discount_label">Take a discount off what I paid</string>
+    <string name="wizard_discount_hint">Your unit gets the discount badge and shows on the home page</string>
+    <string name="wizard_discount_amount">Discount amount</string>
+    <string name="wizard_negotiable">Open to offers</string>
+    <string name="wizard_negotiable_hint">Buyers can offer a little less — you decide</string>
+    <string name="wizard_cash_two">Accept cash in two payments?</string>
+    <string name="wizard_cash_two_hint">e.g. part on signing, rest by cheque in 60 days</string>
+    <string name="wizard_cash_two_notes_placeholder" formatted="false">e.g. 60% on signing, 40% cheque in 60 days</string>
+    <string name="wizard_swap">Open to swapping?</string>
+    <string name="wizard_swap_hint">For another unit, settling the difference</string>
+    <string name="wizard_swap_placeholder">What do you want instead?</string>
+
+    <string name="wizard_section_docs">Documents speed up review</string>
+    <string name="wizard_docs_privacy">Your documents are never shown to buyers or published. We use them for review only, and delete them if you withdraw.</string>
+    <string name="wizard_doc_contract">Contract</string>
+    <string name="wizard_doc_contract_hint">Photo or PDF</string>
+    <string name="wizard_doc_receipts">Statement or last receipt</string>
+    <string name="wizard_doc_receipts_hint">From the developer</string>
+    <string name="wizard_doc_id">National ID</string>
+    <string name="wizard_doc_id_hint">To confirm ownership</string>
+    <string name="wizard_doc_upload_button">Upload file</string>
+    <string name="wizard_doc_uploaded">Uploaded</string>
 
     <!-- Swap tab -->
     <string name="swap_badge">Only here</string>
     <string name="swap_title">Swap for a unit whose instalment you can manage</string>
-    <string name="swap_subtitle">Find an owner who wants to swap with you: you take their unit, they take yours, and each carries on the other\'s plan. Only units whose owners want to swap are shown, and only the difference changes hands.</string>
+    <string name="swap_subtitle">Find an owner who wants to swap with you: you take their unit, they take yours, and each carries on the other\'s plan. Only units whose owners want to swap are shown, and only the difference between the units changes hands.</string>
+    <string name="swap_step1_title">Tell us your unit and what you want</string>
+    <string name="swap_step1_text">What you paid, your monthly, area and type, and we value the unit\'s total price today</string>
+    <string name="swap_step2_title">We get the other owner\'s OK</string>
+    <string name="swap_step2_text">We show them your unit, check both contracts, and work out the difference after setting both units\' price today</string>
+    <string name="swap_step3_title">Swap on the same day</string>
+    <string name="swap_step3_text" formatted="false">The transfer is between both sides at each developer. Each carries on the plan they took, and the owner of the pricier unit gets the difference by bank cheque the same day. Both sides pay the disposal tax and the transfer fee: the disposal tax at each side\'s own developer, and the transfer fee is paid by the transferee to the transferor at the transferor\'s developer. Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them at the transfer session</string>
     <string name="swap_your_unit">Your unit</string>
     <string name="swap_paid">Paid so far</string>
-    <string name="swap_paid_hint">To work out the difference</string>
+    <string name="swap_paid_hint">To check it against your contract</string>
     <string name="swap_monthly">Your monthly instalment now</string>
     <string name="swap_monthly_hint">If you pay quarterly, divide by 3</string>
+    <string name="swap_price">Your unit\'s contract price</string>
+    <string name="swap_price_hint" formatted="false">Our fee is 1.25% from each side, of the total price of the unit whose ownership passes to them</string>
     <string name="swap_arrears_title">Any arrears?</string>
     <string name="swap_arrears_text">Settled from your unit’s money on transfer day</string>
     <string name="swap_arrears_amount">Roughly how much?</string>
@@ -1119,6 +1288,8 @@
     <string name="swap_lower_monthly">Lower monthly than mine</string>
     <string name="swap_lower_monthly_sorted">Sorted from the lowest monthly</string>
     <string name="swap_lower_monthly_enter">Enter your monthly first</string>
+    <string name="swap_area_label">Area</string>
+    <string name="swap_type_label">Unit type</string>
     <string name="swap_any_area">Any area</string>
     <string name="swap_any_home">Any home</string>
     <string name="swap_any_type">Any type</string>
@@ -1167,14 +1338,20 @@
     <string name="swap_sent_whatsapp">In a hurry? WhatsApp us</string>
 
     <!-- App drawer -->
+    <string name="menu_home">Home</string>
     <string name="menu_list_unit">List your unit</string>
+    <string name="menu_swap">Swap</string>
+    <string name="menu_buy">Buy</string>
     <string name="menu_contact">Contact</string>
+    <string name="menu_market_comparisons">Market Comparisons</string>
+    <string name="menu_saved">Saved</string>
     <string name="menu_my_account">My account</string>
-    <string name="menu_whatsapp">WhatsApp us</string>
-    <string name="menu_sign_in">Sign in with your mobile</string>
-    <string name="menu_offers">Offers &amp; negotiation</string>
+    <string name="menu_offers">Offers</string>
     <string name="menu_faq">FAQ</string>
     <string name="menu_about">About us</string>
+    <string name="menu_whatsapp">WhatsApp us</string>
+    <string name="menu_sign_in">Sign in with your mobile</string>
+    <string name="menu_sign_out">Sign out</string>
     <string name="menu_language_switch">عربي</string>
     <string name="menu_language_switch_description">Switch the language to Arabic</string>
     <!-- FAQ (drawer): iOS IMG_1022–1028 -->
@@ -1182,13 +1359,13 @@
     <string name="faq_old_price_q">What does buying at the old contract price mean?</string>
     <string name="faq_old_price_a">You pay the seller exactly what they paid the developer and continue the remaining instalments on the original schedule. No overprice.</string>
     <string name="faq_arrears_q">I\'m behind and have fines — can I still sell?</string>
-    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer continues the contract.</string>
+    <string name="faq_arrears_a">Yes. We list the arrears openly; they come out of your payout on transfer day and the buyer settles them with the developer. Nothing to pay before.</string>
     <string name="faq_money_back_q">Do I really get all my money back?</string>
-    <string name="faq_money_back_a">You get back everything you paid the developer minus the disposal tax, with no fee on you. Paid by bank cheque on transfer day.</string>
+    <string name="faq_money_back_a">You get back everything you paid the developer minus the disposal tax, with no fee for you. You receive the deposit from the buyer when the promise of sale is signed, and you pay the tax to the developer.</string>
     <string name="faq_keep_q">If I\'m better off keeping my unit, will you say so?</string>
-    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will say so, with no obligation.</string>
+    <string name="faq_keep_a">Yes. The statement compares every option; if keeping it is better for you, we will tell you — no commitment.</string>
     <string name="faq_privacy_q">Will people know I\'m selling?</string>
-    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and any buyer contacts us.</string>
+    <string name="faq_privacy_a">Your name and number never appear anywhere. The listing shows the unit only, and buyers contact us first.</string>
     <string name="faq_swap_q">How does a swap work?</string>
     <string name="faq_swap_a">Pick a unit whose owner wants to swap. Once both owners agree and both contracts are checked, the transfer happens on the same day — the pricier unit takes the difference.</string>
     <string name="faq_protected_q">How am I protected?</string>
@@ -1235,13 +1412,14 @@
     <string name="about_whatsapp_text">Hi, I have a question</string>
 
     <!-- Offers & negotiation -->
-    <string name="offers_intro">Every offer is a conversation in numbers only: offer, reply, agree. The two sides don\'t see each other\'s details — our team contacts you both when you agree.</string>
+    <string name="offers_intro">Each offer is a numbers-only conversation. Neither side sees the other\'s details — we call you both once you agree.</string>
     <string name="offers_tab_mine">My offers</string>
-    <string name="offers_tab_received">Offers on my unit</string>
-    <string name="offers_mine_empty_title">No offers yet</string>
-    <string name="offers_mine_empty_text">When you make an offer on a unit that accepts negotiation, it shows up here.</string>
-    <string name="offers_received_empty_title">No offers on your unit</string>
-    <string name="offers_received_empty_text">If your unit accepts negotiation, offers will reach you here and in the bell above.</string>
+    <string name="offers_tab_received">Offers on my units</string>
+    <string name="offers_mine_empty_title">You haven\'t made an offer yet</string>
+    <string name="offers_mine_empty_text">Units marked \"negotiable\" have a \"Negotiate the price\" button.</string>
+    <string name="offers_received_empty_title">No offers on your units</string>
+    <string name="offers_received_empty_text">If your unit is negotiable, offers arrive here and in the bell.</string>
+    <string name="offers_browse_units">Browse units</string>
     <string name="offers_status_your_turn">Your turn</string>
     <string name="offers_status_waiting_owner">Waiting for the owner</string>
     <string name="offers_status_waiting_buyer">Waiting for %1$s</string>

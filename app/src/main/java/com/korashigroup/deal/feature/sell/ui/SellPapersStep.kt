@@ -119,10 +119,20 @@ private fun PhotosSection(photos: List<PickedFile>, onIntent: (SellIntent) -> Un
             fontWeight = FontWeight.Bold,
             color = colors.ink
         )
+        val frameModifier = if (photos.isNotEmpty()) {
+            Modifier
+                .clip(RoundedCornerShape(DealRadius.xxl))
+                .background(colors.brandSoft.copy(alpha = 0.5f))
+                .dashedBorder(colors.brand, DealRadius.xxl)
+        } else {
+            Modifier
+                .clip(RoundedCornerShape(DealRadius.xxl))
+                .dashedBorder(colors.lineStrong, DealRadius.xxl)
+        }
         Column(
             Modifier
                 .fillMaxWidth()
-                .dashedBorder(colors.brand, DealRadius.xxl)
+                .then(frameModifier)
                 .padding(DealSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
@@ -157,17 +167,15 @@ private fun PhotosSection(photos: List<PickedFile>, onIntent: (SellIntent) -> Un
                     if (row.size < PHOTO_COLUMNS) Spacer(Modifier.weight(1f))
                 }
             }
-            if (photos.isNotEmpty()) {
-                Text(
-                    stringResource(
-                        R.string.sell_photos_count,
-                        photos.size.toString(),
-                        SellPapers.MAX_PHOTOS.toString()
-                    ),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.muted
-                )
-            }
+            Text(
+                stringResource(
+                    R.string.sell_photos_count,
+                    photos.size.toString(),
+                    SellPapers.MAX_PHOTOS.toString()
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.muted
+            )
         }
     }
 }
@@ -183,12 +191,23 @@ private fun AddPhotoTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            stringResource(R.string.sell_photos_add),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = colors.brand
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+        ) {
+            Icon(
+                DealIcons.ImagePlus,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconLarge)
+            )
+            Text(
+                stringResource(R.string.sell_photos_add),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.brand
+            )
+        }
     }
 }
 
@@ -245,57 +264,24 @@ private fun PhotoTile(
     }
 }
 
-/** The green "these documents are required… and never published" note. */
+/** The light-blue privacy note: "We need these to review your unit. They are never shown to buyers or published." */
 @Composable
 private fun PrivacyNote() {
     val colors = DealTheme.colors
-    Row(
+    Box(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(DealRadius.xxl))
-            .background(colors.successSoft)
-            .border(
-                BorderStroke(DealSize.border, colors.success.copy(alpha = NOTE_BORDER_ALPHA)),
-                RoundedCornerShape(DealRadius.xxl)
-            )
-            .padding(DealSpacing.xl),
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+            .clip(RoundedCornerShape(DealRadius.xl))
+            .background(colors.brandSoft)
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md)
     ) {
-        Icon(
-            DealIcons.ShieldCheck,
-            contentDescription = null,
-            tint = colors.onBrand,
-            modifier = Modifier
-                .clip(RoundedCornerShape(DealRadius.xl))
-                .background(colors.success)
-                .padding(DealSpacing.md)
+        Text(
+            stringResource(R.string.sell_docs_private),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.brand
         )
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-            Text(
-                stringResource(R.string.sell_docs_private_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-                Icon(
-                    DealIcons.EyeOff,
-                    contentDescription = null,
-                    tint = colors.success,
-                    modifier = Modifier.size(DealSize.iconMedium)
-                )
-                Text(
-                    stringResource(R.string.sell_docs_private_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.success
-                )
-            }
-        }
     }
 }
-
-private const val NOTE_BORDER_ALPHA = 0.4f
 
 /** A document to upload: dashed while empty, navy-bordered with a check once it has files, each removable. */
 @Composable
@@ -342,7 +328,7 @@ private fun DocumentCard(
             horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
         ) {
             Icon(
-                if (filled) DealIcons.Check else DealIcons.FileUp,
+                if (filled) DealIcons.Check else DealIcons.Upload,
                 contentDescription = null,
                 tint = if (filled) colors.onBrand else colors.brand,
                 modifier = Modifier
@@ -351,16 +337,41 @@ private fun DocumentCard(
                     .padding(DealSpacing.lg)
             )
             Column(Modifier.weight(1f)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+                ) {
+                    Text(
+                        stringResource(document.title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.ink
+                    )
+                    Text(
+                        " *",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.danger
+                    )
+                    if (document == SellDocument.ContractPages) {
+                        Text(
+                            " (${files.size}/${document.max})",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Normal,
+                            color = colors.muted
+                        )
+                    }
+                }
                 Text(
-                    stringResource(document.title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.ink
-                )
-                Text(
-                    stringResource(document.text),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.muted
+                    if (filled && document != SellDocument.ContractPages) {
+                        files.first().name
+                    } else {
+                        stringResource(document.text)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -439,24 +450,24 @@ private fun RulesBox(agreed: Set<SellRule>, isMissing: Boolean, onIntent: (SellI
             Text(
                 stringResource(R.string.sell_rules_title),
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = colors.ink,
                 modifier = Modifier.weight(1f)
             )
             Row(
                 Modifier.clickable(role = Role.Button) { onIntent(SellIntent.RulesClicked) },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
             ) {
                 Icon(
-                    DealIcons.Newspaper,
+                    DealIcons.ScrollText,
                     contentDescription = null,
                     tint = colors.brand,
                     modifier = Modifier.size(DealSize.iconMedium)
                 )
                 Text(
                     stringResource(R.string.sell_rules_all),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.brand
                 )
@@ -477,7 +488,8 @@ private fun RuleRow(rule: SellRule, checked: Boolean, onToggle: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }),
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        verticalAlignment = Alignment.Top
     ) {
         Box(
             Modifier
@@ -486,7 +498,10 @@ private fun RuleRow(rule: SellRule, checked: Boolean, onToggle: () -> Unit) {
                 .clip(RoundedCornerShape(DealRadius.md))
                 .background(if (checked) colors.brand else colors.surface)
                 .border(
-                    BorderStroke(DealSize.border, if (checked) colors.brand else colors.line),
+                    BorderStroke(
+                        DealSize.border * 2,
+                        if (checked) colors.brand else colors.lineStrong
+                    ),
                     RoundedCornerShape(DealRadius.md)
                 ),
             contentAlignment = Alignment.Center
@@ -508,7 +523,7 @@ private fun RuleRow(rule: SellRule, checked: Boolean, onToggle: () -> Unit) {
                 append(" — ")
                 append(stringResource(rule.text))
             },
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = colors.ink,
             modifier = Modifier.weight(1f)
         )

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -42,9 +43,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
@@ -72,16 +76,18 @@ import com.korashigroup.deal.feature.home.domain.RegionDeals
 private val RegionPhotoSize = 120.dp
 private val OfferCardWidth = 300.dp
 
-/** Region photos the website uses, by the region's Arabic name (its JS `gw`). Others show a plain tile. */
+/** Region photos the website uses, by the region's Arabic name (its JS `Yw`). Others show a plain tile. */
 private val regionPhotos = mapOf(
     "قاهرة" to "1572252009286-268acec5ca0a",
     "جيزة" to "1600520611035-84157ad4084d",
     "إسكندرية" to "1633624646814-3a61ed3e2847",
     "دلتا" to "1500382017468-9049fed747ef",
     "الصعيد" to "1738829235767-83963c09647c",
-    "مدن القناة" to "1587634552378-199c247a85c5",
+    "مدن القناة" to "1635851801927-44c4d1c555af",
     "الساحل الشمالي" to "1507525428034-b723cf961d3e",
-    "العين السخنة" to "1519046904884-53103b34b206"
+    "العين السخنة" to "1519046904884-53103b34b206",
+    "البحر الأحمر" to "1722264219947-725d4e20ef23",
+    "جنوب سيناء" to "1661270288617-f3168c7a18be"
 ).mapValues { (_, id) ->
     "https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=320&h=320&q=70"
 }
@@ -114,35 +120,10 @@ internal fun QuickSearchCard(
                 placeholder = stringResource(R.string.home_search_placeholder),
                 leadingIcon = DealIcons.Search
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-                val allAreas = stringResource(R.string.home_all_areas)
-                DealSelectField(
-                    selectedLabel =
-                        state.regions.firstOrNull { it.id == search.regionId }?.name?.get(language)
-                            ?: allAreas,
-                    options = listOf(SelectOption<Int?>(null, allAreas)) +
-                        state.regions.map { SelectOption<Int?>(it.id, it.name.get(language)) },
-                    onSelect = { onIntent(HomeIntent.QuickRegionPicked(it)) },
-                    modifier = Modifier.weight(1f)
-                )
-                val allActivities = stringResource(R.string.home_all_activities)
-                DealSelectField(
-                    selectedLabel =
-                        state.categories.firstOrNull {
-                            it.name.ar == search.category
-                        }?.name?.get(language)
-                            ?: allActivities,
-                    options = listOf(SelectOption<String?>(null, allActivities)) +
-                        state.categories.map {
-                            SelectOption<String?>(it.name.ar, it.name.get(language))
-                        },
-                    onSelect = { onIntent(HomeIntent.QuickCategoryPicked(it)) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            QuickSearchSelects(state, onIntent)
             // The website's two sliders, starting at the default budget; only a moved one limits the search.
             BudgetSlider(
-                icon = DealIcons.ClipboardList,
+                icon = DealIcons.Wallet,
                 label = stringResource(R.string.home_budget_cash),
                 value = search.cash ?: Budget.Default.cash,
                 range = Budget.CashRange,
@@ -188,6 +169,63 @@ internal fun QuickSearchCard(
     }
 }
 
+/**
+ * The website's two-column grid of dropdowns: area, then (once an area is picked) its sub-areas beside it, then
+ * activity, which wraps to the next row at half width.
+ */
+@Composable
+private fun QuickSearchSelects(state: BuyHomeState, onIntent: (HomeIntent) -> Unit) {
+    val language = appLanguage()
+    val search = state.quickSearch
+    val region = state.regions.firstOrNull { it.id == search.regionId }
+    val allAreas = stringResource(R.string.home_all_areas)
+    val regionSelect: @Composable (Modifier) -> Unit = { modifier ->
+        DealSelectField(
+            selectedLabel = region?.name?.get(language) ?: allAreas,
+            options = listOf(SelectOption<Int?>(null, allAreas)) +
+                state.regions.map { SelectOption<Int?>(it.id, it.name.get(language)) },
+            onSelect = { onIntent(HomeIntent.QuickRegionPicked(it)) },
+            modifier = modifier
+        )
+    }
+    val allActivities = stringResource(R.string.home_all_activities)
+    val categorySelect: @Composable (Modifier) -> Unit = { modifier ->
+        DealSelectField(
+            selectedLabel =
+                state.categories.firstOrNull { it.name.ar == search.category }?.name?.get(language)
+                    ?: allActivities,
+            options = listOf(SelectOption<String?>(null, allActivities)) +
+                state.categories.map { SelectOption<String?>(it.name.ar, it.name.get(language)) },
+            onSelect = { onIntent(HomeIntent.QuickCategoryPicked(it)) },
+            modifier = modifier
+        )
+    }
+    if (region == null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+            regionSelect(Modifier.weight(1f))
+            categorySelect(Modifier.weight(1f))
+        }
+        return
+    }
+    val allSubAreas = stringResource(R.string.home_all_sub_areas, region.name.get(language))
+    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        regionSelect(Modifier.weight(1f))
+        DealSelectField(
+            selectedLabel =
+                state.quickSubAreas.firstOrNull { it.id == search.subAreaId }?.name?.get(language)
+                    ?: allSubAreas,
+            options = listOf(SelectOption<Int?>(null, allSubAreas)) +
+                state.quickSubAreas.map { SelectOption<Int?>(it.id, it.name.get(language)) },
+            onSelect = { onIntent(HomeIntent.QuickSubAreaPicked(it)) },
+            modifier = Modifier.weight(1f)
+        )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        categorySelect(Modifier.weight(1f))
+        Spacer(Modifier.weight(1f))
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuickChips(onIntent: (HomeIntent) -> Unit) {
@@ -201,7 +239,7 @@ private fun QuickChips(onIntent: (HomeIntent) -> Unit) {
         QuickChipButton(stringResource(R.string.home_chip_ready_now), DealIcons.Key) {
             onIntent(HomeIntent.QuickChipClicked(QuickChip.ReadyNow))
         }
-        QuickChipButton(stringResource(R.string.home_chip_low_monthly), DealIcons.ClipboardList) {
+        QuickChipButton(stringResource(R.string.home_chip_low_monthly), DealIcons.Wallet) {
             onIntent(HomeIntent.QuickChipClicked(QuickChip.LowMonthly))
         }
     }
@@ -219,13 +257,13 @@ private fun QuickChipButton(text: String, icon: ImageVector, onClick: () -> Unit
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
     ) {
-        Text(text, style = MaterialTheme.typography.titleSmall, color = colors.onBrand)
         Icon(
             icon,
             contentDescription = null,
             tint = colors.onBrand,
             modifier = Modifier.size(DealSize.iconMedium)
         )
+        Text(text, style = MaterialTheme.typography.titleSmall, color = colors.onBrand)
     }
 }
 
@@ -301,13 +339,14 @@ private fun RegionItem(deals: RegionDeals, onClick: () -> Unit) {
     Column(
         Modifier
             .width(RegionPhotoSize + DealSpacing.xxl)
-            .clickable(role = Role.Button, onClick = onClick)
-            // The website dims regions with no units yet.
-            .alpha(if (deals.count > 0) 1f else 0.7f),
+            .clickable(role = Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
-        Box(contentAlignment = Alignment.BottomCenter) {
+        Box(
+            contentAlignment = Alignment.BottomCenter,
+            modifier = Modifier.alpha(if (deals.count > 0) 1f else 0.8f)
+        ) {
             AsyncImage(
                 model = regionPhotos[deals.region.name.ar],
                 contentDescription = null,
@@ -325,12 +364,12 @@ private fun RegionItem(deals: RegionDeals, onClick: () -> Unit) {
                         deals.count,
                         formatNumber(deals.count)
                     ),
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = colors.brandInk,
+                    color = colors.onBrand,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(colors.surface)
+                        .background(colors.brand)
                         .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xxs)
                 )
             }
@@ -344,18 +383,41 @@ private fun RegionItem(deals: RegionDeals, onClick: () -> Unit) {
         )
         if (deals.count > 0) {
             Text(
-                stringResource(R.string.home_region_cash_from, compactAmount(deals.minCash)),
+                buildAnnotatedString {
+                    append(stringResource(R.string.home_region_cash_from_prefix))
+                    append(" ")
+                    withStyle(SpanStyle(color = colors.brand, fontWeight = FontWeight.Bold)) {
+                        append(compactAmount(deals.minCash))
+                    }
+                },
                 style = MaterialTheme.typography.bodyMedium,
-                color = colors.inkSoft,
+                color = colors.muted,
                 textAlign = TextAlign.Center
             )
-        }
-        if (deals.maxDiscount > 0) {
+            if (deals.maxDiscount > 0) {
+                Text(
+                    buildAnnotatedString {
+                        append(stringResource(R.string.home_region_up_to_prefix))
+                        append(" ")
+                        withStyle(SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold)) {
+                            append(compactAmount(deals.maxDiscount))
+                        }
+                        val suffix = stringResource(R.string.home_region_up_to_suffix)
+                        if (suffix.isNotEmpty()) {
+                            append(" ")
+                            append(suffix)
+                        }
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.muted,
+                    textAlign = TextAlign.Center
+                )
+            }
+        } else {
             Text(
-                stringResource(R.string.home_region_up_to, compactAmount(deals.maxDiscount)),
+                stringResource(R.string.home_region_soon),
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.accent,
+                color = colors.muted,
                 textAlign = TextAlign.Center
             )
         }
@@ -391,7 +453,7 @@ internal fun BudgetSection(
             color = colors.brandInk
         )
         BudgetSlider(
-            icon = DealIcons.ClipboardList,
+            icon = DealIcons.Wallet,
             label = stringResource(R.string.home_budget_cash),
             value = state.budget.cash,
             range = Budget.CashRange,
@@ -475,58 +537,31 @@ internal fun OffersSection(
                 stringResource(R.string.home_offers_title),
                 stringResource(R.string.home_offers_subtitle)
             )
-            // The website's header row: the offers count chip, then "See all".
             Row(
+                Modifier
+                    .clip(CircleShape)
+                    .background(colors.accentSoft)
+                    .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
+                    .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
+                    .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
             ) {
-                Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(colors.accentSoft)
-                        .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
-                        .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
-                        .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-                ) {
-                    Icon(
-                        DealIcons.Flame,
-                        contentDescription = null,
-                        tint = colors.accent,
-                        modifier = Modifier.size(DealSize.iconMedium)
-                    )
-                    Text(
-                        stringResource(
-                            R.string.home_offers_discounted,
-                            formatNumber(state.discountedCount)
-                        ),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.accent
-                    )
-                }
-                Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button) { onIntent(HomeIntent.SeeAllUnitsClicked) }
-                        .padding(vertical = DealSpacing.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-                ) {
-                    Text(
-                        stringResource(R.string.home_offers_see_all),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.brand
-                    )
-                    Icon(
-                        DealIcons.ArrowForward,
-                        contentDescription = null,
-                        tint = colors.brand,
-                        modifier = Modifier.size(DealSize.iconSmall)
-                    )
-                }
+                Icon(
+                    DealIcons.Flame,
+                    contentDescription = null,
+                    tint = colors.accent,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+                Text(
+                    stringResource(
+                        R.string.home_offers_discounted,
+                        formatNumber(state.discountedCount)
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.accent
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
                 FilterSelect(
@@ -594,10 +629,13 @@ internal fun OffersSection(
                 )
             }
         }
-        OutlinedButton(
+        Button(
             onClick = { onIntent(HomeIntent.SeeAllUnitsClicked) },
             shape = RoundedCornerShape(DealRadius.xxl),
-            border = BorderStroke(DealSize.border, colors.lineStrong),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = colors.accent,
+                contentColor = colors.onBrand
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = DealSpacing.lg)
@@ -606,7 +644,8 @@ internal fun OffersSection(
             Text(
                 stringResource(R.string.home_see_all_units),
                 style = MaterialTheme.typography.titleMedium,
-                color = colors.ink
+                fontWeight = FontWeight.Bold,
+                color = colors.onBrand
             )
         }
     }

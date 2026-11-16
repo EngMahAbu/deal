@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -115,8 +116,8 @@ private fun NavGraphBuilder.details(
     openTab: (TopLevelDestination) -> Unit
 ) {
     composable<MenuRoute> { entry ->
-        val fromTab = remember(entry) {
-            navController.previousBackStackEntry?.destination?.topLevelDestination()
+        val currentItem = remember(entry) {
+            navController.previousBackStackEntry?.destination?.toMenuItem()
         }
         // Every row leaves the drawer first, as on iOS, so Back from the opened screen skips it.
         val leaveMenu: (() -> Unit) -> Unit = { open ->
@@ -124,7 +125,7 @@ private fun NavGraphBuilder.details(
             open()
         }
         MenuScreen(
-            current = fromTab?.menuItem,
+            current = currentItem,
             onClose = back,
             onOpen = { item -> leaveMenu { navController.openMenuItem(item, openTab) } },
             onOpenLogin = { leaveMenu { navigate(AuthGraph) } }
@@ -160,7 +161,11 @@ private fun NavGraphBuilder.details(
         )
     }
     composable<OffersRoute> {
-        OffersScreen(onClose = back, onOpenUnit = { navigate(UnitDetailRoute(it)) })
+        OffersScreen(
+            onClose = back,
+            onOpenUnit = { navigate(UnitDetailRoute(it)) },
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+        )
     }
     composable<UnitDetailRoute> { entry ->
         // Fixed when the screen opens, so pushing a similar unit on top does not relabel this one.
@@ -236,14 +241,16 @@ private fun NavGraphBuilder.profileScreens(
         ComparisonsScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenCompare = { navigate(CompareRoute) }
         )
     }
     composable<CompareRoute> {
         CompareScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) }
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenComparisons = { navigate(ComparisonsRoute) }
         )
     }
     composable<FaqRoute> { FaqScreen(onClose = back) }
@@ -296,15 +303,24 @@ private fun NavGraphBuilder.authGraph(
     }
 }
 
-/** The drawer row for the tab the drawer was opened from, highlighted like iOS does for Home. */
-private val TopLevelDestination.menuItem: MenuItem
-    get() = when (this) {
-        TopLevelDestination.Home -> MenuItem.Home
-        TopLevelDestination.Sell -> MenuItem.ListUnit
-        TopLevelDestination.Swap -> MenuItem.Swap
-        TopLevelDestination.Buy -> MenuItem.Buy
-        TopLevelDestination.Account -> MenuItem.MyAccount
+/** Maps the previous screen to its drawer row so it is highlighted on open. */
+private fun NavDestination.toMenuItem(): MenuItem? {
+    val r = route ?: return null
+    return when {
+        r.contains("HomeRoute") -> MenuItem.Home
+        r.contains("SellRoute") -> MenuItem.ListUnit
+        r.contains("SwapRoute") -> MenuItem.Swap
+        r.contains("BuyRoute") -> MenuItem.Buy
+        r.contains("ProtectionRoute") -> MenuItem.Protection
+        r.contains("ContactRoute") -> MenuItem.Contact
+        r.contains("ComparisonsRoute") -> MenuItem.Comparisons
+        r.contains("FavouritesRoute") -> MenuItem.Saved
+        r.contains("AccountRoute") || r.contains("MySellRequestsRoute") -> MenuItem.MyAccount
+        r.contains("OffersRoute") -> MenuItem.Offers
+        r.contains("AboutRoute") -> MenuItem.About
+        else -> null
     }
+}
 
 private fun NavHostController.openMenuItem(item: MenuItem, openTab: (TopLevelDestination) -> Unit) {
     when (item) {
@@ -312,13 +328,12 @@ private fun NavHostController.openMenuItem(item: MenuItem, openTab: (TopLevelDes
         MenuItem.ListUnit -> openTab(TopLevelDestination.Sell)
         MenuItem.Swap -> openTab(TopLevelDestination.Swap)
         MenuItem.Buy -> openTab(TopLevelDestination.Buy)
-        MenuItem.MyAccount -> openTab(TopLevelDestination.Account)
         MenuItem.Protection -> navigate(ProtectionRoute(tab = "buy"))
-        MenuItem.Saved -> navigate(FavouritesRoute)
-        MenuItem.Comparisons -> navigate(ComparisonsRoute)
-        MenuItem.Offers -> navigate(OffersRoute())
-        MenuItem.Faq -> navigate(FaqRoute)
-        MenuItem.About -> navigate(AboutRoute)
         MenuItem.Contact -> navigate(ContactRoute)
+        MenuItem.Comparisons -> navigate(ComparisonsRoute)
+        MenuItem.Saved -> navigate(FavouritesRoute)
+        MenuItem.MyAccount -> openTab(TopLevelDestination.Account)
+        MenuItem.Offers -> navigate(OffersRoute())
+        MenuItem.About -> navigate(AboutRoute)
     }
 }

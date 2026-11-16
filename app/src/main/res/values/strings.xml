@@ -76,6 +76,7 @@
     <string name="home_search_placeholder">ابحث باسم الكمبوند أو المطور</string>
     <string name="home_all_areas">كل المناطق</string>
     <string name="home_all_activities">كل الأنشطة</string>
+    <string name="home_all_sub_areas">كل مناطق %1$s</string>
     <string name="home_search">أبحث</string>
     <string name="home_quick">بحث سريع:</string>
     <string name="home_chip_top_deals">فرص مميزة</string>
@@ -100,6 +101,10 @@
     </plurals>
     <string name="home_region_cash_from">كاش من %1$s</string>
     <string name="home_region_up_to">خصم لحد %1$s</string>
+    <string name="home_region_cash_from_prefix">كاش من</string>
+    <string name="home_region_up_to_prefix">خصم لحد</string>
+    <string name="home_region_up_to_suffix"></string>
+    <string name="home_region_soon">قريباً</string>
     <string name="compact_thousand">%1$s ألف</string>
     <string name="compact_million">%1$s مليون</string>
     <string name="currency_egp">ج.م</string>
@@ -175,6 +180,17 @@
     <string name="home_faq_withdraw_q">ينفع أنسحب بعد ما أقول إني مهتم؟</string>
     <string name="home_faq_withdraw_a">أيوه. تقدر تنسحب في أي وقت قبل توقيع عقد وعد البيع، ومن غير ما تدفع لينا حاجة.</string>
 
+    <!-- Home > Sell: rules and FAQ -->
+    <string name="home_sell_rules_subtitle">قواعد ثابتة تُطبَّق على كل وحدة تبيعها</string>
+    <string name="home_sell_rule_fee_title">بدون عمولة</string>
+    <string name="home_sell_rule_cheque_title">استلام بشيك مصرفي</string>
+    <string name="home_sell_rule_arrears_title">المتأخرات ليست عائقًا</string>
+    <string name="home_sell_rule_privacy_title">سرية بياناتك</string>
+    <string name="home_sell_rule_buyers_title">مشترون جادّون فقط</string>
+    <string name="home_sell_rule_withdraw_title">حرية الانسحاب</string>
+    <string name="home_sell_faq_fee_q">كام العمولة وعلى مين الرسوم؟</string>
+    <string name="home_sell_faq_fee_a">مفيش عمولة عليك. ورسوم التنازل عند المطور على المشتري. وضريبة التصرفات العقارية عليك، وبتستلم العربون من المشتري وقت توقيع عقد وعد البيع وبتدفع الضريبة للمطور.</string>
+
     <!-- Home > Buy: closing card -->
     <string name="home_buy_cta_title">لقيت وحدة عاجباك؟</string>
     <string name="home_buy_cta_text">قولنا إنك مهتم بالشراء من صفحتها، والورق متراجع قبل ما تدفع حاجة.</string>
@@ -184,7 +200,7 @@
     <string name="home_swap_line1">بدّل وحدتك</string>
     <string name="home_swap_line2">بوحدة تناسبك أكتر.</string>
     <string name="home_swap_lead">عايز وحدة غير اللي معاك؟</string>
-    <string name="home_swap_body">اختار وحدة صاحبها عايز يبدّل، وشوف القسط الجديد قبل ما تقرر. بنساعدكم في تقييم الوحدتين بسعر النهارده، وبتبدلوا في نفس اليوم — واللي وحدته أعلى ياخد الفرق من الطرف التاني.</string>
+    <string name="home_swap_body">اختار وحدة صاحبها عايز يبدّل، وشوف القسط الجديد قبل ما تقرر.\n\nبنساعدكم في تقييم الوحدتين بسعر النهارده، وبتبدلوا في نفس اليوم — واللي وحدته أعلى ياخد الفرق من الطرف التاني.</string>
     <string name="home_swap_point1">قولنا وحدتك وعاوز إيه: المنطقة والنوع والقسط اللي يريحك</string>
     <string name="home_swap_point2">بنوريك الفرق في المدفوع والقسط الجديد قبل ما تقرر</string>
     <string name="home_swap_point3">مفيش بدل غير بموافقة المالكين الاتنين، وبنراجع العقدين</string>
@@ -213,13 +229,33 @@
     <string name="home_swap_why1">وحدة قسطها أقل لو القسط تقل عليك — أو أكبر، أو في منطقة تانية</string>
     <string name="home_swap_why2">الفرق بيتحسب بعد تقييم سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم</string>
     <string name="home_swap_why3">وحدات أصحابها عايزين يبدّلوا فعلاً — وموافقتهم على وحدتك مضمونة قبل أي خطوة</string>
-    <string name="home_swap_yours">وحدتك أنت — المدفوع</string>
-    <string name="home_swap_theirs">وحدة الطرف التاني — المدفوع</string>
+    <string name="home_swap_yours">وحدتك — سعرها النهارده</string>
+    <string name="home_swap_theirs">وحدة اللي هيبدل معاك — سعرها النهارده</string>
     <string name="home_swap_difference">تدفع الفرق بس</string>
-    <string name="home_swap_example_note">مثال توضيحي. وحدته مدفوع فيها أكتر، فانت اللي بتدفعله الفرق — ولو العكس هو اللي بيدفعلك. الفرق الفعلي بيتحدد بعد مراجعة العقدين.</string>
+    <string name="home_swap_example_note">مثال توضيحي. وحدته سعرها أعلى، فانت اللي بتدفعله الفرق — ولو العكس هو اللي بيدفعلك. الفرق الفعلي بيتحدد بعد تقييم الوحدتين.</string>
     <string name="home_swap_units_count">وحدات أصحابها عايزين يبدّلوا</string>
     <string name="home_swap_cta_title">وحدتك مش مناسبة ليك؟</string>
     <string name="home_swap_cta_text">قولنا وحدتك وعاوز إيه، وإحنا ندوّرلك على اللي يبدّل معاك.</string>
+    <string name="home_swap_rules_title">قواعد البدل</string>
+    <string name="home_swap_rules_subtitle">قواعد ثابتة تُطبَّق على كل عملية بدل</string>
+    <string name="home_swap_rule_dues_title">مديونية الوحدتين</string>
+    <string name="home_swap_rule_cheque_title">فرق السعر بشيك مصرفي</string>
+    <string name="home_swap_rule_fee_title" formatted="false">عمولتنا 1.25% على الطرفين من كل طرف</string>
+    <string name="home_swap_rule_valuation_title">تقييم الوحدتين</string>
+    <string name="home_swap_rule_tax_title">ضريبة التصرفات العقارية ورسوم التنازل</string>
+    <string name="home_swap_rule_privacy_title">سرية بياناتك</string>
+    <string name="home_swap_faq_work_q">إزاي البدل بيشتغل؟</string>
+    <string name="home_swap_faq_work_a">بتختار وحدة صاحبها عايز يبدّل، وبعد موافقة المالكين الاتنين ومراجعة العقدين بيتم التنازل بين الطرفين في نفس اليوم عند كل مطور. وكل واحد بيكمّل أقساط الوحدة اللي خدها.</string>
+    <string name="home_swap_faq_diff_q">الفرق بيتحسب إزاي؟</string>
+    <string name="home_swap_faq_diff_a">بيتحسب بعد تقييم سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم. واللي وحدته أعلى بياخد الفرق من الطرف التاني بشيك مصرفي في جلسة التنازل.</string>
+    <string name="home_swap_faq_tax_q">مين بيدفع ضريبة التصرفات العقارية ورسوم التنازل؟</string>
+    <string name="home_swap_faq_tax_a">التصرفات العقارية ورسوم التنازل يسددها الطرفين: ضريبة التصرفات العقارية عند المطور الخاص بكل طرف، ورسوم التنازل يسددها المتنازل إليه إلى المتنازل عند المطور التابع للمتنازل.</string>
+    <string name="home_swap_faq_fee_q">كام العمولة؟</string>
+    <string name="home_swap_faq_fee_a" formatted="false">عمولتنا 1.25% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه، بشيك مصرفي في جلسة التنازل.</string>
+    <string name="home_swap_faq_privacy_q">حد هيعرف إني ببدّل وحدتي؟</string>
+    <string name="home_swap_faq_privacy_a">اسمك ورقمك مش بيظهروا لأي طرف.</string>
+    <string name="home_swap_faq_protected_q">إيه اللي يضمن حقي؟</string>
+    <string name="home_swap_faq_protected_a">مفيش بدل غير بموافقة المالكين الاتنين. بنراجع العقدين، ومديونية الوحدتين بتتكتب قبل ما تقرر، والتنازل بيتم في نفس اليوم عند كل مطور.</string>
     <!-- Home > Sell my unit (iOS app; Arabic from the website) -->
     <string name="home_sell_badge">تنازل رسمي في مقر المطور</string>
     <string name="home_sell_line1">البايع ياخد كل اللي دفعه،</string>
@@ -327,13 +363,16 @@
     <!-- Buy (units for sale); Arabic from the website -->
     <string name="buy_title">وحدات للبيع</string>
     <string name="buy_subtitle">ادفع اللي صاحبها دفعه بس، وكمّل الأقساط مع المطور.</string>
-    <string name="buy_have_unit">عندك وحدة للبيع؟</string>
-    <string name="buy_search_hint">ابحث بكمبوند، مطور، منطقة أو كود</string>
+    <string name="buy_have_unit">عندك وحدة عايز تبيعها؟</string>
+    <string name="search_label">ابحث</string>
+    <string name="search_compounds">الكمبوندات</string>
+    <string name="search_developers">المطورين</string>
+    <string name="buy_search_hint">كمبوند، مطور، منطقة أو كود</string>
     <string name="buy_filter">فلتر</string>
     <string name="buy_deals">لقطات</string>
     <string name="buy_count">%1$s وحدة</string>
     <string name="buy_showing">عرض %1$s–%2$s</string>
-    <string name="buy_savings_note">التوفير محسوب على سعر المطور النهارده، وهو تقديري.</string>
+    <string name="buy_savings_note">التوفير محسوب على سعر المطور وقت نشر الإعلان، وهو تقديري.</string>
     <string name="buy_clear_all">امسح الكل</string>
     <string name="buy_remove_filter">شيل %1$s</string>
     <string name="buy_empty_title">مفيش وحدة بالمواصفات دي النهارده</string>
@@ -404,6 +443,7 @@
     <string name="pill_price_range">%1$s–%2$s ج.م</string>
     <string name="pill_price_min">من %1$s ج.م</string>
     <string name="pill_price_max">لحد %1$s ج.م</string>
+    <string name="pill_discounted">أقل من المدفوع</string>
     <string name="pill_swap">تقبل مبادلة</string>
     <string name="pill_no_fee">بدون رسوم تنازل</string>
     <string name="pill_no_penalties">بدون غرامات</string>
@@ -744,31 +784,35 @@
     <string name="action_hide_password">إخفاء كلمة المرور</string>
     <!-- My account (iOS IMG_0993-0995) -->
     <string name="account_title">حسابي</string>
-    <string name="account_member_since">عضو منذ %1$s</string>
+    <string name="account_member_since">عضو من %1$s</string>
     <string name="account_logout">تسجيل الخروج</string>
     <string name="account_tile_sell_requests">طلبات البيع</string>
     <string name="account_tile_saved">المحفوظة</string>
     <string name="account_tile_comparisons">مقارنات السوق</string>
 
-    <!-- Market comparisons (iOS IMG_1010–1018; Arabic copy from the website's comparisons page) -->
+    <!-- Market comparisons -->
     <string name="comparisons_heading">مقارنات السوق الجاهزة</string>
-    <string name="comparisons_subtitle">مقارنات جاهزة تجمع أبرز الفرص العقارية وجهاً لوجه، لمساعدتك في اتخاذ أفضل قرار.</string>
+    <string name="comparisons_subtitle">مقارنات تحليلية جاهزة تجمع أبرز الفرص العقارية وجهاً لوجه لمساعدتك في اتخاذ أفضل قرار استثماري.</string>
+    <string name="comparisons_open_my_compare">فتح في صفحتي للمقارنة</string>
+    <string name="comparisons_customize">تعديل وإضافة وحدات على هذه المقارنة</string>
+    <string name="comparisons_specifications">معايير المقارنة</string>
+    <string name="comparisons_units_count">(%1$d وحدات)</string>
     <string name="comparisons_top_savings">أعلى 4 فرص توفيراً في السوق</string>
     <string name="comparisons_top_savings_tag">الأعلى توفيراً</string>
     <string name="comparisons_top_savings_subtitle">وحدات معروضة بأعلى فارق سعري وتوفير حقيقي مقارنة بسعر المطور الحالي</string>
-    <string name="comparisons_new_cairo">شقق القاهرة الجديدة والتجمع</string>
+    <string name="comparisons_new_cairo">مقارنة شقق القاهرة الجديدة والتجمع</string>
     <string name="comparisons_new_cairo_tag">القاهرة الجديدة</string>
     <string name="comparisons_new_cairo_subtitle">مقارنة دقيقة لأبرز الشقق في كمبوندات التجمع الخامس واللوتس والمستقبل</string>
-    <string name="comparisons_west_cairo">الشيخ زايد و6 أكتوبر</string>
+    <string name="comparisons_west_cairo">مقارنة وحدات الشيخ زايد و6 أكتوبر</string>
     <string name="comparisons_west_cairo_tag">غرب القاهرة</string>
     <string name="comparisons_west_cairo_subtitle">مقارنة شقق وبنتهاوس في أرقى كمبوندات غرب القاهرة وسعر المتر لكل مشروع</string>
-    <string name="comparisons_ready_soon">الاستلام الفوري و2026</string>
+    <string name="comparisons_ready_soon">مقارنة وحدات الاستلام الفوري و2026</string>
     <string name="comparisons_ready_soon_tag">استلام فوري</string>
     <string name="comparisons_ready_soon_subtitle">وحدات جاهزة للسكن الفوري أو الاستلام القريب جداً للاستثمار والتأجير السريع</string>
-    <string name="comparisons_low_cash">أقل كاش مطلوب</string>
+    <string name="comparisons_low_cash">مقارنة أقل كاش مطلوب (مقدم خفيف)</string>
     <string name="comparisons_low_cash_tag">أقل كاش</string>
     <string name="comparisons_low_cash_subtitle">وحدات مميزة يمكنك امتلاكها بأقل سيولة كاش واستكمال الباقي بأقساط مريحة</string>
-    <string name="comparisons_spacious">التاون هاوس والدوبلكس</string>
+    <string name="comparisons_spacious">مقارنة التاون هاوس والدوبلكس الفاخر</string>
     <string name="comparisons_spacious_tag">مساحات كبيرة</string>
     <string name="comparisons_spacious_subtitle">مقارنة المساحات الكبيرة والوحدات العائلية الفاخرة ذات الحديقة أو الرووف</string>
     <string name="comparisons_view_unit">عرض تفاصيل الوحدة</string>
@@ -799,8 +843,10 @@
     <string name="compare_floating_pill">قارن (%1$d)</string>
     <string name="compare_title">مقارنة الوحدات</string>
     <string name="compare_subtitle">قارن بين مواصفات وأسعار الوحدات جنباً إلى جنب</string>
-    <string name="compare_empty_title">لا توجد وحدات في المقارنة</string>
-    <string name="compare_empty_subtitle">اضغط على زر المقارنة على بطاقات الوحدات لمقارنتها هنا</string>
+    <string name="compare_empty_title">قائمة المقارنة فارغة</string>
+    <string name="compare_empty_subtitle">تظهر هنا الوحدات التي تضيفها أنت بنفسك للمقارنة. اضغط على أيقونة (قارن) على أي وحدة لإضافتها ومقارنتها جنباً إلى جنب (حتى 4 وحدات)، أو استكشف مقارنات السوق الجاهزة في صفحتها المستقلة.</string>
+    <string name="compare_browse_action">تصفّح الوحدات لإضافتها</string>
+    <string name="compare_explore_market">استكشف مقارنات السوق الجاهزة</string>
     <string name="compare_add_unit">أضف وحدة</string>
     <string name="compare_add_unit_slot">أضف وحدة للمقارنة</string>
     <string name="compare_clear_all">مسح الكل</string>
@@ -813,12 +859,16 @@
     <string name="unit_detail_compare">قارن</string>
     <string name="unit_detail_compared">في المقارنة</string>
     <string name="account_offers_title">العروض والتفاوض</string>
-    <string name="account_offers_text">عروضك على الوحدات، والعروض على وحداتك</string>
+    <string name="account_offers_text">عروضك على الوحدات، والعروض اللي وصلت على وحداتك</string>
     <string name="account_sell_requests_title">طلبات البيع</string>
-    <string name="account_sell_requests_text">تابع مراجعة وحدتك ونشرها خطوة بخطوة</string>
+    <string name="account_sell_requests_text">تابع مراجعة وعرض وحدتك خطوة بخطوة</string>
     <string name="account_list_a_unit">اعرض وحدة</string>
-    <string name="account_request_code_placeholder">اكتب كود الطلب، مثلاً WH…</string>
+    <string name="account_request_code_placeholder">أدخل كود الطلب — مثلاً WHD-12345</string>
     <string name="account_request_code_search">ابحث بكود الطلب</string>
+    <string name="account_request_not_found">مش لاقيين الرقم ده. كلمنا واتساب ونساعدك.</string>
+    <string name="account_request_server_error">مش قادرين نوصل للسيرفر دلوقتي، جرّب تاني.</string>
+    <string name="account_request_updated">آخر تحديث</string>
+    <string name="account_tracked_device_only">التفاصيل بتظهر بس على الجهاز اللي اتبعت منه الطلب، أو كلم مستشارك.</string>
     <string name="account_no_requests_title">لسه مقدمتش طلبات وحدات</string>
     <string name="account_no_requests_text">اعرض وحدتك في دقيقة وتابع كل خطوات المراجعة والمشترين من هنا</string>
     <string name="account_list_your_unit">اعرض وحدتك</string>
@@ -866,12 +916,12 @@
     <string name="sell_missing_alt_phone">الرقم اللي تحب نكلمك عليه مش صحيح</string>
     <string name="sell_mobile_placeholder">01xxxxxxxxx</string>
     <string name="sell_next">التالي</string>
-    <string name="sell_whatsapp">مش حابب تملا فورم؟ ابعتلنا على واتساب</string>
+    <string name="sell_whatsapp">لأي استفسار ابعتلنا على الواتساب</string>
     <string name="sell_whatsapp_text">عايز أعرض وحدتي</string>
     <string name="sell_get_back_title">هتسترد كام؟</string>
     <string name="sell_get_back_empty">اكتب سعر العقد والمدفوع وهنحسبلك</string>
     <string name="sell_next_steps_title">إيه اللي هيحصل بعد كده؟</string>
-    <string name="sell_next_steps_text">هنكلمك خلال يوم عمل واحد. وتقدر تكمّل باقي البيانات من \"حسابي\" أو مع المستشار بتاعك على التليفون.</string>
+    <string name="sell_next_steps_text">بنراجع طلبك والمستندات، وهنكلمك لو في بيانات ناقصة. وتقدر تتابع طلبك من \"حسابي\".</string>
     <string name="sell_missing_area">المنطقة</string>
     <string name="sell_missing_location">الموقع</string>
     <string name="sell_missing_developer">المطور</string>
@@ -901,6 +951,8 @@
     <string name="sell_unit_type">نوع الوحدة</string>
     <string name="sell_unit_type_choose">اختار نوع الوحدة</string>
     <string name="sell_unit_type_activity_first">اختار النشاط الأول</string>
+    <string name="sell_delivery_label">الاستلام</string>
+    <string name="sell_delivery_choose">اختار موعد الاستلام</string>
     <string name="sell_search">دوّر…</string>
     <string name="sell_no_matches">مفيش نتايج</string>
     <string name="sell_delivered_title">اتسلمت ولا لسه؟</string>
@@ -992,6 +1044,7 @@
     <string name="sell_swap_target_placeholder">مثلاً: شقة أصغر بقسط أقل في أكتوبر</string>
     <string name="sell_swap_target_hint">اختياري — اكتبها بكلامك: نوع الوحدة أو المنطقة أو قد إيه القسط</string>
     <string name="sell_get_back_no_fee">من غير عمولة</string>
+    <string name="sell_get_back_before_tax">قبل ضريبة التصرفات</string>
     <string name="sell_get_back_after_discount">بعد خصمك %1$s</string>
     <string name="sell_get_back_after_fines">بعد المتأخرات %1$s</string>
     <string name="sell_get_back_separator">" · "</string>
@@ -1010,9 +1063,14 @@
     <string name="sell_photos_cover">الغلاف</string>
     <string name="sell_photos_count">%1$s من %2$s — أول صورة هي اللي بتظهر على الكارت</string>
     <string name="sell_photos_remove">شيل الصورة</string>
+    <string name="sell_photos_limit_caption">لحد 12 صورة — JPG أو PNG أو WEBP</string>
+    <string name="sell_photos_subtitle_editable">الصور بتبان للمشترين لما الوحدة تتنشر — أول صورة هي الغلاف.</string>
+    <string name="sell_photos_subtitle_locked">الوحدة اتنشرت — لتغيير الصور كلمنا.</string>
+    <string name="sell_photos_ratio_count">%1$d/%2$d</string>
+    <string name="sell_docs_private">المستندات دي لازم عشان نراجع وحدتك، ومش بتظهر لأي مشتري ولا بتتنشر.</string>
     <string name="sell_docs_private_title">المستندات دي لازم عشان نراجع وحدتك. اسمك ورقمك مش بيظهروا لأي مشتري ولا بيتنشروا.</string>
     <string name="sell_docs_private_text">بياناتك ومستنداتك سرية ومحمية تماماً</string>
-    <string name="sell_doc_contract">أول 4 صفحات في العقد</string>
+    <string name="sell_doc_contract">أول 4 صور في العقد</string>
     <string name="sell_doc_contract_text">الصفحات اللي فيها بياناتك وبيانات الوحدة والسعر</string>
     <string name="sell_doc_schedule">جدول سداد الأقساط</string>
     <string name="sell_doc_plan">صورة بلان الوحدة</string>
@@ -1021,10 +1079,10 @@
     <string name="sell_doc_remove">شيل الملف</string>
     <string name="sell_rules_title">3 قواعد لازم توافق عليها</string>
     <string name="sell_rules_all">كل القواعد</string>
-    <string name="sell_rule_owner">أنا المالك</string>
-    <string name="sell_rule_owner_text">العقد باسمي أو معايا توكيل رسمي. مش سمسار ولا وسيط.</string>
+    <string name="sell_rule_owner">أنا المالك ومش سمسار ولا وسيط</string>
+    <string name="sell_rule_owner_text">العقد باسمي أو معايا توكيل رسمي. لو اتضح إني وسيط، الوحدة بتتشال نهائياً.</string>
     <string name="sell_rule_overprice">مفيش أوفر برايس</string>
-    <string name="sell_rule_overprice_text">هاخد اللي دفعته بس، ومن غير أي عربون جانبي</string>
+    <string name="sell_rule_overprice_text">هاخد اللي دفعته بس، مش جنيه زيادة</string>
     <string name="sell_rule_dues">هقول على المديونية</string>
     <string name="sell_rule_dues_text">أي أقساط متأخرة أو غرامات</string>
     <string name="sell_signed_out_title">سجّل دخول الأول عشان تعرض وحدتك</string>
@@ -1059,9 +1117,10 @@
     <string name="account_stage_transferred">اتقبضت</string>
     <string name="account_stage_closed">مقفول</string>
     <string name="account_action_needed">محتاجين منك حاجة</string>
-    <string name="account_request_meta">%1$s · هتسترد %2$s</string>
+    <string name="account_request_meta">%1$s · هتسترد %2$s قبل ضريبة التصرفات</string>
     <string name="account_request_details">البيانات %1$s%%</string>
-    <string name="account_requests_device_note">دي الطلبات اللي اتبعتت من الجهاز ده</string>
+    <string name="account_requests_device_note">دي طلبات حسابك، واللي اتبعتت من الجهاز ده</string>
+    <string name="account_requests_signed_out_note">دي الطلبات اللي اتبعتت من الجهاز ده — سجّل دخول عشان تشوف طلباتك من أي جهاز</string>
     <string name="request_title">طلب البيع</string>
     <string name="request_needs_info">فريق المراجعة محتاج منك:</string>
     <string name="request_progress_title">كمّل بياناتك عشان المراجعة تبدأ</string>
@@ -1093,8 +1152,8 @@
     <string name="request_step_statement_soon">خلال 24 ساعة</string>
     <string name="request_step_listed">نشر الوحدة للمشترين</string>
     <string name="request_step_listed_text">بعد المراجعة</string>
-    <string name="request_step_viewing">المعاينة والاتفاق</string>
-    <string name="request_step_viewing_text">بنرتبها معاك</string>
+    <string name="request_step_viewing">مشتري مهتم بوحدتك</string>
+    <string name="request_step_viewing_text">ونتفق معاك على ميعاد التنازل</string>
     <string name="request_step_payout">التنازل والقبض</string>
     <string name="request_step_payout_text">في مقر المطور بشيك مصرفي</string>
     <string name="request_receive_title">هتستلم</string>
@@ -1110,16 +1169,126 @@
     <string name="request_tag_negotiable">قابل للتفاوض</string>
     <string name="request_tag_swap">يقبل التبديل</string>
     <string name="request_tag_private">عرض خاص</string>
+    <string name="request_all_requests">كل طلبات وحداتي</string>
+    <string name="request_talk_to_advisor">كلّم مستشارك</string>
+    <string name="request_advisor_whatsapp_msg">بخصوص طلبي رقم %1$s</string>
+    <string name="request_continue_now">كمّل دلوقتي</string>
+    <string name="request_action_edit">تعديل</string>
+    <string name="request_action_open">افتح</string>
+    <string name="request_receive_tax_disclaimer">المبلغ ده قبل ضريبة التصرفات العقارية، اللي بتدفعها انت للمطور.</string>
+
+    <!-- Sell Request Wizard -->
+    <string name="wizard_title">كمّل بيانات وحدتك</string>
+    <string name="wizard_later">بعدين</string>
+    <string name="wizard_missing">ناقص:</string>
+    <string name="wizard_step_specs">المواصفات</string>
+    <string name="wizard_step_installments">الأقساط</string>
+    <string name="wizard_step_dues">المديونية والرسوم</string>
+    <string name="wizard_step_faster">تبيع أسرع؟</string>
+    <string name="wizard_step_docs">المستندات</string>
+    <string name="wizard_save_next">حفظ والتالي</string>
+    <string name="wizard_save_next_skip">حفظ والتالي (أو عدّي)</string>
+    <string name="wizard_save">حفظ</string>
+    <string name="wizard_back">رجوع</string>
+
+    <string name="wizard_section_size_rooms">المساحة والغرف</string>
+    <string name="wizard_size">المساحة</string>
+    <string name="wizard_size_placeholder">150</string>
+    <string name="wizard_bedrooms">غرف النوم</string>
+    <string name="wizard_bathrooms">الحمامات</string>
+    <string name="wizard_floor">الدور</string>
+    <string name="wizard_floor_hint">مثلاً: التالت</string>
+    <string name="wizard_phase">المرحلة</string>
+    <string name="wizard_phase_hint">مثلاً: المرحلة الثانية</string>
+    <string name="wizard_unit_no">رقم العمارة / الوحدة</string>
+    <string name="wizard_unit_no_hint">مثلاً: عمارة 14 - شقة 302</string>
+    <string name="wizard_unit_no_note">مش هيظهر للمشترين</string>
+    <string name="wizard_garden">مساحة الجنينة</string>
+    <string name="wizard_roof">مساحة الروف</string>
+    <string name="wizard_if_any">لو فيه</string>
+    <string name="wizard_m2">م²</string>
+    <string name="wizard_section_condition">الحالة</string>
+    <string name="wizard_finishing">التشطيب</string>
+    <string name="wizard_finishing_choose">اختار التشطيب</string>
+    <string name="wizard_delivery">الاستلام</string>
+    <string name="wizard_delivery_choose">اختار موعد الاستلام</string>
+    <string name="wizard_facing">الواجهة</string>
+    <string name="wizard_facing_choose">اختار الواجهة</string>
+    <string name="wizard_section_included">مع الوحدة</string>
+    <string name="wizard_parking">جراج</string>
+    <string name="wizard_club">عضوية النادي</string>
+    <string name="wizard_storage">غرفة تخزين</string>
+
+    <string name="wizard_balance_left">الباقي للمطور: %1$s جنيه</string>
+    <string name="wizard_section_remaining_installments">الأقساط الباقية</string>
+    <string name="wizard_installment_amount">قيمة القسط</string>
+    <string name="wizard_next_installment">القسط الجاي امتى؟</string>
+    <string name="wizard_month">الشهر</string>
+    <string name="wizard_year">السنة</string>
+    <string name="wizard_paid_every">بتدفع كل</string>
+    <string name="wizard_choose">اختار</string>
+    <string name="wizard_installments_left">عدد الأقساط الباقية</string>
+    <string name="wizard_installments_left_hint">على حسب الباقي، غالباً حوالي %1$s قسط</string>
+    <string name="wizard_installment_calc_ok">كده إجمالي الأقساط %1$s، والباقي للمطور %2$s.</string>
+    <string name="wizard_installment_calc_mismatch">كده إجمالي الأقساط %1$s، والباقي للمطور %2$s. الرقمين بعاد عن بعض — راجع القسط أو العدد.</string>
+    <string name="wizard_section_extra_figures">أرقام إضافية</string>
+    <string name="wizard_down_payment">المقدم وقت التعاقد</string>
+    <string name="wizard_market_price">سعر نفس الوحدة من المطور النهارده</string>
+    <string name="wizard_market_price_hint">مش عارفه؟ سيبه، واحنا هنجيبه</string>
+
+    <string name="wizard_section_dues">المديونية</string>
+    <string name="wizard_overdue_fines">عليك أقساط متأخرة أو غرامات؟</string>
+    <string name="wizard_overdue_fines_hint">قول بصراحة — بيسرّع المراجعة وبيحميك</string>
+    <string name="wizard_overdue_amount">إجمالي المتأخرات والغرامات</string>
+    <string name="wizard_deduct_penalties">تتخصم من فلوسي والمشتري يسددها للمطور</string>
+    <string name="wizard_maintenance_deposit">وديعة الصيانة اتدفعت؟</string>
+    <string name="wizard_section_fees_tax">الرسوم والضرايب</string>
+    <string name="wizard_fees_tax_hint">مش متأكد؟ سيبها على \"مش عارف\" والمستشار هيراجعها من العقد.</string>
+    <string name="wizard_transfer_fee_note">رسوم التنازل على المشتري — بتختلف حسب المطور</string>
+    <string name="wizard_tax_category">نوع الوحدة ضريبياً</string>
+    <string name="wizard_tax_bearer">الضريبة على مين؟</string>
+
+    <string name="wizard_section_faster">كل ده اختياري — بس بيخلّي وحدتك تتباع أسرع</string>
+    <string name="wizard_discount_label">أعمل خصم من اللي دفعته</string>
+    <string name="wizard_discount_hint">وحدتك هتظهر بعلامة الخصم وفي الرئيسية</string>
+    <string name="wizard_discount_amount">قيمة الخصم</string>
+    <string name="wizard_negotiable">السعر قابل للتفاوض</string>
+    <string name="wizard_negotiable_hint">المشتري يقدر يعرض سعر أقل شوية، والقرار في الآخر ليك</string>
+    <string name="wizard_cash_two">تقبل الكاش على دفعتين؟</string>
+    <string name="wizard_cash_two_hint">مثلاً جزء عند التوقيع والباقي بشيك بعد شهرين</string>
+    <string name="wizard_cash_two_notes_placeholder" formatted="false">مثلاً: 60% عند التوقيع و40% بشيك بعد شهرين</string>
+    <string name="wizard_swap">تقبل تبدّل وحدتك؟</string>
+    <string name="wizard_swap_hint">بوحدة تانية تدفع أو تاخد الفرق</string>
+    <string name="wizard_swap_placeholder">عاوز إيه بدالها؟ مثلاً: شقة أصغر في زايد</string>
+
+    <string name="wizard_section_docs">المستندات بتسرّع المراجعة</string>
+    <string name="wizard_docs_privacy">مستنداتك مش بتظهر لأي مشتري ولا بتتنشر. بنستخدمها في المراجعة بس، وبتتمسح لو سحبت طلبك.</string>
+    <string name="wizard_doc_contract">صورة العقد</string>
+    <string name="wizard_doc_contract_hint">صورة أو PDF</string>
+    <string name="wizard_doc_receipts">كشف حساب أو آخر إيصال</string>
+    <string name="wizard_doc_receipts_hint">من المطور</string>
+    <string name="wizard_doc_id">البطاقة</string>
+    <string name="wizard_doc_id_hint">للتأكد إنك المالك</string>
+    <string name="wizard_doc_upload_button">رفع ملف</string>
+    <string name="wizard_doc_uploaded">تم الرفع</string>
 
     <!-- Swap tab -->
     <string name="swap_badge">حصري عندنا</string>
     <string name="swap_title">بدّل وحدتك بوحدة قسطها يريحك</string>
-    <string name="swap_subtitle">لاقي حد عايز يبدل معاك: انت تاخد وحدته وهو ياخد وحدتك، وكل واحد يكمّل أقساط اللي خده. بنوريك بس الوحدات اللي أصحابها عايزين يبدلوا، واللي بيتدفع هو الفرق بس.</string>
+    <string name="swap_subtitle">لاقي حد عايز يبدل معاك: انت تاخد وحدته وهو ياخد وحدتك، وكل واحد يكمّل أقساط اللي خده. بنوريك بس الوحدات اللي أصحابها عايزين يبدلوا، واللي بيتدفع هو الفرق بين الوحدتين بس.</string>
+    <string name="swap_step1_title">قولنا وحدتك وعاوز إيه</string>
+    <string name="swap_step1_text">اللي دفعته وقسطك، والمنطقة والنوع، وإحنا بنقيّملك إجمالي سعر الوحدة النهارده</string>
+    <string name="swap_step2_title">ناخد موافقة الطرف التاني</string>
+    <string name="swap_step2_text">بنعرض عليه وحدتك، ونراجع العقدين، ونحسب الفرق بعد تحديد سعر الوحدتين النهارده</string>
+    <string name="swap_step3_title">تبدلوا في نفس اليوم</string>
+    <string name="swap_step3_text" formatted="false">التنازل بين الطرفين عند كل مطور. كل واحد بيكمّل أقساط اللي خده، وصاحب الوحدة الأعلى سعرًا بياخد الفرق بشيك مصرفي في نفس اليوم. والتصرفات العقارية ورسوم التنازل يسددها الطرفين: ضريبة التصرفات العقارية عند المطور الخاص بكل طرف، ورسوم التنازل يسددها المتنازل إليه إلى المتنازل عند المطور التابع للمتنازل. عمولتنا 1.25% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه في جلسة التنازل</string>
     <string name="swap_your_unit">وحدتك</string>
     <string name="swap_paid">دفعت فيها كام؟</string>
-    <string name="swap_paid_hint">عشان نحسب الفرق</string>
+    <string name="swap_paid_hint">عشان نراجعه مع العقد</string>
     <string name="swap_monthly">قسطك الشهري دلوقتي كام؟</string>
     <string name="swap_monthly_hint">لو بتدفع كل 3 شهور، اقسم على 3</string>
+    <string name="swap_price">سعر العقد بتاع وحدتك</string>
+    <string name="swap_price_hint" formatted="false">عمولتنا 1.25% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه</string>
     <string name="swap_arrears_title">عليك متأخرات؟</string>
     <string name="swap_arrears_text">بتتسدد من فلوس وحدتك يوم التنازل</string>
     <string name="swap_arrears_amount">حوالي كام؟</string>
@@ -1127,6 +1296,8 @@
     <string name="swap_lower_monthly">قسطها أقل من قسطي</string>
     <string name="swap_lower_monthly_sorted">بنرتّبها من الأقل قسط</string>
     <string name="swap_lower_monthly_enter">اكتب قسطك الأول</string>
+    <string name="swap_area_label">المنطقة</string>
+    <string name="swap_type_label">نوع الوحدة</string>
     <string name="swap_any_area">أي منطقة</string>
     <string name="swap_any_home">أي سكني</string>
     <string name="swap_any_type">أي نوع</string>
@@ -1175,14 +1346,20 @@
     <string name="swap_sent_whatsapp">مستعجل؟ كلمنا واتساب</string>
 
     <!-- App drawer -->
+    <string name="menu_home">الرئيسية</string>
     <string name="menu_list_unit">اعرض وحدتك</string>
-    <string name="menu_contact">تواصل معنا</string>
+    <string name="menu_swap">بدّل وحدتك</string>
+    <string name="menu_buy">اشتري</string>
+    <string name="menu_contact">كلمنا</string>
+    <string name="menu_market_comparisons">مقارنات السوق</string>
+    <string name="menu_saved">المفضلة</string>
     <string name="menu_my_account">حسابي</string>
-    <string name="menu_whatsapp">كلّمنا واتساب</string>
-    <string name="menu_sign_in">سجّل دخول برقم موبايلك</string>
     <string name="menu_offers">العروض والتفاوض</string>
     <string name="menu_faq">الأسئلة الشائعة</string>
-    <string name="menu_about">من نحن</string>
+    <string name="menu_about">احنا مين</string>
+    <string name="menu_whatsapp">كلمنا واتساب</string>
+    <string name="menu_sign_in">سجّل دخول برقم موبايلك</string>
+    <string name="menu_sign_out">خروج</string>
     <!-- The language the switch moves to, written in that language -->
     <string name="menu_language_switch">English</string>
     <string name="menu_language_switch_description">تغيير اللغة إلى الإنجليزية</string>
@@ -1191,13 +1368,13 @@
     <string name="faq_old_price_q">يعني إيه أشتري بسعر العقد القديم؟</string>
     <string name="faq_old_price_a">بتدفع للبايع اللي هو دفعه للمطور بالظبط، وتكمّل باقي الأقساط بنفس جدول العقد. من غير أي أوفر.</string>
     <string name="faq_arrears_q">عليا أقساط متأخرة وغرامات، ينفع أبيع؟</string>
-    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يكمّل العقد.</string>
+    <string name="faq_arrears_a">أيوه. بنكتب المتأخرات في الإعلان بصراحة، وبتتخصم من فلوسك يوم التنازل والمشتري يسددها للمطور. مش محتاج تدفع حاجة قبلها.</string>
     <string name="faq_money_back_q">هسترد فلوسي كلها فعلاً؟</string>
-    <string name="faq_money_back_a">بتسترد كل اللي دفعته للمطور ناقص ضريبة التصرفات العقارية، ومن غير عمولة عليك. بشيك مصرفي يوم التنازل.</string>
+    <string name="faq_money_back_a">بتسترد كل اللي دفعته للمطور ناقص ضريبة التصرفات العقارية، ومن غير عمولة عليك. بتستلم العربون من المشتري وقت توقيع عقد وعد البيع، وبتدفع الضريبة للمطور.</string>
     <string name="faq_keep_q">لو الأحسن إني أكمّل أقساطي، هتقولولي؟</string>
     <string name="faq_keep_a">أيوه. كشف الحساب بيقارن كل الاختيارات، ولو الاستمرار أحسن ليك هنقولك ده، ومن غير أي التزام.</string>
     <string name="faq_privacy_q">حد هيعرف إني ببيع وحدتي؟</string>
-    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا.</string>
+    <string name="faq_privacy_a">اسمك ورقمك مش بيظهروا في أي مكان. الإعلان فيه بيانات الوحدة بس، وأي مشتري بيكلمنا احنا الأول.</string>
     <string name="faq_swap_q">إزاي البدل بيشتغل؟</string>
     <string name="faq_swap_a">بتختار وحدة صاحبها عايز يبدّل، وبعد موافقة المالكين الاتنين ومراجعة العقدين بيتم التنازلين في نفس اليوم — وصاحب الوحدة الأغلى ياخد الفرق.</string>
     <string name="faq_protected_q">إيه اللي يضمن حقي؟</string>
@@ -1245,13 +1422,14 @@
     <string name="about_whatsapp_text">مرحباً، عندي سؤال</string>
 
     <!-- Offers & negotiation -->
-    <string name="offers_intro">كل عرض محادثة بالأرقام بس: عرض، رد، اتفاق. الطرفين مش بيشوفوا بيانات بعض — فريقنا بيتواصل معاكم انتوا الاتنين لما تتفقوا.</string>
+    <string name="offers_intro">كل عرض محادثة بأرقام بس: عرض، رد، موافقة. الطرفين مش شايفين بيانات بعض — فريقنا بيكلّمكم لما تتفقوا.</string>
     <string name="offers_tab_mine">عروضي</string>
-    <string name="offers_tab_received">عروض على وحدتي</string>
-    <string name="offers_mine_empty_title">لسه مفيش عروض</string>
-    <string name="offers_mine_empty_text">لما تقدّم عرض على وحدة بتقبل التفاوض، هيظهر هنا.</string>
-    <string name="offers_received_empty_title">مفيش عروض على وحدتك</string>
-    <string name="offers_received_empty_text">لو وحدتك بتقبل التفاوض، العروض هتوصلك هنا وفي الجرس اللي فوق.</string>
+    <string name="offers_tab_received">العروض على وحداتك</string>
+    <string name="offers_mine_empty_title">لسه ما عملتش أي عرض</string>
+    <string name="offers_mine_empty_text">على أي وحدة مكتوب عليها "قابل للتفاوض" هتلاقي زرار "فاوض على السعر".</string>
+    <string name="offers_received_empty_title">مفيش عروض على وحداتك</string>
+    <string name="offers_received_empty_text">لو وحدتك قابلة للتفاوض، العروض هتوصلك هنا وفي الجرس فوق.</string>
+    <string name="offers_browse_units">شوف الوحدات</string>
     <string name="offers_status_your_turn">دورك ترد</string>
     <string name="offers_status_waiting_owner">مستنيين رد صاحب الوحدة</string>
     <string name="offers_status_waiting_buyer">مستنيين رد %1$s</string>

@@ -28,3 +28,22 @@ data class LocationDto(
     val en: String = "",
     val districtsCount: Int = 0
 )
+
+@Serializable
+data class DeveloperDto(
+    val id: Int,
+    val ar: String? = null,
+    val en: String? = null,
+    val compoundsCount: Int = 0,
+    val matches: List<String>? = null
+)
+
+@Serializable
+data class CompoundDto(
+    val id: Int,
+    val ar: String? = null,
+    val en: String? = null,
+    val name: String? = null,
+    val regionId: Int? = null,
+    val subAreaId: Int? = null
+)

@@ -19,12 +19,18 @@ sealed interface ComparisonsIntent {
 
     data class UnitClicked(val unitId: String) : ComparisonsIntent
 
+    data object OpenInMyCompare : ComparisonsIntent
+
+    data object CustomizeClicked : ComparisonsIntent
+
     /** "Browse units and choose yourself". */
     data object BrowseClicked : ComparisonsIntent
 }
 
 sealed interface ComparisonsEffect {
     data class OpenUnit(val unitId: String) : ComparisonsEffect
+
+    data object OpenCompare : ComparisonsEffect
 
     data object OpenBuy : ComparisonsEffect
 }

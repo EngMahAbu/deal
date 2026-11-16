@@ -7,6 +7,7 @@ import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.safeApiCall
 import com.korashigroup.deal.feature.sell.domain.SellRequestDetail
 import com.korashigroup.deal.feature.sell.domain.SellRequestFile
+import com.korashigroup.deal.feature.sell.domain.SellRequestFormData
 import com.korashigroup.deal.feature.sell.domain.SellRequestsRepository
 import dagger.Binds
 import dagger.Module
@@ -63,6 +64,44 @@ private fun SellRequestDto.toDomain(): SellRequestDetail {
         negotiable = form.negotiable,
         swap = form.eligibleForSwap,
         privateListing = form.privateListing,
+        form = SellRequestFormData(
+            areaM2 = form.areaM2,
+            bedrooms = form.bedrooms,
+            bathrooms = form.bathrooms,
+            floor = form.floor.orEmpty(),
+            phaseName = form.phaseName.orEmpty(),
+            unitNumber = form.unitNumber.orEmpty(),
+            gardenAreaM2 = form.gardenAreaM2,
+            roofAreaM2 = form.roofAreaM2,
+            finishing = form.finishing.orEmpty(),
+            deliveryStatus = form.deliveryStatus.orEmpty(),
+            viewOrientation = form.viewOrientation.orEmpty(),
+            parkingIncluded = form.parkingIncluded,
+            clubhouseIncluded = form.clubhouseIncluded,
+            hasStorageRoom = form.hasStorageRoom,
+            installmentValue = form.installmentValue.roundToLong(),
+            nextInstallmentDate = form.nextInstallmentDate.orEmpty(),
+            installmentFrequency = form.installmentFrequency.orEmpty(),
+            installmentsRemainingCount = form.installmentsRemainingCount,
+            downPaymentOriginal = form.downPaymentOriginal.roundToLong(),
+            currentMarketPrice = form.currentMarketPrice.roundToLong(),
+            hasLatePenalties = form.hasLatePenalties,
+            latePenaltiesAmount = form.latePenaltiesAmount.roundToLong(),
+            deductPenaltiesFromPrice = form.deductPenaltiesFromPrice,
+            maintenanceDepositPaid = form.maintenanceDepositPaid,
+            taxCategory = form.taxCategory.orEmpty(),
+            taxBearer = form.taxBearer.orEmpty(),
+            willingToDiscount = form.willingToDiscount,
+            discountAmount = form.discountAmount.roundToLong(),
+            negotiable = form.negotiable,
+            acceptsCashInstallments = form.acceptsCashInstallments,
+            cashInstallmentNotes = form.cashInstallmentNotes.orEmpty(),
+            eligibleForSwap = form.eligibleForSwap,
+            swapTargetType = form.swapTargetType.orEmpty(),
+            duesConfirmed = form.duesConfirmed,
+            contractPrice = form.contractPrice.roundToLong(),
+            paidAmount = form.paidAmount.roundToLong()
+        ),
         photos = photos.map(::absoluteUrl),
         documents = documents.map {
             SellRequestFile(it.originalName.orEmpty(), it.docType, it.fileSizeBytes)

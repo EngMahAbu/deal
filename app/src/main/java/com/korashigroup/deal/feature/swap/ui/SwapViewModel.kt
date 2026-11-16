@@ -54,6 +54,8 @@ class SwapViewModel @Inject constructor(
 
             is SwapIntent.MonthlyChanged -> updateMine { copy(monthly = amount(intent.text)) }
 
+            is SwapIntent.PriceChanged -> updateMine { copy(price = amount(intent.text)) }
+
             is SwapIntent.ArrearsToggled -> updateMine { copy(hasArrears = intent.on) }
 
             is SwapIntent.ArrearsChanged -> updateMine { copy(arrears = amount(intent.text)) }

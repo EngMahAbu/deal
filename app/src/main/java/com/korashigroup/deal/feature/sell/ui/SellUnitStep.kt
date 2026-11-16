@@ -90,19 +90,9 @@ internal fun UnitStep(state: SellState, onIntent: (SellIntent) -> Unit) {
             itemLabel = { it.name.get(language) },
             onSelect = { onIntent(SellIntent.LocationSelected(it)) }
         )
-        if (options.districts.isNotEmpty()) {
-            PickerField(
-                label = stringResource(R.string.sell_neighbourhood),
-                required = false,
-                value = unit.district?.name?.get(language),
-                placeholder = stringResource(R.string.sell_neighbourhood_choose),
-                onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Neighbourhood)) }
-            )
-        }
         PickerField(
             label = stringResource(R.string.sell_developer),
-            // The Arabic names carry the English one in brackets, so iOS shows them in both languages.
-            value = unit.developer?.name?.ar,
+            value = unit.developer?.name?.get(language),
             placeholder = stringResource(R.string.sell_developer_choose),
             onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Developer)) }
         )
@@ -130,7 +120,17 @@ internal fun UnitStep(state: SellState, onIntent: (SellIntent) -> Unit) {
             itemLabel = { it.get(language) },
             onSelect = { onIntent(SellIntent.UnitTypeSelected(it)) }
         )
-        DeliveredCard(unit.delivered, unit.deliveryDate, onIntent)
+        MenuPicker(
+            label = stringResource(R.string.sell_delivery_label),
+            value = unit.deliveryStatus?.let { status ->
+                sellDeliveryOptions.firstOrNull { it.ar == status }?.label(language)
+            },
+            placeholder = stringResource(R.string.sell_delivery_choose),
+            items = sellDeliveryOptions,
+            itemLabel = { it.label(language) },
+            onSelect = { onIntent(SellIntent.DeliverySelected(it)) },
+            isError = SellMissing.Delivery in state.missing
+        )
     }
 }
 

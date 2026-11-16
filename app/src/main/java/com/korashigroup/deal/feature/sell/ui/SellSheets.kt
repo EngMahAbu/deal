@@ -91,16 +91,18 @@ internal fun SellSheetHost(state: SellState, onIntent: (SellIntent) -> Unit) {
 
             SellSheet.Developer -> SearchListSheet(
                 title = stringResource(R.string.sell_developer_choose),
-                items = sellDevelopers,
-                label = { it.name.ar },
-                searchText = { "${it.name.ar} ${it.name.en}" },
+                items = state.options.developers.ifEmpty { sellDevelopers },
+                label = { it.name.get(language) },
+                searchText = { "${it.name.ar} ${it.name.en} ${it.matches.joinToString(" ")}" },
                 onSelect = { onIntent(SellIntent.DeveloperSelected(it)) },
                 onClose = dismiss
             )
 
             SellSheet.Compound -> SearchListSheet(
                 title = stringResource(R.string.sell_compound_choose),
-                items = state.unit.developer?.compounds.orEmpty(),
+                items = state.options.compounds.ifEmpty {
+                    state.unit.developer?.compounds.orEmpty()
+                },
                 label = { it.get(language) },
                 searchText = { "${it.ar} ${it.en}" },
                 onSelect = { onIntent(SellIntent.CompoundSelected(it)) },

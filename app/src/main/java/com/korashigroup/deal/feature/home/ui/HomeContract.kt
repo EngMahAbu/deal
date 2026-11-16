@@ -4,6 +4,7 @@ import com.korashigroup.deal.core.model.Budget
 import com.korashigroup.deal.core.model.CancellationEstimate
 import com.korashigroup.deal.core.model.Category
 import com.korashigroup.deal.core.model.Region
+import com.korashigroup.deal.core.model.SubArea
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.feature.home.domain.OffersFilter
@@ -33,6 +34,8 @@ data class BuyHomeState(
     val regions: List<Region> = emptyList(),
     val categories: List<Category> = emptyList(),
     val quickSearch: QuickSearch = QuickSearch(),
+    /** Sub-areas of the quick search's picked region, in the locations API's order, as on the website. */
+    val quickSubAreas: List<SubArea> = emptyList(),
     val regionDeals: List<RegionDeals> = emptyList(),
     val budget: Budget = Budget.Default,
     val budgetMatches: Int = 0,
@@ -52,6 +55,8 @@ data class BuyHomeState(
 data class QuickSearch(
     val query: String = "",
     val regionId: Int? = null,
+    /** A sub-area of [regionId], or null for all of them. */
+    val subAreaId: Int? = null,
     val category: String? = null,
     val cash: Long? = null,
     val monthly: Long? = null
@@ -76,6 +81,8 @@ sealed interface HomeIntent {
     data class QueryChanged(val query: String) : HomeIntent
 
     data class QuickRegionPicked(val regionId: Int?) : HomeIntent
+
+    data class QuickSubAreaPicked(val subAreaId: Int?) : HomeIntent
 
     data class QuickCategoryPicked(val category: String?) : HomeIntent
 

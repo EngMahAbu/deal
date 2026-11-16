@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.comparisons.ui
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.network.onFailure
@@ -13,8 +14,10 @@ import kotlinx.coroutines.launch
 
 /** Market comparisons: the website picks each comparison's units from the full list on the phone, and so do we. */
 @HiltViewModel
-class ComparisonsViewModel @Inject constructor(private val unitsRepository: UnitsRepository) :
-    MviViewModel<ComparisonsState, ComparisonsIntent, ComparisonsEffect>(ComparisonsState()) {
+class ComparisonsViewModel @Inject constructor(
+    private val unitsRepository: UnitsRepository,
+    private val compareRepository: CompareRepository
+) : MviViewModel<ComparisonsState, ComparisonsIntent, ComparisonsEffect>(ComparisonsState()) {
     private var allUnits: List<UnitListing> = emptyList()
 
     init {
@@ -32,6 +35,17 @@ class ComparisonsViewModel @Inject constructor(private val unitsRepository: Unit
             is ComparisonsIntent.UnitClicked -> sendEffect(
                 ComparisonsEffect.OpenUnit(intent.unitId)
             )
+
+            ComparisonsIntent.OpenInMyCompare,
+            ComparisonsIntent.CustomizeClicked -> {
+                viewModelScope.launch {
+                    val unitIds = state.value.units.map { it.id }
+                    if (unitIds.isNotEmpty()) {
+                        compareRepository.setCompare(unitIds)
+                    }
+                    sendEffect(ComparisonsEffect.OpenCompare)
+                }
+            }
 
             ComparisonsIntent.BrowseClicked -> sendEffect(ComparisonsEffect.OpenBuy)
         }

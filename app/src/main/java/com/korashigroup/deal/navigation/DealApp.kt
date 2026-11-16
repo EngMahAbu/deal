@@ -1,5 +1,11 @@
 package com.korashigroup.deal.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -10,10 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,6 +35,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.korashigroup.deal.core.designsystem.theme.DealMotion
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.feature.profile.ui.userInitial
@@ -78,6 +90,24 @@ fun DealApp(
         tabAfterSignIn = null
     }
 
+    var supportButtonsVisible by rememberSaveable { mutableStateOf(true) }
+    LaunchedEffect(destination?.route, currentTab) {
+        supportButtonsVisible = true
+    }
+
+    val nestedScrollConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (available.y < -8f) {
+                    supportButtonsVisible = false
+                } else if (available.y > 8f) {
+                    supportButtonsVisible = true
+                }
+                return Offset.Zero
+            }
+        }
+    }
+
     Scaffold(
         containerColor = DealTheme.colors.paper,
         // The header handles the status bar itself; pushed screens' top bars do the same.
@@ -105,10 +135,22 @@ fun DealApp(
                 .padding(padding)
                 // Under the header the status bar is already taken, so tab screens' own top bars skip it.
                 .consumeWindowInsets(padding)
+                .nestedScroll(nestedScrollConnection)
         ) {
             DealNavHost(navController, openTab = openTab, onSignedIn = onSignedIn)
-            if (currentTab != null) {
-                SupportButtons(Modifier.align(Alignment.BottomCenter))
+            AnimatedVisibility(
+                visible = currentTab != null && supportButtonsVisible,
+                enter = slideInVertically(
+                    initialOffsetY = { it },
+                    animationSpec = tween(300, easing = DealMotion.DefaultEasing)
+                ) + fadeIn(tween(300)),
+                exit = slideOutVertically(
+                    targetOffsetY = { it },
+                    animationSpec = tween(300, easing = DealMotion.ExitEasing)
+                ) + fadeOut(tween(300)),
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) {
+                SupportButtons()
             }
             val isCompareRoute = destination?.hasRoute(CompareRoute::class) == true
             if (compareCount > 0 && !isCompareRoute) {

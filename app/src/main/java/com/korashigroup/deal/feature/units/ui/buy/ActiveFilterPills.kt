@@ -29,6 +29,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.Budget
+import com.korashigroup.deal.core.model.DELIVERY_READY_NOW
 import com.korashigroup.deal.core.model.UnitView
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
@@ -45,6 +46,7 @@ internal fun ActiveFilterPills(
     onClearAll: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (filters.isEmpty()) return
     val colors = DealTheme.colors
     FlowRow(
         modifier.padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
@@ -52,14 +54,6 @@ internal fun ActiveFilterPills(
         verticalArrangement = Arrangement.spacedBy(DealSpacing.sm),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            stringResource(R.string.buy_clear_all),
-            style = MaterialTheme.typography.titleSmall,
-            color = colors.inkSoft,
-            modifier = Modifier
-                .clickable(role = Role.Button, onClick = onClearAll)
-                .padding(vertical = DealSpacing.sm)
-        )
         filters.forEach { filter ->
             val label = filter.label()
             val removeLabel = stringResource(R.string.buy_remove_filter, label)
@@ -87,6 +81,14 @@ internal fun ActiveFilterPills(
                 )
             }
         }
+        Text(
+            stringResource(R.string.buy_clear_all),
+            style = MaterialTheme.typography.titleSmall,
+            color = colors.inkSoft,
+            modifier = Modifier
+                .clickable(role = Role.Button, onClick = onClearAll)
+                .padding(vertical = DealSpacing.sm)
+        )
     }
 }
 
@@ -127,13 +129,23 @@ private fun ActiveFilter.label(): String {
             R.string.pill_price_max
         )
 
-        is ActiveFilter.Delivery -> name.get(language)
+        is ActiveFilter.Delivery -> if (language == "en") {
+            when {
+                key == DELIVERY_READY_NOW -> stringResource(R.string.filters_delivery_ready)
+                key.endsWith("+") -> stringResource(R.string.filters_delivery_later)
+                else -> key.filter(Char::isDigit).ifEmpty { name.get(language) }
+            }
+        } else {
+            name.get(language)
+        }
 
         is ActiveFilter.Finishing -> name.get(language)
 
         is ActiveFilter.Frequency -> frequencyChoiceLabel(name)
 
         is ActiveFilter.View -> UnitView.fromKey(name)?.let { viewLabel(it) } ?: name
+
+        ActiveFilter.Discounted -> stringResource(R.string.pill_discounted)
 
         ActiveFilter.Negotiable -> stringResource(R.string.unit_card_negotiable)
 

@@ -13,9 +13,12 @@ class ActiveFiltersTest {
     private val units = Fixtures.units
 
     @Test
-    fun `no filters, no pills, and the deals flag never makes one`() {
+    fun `no filters, no pills, and the deals flag makes a discounted pill`() {
         assertTrue(activeFilters(UnitFilters(), null, lookups, units).isEmpty())
-        assertTrue(activeFilters(UnitFilters(discounted = true), null, lookups, units).isEmpty())
+        assertEquals(
+            listOf(ActiveFilter.Discounted),
+            activeFilters(UnitFilters(discounted = true), null, lookups, units)
+        )
     }
 
     @Test

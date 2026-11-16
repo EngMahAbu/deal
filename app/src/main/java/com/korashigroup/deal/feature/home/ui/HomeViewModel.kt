@@ -69,8 +69,10 @@ class HomeViewModel @Inject constructor(
 
             is HomeIntent.QueryChanged -> updateQuickSearch { copy(query = intent.query) }
 
-            is HomeIntent.QuickRegionPicked -> updateQuickSearch {
-                copy(regionId = intent.regionId)
+            is HomeIntent.QuickRegionPicked -> pickQuickRegion(intent.regionId)
+
+            is HomeIntent.QuickSubAreaPicked -> updateQuickSearch {
+                copy(subAreaId = intent.subAreaId)
             }
 
             is HomeIntent.QuickCategoryPicked -> updateQuickSearch {
@@ -226,6 +228,28 @@ class HomeViewModel @Inject constructor(
         setState { copy(buy = buy.copy(quickSearch = buy.quickSearch.change())) }
     }
 
+    // As on the website, a new region resets the sub-area and loads that region's sub-areas for the second dropdown.
+    private fun pickQuickRegion(regionId: Int?) {
+        setState {
+            copy(
+                buy = buy.copy(
+                    quickSearch = buy.quickSearch.copy(regionId = regionId, subAreaId = null),
+                    quickSubAreas = emptyList()
+                )
+            )
+        }
+        if (regionId == null) return
+        viewModelScope.launch {
+            val subAreas = lookupsRepository.getSubAreas(regionId)
+            // Keep the list only if the user has not picked another region meanwhile.
+            if (subAreas is ApiResult.Success &&
+                currentState.buy.quickSearch.regionId == regionId
+            ) {
+                setState { copy(buy = buy.copy(quickSubAreas = subAreas.data)) }
+            }
+        }
+    }
+
     private fun updateBudget(budget: Budget) {
         setState { copy(buy = buy.copy(budget = budget)) }
         recompute()
@@ -276,6 +300,7 @@ class HomeViewModel @Inject constructor(
             UnitFilters(
                 query = search.query.trim(),
                 regionIds = listOfNotNull(search.regionId),
+                subAreaIds = listOfNotNull(search.subAreaId),
                 categories = listOfNotNull(search.category)
             ),
             budget = search.budget

@@ -271,19 +271,22 @@ fun BuyClosingCard(onSeeAll: () -> Unit, modifier: Modifier = Modifier) {
             onClick = onSeeAll,
             shape = RoundedCornerShape(DealRadius.xxl),
             colors = ButtonDefaults.buttonColors(
-                containerColor = colors.surface,
-                contentColor = colors.brand
+                containerColor = colors.accent,
+                contentColor = colors.onBrand
             ),
             modifier = Modifier.fillMaxWidth().height(DealSize.buttonHeight)
         ) {
             Icon(
                 DealIcons.Search,
                 contentDescription = null,
+                tint = colors.onBrand,
                 modifier = Modifier.size(DealSize.iconMedium)
             )
             Text(
                 stringResource(R.string.home_buy_cta_button),
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.onBrand,
                 modifier = Modifier.padding(start = DealSpacing.sm)
             )
         }
@@ -330,10 +333,10 @@ internal fun PhotoCtaCard(
 
 @Composable
 internal fun buySteps(): List<Step> = listOf(
-    Step(DealIcons.FileText, R.string.home_buy_step1_title, R.string.home_buy_step1_text),
-    Step(DealIcons.Users, R.string.home_buy_step2_title, R.string.home_buy_step2_text),
-    Step(DealIcons.FileSearch, R.string.home_buy_step3_title, R.string.home_buy_step3_text),
-    Step(DealIcons.Home, R.string.home_buy_step4_title, R.string.home_buy_step4_text)
+    Step(DealIcons.StepBudget, R.string.home_buy_step1_title, R.string.home_buy_step1_text),
+    Step(DealIcons.StepIntent, R.string.home_buy_step2_title, R.string.home_buy_step2_text),
+    Step(DealIcons.StepPapers, R.string.home_buy_step3_title, R.string.home_buy_step3_text),
+    Step(DealIcons.StepTransfer, R.string.home_buy_step4_title, R.string.home_buy_step4_text)
 )
 
 @DealPreviews

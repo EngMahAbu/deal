@@ -11,7 +11,7 @@ import java.time.format.DecimalStyle
 import java.util.Locale
 
 /**
- * A server date (ISO-8601, date or date-time) as "Oct 26, 2026" in English or "26 أكتوبر 2026" in Arabic, always with
+ * A server date (ISO-8601, date or date-time) as "26 Oct 2026" in English or "26 أكتوبر 2026" in Arabic, always with
  * Latin digits like the website. Null when the text is not a date.
  */
 fun formatDate(iso: String?, language: String): String? {
@@ -19,7 +19,7 @@ fun formatDate(iso: String?, language: String): String? {
         iso?.take(ISO_DATE_LENGTH)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
             ?: return null
     val formatter = if (language == "en") {
-        DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
+        DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
     } else {
         DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("ar-EG"))
     }

@@ -113,7 +113,7 @@ internal fun HomeHero(content: HeroContent, modifier: Modifier = Modifier) {
             Text(
                 buildAnnotatedString {
                     append(stringResource(content.line1))
-                    append(" ")
+                    append("\n")
                     withStyle(
                         SpanStyle(
                             color = colors.accentLight,
@@ -172,14 +172,35 @@ private fun HeroBadge(text: String) {
 private fun CheckPoint(text: String) {
     val colors = DealTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-        Surface(shape = CircleShape, color = colors.accentLight, contentColor = colors.onBrand) {
+        Surface(shape = CircleShape, color = colors.accent, contentColor = colors.onBrand) {
             Icon(
                 DealIcons.Check,
                 contentDescription = null,
                 modifier = Modifier.padding(DealSpacing.xs).size(DealSize.iconSmall)
             )
         }
-        Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.onBrand)
+        val annotatedText = buildAnnotatedString {
+            val pattern = Regex("""(مجاناً?|\bfree\b)""", RegexOption.IGNORE_CASE)
+            var lastIndex = 0
+            for (match in pattern.findAll(text)) {
+                if (match.range.first > lastIndex) {
+                    append(text.substring(lastIndex, match.range.first))
+                }
+                withStyle(
+                    SpanStyle(
+                        color = colors.accentLight,
+                        fontWeight = FontWeight.Bold
+                    )
+                ) {
+                    append(match.value)
+                }
+                lastIndex = match.range.last + 1
+            }
+            if (lastIndex < text.length) {
+                append(text.substring(lastIndex))
+            }
+        }
+        Text(annotatedText, style = MaterialTheme.typography.bodyLarge, color = colors.onBrand)
     }
 }
 
