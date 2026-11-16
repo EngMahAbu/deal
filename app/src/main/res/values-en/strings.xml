@@ -792,8 +792,6 @@
     <string name="comparisons_subtitle">Curated head-to-head property comparisons to help you evaluate key market opportunities.</string>
     <string name="comparisons_open_my_compare">Open in My Compare</string>
     <string name="comparisons_customize">Customize this comparison</string>
-    <string name="comparisons_specifications">Specifications</string>
-    <string name="comparisons_units_count">(%1$d units)</string>
     <string name="comparisons_top_savings">Top 4 Highest Savings Deals</string>
     <string name="comparisons_top_savings_tag">Max Savings</string>
     <string name="comparisons_top_savings_subtitle">Units offering the highest absolute savings compared to the current developer price list</string>
@@ -833,6 +831,13 @@
     <string name="comparisons_yes">Yes</string>
     <string name="comparisons_no">No</string>
     <string name="comparisons_best">Best</string>
+    <string name="comparisons_view_short">View</string>
+    <string name="comparisons_group_money">Money</string>
+    <string name="comparisons_group_money_note">Amounts in Egyptian pounds</string>
+    <string name="comparisons_group_space">Space and rooms</string>
+    <string name="comparisons_group_delivery">Delivery and finishing</string>
+    <string name="comparisons_group_guarantees">Guarantees</string>
+    <string name="comparisons_saving_compact">%1$s · %2$s%%</string>
     <string name="comparisons_empty">No units to compare right now</string>
     <string name="comparisons_browse_title">Want to compare your own custom selection of units?</string>
     <string name="comparisons_browse_action">Browse and pick units to compare</string>

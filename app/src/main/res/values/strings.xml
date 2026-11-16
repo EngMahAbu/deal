@@ -796,8 +796,6 @@
     <string name="comparisons_subtitle">مقارنات تحليلية جاهزة تجمع أبرز الفرص العقارية وجهاً لوجه لمساعدتك في اتخاذ أفضل قرار استثماري.</string>
     <string name="comparisons_open_my_compare">فتح في صفحتي للمقارنة</string>
     <string name="comparisons_customize">تعديل وإضافة وحدات على هذه المقارنة</string>
-    <string name="comparisons_specifications">معايير المقارنة</string>
-    <string name="comparisons_units_count">(%1$d وحدات)</string>
     <string name="comparisons_top_savings">أعلى 4 فرص توفيراً في السوق</string>
     <string name="comparisons_top_savings_tag">الأعلى توفيراً</string>
     <string name="comparisons_top_savings_subtitle">وحدات معروضة بأعلى فارق سعري وتوفير حقيقي مقارنة بسعر المطور الحالي</string>
@@ -837,6 +835,13 @@
     <string name="comparisons_yes">نعم</string>
     <string name="comparisons_no">لا</string>
     <string name="comparisons_best">الأفضل</string>
+    <string name="comparisons_view_short">عرض</string>
+    <string name="comparisons_group_money">الفلوس</string>
+    <string name="comparisons_group_money_note">المبالغ بالجنيه المصري</string>
+    <string name="comparisons_group_space">المساحة والغرف</string>
+    <string name="comparisons_group_delivery">الاستلام والتشطيب</string>
+    <string name="comparisons_group_guarantees">الضمانات</string>
+    <string name="comparisons_saving_compact">%1$s · %2$s%%</string>
     <string name="comparisons_empty">لا توجد وحدات للمقارنة حالياً</string>
     <string name="comparisons_browse_title">تريد مقارنة وحدات محددة من اختيارك الخاص؟</string>
     <string name="comparisons_browse_action">تصفح الوحدات واختر بنفسك</string>

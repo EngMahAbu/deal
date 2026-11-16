@@ -175,7 +175,7 @@ fun ComparisonsContent(
 
                 else -> {
                     item(key = "table") {
-                        MarketCompareTable(
+                        MarketCompareCards(
                             units = state.units,
                             rows = rows,
                             onUnitClick = { onIntent(ComparisonsIntent.UnitClicked(it)) },
