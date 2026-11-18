@@ -237,7 +237,8 @@ internal fun LegalDocumentCard(
     onWhatsApp: () -> Unit,
     onHotline: () -> Unit,
     modifier: Modifier = Modifier,
-    requesters: List<BringIntoViewRequester>? = null
+    requesters: List<BringIntoViewRequester>? = null,
+    footer: @Composable (() -> Unit)? = null
 ) {
     val colors = DealTheme.colors
     val shape = RoundedCornerShape(DealRadius.card)
@@ -264,11 +265,59 @@ internal fun LegalDocumentCard(
             )
         }
 
+        if (footer != null) {
+            footer()
+        }
+
         LegalSupportFooter(
             questionText = supportQuestion,
             onWhatsApp = onWhatsApp,
             onHotline = onHotline
         )
+    }
+}
+
+/**
+ * Banner linking to the plain rules version ("عاوز الكلام ده ببساطة؟" / "Want the plain version?").
+ */
+@Composable
+internal fun RulesBanner(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.xl)
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(DealSpacing.xl),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            DealIcons.ScrollText,
+            contentDescription = null,
+            tint = colors.brand,
+            modifier = Modifier.size(24.dp)
+        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+        ) {
+            Text(
+                text = stringResource(R.string.terms_plain_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.ink
+            )
+            Text(
+                text = stringResource(R.string.terms_plain_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted
+            )
+        }
     }
 }
 

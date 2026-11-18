@@ -23,6 +23,7 @@ import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.inquiries.ui.ThanksKind
 import com.korashigroup.deal.feature.inquiries.ui.ThanksScreen
 import com.korashigroup.deal.feature.legal.ui.PrivacyScreen
+import com.korashigroup.deal.feature.legal.ui.TermsScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.menu.ui.MenuItem
 import com.korashigroup.deal.feature.menu.ui.MenuScreen
@@ -247,7 +248,12 @@ private fun NavGraphBuilder.profileScreens(
             onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) }
         )
     }
-    composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
+    composable<TermsRoute> {
+        TermsScreen(
+            onBack = back,
+            onOpenRules = { navigate(ProtectionRoute) }
+        )
+    }
     composable<PrivacyRoute> { PrivacyScreen(onBack = back) }
     composable<CompareRoute> {
         CompareScreen(
