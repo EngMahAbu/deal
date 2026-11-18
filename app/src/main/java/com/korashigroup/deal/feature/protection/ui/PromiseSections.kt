@@ -16,10 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,6 +31,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.korashigroup.deal.R
+import com.korashigroup.deal.core.designsystem.component.DealButton
+import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
@@ -425,66 +424,25 @@ internal fun PromiseBottomActions(
     onWhatsApp: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val colors = DealTheme.colors
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        OutlinedButton(
+        DealButton(
+            text = stringResource(R.string.promise_rules_btn),
             onClick = onOpenRules,
-            shape = RoundedCornerShape(DealRadius.xl),
-            border = BorderStroke(DealSize.border, colors.line),
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = colors.ink
-            ),
-            contentPadding = PaddingValues(
-                horizontal = DealSpacing.xl,
-                vertical = DealSpacing.md
-            ),
+            leadingIcon = DealIcons.ScrollText,
+            variant = DealButtonVariant.Accent,
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(
-                DealIcons.ShieldCheck,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
-            Spacer(Modifier.width(DealSpacing.sm))
-            Text(
-                stringResource(R.string.promise_rules_btn),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
-        }
+        )
 
-        OutlinedButton(
+        DealButton(
+            text = stringResource(R.string.home_whatsapp),
             onClick = onWhatsApp,
-            shape = RoundedCornerShape(DealRadius.xl),
-            border = BorderStroke(DealSize.border, colors.line),
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = colors.ink
-            ),
-            contentPadding = PaddingValues(
-                horizontal = DealSpacing.xl,
-                vertical = DealSpacing.md
-            ),
+            leadingIcon = DealIcons.MessageCircle,
+            variant = DealButtonVariant.Accent,
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(
-                DealIcons.MessageCircle,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
-            Spacer(Modifier.width(DealSpacing.sm))
-            Text(
-                stringResource(R.string.home_whatsapp),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
-        }
+        )
     }
 }
