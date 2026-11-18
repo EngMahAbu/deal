@@ -45,6 +45,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object TermsRoute
 
+@Serializable data object PrivacyRoute
+
 @Serializable data object MySellRequestsRoute
 
 // Custom interactive unit comparison (Slice 7)

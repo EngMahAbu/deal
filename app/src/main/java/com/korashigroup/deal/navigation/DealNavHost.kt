@@ -22,6 +22,7 @@ import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.inquiries.ui.ThanksKind
 import com.korashigroup.deal.feature.inquiries.ui.ThanksScreen
+import com.korashigroup.deal.feature.legal.ui.PrivacyScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.menu.ui.MenuItem
 import com.korashigroup.deal.feature.menu.ui.MenuScreen
@@ -143,7 +144,7 @@ private fun NavGraphBuilder.details(
             onBack = back,
             onOpenAbout = { navigate(AboutRoute) },
             onOpenHome = { openTab(TopLevelDestination.Home) },
-            onOpenPrivacy = { navigate(TermsRoute) }
+            onOpenPrivacy = { navigate(PrivacyRoute) }
         )
     }
     composable<ProtectionRoute> {
@@ -247,6 +248,7 @@ private fun NavGraphBuilder.profileScreens(
         )
     }
     composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
+    composable<PrivacyRoute> { PrivacyScreen(onBack = back) }
     composable<CompareRoute> {
         CompareScreen(
             onClose = back,
