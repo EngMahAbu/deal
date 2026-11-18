@@ -453,6 +453,41 @@
     <string name="pill_budget">كاش ≤ %1$s · قسط ≤ %2$s</string>
 
     <!-- Unit detail (iOS layout; Arabic from the website's unit page where it has the same line) -->
+    <string name="unit_detail_nav_units">الوحدات</string>
+    <string name="unit_detail_badge_discount">خصم %1$s من اللي صاحبها دفعه</string>
+    <string name="unit_detail_badge_verified">متحقق بالمستندات</string>
+    <string name="unit_detail_code_label">كود الوحدة</string>
+    <string name="unit_detail_copy_code">انسخ</string>
+    <string name="unit_detail_code_copied">اتنسخ</string>
+    <string name="unit_detail_photo_discount">خصم %1$s</string>
+    <string name="unit_detail_spec_type">النوع</string>
+    <string name="unit_detail_spec_area">المساحة</string>
+    <string name="unit_detail_spec_bedrooms">الغرف</string>
+    <string name="unit_detail_spec_bathrooms">الحمامات</string>
+    <string name="unit_detail_spec_finishing">التشطيب</string>
+    <string name="unit_detail_spec_delivery">الاستلام</string>
+    <string name="unit_detail_spec_views_label">الفيو:</string>
+    <string name="unit_detail_sqm">%1$s م²</string>
+    <string name="unit_detail_numbers_title">الأرقام</string>
+    <string name="unit_detail_number_owner_paid">صاحبها دفع</string>
+    <string name="unit_detail_number_left_to_developer">باقي للمطور</string>
+    <string name="unit_detail_number_contract_price">سعر العقد</string>
+    <string name="unit_detail_number_monthly">القسط في الشهر تقريباً</string>
+    <string name="unit_detail_number_installments_left">عدد الأقساط المتبقية</string>
+    <string name="unit_detail_number_duration">المدة المتبقية</string>
+    <string name="unit_detail_installments_left_quarterly">%1$s قسط ربع سنوي</string>
+    <string name="unit_detail_installments_left_monthly">%1$s قسط شهري</string>
+    <string name="unit_detail_installments_left_semiannual">%1$s قسط نصف سنوي</string>
+    <string name="unit_detail_installments_left_annual">%1$s قسط سنوي</string>
+    <string name="unit_detail_installments_left_default">%1$s قسط</string>
+    <string name="unit_detail_years_format">%1$s سنين</string>
+    <string name="unit_detail_single_year">سنة</string>
+    <string name="unit_detail_two_years">سنتين</string>
+    <string name="unit_detail_many_years">%1$s سنة</string>
+    <string name="unit_detail_single_month">شهر</string>
+    <string name="unit_detail_two_months">شهرين</string>
+    <string name="unit_detail_months_format">%1$s شهور</string>
+    <string name="unit_detail_many_months">%1$s شهر</string>
     <string name="unit_detail_photo_count" translatable="false">%1$s / %2$s</string>
     <string name="unit_detail_photo">صورة %1$s</string>
     <string name="unit_detail_verify">اتأكد منها</string>
@@ -463,6 +498,7 @@
     <string name="unit_detail_hot_deal">صفقة حقيقية</string>
     <string name="unit_detail_cash_now">تدفع كاش دلوقتي</string>
     <string name="unit_detail_checked_figure">متأكد منه بالمستندات</string>
+    <string name="unit_detail_verified_badge">متأكد</string>
     <string name="unit_detail_currency">ج.م</string>
     <string name="unit_detail_instead_of">بدل</string>
     <string name="unit_detail_owner_paid">— اللي صاحبها دفعه</string>
@@ -472,9 +508,9 @@
     <string name="unit_detail_estimate">تقديري</string>
     <string name="unit_detail_book_viewing">مهتم بالشراء</string>
     <string name="unit_detail_ask_whatsapp">اسأل على واتساب</string>
-    <string name="unit_detail_trust_deposit">ما تدفعش عربون لأي حد</string>
-    <string name="unit_detail_trust_fee">عمولتنا &#x2066;%1$s%%&#x2069; بعد التوقيع بس</string>
-    <string name="unit_detail_trust_viewing">معاينة مجانية، بنرتبها معاك</string>
+    <string name="unit_detail_trust_deposit">عمولتنا &#x2066;%1$s%%&#x2069; من إجمالي قيمة الوحدة طبقًا للعقد، والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور</string>
+    <string name="unit_detail_trust_fee">تقدر تنسحب قبل توقيع عقد وعد البيع</string>
+    <string name="unit_detail_trust_viewing">لما تبعت إنك مهتم بنكلّمك خلال يوم عمل نكمّل الإجراءات</string>
     <string name="unit_detail_own_unit">عندك وحدة ومش قادر تكمّل أقساطها؟</string>
     <string name="unit_detail_savings_title">هتوفّر قد إيه؟</string>
     <string name="unit_detail_savings_pill">%1$s ج.م · &#x2066;%2$s%%&#x2069;</string>
@@ -482,7 +518,7 @@
     <string name="unit_detail_developer_today">سعر المطور النهارده</string>
     <string name="unit_detail_amount">%1$s ج.م</string>
     <string name="unit_detail_savings_note_discount">التوفير شامل خصم صاحب الوحدة (%1$s).</string>
-    <string name="unit_detail_savings_note_fee">وبعد خصم عمولتنا (&#x2066;%1$s%%&#x2069; من سعر الوحدة).</string>
+    <string name="unit_detail_savings_note_fee">وبعد خصم عمولتنا (&#x2066;%1$s%%&#x2069; من إجمالي قيمة الوحدة طبقًا للعقد).</string>
     <string name="unit_detail_savings_note_estimate">سعر المطور النهارده تقديري وقت نشر الإعلان.</string>
     <string name="unit_detail_left_to_developer">باقي للمطور</string>
     <string name="unit_detail_contract_price">سعر العقد</string>
