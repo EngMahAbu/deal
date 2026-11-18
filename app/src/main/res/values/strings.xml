@@ -894,6 +894,9 @@
     <string name="compare_floating_pill">قارن (%1$d)</string>
     <string name="compare_title">مقارنة الوحدات</string>
     <string name="compare_subtitle">قارن بين مواصفات وأسعار الوحدات جنباً إلى جنب</string>
+    <string name="compare_header_title">مقارنة وحداتك المختارة</string>
+    <string name="compare_header_subtitle">مقارنة الوحدات التي اخترتها بنفسك وجهاً لوجه حتى 4 وحدات (الأفضل في كل معيار متعلّم بالأخضر).</string>
+    <string name="compare_add_unit_action">أضف وحدة للمقارنة</string>
     <string name="compare_empty_title">قائمة المقارنة فارغة</string>
     <string name="compare_empty_subtitle">تظهر هنا الوحدات التي تضيفها أنت بنفسك للمقارنة. اضغط على زر (أضف للمقارنة) على أي وحدة لإضافتها ومقارنتها جنباً إلى جنب (حتى 4 وحدات).</string>
     <string name="compare_browse_action">تصفّح الوحدات لإضافتها</string>
@@ -907,6 +910,10 @@
     <string name="compare_already_added">مضافة بالفعل</string>
     <string name="compare_max_reached">الحد الأقصى للمقارنة 4 وحدات</string>
     <string name="compare_specs_header">المواصفات والأسعار</string>
+    <string name="compare_group_financials">الماليات والأقساط</string>
+    <string name="compare_group_specs">المواصفات والمساحة</string>
+    <string name="compare_group_verification">التدقيق والشروط</string>
+    <string name="compare_view_unit">عرض الوحدة</string>
     <string name="unit_detail_compare">قارن</string>
     <string name="unit_detail_compared">في المقارنة</string>
     <string name="account_offers_title">العروض والتفاوض</string>

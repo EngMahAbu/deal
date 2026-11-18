@@ -105,13 +105,7 @@ fun CompareContent(
             .background(colors.paper)
     ) {
         CenterAlignedTopAppBar(
-            title = {
-                Text(
-                    stringResource(R.string.compare_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-            },
+            title = {},
             navigationIcon = {
                 IconButton(onClick = onClose) {
                     Icon(
@@ -121,29 +115,7 @@ fun CompareContent(
                     )
                 }
             },
-            actions = {
-                if (state.units.isNotEmpty()) {
-                    if (state.units.size < CompareRepository.MAX_COMPARE_UNITS) {
-                        TextButton(onClick = { onIntent(CompareIntent.OpenAddSheet) }) {
-                            Text(
-                                stringResource(R.string.compare_add_unit),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.brand
-                            )
-                        }
-                    }
-                    TextButton(onClick = { onIntent(CompareIntent.ClearAll) }) {
-                        Text(
-                            stringResource(R.string.compare_clear_all),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.danger
-                        )
-                    }
-                }
-            },
-            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = colors.paper,
                 titleContentColor = colors.ink
             )
@@ -165,7 +137,8 @@ fun CompareContent(
                 units = state.units,
                 onRemoveUnit = { onIntent(CompareIntent.RemoveUnit(it)) },
                 onOpenUnit = { onIntent(CompareIntent.UnitClicked(it)) },
-                onAddUnitClick = { onIntent(CompareIntent.OpenAddSheet) }
+                onAddUnitClick = { onIntent(CompareIntent.OpenAddSheet) },
+                onClearAll = { onIntent(CompareIntent.ClearAll) }
             )
         }
     }

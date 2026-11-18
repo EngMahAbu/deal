@@ -3,7 +3,6 @@ package com.korashigroup.deal.feature.comparisons.ui.custom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,17 +22,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,19 +41,17 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealRadius
-import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
+import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.ui.appLanguage
+import com.korashigroup.deal.core.util.formatNumber
+import com.korashigroup.deal.feature.comparisons.ui.ComparisonCategory
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonRow
 import com.korashigroup.deal.feature.comparisons.ui.bestIndex
 import com.korashigroup.deal.feature.comparisons.ui.comparisonRows
 
-private val LabelColumnWidth = 115.dp
-private val UnitColumnWidth = 175.dp
-private val HeaderHeight = 224.dp
-private val MetricRowHeight = 64.dp
 private const val THUMBNAIL_RATIO = 1.7f
 
 @Composable
@@ -65,78 +60,70 @@ internal fun CompareTable(
     onRemoveUnit: (String) -> Unit,
     onOpenUnit: (String) -> Unit,
     onAddUnitClick: () -> Unit,
+    onClearAll: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
     val rows = comparisonRows()
     val verticalScroll = rememberScrollState()
-    val horizontalScroll = rememberScrollState()
 
-    // Precalculate best indices for each row
-    val bestMap = rows.mapIndexed { index, row ->
-        index to row.score?.let { score -> bestIndex(units.map(score), row.higherIsBetter) }
-    }.toMap()
+    val bestMap = remember(units, rows) {
+        rows.mapIndexed { index, row ->
+            index to row.score?.let { score -> bestIndex(units.map(score), row.higherIsBetter) }
+        }.toMap()
+    }
+
+    val categories = remember {
+        listOf(
+            ComparisonCategory.Financials,
+            ComparisonCategory.Specs,
+            ComparisonCategory.Verification
+        )
+    }
+
+    val rowsByCategory = remember(rows) {
+        rows.mapIndexed { index, row -> index to row }
+            .groupBy { (_, row) -> row.category }
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(verticalScroll)
+            .padding(bottom = DealSpacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
     ) {
-        Row(
+        CompareHeaderSection(
+            unitsCount = units.size,
+            maxUnits = CompareRepository.MAX_COMPARE_UNITS,
+            onAddUnit = onAddUnitClick,
+            onClearAll = onClearAll
+        )
+
+        HorizontalDivider(color = colors.line)
+
+        ComparedUnitsOverview(
+            units = units,
+            onRemoveUnit = onRemoveUnit,
+            onOpenUnit = onOpenUnit,
+            onAddUnitClick = onAddUnitClick
+        )
+
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = DealSpacing.sm)
+                .padding(horizontal = DealSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
-            // Pinned label column
-            Column(
-                modifier = Modifier
-                    .width(LabelColumnWidth)
-                    .background(colors.surface)
-            ) {
-                // Header space for labels column
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(HeaderHeight)
-                        .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.md),
-                    contentAlignment = Alignment.BottomStart
-                ) {
-                    Text(
-                        stringResource(R.string.compare_specs_header),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.inkSoft
+            categories.forEach { category ->
+                val categoryRows = rowsByCategory[category].orEmpty()
+                if (categoryRows.isNotEmpty()) {
+                    CategorySpecCard(
+                        category = category,
+                        rows = categoryRows,
+                        units = units,
+                        bestMap = bestMap
                     )
-                }
-                HorizontalDivider(color = colors.lineStrong)
-
-                // Metric label cells
-                rows.forEach { row ->
-                    LabelCell(row)
-                    HorizontalDivider(color = colors.line)
-                }
-            }
-
-            // Horizontally scrollable unit columns
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .horizontalScroll(horizontalScroll)
-            ) {
-                units.forEachIndexed { unitIndex, unit ->
-                    UnitColumn(
-                        number = unitIndex + 1,
-                        unit = unit,
-                        rows = rows,
-                        unitIndex = unitIndex,
-                        bestMap = bestMap,
-                        onRemove = { onRemoveUnit(unit.id) },
-                        onOpen = { onOpenUnit(unit.id) }
-                    )
-                }
-
-                if (units.size < CompareRepository.MAX_COMPARE_UNITS) {
-                    AddUnitSlotColumn(onClick = onAddUnitClick)
                 }
             }
         }
@@ -144,40 +131,41 @@ internal fun CompareTable(
 }
 
 @Composable
-private fun LabelCell(row: ComparisonRow, modifier: Modifier = Modifier) {
-    val colors = DealTheme.colors
+private fun ComparedUnitsOverview(
+    units: List<UnitListing>,
+    onRemoveUnit: (String) -> Unit,
+    onOpenUnit: (String) -> Unit,
+    onAddUnitClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val scrollState = rememberScrollState()
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(MetricRowHeight)
-            .padding(horizontal = DealSpacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+            .horizontalScroll(scrollState)
+            .padding(horizontal = DealSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        Icon(
-            row.icon,
-            contentDescription = null,
-            tint = colors.inkSoft,
-            modifier = Modifier.size(DealSize.iconSmall)
-        )
-        Text(
-            stringResource(row.label),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Medium,
-            color = colors.inkSoft,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
+        units.forEachIndexed { index, unit ->
+            ComparedUnitCard(
+                number = index + 1,
+                unit = unit,
+                onRemove = { onRemoveUnit(unit.id) },
+                onOpen = { onOpenUnit(unit.id) }
+            )
+        }
+
+        if (units.size < CompareRepository.MAX_COMPARE_UNITS) {
+            AddUnitSlotCard(onClick = onAddUnitClick)
+        }
     }
 }
 
 @Composable
-private fun UnitColumn(
+private fun ComparedUnitCard(
     number: Int,
     unit: UnitListing,
-    rows: List<ComparisonRow>,
-    unitIndex: Int,
-    bestMap: Map<Int, Int?>,
     onRemove: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier
@@ -185,20 +173,15 @@ private fun UnitColumn(
     val colors = DealTheme.colors
     val language = appLanguage()
 
-    Column(
-        modifier = modifier
-            .width(UnitColumnWidth)
-            .border(BorderStroke(DealSize.border, colors.line))
-            .background(colors.paper)
+    Surface(
+        modifier = modifier.width(190.dp),
+        shape = RoundedCornerShape(DealRadius.lg),
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.line)
     ) {
-        // Unit Header Card
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(HeaderHeight)
-                .background(colors.surface)
-                .padding(DealSpacing.sm),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+            modifier = Modifier.padding(DealSpacing.sm),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 AsyncImage(
@@ -212,7 +195,6 @@ private fun UnitColumn(
                         .background(colors.brandSoft)
                 )
 
-                // Number circle badge
                 Surface(
                     shape = CircleShape,
                     color = colors.brand,
@@ -223,7 +205,7 @@ private fun UnitColumn(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            number.toString(),
+                            text = number.toString(),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = colors.onBrand
@@ -231,11 +213,10 @@ private fun UnitColumn(
                     }
                 }
 
-                // Remove X button
                 Surface(
                     onClick = onRemove,
                     shape = CircleShape,
-                    color = colors.brandInk.copy(alpha = 0.6f),
+                    color = colors.brandInk.copy(alpha = 0.65f),
                     contentColor = colors.onBrand,
                     modifier = Modifier
                         .padding(DealSpacing.xs)
@@ -253,7 +234,7 @@ private fun UnitColumn(
             }
 
             Text(
-                unit.compound.get(language),
+                text = unit.compound.get(language),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.ink,
@@ -261,85 +242,146 @@ private fun UnitColumn(
                 overflow = TextOverflow.Ellipsis
             )
 
+            val displayCode = unit.verification.code?.takeIf { it.isNotBlank() } ?: unit.publicCode
             Text(
-                unit.developer.get(language),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                text = displayCode,
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.inkSoft,
+                maxLines = 1
             )
 
-            Spacer(Modifier.weight(1f))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(DealRadius.sm))
-                    .clickable(role = Role.Button, onClick = onOpen)
-                    .padding(vertical = DealSpacing.xxs),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-            ) {
-                Text(
-                    stringResource(R.string.comparisons_view_unit),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.brand
-                )
-                Icon(
-                    DealIcons.ArrowForward,
-                    contentDescription = null,
-                    tint = colors.brand,
-                    modifier = Modifier.size(DealSize.iconSmall)
-                )
-            }
-        }
-
-        HorizontalDivider(color = colors.lineStrong)
-
-        // Metric cells
-        rows.forEachIndexed { rowIndex, row ->
-            val isBest = bestMap[rowIndex] == unitIndex
-            UnitValueCell(
-                value = row.value(unit),
-                isBest = isBest
+            Text(
+                text = stringResource(R.string.comparisons_money, formatNumber(unit.cashRequired)),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = colors.brand
             )
-            HorizontalDivider(color = colors.line)
-        }
-    }
-}
 
-@Composable
-private fun UnitValueCell(value: String, isBest: Boolean, modifier: Modifier = Modifier) {
-    val colors = DealTheme.colors
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(MetricRowHeight)
-            .padding(horizontal = DealSpacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-    ) {
-        Text(
-            value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (isBest) FontWeight.Bold else FontWeight.Normal,
-            color = if (isBest) colors.success else colors.ink,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
-        if (isBest) {
             Surface(
-                shape = RoundedCornerShape(DealRadius.pill),
-                color = colors.successSoft,
-                contentColor = colors.success
+                onClick = onOpen,
+                shape = RoundedCornerShape(DealRadius.md),
+                color = colors.brand,
+                contentColor = colors.onBrand,
+                modifier = Modifier.fillMaxWidth()
             ) {
+                Box(
+                    modifier = Modifier.padding(vertical = DealSpacing.xs),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.compare_view_unit),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddUnitSlotCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+
+    Surface(
+        onClick = onClick,
+        modifier = modifier
+            .width(160.dp)
+            .height(230.dp),
+        shape = RoundedCornerShape(DealRadius.lg),
+        color = colors.brandSoft.copy(alpha = 0.25f),
+        border = BorderStroke(1.dp, colors.brandSoft)
+    ) {
+        Column(
+            modifier = Modifier.padding(DealSpacing.md),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(colors.brandSoft),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    DealIcons.Plus,
+                    contentDescription = stringResource(R.string.compare_add_unit_slot),
+                    tint = colors.brand,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+            Spacer(Modifier.height(DealSpacing.sm))
+            Text(
+                text = stringResource(R.string.compare_add_unit_slot),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.brand,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+@Composable
+private fun CategorySpecCard(
+    category: ComparisonCategory,
+    rows: List<Pair<Int, ComparisonRow>>,
+    units: List<UnitListing>,
+    bestMap: Map<Int, Int?>,
+    modifier: Modifier = Modifier
+) {
+    val colors = DealTheme.colors
+    val language = appLanguage()
+
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(DealRadius.xl),
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.line)
+    ) {
+        Column(
+            modifier = Modifier.padding(DealSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(DealRadius.md))
+                        .background(colors.brand.copy(alpha = 0.1f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        category.icon(),
+                        contentDescription = null,
+                        tint = colors.brand,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
                 Text(
-                    stringResource(R.string.comparisons_best),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = DealSpacing.xs, vertical = 2.dp)
+                    text = stringResource(category.titleRes),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.ink
+                )
+            }
+
+            HorizontalDivider(color = colors.line)
+
+            rows.forEachIndexed { idx, (rowIndex, row) ->
+                if (idx > 0) {
+                    HorizontalDivider(color = colors.line.copy(alpha = 0.5f))
+                }
+                SpecMetricBlock(
+                    row = row,
+                    rowIndex = rowIndex,
+                    units = units,
+                    bestUnitIndex = bestMap[rowIndex],
+                    language = language
                 )
             }
         }
@@ -347,43 +389,250 @@ private fun UnitValueCell(value: String, isBest: Boolean, modifier: Modifier = M
 }
 
 @Composable
-private fun AddUnitSlotColumn(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun SpecMetricBlock(
+    row: ComparisonRow,
+    rowIndex: Int,
+    units: List<UnitListing>,
+    bestUnitIndex: Int?,
+    language: String,
+    modifier: Modifier = Modifier
+) {
     val colors = DealTheme.colors
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+        ) {
+            Icon(
+                row.icon,
+                contentDescription = null,
+                tint = colors.inkSoft,
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = stringResource(row.label),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+        }
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+        ) {
+            units.forEachIndexed { unitIndex, unit ->
+                val isBest = (bestUnitIndex == unitIndex)
+
+                val backgroundColor = if (isBest) {
+                    colors.success.copy(alpha = 0.08f)
+                } else {
+                    colors.paper
+                }
+
+                val borderColor = if (isBest) {
+                    colors.success.copy(alpha = 0.35f)
+                } else {
+                    colors.line
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(DealRadius.md))
+                        .background(backgroundColor)
+                        .border(BorderStroke(1.dp, borderColor), RoundedCornerShape(DealRadius.md))
+                        .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f, fill = false),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = if (isBest) colors.success else colors.brandSoft,
+                            modifier = Modifier.size(18.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = (unitIndex + 1).toString(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (isBest) colors.onBrand else colors.brand
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = unit.compound.get(language),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = if (isBest) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isBest) colors.success else colors.ink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                    ) {
+                        Text(
+                            text = row.value(unit),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isBest) colors.success else colors.ink
+                        )
+
+                        if (isBest) {
+                            Surface(
+                                shape = RoundedCornerShape(DealRadius.sm),
+                                color = colors.success,
+                                contentColor = colors.onBrand
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(
+                                        horizontal = 4.dp,
+                                        vertical = 2.dp
+                                    ),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                ) {
+                                    Icon(
+                                        DealIcons.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(10.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.home_compare_best_short),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun CompareHeaderSection(
+    unitsCount: Int,
+    maxUnits: Int,
+    onAddUnit: () -> Unit,
+    onClearAll: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = DealTheme.colors
+
     Column(
         modifier = modifier
-            .width(UnitColumnWidth)
-            .height(HeaderHeight)
-            .padding(DealSpacing.sm)
-            .clip(RoundedCornerShape(DealRadius.lg))
-            .border(
-                BorderStroke(DealSize.border, colors.brandSoft),
-                RoundedCornerShape(DealRadius.lg)
-            )
-            .background(colors.brandSoft.copy(alpha = 0.3f))
-            .clickable(role = Role.Button, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .fillMaxWidth()
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        Icon(
-            DealIcons.PlusCircle,
-            contentDescription = stringResource(R.string.compare_add_unit_slot),
-            tint = colors.brand,
-            modifier = Modifier.size(DealSize.iconLarge)
-        )
-        Spacer(Modifier.height(DealSpacing.sm))
-        Text(
-            stringResource(R.string.compare_add_unit_slot),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.brand,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            stringResource(R.string.compare_max_reached),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.muted,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = DealSpacing.xs)
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.md),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(DealRadius.lg))
+                    .background(colors.brand.copy(alpha = 0.1f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    DealIcons.Scale,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.compare_header_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colors.ink
+                )
+                Text(
+                    text = stringResource(R.string.compare_header_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSoft
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (unitsCount < maxUnits) {
+                Surface(
+                    onClick = onAddUnit,
+                    shape = RoundedCornerShape(DealRadius.md),
+                    color = colors.brand,
+                    contentColor = colors.onBrand
+                ) {
+                    Row(
+                        modifier = Modifier.padding(
+                            horizontal = DealSpacing.md,
+                            vertical = DealSpacing.sm
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                    ) {
+                        Icon(
+                            DealIcons.Plus,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.compare_add_unit_action),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
+            Surface(
+                onClick = onClearAll,
+                shape = RoundedCornerShape(DealRadius.md),
+                color = colors.accent,
+                contentColor = colors.onBrand
+            ) {
+                Row(
+                    modifier = Modifier.padding(
+                        horizontal = DealSpacing.md,
+                        vertical = DealSpacing.sm
+                    ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.compare_clear_all),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
     }
 }

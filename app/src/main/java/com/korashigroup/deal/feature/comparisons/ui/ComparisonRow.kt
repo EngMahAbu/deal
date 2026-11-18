@@ -16,6 +16,15 @@ import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.util.formatNumber
 import kotlin.math.roundToLong
 
+enum class ComparisonCategory(
+    @StringRes val titleRes: Int,
+    val icon: @Composable () -> ImageVector
+) {
+    Financials(R.string.compare_group_financials, { DealIcons.Banknote }),
+    Specs(R.string.compare_group_specs, { DealIcons.Ruler }),
+    Verification(R.string.compare_group_verification, { DealIcons.ShieldCheck })
+}
+
 enum class ComparisonRowType {
     CashNow,
     MonthlyInstallment,
@@ -32,6 +41,25 @@ enum class ComparisonRowType {
     TransferFeePolicy
 }
 
+val ComparisonRowType.category: ComparisonCategory
+    get() = when (this) {
+        ComparisonRowType.CashNow,
+        ComparisonRowType.MonthlyInstallment,
+        ComparisonRowType.RemainingDeveloper,
+        ComparisonRowType.ContractPrice,
+        ComparisonRowType.PricePerM2,
+        ComparisonRowType.Saving -> ComparisonCategory.Financials
+
+        ComparisonRowType.Area,
+        ComparisonRowType.Rooms,
+        ComparisonRowType.Delivery,
+        ComparisonRowType.Finishing -> ComparisonCategory.Specs
+
+        ComparisonRowType.ContractVerified,
+        ComparisonRowType.NoLatePenalties,
+        ComparisonRowType.TransferFeePolicy -> ComparisonCategory.Verification
+    }
+
 /**
  * One row of the comparison table: type, label, icon, value formatter, optional scoring logic to determine
  * the "Best" cell, and whether higher is better.
@@ -43,7 +71,9 @@ internal class ComparisonRow(
     val value: @Composable (UnitListing) -> String,
     val score: ((UnitListing) -> Long)? = null,
     val higherIsBetter: Boolean = false
-)
+) {
+    val category: ComparisonCategory get() = type.category
+}
 
 private const val YEAR_LENGTH = 4
 

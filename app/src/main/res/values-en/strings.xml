@@ -890,6 +890,9 @@
     <string name="compare_floating_pill">Compare (%1$d)</string>
     <string name="compare_title">Compare units</string>
     <string name="compare_subtitle">Compare specs and prices side by side</string>
+    <string name="compare_header_title">My Unit Comparison</string>
+    <string name="compare_header_subtitle">Side-by-side comparison of your selected units (up to 4 units).</string>
+    <string name="compare_add_unit_action">Add Unit to Compare</string>
     <string name="compare_empty_title">Your compare list is empty</string>
     <string name="compare_empty_subtitle">Only units you explicitly choose to compare will appear here. Tap "Add to compare" on any unit to compare up to 4 units side by side.</string>
     <string name="compare_browse_action">Browse units to compare</string>
@@ -903,6 +906,10 @@
     <string name="compare_already_added">Already added</string>
     <string name="compare_max_reached">Maximum 4 units can be compared</string>
     <string name="compare_specs_header">Specs and prices</string>
+    <string name="compare_group_financials">Financials &amp; Installments</string>
+    <string name="compare_group_specs">Specs &amp; Space</string>
+    <string name="compare_group_verification">Verification &amp; Terms</string>
+    <string name="compare_view_unit">View Unit</string>
     <string name="unit_detail_compare">Compare</string>
     <string name="unit_detail_compared">Comparing</string>
     <string name="account_offers_title">Offers</string>

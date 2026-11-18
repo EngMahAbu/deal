@@ -17,6 +17,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_home)
     val Search: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_search)
+    val Plus: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_plus)
     val PlusCircle: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_plus_circle)
     val MessageSquare: ImageVector
