@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.swap.ui
 
+import androidx.annotation.StringRes
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.model.UnitListing
@@ -21,6 +22,7 @@ data class SwapState(
     val types: List<LocalizedText> = emptyList(),
     val matches: List<SwapMatch> = emptyList(),
     val savedIds: Set<String> = emptySet(),
+    val compareIds: Set<String> = emptySet(),
     /** The "Request the swap" sheet while open. */
     val request: SwapRequestForm? = null,
     /** The unit just requested: "Swap request received" replaces the tab until Keep browsing. */
@@ -70,6 +72,8 @@ sealed interface SwapIntent {
 
     data class FavouriteClicked(val unitId: String) : SwapIntent
 
+    data class CompareClicked(val unitId: String) : SwapIntent
+
     /** "WhatsApp us" when nothing matches, and "In a hurry? WhatsApp us" after a request. */
     data object WhatsAppClicked : SwapIntent
 
@@ -93,4 +97,6 @@ sealed interface SwapEffect {
     data object OpenLogin : SwapEffect
 
     data object OpenWhatsApp : SwapEffect
+
+    data class ShowToast(@StringRes val messageRes: Int) : SwapEffect
 }

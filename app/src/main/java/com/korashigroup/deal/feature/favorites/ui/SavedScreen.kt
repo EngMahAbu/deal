@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.favorites.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -67,6 +68,7 @@ fun SavedScreen(
     viewModel: SavedViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onIntent(SavedIntent.Refresh) }
@@ -79,6 +81,12 @@ fun SavedScreen(
             SavedEffect.UnsaveFailed -> snackbarHostState.showSnackbar(
                 resources.getString(R.string.saved_unsave_failed)
             )
+
+            is SavedEffect.ShowToast -> Toast.makeText(
+                context,
+                effect.messageRes,
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
     Box(Modifier.fillMaxSize()) {
@@ -153,6 +161,8 @@ fun SavedContent(
                         onClick = { onIntent(SavedIntent.UnitClicked(unit.id)) },
                         onFavouriteClick = { onIntent(SavedIntent.UnsaveClicked(unit.id)) },
                         saved = true,
+                        onCompareClick = { onIntent(SavedIntent.CompareClicked(unit.id)) },
+                        isCompared = unit.id in state.compareIds,
                         modifier = page
                             .fillMaxWidth()
                             .animateItem()

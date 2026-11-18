@@ -365,6 +365,7 @@ internal fun SwapUnits(state: SwapState, onIntent: (SwapIntent) -> Unit) {
                         SwapUnit(
                             match = match,
                             saved = match.unit.id in state.savedIds,
+                            isCompared = match.unit.id in state.compareIds,
                             onIntent = onIntent
                         )
                     }
@@ -397,7 +398,12 @@ private fun CountLine(state: SwapState) {
 
 /** The unit card and, under it, what the owner wants and what the swap means for the user. */
 @Composable
-private fun SwapUnit(match: SwapMatch, saved: Boolean, onIntent: (SwapIntent) -> Unit) {
+private fun SwapUnit(
+    match: SwapMatch,
+    saved: Boolean,
+    isCompared: Boolean,
+    onIntent: (SwapIntent) -> Unit
+) {
     val unit = match.unit
     Column(
         Modifier.width(SwapCardWidth),
@@ -408,6 +414,8 @@ private fun SwapUnit(match: SwapMatch, saved: Boolean, onIntent: (SwapIntent) ->
             onClick = { onIntent(SwapIntent.UnitClicked(unit.id)) },
             onFavouriteClick = { onIntent(SwapIntent.FavouriteClicked(unit.id)) },
             saved = saved,
+            onCompareClick = { onIntent(SwapIntent.CompareClicked(unit.id)) },
+            isCompared = isCompared,
             // As on the website's swap cards: no seller-discount chip, and the price shown is what was paid.
             showDiscount = false
         )
