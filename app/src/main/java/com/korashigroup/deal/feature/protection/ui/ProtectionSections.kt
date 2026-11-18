@@ -410,12 +410,12 @@ internal fun goldenRules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_golden_zero_sell_text
         ),
         rule(
-            DealIcons.Building,
+            DealIcons.HandCoins,
             R.string.protection_golden_developer_title,
             R.string.protection_golden_dev_sell_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FileCheck2,
             R.string.protection_golden_writing_title,
             R.string.protection_golden_writing_sell_text
         )
@@ -517,27 +517,27 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_seller_review_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_seller_promise_title,
             R.string.protection_seller_promise_text
         ),
         Rule(
-            DealIcons.Receipt,
+            DealIcons.HandCoins,
             stringResource(R.string.protection_seller_tax_title),
             stringResource(R.string.protection_seller_tax_text, DEPOSIT_PERCENT.toString())
         ),
         rule(
-            DealIcons.Calendar,
+            DealIcons.Building,
             R.string.protection_seller_booking_title,
             R.string.protection_seller_booking_text
         ),
         rule(
-            DealIcons.Banknote,
+            DealIcons.Building,
             R.string.protection_seller_paid_title,
             R.string.protection_seller_paid_text
         ),
         rule(
-            DealIcons.MessageSquare,
+            DealIcons.MessageSquareHeart,
             R.string.protection_seller_advice_title,
             R.string.protection_seller_advice_text
         ),
@@ -669,7 +669,7 @@ internal fun transferDaySteps(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_day_seller_step2_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_day_seller_step3_title,
             R.string.protection_day_seller_step3_text
         ),

@@ -621,10 +621,10 @@
     <!-- Your protection, upgraded to 3 tabs (Buy, Sell, Swap) matching website component x5. -->
     <string name="action_close">Close</string>
     <string name="protection_title">Rights &amp; duties</string>
-    <string name="protection_subtitle">Simple rules that protect the seller and the buyer. The full legal version is in the %1$s.</string>
-    <string name="protection_subtitle_buy">Simple rules that protect you when you buy a unit. The full legal version is in the %1$s.</string>
-    <string name="protection_subtitle_sell">Simple rules that protect you when you sell your unit. The full legal version is in the %1$s.</string>
-    <string name="protection_subtitle_swap">Simple rules that protect you when you swap your unit. The full legal version is in the %1$s.</string>
+    <string name="protection_subtitle">Simple rules that protect the seller and the buyer.</string>
+    <string name="protection_subtitle_buy">Simple rules that protect you when you buy a unit.</string>
+    <string name="protection_subtitle_sell">Simple rules that protect you when you sell your unit.</string>
+    <string name="protection_subtitle_swap">Simple rules that protect you when you swap your unit.</string>
     <string name="protection_terms_link">Terms &amp; Conditions</string>
 
     <!-- Top 3 Tabs -->

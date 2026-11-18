@@ -624,10 +624,10 @@
     <!-- Your protection (ضمان حقك), upgraded to 3 tabs (Buy, Sell, Swap) matching website component x5. -->
     <string name="action_close">إغلاق</string>
     <string name="protection_title">حقوقك والتزاماتك</string>
-    <string name="protection_subtitle">قواعد بسيطة بتحمي البايع والمشتري. النسخة القانونية الكاملة في %1$s.</string>
-    <string name="protection_subtitle_buy">قواعد بسيطة بتحميك وانت بتشتري وحدة. النسخة القانونية الكاملة في %1$s.</string>
-    <string name="protection_subtitle_sell">قواعد بسيطة بتحميك وانت بتبيع وحدتك. النسخة القانونية الكاملة في %1$s.</string>
-    <string name="protection_subtitle_swap">قواعد بسيطة بتحميك وانت بتبدّل وحدتك. النسخة القانونية الكاملة في %1$s.</string>
+    <string name="protection_subtitle">قواعد بسيطة بتحمي البايع والمشتري.</string>
+    <string name="protection_subtitle_buy">قواعد بسيطة بتحميك وانت بتشتري وحدة.</string>
+    <string name="protection_subtitle_sell">قواعد بسيطة بتحميك وانت بتبيع وحدتك.</string>
+    <string name="protection_subtitle_swap">قواعد بسيطة بتحميك وانت بتبدّل وحدتك.</string>
     <string name="protection_terms_link">الشروط والأحكام</string>
 
     <!-- Top 3 Tabs -->

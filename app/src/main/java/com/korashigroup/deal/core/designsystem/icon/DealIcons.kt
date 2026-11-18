@@ -227,4 +227,10 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_upload)
     val ScrollText: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_scroll_text)
+    val FileCheck2: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_check_2)
+    val MessageSquareHeart: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_message_square_heart)
+    val KeyRound: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_key_round)
 }
