@@ -153,6 +153,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_hand_coins)
     val ArrowDownRight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_down_right)
+    val Radar: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_radar)
     val Star: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_star)
     val Building: ImageVector
