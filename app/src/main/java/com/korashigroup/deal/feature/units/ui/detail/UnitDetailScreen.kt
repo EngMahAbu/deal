@@ -76,7 +76,9 @@ fun UnitDetailScreen(
     onOpenUnit: (String) -> Unit,
     onOpenVerify: (String?) -> Unit,
     onOpenSell: () -> Unit,
-    onOpenOffers: () -> Unit,
+    onOpenOffers: () -> Unit = {},
+    onOpenCompare: () -> Unit = {},
+    onOpenBuyerRules: () -> Unit = {},
     onOpenLogin: () -> Unit,
     onOpenThanks: (inquiryId: Int, unitCode: String?) -> Unit = { _, _ -> },
     offerPanel: @Composable (Modifier) -> Unit = {},
@@ -97,6 +99,10 @@ fun UnitDetailScreen(
             UnitDetailEffect.OpenSell -> onOpenSell()
 
             UnitDetailEffect.OpenOffers -> onOpenOffers()
+
+            UnitDetailEffect.OpenCompare -> onOpenCompare()
+
+            UnitDetailEffect.OpenBuyerRules -> onOpenBuyerRules()
 
             is UnitDetailEffect.OpenWhatsApp -> {
                 val message = if (effect.viewing) {
@@ -231,10 +237,17 @@ private fun UnitDetailBody(
         OwnUnitLink(onClick = { onIntent(UnitDetailIntent.OwnUnitClicked) }, modifier = page)
         TheNumbersCard(unit, page)
         SavingsCard(unit, page)
-        ChecksAndPlanCard(unit, page)
-        DuesCard(unit, page)
+        WeveCheckedCard(unit, page)
+        PaymentPlanCard(unit, page)
+        DuesCard(unit, onIntent, page)
         AboutSection(unit, page)
-        OffersRow(onClick = { onIntent(UnitDetailIntent.OffersClicked) }, modifier = page)
+        CompareProjectBanner(
+            unit = unit,
+            otherUnitsCount = state.projectOtherUnitsCount,
+            lowestCash = state.projectLowestCash,
+            onCompareClick = { onIntent(UnitDetailIntent.CompareProjectClicked) },
+            modifier = page
+        )
         SimilarUnits(state.similar, state.savedIds, state.compareIds, onIntent)
         // Room for the floating support buttons over the last section.
         Spacer(Modifier.height(DealSize.floatingButton + DealSpacing.lg))

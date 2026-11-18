@@ -27,6 +27,8 @@ data class UnitDetailState(
     val unit: UnitListing? = null,
     /** Empty until loaded, and when the API has none; the section is then hidden. */
     val similar: List<UnitListing> = emptyList(),
+    val projectOtherUnitsCount: Int = 0,
+    val projectLowestCash: Long = 0L,
     val photoIndex: Int = 0,
     /** The user's saved unit ids, for the Save pill and the similar cards' hearts. */
     val savedIds: Set<String> = emptySet(),
@@ -69,6 +71,10 @@ sealed interface UnitDetailIntent {
 
     data object OffersClicked : UnitDetailIntent
 
+    data object CompareProjectClicked : UnitDetailIntent
+
+    data object BuyerRulesClicked : UnitDetailIntent
+
     data class SimilarUnitClicked(val unitId: String) : UnitDetailIntent
 
     data class SimilarFavouriteClicked(val unitId: String) : UnitDetailIntent
@@ -85,6 +91,10 @@ sealed interface UnitDetailEffect {
     data object OpenSell : UnitDetailEffect
 
     data object OpenOffers : UnitDetailEffect
+
+    data object OpenCompare : UnitDetailEffect
+
+    data object OpenBuyerRules : UnitDetailEffect
 
     /** Opens the support WhatsApp chat about [unit]; [viewing] picks the "book a free viewing" message. */
     data class OpenWhatsApp(val unit: UnitListing, val viewing: Boolean) : UnitDetailEffect

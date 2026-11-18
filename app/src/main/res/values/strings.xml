@@ -558,7 +558,15 @@
     <string name="unit_detail_dues_seller_discount">خصم صاحبها</string>
     <string name="unit_detail_dues_swap">صاحبها يقبل يبدّلها بـ</string>
     <string name="unit_detail_dues_swap_any">أي وحدة مناسبة</string>
-    <string name="unit_detail_cash_two_payments">"الكاش على دفعتين: "</string>
+    <string name="unit_detail_dues_transfer_buyer">رسوم التنازل على المشتري — بتختلف حسب المطور</string>
+    <string name="unit_detail_dues_discount_format">%1$s أقل من اللي دفعه</string>
+    <string name="unit_detail_dues_note">تقدر تنسحب في أي وقت قبل توقيع عقد وعد البيع. رسوم التنازل عند المطور بيدفعها المشتري، وقيمتها بتختلف من مطور للتاني.</string>
+    <string name="unit_detail_read_buyer_rules">قبل ما تدفع أي حاجة، اقرا قواعد المشتري</string>
+    <string name="unit_detail_compare_project_title">فيه %1$s وحدات تانية %2$s</string>
+    <string name="unit_detail_compare_project_same">في نفس المشروع</string>
+    <string name="unit_detail_compare_project_subtitle">أقلهم كاش دلوقتي %1$s ج.م — الوحدة دي %2$s ج.م</string>
+    <string name="unit_detail_compare_project_action">قارن الوحدات</string>
+    <string name="unit_detail_cash_two_payments">الكاش على دفعتين: </string>
     <string name="unit_detail_about">عن الوحدة</string>
     <string name="unit_detail_offers">العروض والتفاوض</string>
     <string name="unit_detail_similar">وحدات شبهها</string>

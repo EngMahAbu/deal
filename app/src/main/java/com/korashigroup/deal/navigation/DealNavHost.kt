@@ -178,6 +178,8 @@ private fun NavGraphBuilder.details(
             onOpenVerify = { code -> navigate(VerifyUnitRoute(code)) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenOffers = { navigate(OffersRoute()) },
+            onOpenCompare = { navigate(CompareRoute) },
+            onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
             onOpenLogin = { navigate(AuthGraph) },
             onOpenThanks = { inquiryId, unitCode ->
                 navigate(
