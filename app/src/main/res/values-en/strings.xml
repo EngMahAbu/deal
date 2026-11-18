@@ -1791,7 +1791,7 @@
     <string name="contact_hours_label">Working hours</string>
     <string name="contact_hours_value">Every day, 10am–10pm</string>
     <string name="contact_who_we_are_label">Who we are</string>
-    <string name="contact_who_we_are_desc">DEAL is an Egyptian platform connecting owners who want out with buyers at old prices — or swappers.</string>
+    <string name="contact_who_we_are_desc">is an Egyptian platform connecting owners who want out with buyers at old prices — or swappers.</string>
     <string name="contact_more_about_us">More about us</string>
     <string name="contact_form_title">Send us a message</string>
     <string name="contact_form_subtitle">A specialist will get back to you shortly.</string>
@@ -1801,7 +1801,7 @@
     <string name="contact_topic_swap">I want to swap</string>
     <string name="contact_topic_other">Something else</string>
     <string name="contact_name_label">Your name</string>
-    <string name="contact_name_placeholder">Full name</string>
+    <string name="contact_name_placeholder"></string>
     <string name="contact_phone_label">Mobile (WhatsApp)</string>
     <string name="contact_phone_placeholder">01xxxxxxxxx</string>
     <string name="contact_message_label">Your message</string>
@@ -1811,8 +1811,10 @@
     <string name="contact_error_phone">A valid 11-digit Egyptian mobile</string>
     <string name="contact_error_message">Write your message</string>
     <string name="contact_error_general">Failed to send message, please try again.</string>
-    <string name="contact_submit_button">Send message</string>
+    <string name="contact_submit_button">Send</string>
     <string name="contact_submitting">Sending...</string>
+    <string name="contact_privacy_prefix">By sending you agree to the </string>
+    <string name="contact_privacy_link">Privacy policy</string>
     <string name="contact_success_title">Message received.</string>
     <string name="contact_success_subtitle">We\'ll get back to you soon — usually the same day.</string>
     <string name="contact_success_home">Home</string>

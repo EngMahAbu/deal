@@ -142,7 +142,8 @@ private fun NavGraphBuilder.details(
         ContactScreen(
             onBack = back,
             onOpenAbout = { navigate(AboutRoute) },
-            onOpenHome = { openTab(TopLevelDestination.Home) }
+            onOpenHome = { openTab(TopLevelDestination.Home) },
+            onOpenPrivacy = { navigate(TermsRoute) }
         )
     }
     composable<ProtectionRoute> {
