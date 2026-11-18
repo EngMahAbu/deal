@@ -56,7 +56,6 @@ fun CompareScreen(
     onClose: () -> Unit,
     onOpenUnit: (String) -> Unit,
     onOpenBuy: () -> Unit,
-    onOpenComparisons: () -> Unit = {},
     viewModel: CompareViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -79,7 +78,6 @@ fun CompareScreen(
     CompareContent(
         state = state,
         onClose = onClose,
-        onOpenComparisons = onOpenComparisons,
         onIntent = viewModel::onIntent
     )
 
@@ -96,7 +94,6 @@ fun CompareScreen(
 fun CompareContent(
     state: CompareState,
     onClose: () -> Unit,
-    onOpenComparisons: () -> Unit = {},
     onIntent: (CompareIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -161,8 +158,7 @@ fun CompareContent(
             )
 
             state.units.isEmpty() -> EmptyCompareState(
-                onBrowse = { onIntent(CompareIntent.BrowseClicked) },
-                onExploreMarket = onOpenComparisons
+                onBrowse = { onIntent(CompareIntent.BrowseClicked) }
             )
 
             else -> CompareTable(
@@ -176,11 +172,7 @@ fun CompareContent(
 }
 
 @Composable
-private fun EmptyCompareState(
-    onBrowse: () -> Unit,
-    onExploreMarket: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+private fun EmptyCompareState(onBrowse: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     Box(
         modifier = modifier
@@ -226,14 +218,6 @@ private fun EmptyCompareState(
                 onClick = onBrowse,
                 variant = DealButtonVariant.Primary,
                 leadingIcon = DealIcons.Search,
-                modifier = Modifier.fillMaxWidth()
-            )
-            DealButton(
-                text = stringResource(R.string.compare_explore_market),
-                onClick = onExploreMarket,
-                variant = DealButtonVariant.Accent,
-                leadingIcon = DealIcons.Sparkles,
-                trailingIcon = DealIcons.ArrowForward,
                 modifier = Modifier.fillMaxWidth()
             )
         }

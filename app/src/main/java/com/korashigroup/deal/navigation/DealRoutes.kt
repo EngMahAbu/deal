@@ -47,9 +47,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object MySellRequestsRoute
 
-// "Market comparisons", from the app drawer
-@Serializable data object ComparisonsRoute
-
 // Custom interactive unit comparison (Slice 7)
 @Serializable data object CompareRoute
 

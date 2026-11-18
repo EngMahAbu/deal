@@ -15,7 +15,6 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
-import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
 import com.korashigroup.deal.feature.comparisons.ui.custom.CompareScreen
 import com.korashigroup.deal.feature.contact.ui.ContactScreen
 import com.korashigroup.deal.feature.faq.ui.FaqScreen
@@ -237,20 +236,11 @@ private fun NavGraphBuilder.profileScreens(
         )
     }
     composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
-    composable<ComparisonsRoute> {
-        ComparisonsScreen(
-            onClose = back,
-            onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenCompare = { navigate(CompareRoute) }
-        )
-    }
     composable<CompareRoute> {
         CompareScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenComparisons = { navigate(ComparisonsRoute) }
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
         )
     }
     composable<FaqRoute> { FaqScreen(onClose = back) }
@@ -313,10 +303,8 @@ private fun NavDestination.toMenuItem(): MenuItem? {
         r.contains("BuyRoute") -> MenuItem.Buy
         r.contains("ProtectionRoute") -> MenuItem.Protection
         r.contains("ContactRoute") -> MenuItem.Contact
-        r.contains("ComparisonsRoute") -> MenuItem.Comparisons
         r.contains("FavouritesRoute") -> MenuItem.Saved
         r.contains("AccountRoute") || r.contains("MySellRequestsRoute") -> MenuItem.MyAccount
-        r.contains("OffersRoute") -> MenuItem.Offers
         r.contains("AboutRoute") -> MenuItem.About
         else -> null
     }
@@ -330,10 +318,8 @@ private fun NavHostController.openMenuItem(item: MenuItem, openTab: (TopLevelDes
         MenuItem.Buy -> openTab(TopLevelDestination.Buy)
         MenuItem.Protection -> navigate(ProtectionRoute(tab = "buy"))
         MenuItem.Contact -> navigate(ContactRoute)
-        MenuItem.Comparisons -> navigate(ComparisonsRoute)
         MenuItem.Saved -> navigate(FavouritesRoute)
         MenuItem.MyAccount -> openTab(TopLevelDestination.Account)
-        MenuItem.Offers -> navigate(OffersRoute())
         MenuItem.About -> navigate(AboutRoute)
     }
 }

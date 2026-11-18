@@ -371,10 +371,8 @@ private val MenuItem.label: Int
         MenuItem.Buy -> R.string.menu_buy
         MenuItem.Protection -> R.string.protection_title
         MenuItem.Contact -> R.string.menu_contact
-        MenuItem.Comparisons -> R.string.menu_market_comparisons
         MenuItem.Saved -> R.string.menu_saved
         MenuItem.MyAccount -> R.string.menu_my_account
-        MenuItem.Offers -> R.string.menu_offers
         MenuItem.About -> R.string.menu_about
     }
 
@@ -386,10 +384,8 @@ private val MenuItem.icon: ImageVector
         MenuItem.Buy -> DealIcons.Search
         MenuItem.Protection -> DealIcons.ShieldCheck
         MenuItem.Contact -> DealIcons.Phone
-        MenuItem.Comparisons -> DealIcons.Sparkles
         MenuItem.Saved -> DealIcons.Heart
         MenuItem.MyAccount -> DealIcons.ClipboardList
-        MenuItem.Offers -> DealIcons.HandCoins
         MenuItem.About -> DealIcons.Info
     }
 

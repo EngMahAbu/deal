@@ -847,7 +847,7 @@
     <string name="compare_title">Compare units</string>
     <string name="compare_subtitle">Compare specs and prices side by side</string>
     <string name="compare_empty_title">Your compare list is empty</string>
-    <string name="compare_empty_subtitle">Only units you explicitly choose to compare will appear here. Tap "Compare" on any unit to compare up to 4 units side by side, or explore curated market comparisons.</string>
+    <string name="compare_empty_subtitle">Only units you explicitly choose to compare will appear here. Tap "Add to compare" on any unit to compare up to 4 units side by side.</string>
     <string name="compare_browse_action">Browse units to compare</string>
     <string name="compare_explore_market">Explore Market Comparisons</string>
     <string name="compare_add_unit">Add unit</string>

@@ -49,8 +49,8 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.ui.appLanguage
-import com.korashigroup.deal.feature.comparisons.domain.bestIndex
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonRow
+import com.korashigroup.deal.feature.comparisons.ui.bestIndex
 import com.korashigroup.deal.feature.comparisons.ui.comparisonRows
 
 private val LabelColumnWidth = 115.dp

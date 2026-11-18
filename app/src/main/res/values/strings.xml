@@ -851,7 +851,7 @@
     <string name="compare_title">مقارنة الوحدات</string>
     <string name="compare_subtitle">قارن بين مواصفات وأسعار الوحدات جنباً إلى جنب</string>
     <string name="compare_empty_title">قائمة المقارنة فارغة</string>
-    <string name="compare_empty_subtitle">تظهر هنا الوحدات التي تضيفها أنت بنفسك للمقارنة. اضغط على أيقونة (قارن) على أي وحدة لإضافتها ومقارنتها جنباً إلى جنب (حتى 4 وحدات)، أو استكشف مقارنات السوق الجاهزة في صفحتها المستقلة.</string>
+    <string name="compare_empty_subtitle">تظهر هنا الوحدات التي تضيفها أنت بنفسك للمقارنة. اضغط على زر (أضف للمقارنة) على أي وحدة لإضافتها ومقارنتها جنباً إلى جنب (حتى 4 وحدات).</string>
     <string name="compare_browse_action">تصفّح الوحدات لإضافتها</string>
     <string name="compare_explore_market">استكشف مقارنات السوق الجاهزة</string>
     <string name="compare_add_unit">أضف وحدة</string>

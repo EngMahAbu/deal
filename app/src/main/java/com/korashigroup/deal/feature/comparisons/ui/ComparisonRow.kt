@@ -47,6 +47,16 @@ internal class ComparisonRow(
 
 private const val YEAR_LENGTH = 4
 
+/**
+ * Position of the one unit with the best score, for the "Best" pill. Null with fewer than two units or when the
+ * best score is shared, as on the website.
+ */
+fun bestIndex(scores: List<Long>, higherIsBetter: Boolean): Int? {
+    if (scores.size < 2) return null
+    val best = if (higherIsBetter) scores.max() else scores.min()
+    return if (scores.count { it == best } == 1) scores.indexOf(best) else null
+}
+
 @Composable
 internal fun comparisonRows(): List<ComparisonRow> = listOf(
     ComparisonRow(
