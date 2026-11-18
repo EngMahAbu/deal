@@ -21,6 +21,8 @@ sealed interface ProtectionIntent {
 sealed interface ProtectionEffect {
     data object ScrollToRules : ProtectionEffect
 
+    data class OpenPromise(val tab: ProtectionTab) : ProtectionEffect
+
     data object OpenTerms : ProtectionEffect
 
     data object OpenWhatsApp : ProtectionEffect

@@ -56,6 +56,9 @@ import kotlinx.serialization.Serializable
 // Home's Seller rules / Buyer rules / Swap rules open Your protection on that tab
 @Serializable data class ProtectionRoute(val buyer: Boolean = false, val tab: String? = null)
 
+// Promise of sale details (تفاصيل عقد وعد البيع, website component b5)
+@Serializable data class PromiseRoute(val tab: String? = null)
+
 // Unit verification by code (Slice 2)
 @Serializable data class VerifyUnitRoute(val code: String? = null)
 

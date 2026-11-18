@@ -28,7 +28,9 @@ class ProtectionViewModel @Inject constructor(savedStateHandle: SavedStateHandle
                 sendEffect(ProtectionEffect.ScrollToRules)
             }
 
-            ProtectionIntent.TermsClicked -> sendEffect(ProtectionEffect.OpenTerms)
+            ProtectionIntent.TermsClicked -> sendEffect(
+                ProtectionEffect.OpenPromise(currentState.tab)
+            )
 
             ProtectionIntent.WhatsAppClicked -> sendEffect(ProtectionEffect.OpenWhatsApp)
 

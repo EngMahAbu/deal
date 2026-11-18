@@ -55,6 +55,7 @@ fun ProtectionScreen(
     onOpenSell: () -> Unit,
     onOpenBuy: () -> Unit,
     onOpenSwap: () -> Unit,
+    onOpenPromise: (ProtectionTab) -> Unit = {},
     viewModel: ProtectionViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -66,6 +67,8 @@ fun ProtectionScreen(
             ProtectionEffect.ScrollToRules -> listState.animateScrollToItem(RULES_INDEX)
 
             ProtectionEffect.OpenTerms -> onOpenTerms()
+
+            is ProtectionEffect.OpenPromise -> onOpenPromise(effect.tab)
 
             ProtectionEffect.OpenWhatsApp ->
                 uriHandler.openUri(

@@ -29,6 +29,7 @@ import com.korashigroup.deal.feature.notifications.ui.NotificationsScreen
 import com.korashigroup.deal.feature.offers.ui.OffersScreen
 import com.korashigroup.deal.feature.offers.ui.unit.UnitOfferPanel
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
+import com.korashigroup.deal.feature.protection.ui.PromiseScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
 import com.korashigroup.deal.feature.sell.ui.request.SellRequestScreen
@@ -150,7 +151,14 @@ private fun NavGraphBuilder.details(
             onOpenTerms = { navigate(TermsRoute) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenSwap = { openTab(TopLevelDestination.Swap) }
+            onOpenSwap = { openTab(TopLevelDestination.Swap) },
+            onOpenPromise = { tab -> navigate(PromiseRoute(tab = tab.name.lowercase())) }
+        )
+    }
+    composable<PromiseRoute> {
+        PromiseScreen(
+            onClose = back,
+            onOpenRules = { tab -> navigate(ProtectionRoute(tab = tab.name.lowercase())) }
         )
     }
     composable<VerifyUnitRoute> {
