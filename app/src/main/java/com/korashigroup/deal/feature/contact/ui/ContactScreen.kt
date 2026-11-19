@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 fun ContactScreen(
     onBack: () -> Unit,
     onOpenAbout: () -> Unit,
-    onOpenHome: () -> Unit,
+    onOpenThanks: (inquiryId: Int) -> Unit,
     onOpenPrivacy: () -> Unit = {},
     viewModel: ContactViewModel = hiltViewModel()
 ) {
@@ -60,9 +60,7 @@ fun ContactScreen(
 
             ContactEffect.OpenAbout -> onOpenAbout()
 
-            ContactEffect.ShowSuccess -> {
-                coroutineScope.launch { scrollState.animateScrollTo(0) }
-            }
+            is ContactEffect.OpenThanks -> onOpenThanks(effect.inquiryId)
 
             is ContactEffect.ShowToast -> {
                 Toast.makeText(context, effect.messageRes, Toast.LENGTH_SHORT).show()
@@ -79,7 +77,6 @@ fun ContactScreen(
         onIntent = viewModel::onIntent,
         onBack = onBack,
         onOpenAbout = onOpenAbout,
-        onOpenHome = onOpenHome,
         onOpenPrivacy = onOpenPrivacy,
         scrollState = scrollState
     )
@@ -94,7 +91,6 @@ internal fun ContactContent(
     onIntent: (ContactIntent) -> Unit,
     onBack: () -> Unit,
     onOpenAbout: () -> Unit,
-    onOpenHome: () -> Unit,
     onOpenPrivacy: () -> Unit = {},
     modifier: Modifier = Modifier,
     scrollState: androidx.compose.foundation.ScrollState = rememberScrollState()
@@ -119,30 +115,23 @@ internal fun ContactContent(
                 ),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)
         ) {
-            if (state.sent) {
-                ContactSuccessSection(
-                    onOpenHome = onOpenHome,
-                    onWhatsAppClick = { onIntent(ContactIntent.WhatsAppClicked) }
-                )
-            } else {
-                ContactHeroSection()
+            ContactHeroSection()
 
-                ContactChannelsSection(
-                    onHotlineClick = { onIntent(ContactIntent.HotlineClicked) },
-                    onWhatsAppClick = { onIntent(ContactIntent.WhatsAppClicked) },
-                    onEmailClick = { onIntent(ContactIntent.EmailClicked) }
-                )
+            ContactChannelsSection(
+                onHotlineClick = { onIntent(ContactIntent.HotlineClicked) },
+                onWhatsAppClick = { onIntent(ContactIntent.WhatsAppClicked) },
+                onEmailClick = { onIntent(ContactIntent.EmailClicked) }
+            )
 
-                CompanyInfoCard(
-                    onAboutClick = onOpenAbout
-                )
+            CompanyInfoCard(
+                onAboutClick = onOpenAbout
+            )
 
-                ContactFormSection(
-                    state = state,
-                    onIntent = onIntent,
-                    onOpenPrivacy = onOpenPrivacy
-                )
-            }
+            ContactFormSection(
+                state = state,
+                onIntent = onIntent,
+                onOpenPrivacy = onOpenPrivacy
+            )
         }
     }
 }
@@ -169,8 +158,7 @@ private fun ContactContentPreview() {
             ),
             onIntent = {},
             onBack = {},
-            onOpenAbout = {},
-            onOpenHome = {}
+            onOpenAbout = {}
         )
     }
 }
@@ -189,22 +177,7 @@ private fun ContactValidationErrorsPreview() {
             ),
             onIntent = {},
             onBack = {},
-            onOpenAbout = {},
-            onOpenHome = {}
-        )
-    }
-}
-
-@DealPreviews
-@Composable
-private fun ContactSuccessPreview() {
-    DealPreviewSurface {
-        ContactContent(
-            state = ContactState(sent = true),
-            onIntent = {},
-            onBack = {},
-            onOpenAbout = {},
-            onOpenHome = {}
+            onOpenAbout = {}
         )
     }
 }

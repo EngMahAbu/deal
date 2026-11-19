@@ -22,7 +22,6 @@ data class StatementRequestState(
     val attachedFileName: String? = null,
     val attachment: StatementAttachment? = null,
     val isSubmitting: Boolean = false,
-    val submissionSuccess: Boolean = false,
     val validationErrors: List<Int> = emptyList(),
     val submitError: DataError? = null
 ) {
@@ -91,7 +90,6 @@ sealed interface StatementRequestIntent {
     data object LoginClicked : StatementRequestIntent
     data object ResetFormClicked : StatementRequestIntent
     data object WhatsAppClicked : StatementRequestIntent
-    data object ListUnitClicked : StatementRequestIntent
     data object DismissError : StatementRequestIntent
 }
 
@@ -100,9 +98,10 @@ sealed interface StatementRequestIntent {
  */
 sealed interface StatementRequestEffect {
     data object OpenLogin : StatementRequestEffect
-    data object ShowSuccess : StatementRequestEffect
+
+    /** The request was sent: open the shared confirmation, as the website's `#thanks/statement`. */
+    data class OpenThanks(val inquiryId: Int) : StatementRequestEffect
     data object ScrollToTop : StatementRequestEffect
     data class OpenWhatsApp(val url: String) : StatementRequestEffect
-    data object OpenSellTab : StatementRequestEffect
     data class ShowToast(val messageRes: Int) : StatementRequestEffect
 }

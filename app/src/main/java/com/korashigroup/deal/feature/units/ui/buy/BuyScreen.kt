@@ -103,6 +103,7 @@ fun BuyScreen(
     onOpenUnit: (String) -> Unit,
     onOpenSell: () -> Unit,
     onOpenLogin: () -> Unit,
+    onOpenAlertThanks: () -> Unit,
     viewModel: BuyViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -114,6 +115,8 @@ fun BuyScreen(
             BuyEffect.OpenLogin -> onOpenLogin()
 
             BuyEffect.OpenSell -> onOpenSell()
+
+            BuyEffect.OpenAlertThanks -> onOpenAlertThanks()
 
             is BuyEffect.ShowToast -> Toast.makeText(
                 context,
@@ -175,12 +178,10 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
                         SearchAlertCard(
                             phone = state.alertPhone,
                             isSubmitting = state.isSubmittingAlert,
-                            success = state.alertSuccess,
                             errorMessage = state.alertErrorRes?.let { stringResource(it) },
                             phoneError = state.alertPhoneErrorRes?.let { stringResource(it) },
                             onPhoneChange = { onIntent(BuyIntent.AlertPhoneChanged(it)) },
                             onSubmit = { onIntent(BuyIntent.SubmitAlertClicked) },
-                            onReset = { onIntent(BuyIntent.ResetAlert) },
                             modifier = Modifier
                                 .padding(horizontal = DealSpacing.lg)
                                 .padding(bottom = DealSpacing.xl)

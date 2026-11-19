@@ -67,11 +67,15 @@ import kotlinx.serialization.Serializable
 // Contact Us (Slice 5)
 @Serializable data object ContactRoute
 
-// Reusable thanks/confirmation screen (Slice 8)
+/**
+ * The confirmation after a request is sent (website `#thanks/:kind`). [kind] is a `ThanksKind.id`; [unitId] loads the
+ * unit card for a viewing or a swap. Ids are strings so the ViewModel reads them from the saved state as sent.
+ */
 @Serializable data class ThanksRoute(
     val kind: String = "viewing",
-    val inquiryId: Int? = null,
-    val referenceCode: String? = null
+    val inquiryId: String? = null,
+    val referenceCode: String? = null,
+    val unitId: String? = null
 )
 
 // Drawer's FAQ and About us (placeholders until their content and screenshots arrive)

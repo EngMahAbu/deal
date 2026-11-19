@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 fun StatementRequestScreen(
     onBack: () -> Unit,
     onOpenLogin: () -> Unit,
-    onOpenSellTab: () -> Unit,
+    onOpenThanks: (inquiryId: Int) -> Unit,
     viewModel: StatementRequestViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -78,17 +78,13 @@ fun StatementRequestScreen(
         when (effect) {
             StatementRequestEffect.OpenLogin -> onOpenLogin()
 
-            StatementRequestEffect.OpenSellTab -> onOpenSellTab()
+            is StatementRequestEffect.OpenThanks -> onOpenThanks(effect.inquiryId)
 
             is StatementRequestEffect.OpenWhatsApp -> {
                 runCatching { uriHandler.openUri(effect.url) }
             }
 
             StatementRequestEffect.ScrollToTop -> {
-                coroutineScope.launch { scrollState.animateScrollTo(0) }
-            }
-
-            StatementRequestEffect.ShowSuccess -> {
                 coroutineScope.launch { scrollState.animateScrollTo(0) }
             }
 
@@ -139,44 +135,35 @@ internal fun StatementRequestContent(
                 ),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)
         ) {
-            if (state.submissionSuccess) {
-                // Success screen matching web thanks/statement
-                StatementSuccessContent(
-                    onDone = onBack,
-                    onListUnit = { onIntent(StatementRequestIntent.ListUnitClicked) },
-                    onWhatsApp = { onIntent(StatementRequestIntent.WhatsAppClicked) }
+            // Top Hero Value Proposition
+            StatementHeaderSection()
+
+            // Live decision helper / penalty estimator
+            StatementEstimatorCard(state = state)
+
+            // What's in the statement?
+            StatementWhatIsInReportCard()
+
+            // Direct WhatsApp fallback
+            DealButton(
+                text = stringResource(R.string.statement_whatsapp_button),
+                onClick = { onIntent(StatementRequestIntent.WhatsAppClicked) },
+                variant = DealButtonVariant.Ghost,
+                leadingIcon = DealIcons.MessageCircle,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // Auth Gating card or 4-Step Form
+            if (state.user == null) {
+                StatementAuthGuardCard(
+                    onLoginClick = { onIntent(StatementRequestIntent.LoginClicked) }
                 )
             } else {
-                // Top Hero Value Proposition
-                StatementHeaderSection()
-
-                // Live decision helper / penalty estimator
-                StatementEstimatorCard(state = state)
-
-                // What's in the statement?
-                StatementWhatIsInReportCard()
-
-                // Direct WhatsApp fallback
-                DealButton(
-                    text = stringResource(R.string.statement_whatsapp_button),
-                    onClick = { onIntent(StatementRequestIntent.WhatsAppClicked) },
-                    variant = DealButtonVariant.Ghost,
-                    leadingIcon = DealIcons.MessageCircle,
-                    modifier = Modifier.fillMaxWidth()
+                StatementFormSection(
+                    state = state,
+                    onIntent = onIntent,
+                    onPickFile = onPickFile
                 )
-
-                // Auth Gating card or 4-Step Form
-                if (state.user == null) {
-                    StatementAuthGuardCard(
-                        onLoginClick = { onIntent(StatementRequestIntent.LoginClicked) }
-                    )
-                } else {
-                    StatementFormSection(
-                        state = state,
-                        onIntent = onIntent,
-                        onPickFile = onPickFile
-                    )
-                }
             }
         }
     }
@@ -215,19 +202,6 @@ private fun StatementRequestSignedOutPreview() {
     DealPreviewSurface {
         StatementRequestContent(
             state = StatementRequestState(user = null),
-            onIntent = {},
-            onBack = {},
-            onPickFile = {}
-        )
-    }
-}
-
-@DealPreviews
-@Composable
-private fun StatementRequestSuccessPreview() {
-    DealPreviewSurface {
-        StatementRequestContent(
-            state = StatementRequestState(submissionSuccess = true),
             onIntent = {},
             onBack = {},
             onPickFile = {}

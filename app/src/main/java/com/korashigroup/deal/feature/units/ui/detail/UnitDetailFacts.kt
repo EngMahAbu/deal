@@ -712,7 +712,7 @@ private fun CheckLine(ok: Boolean, text: String) {
 
 /** The backend sends the frequency in Arabic only; unknown values are shown as sent. */
 @Composable
-private fun frequencyLabel(frequency: String): String = when (frequency) {
+internal fun frequencyLabel(frequency: String): String = when (frequency) {
     "شهري" -> stringResource(R.string.unit_detail_freq_monthly)
     "ربع سنوي" -> stringResource(R.string.unit_detail_freq_quarterly)
     "نصف سنوي" -> stringResource(R.string.unit_detail_freq_semiannual)

@@ -103,10 +103,6 @@ class BuyViewModel @Inject constructor(
 
             BuyIntent.SubmitAlertClicked -> submitAlert()
 
-            BuyIntent.ResetAlert -> setState {
-                copy(alertSuccess = false, alertErrorRes = null, alertPhoneErrorRes = null)
-            }
-
             BuyIntent.DealsToggled -> updateFilters { copy(discounted = !discounted) }
 
             BuyIntent.ReadyNowToggled -> updateFilters {
@@ -374,7 +370,6 @@ class BuyViewModel @Inject constructor(
     private fun update(change: BuyState.() -> BuyState) {
         setState {
             change().copy(
-                alertSuccess = false,
                 alertErrorRes = null,
                 alertPhoneErrorRes = null
             )
@@ -410,12 +405,9 @@ class BuyViewModel @Inject constructor(
                 )
             )
             when (result) {
-                is ApiResult.Success -> setState {
-                    copy(
-                        isSubmittingAlert = false,
-                        alertSuccess = true,
-                        alertErrorRes = null
-                    )
+                is ApiResult.Success -> {
+                    setState { copy(isSubmittingAlert = false, alertErrorRes = null) }
+                    sendEffect(BuyEffect.OpenAlertThanks)
                 }
 
                 is ApiResult.Failure -> setState {

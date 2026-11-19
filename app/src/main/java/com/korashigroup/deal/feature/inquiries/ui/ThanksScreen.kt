@@ -2,14 +2,10 @@ package com.korashigroup.deal.feature.inquiries.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,15 +20,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
 import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
@@ -44,383 +44,274 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.ui.CollectEffects
+import com.korashigroup.deal.core.ui.unit.previewUnit
 import com.korashigroup.deal.core.util.SupportContacts
+import com.korashigroup.deal.feature.home.ui.HOME_CTA_IMAGE
 
-private val StepIconSize = DealSize.headerButton + DealSpacing.sm
+private val KeysImageHeight = 160.dp
 
-enum class ThanksKind(val id: String) {
-    VIEWING("viewing"),
-    STATEMENT("statement"),
-    SWAP("swap"),
-    SELL("sell"),
-    CONTACT("contact");
-
-    companion object {
-        fun fromId(id: String?): ThanksKind =
-            entries.firstOrNull { it.id.equals(id, ignoreCase = true) } ?: VIEWING
-    }
-}
-
-internal data class ThanksStepItem(val icon: ImageVector, val titleRes: Int, val descRes: Int)
-
+/**
+ * The confirmation after a request is sent, as the website's `#thanks/:kind` page (component `R5`): a check, a
+ * title and subtitle per kind, the kind's card, "What happens next", and the kind's buttons.
+ */
 @Composable
 fun ThanksScreen(
-    kind: ThanksKind,
-    inquiryId: Int?,
-    referenceCode: String?,
-    onDone: () -> Unit,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    onOpenBuy: () -> Unit,
+    onOpenSell: () -> Unit,
+    onOpenHome: () -> Unit,
+    onOpenSellRequests: () -> Unit,
+    onOpenSwap: () -> Unit,
+    onOpenUnit: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: ThanksViewModel = hiltViewModel()
 ) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
+    val whatsAppMessage = whatsAppMessage(state)
 
-    val titleRes = when (kind) {
-        ThanksKind.VIEWING -> R.string.thanks_title_viewing
-        ThanksKind.STATEMENT -> R.string.thanks_title_statement
-        ThanksKind.SWAP -> R.string.thanks_title_swap
-        ThanksKind.SELL -> R.string.thanks_title_sell
-        ThanksKind.CONTACT -> R.string.thanks_title_contact
-    }
+    CollectEffects(viewModel.effects) { effect ->
+        when (effect) {
+            ThanksEffect.OpenBuy -> onOpenBuy()
 
-    val subtitleRes = when (kind) {
-        ThanksKind.VIEWING -> R.string.thanks_subtitle_viewing
-        ThanksKind.STATEMENT -> R.string.thanks_subtitle_statement
-        ThanksKind.SWAP -> R.string.thanks_subtitle_swap
-        ThanksKind.SELL -> R.string.thanks_subtitle_sell
-        ThanksKind.CONTACT -> R.string.thanks_subtitle_contact
-    }
+            ThanksEffect.OpenSell -> onOpenSell()
 
-    val steps = when (kind) {
-        ThanksKind.VIEWING -> listOf(
-            ThanksStepItem(
-                DealIcons.Phone,
-                R.string.thanks_step_viewing_1_title,
-                R.string.thanks_step_viewing_1_desc
-            ),
-            ThanksStepItem(
-                DealIcons.CalendarPlus,
-                R.string.thanks_step_viewing_2_title,
-                R.string.thanks_step_viewing_2_desc
-            ),
-            ThanksStepItem(
-                DealIcons.BadgeCheck,
-                R.string.thanks_step_viewing_3_title,
-                R.string.thanks_step_viewing_3_desc
-            )
-        )
+            ThanksEffect.OpenHome -> onOpenHome()
 
-        ThanksKind.STATEMENT -> listOf(
-            ThanksStepItem(
-                DealIcons.Phone,
-                R.string.thanks_step_statement_1_title,
-                R.string.thanks_step_statement_1_desc
-            ),
-            ThanksStepItem(
-                DealIcons.FileSearch,
-                R.string.thanks_step_statement_2_title,
-                R.string.thanks_step_statement_2_desc
-            ),
-            ThanksStepItem(
-                DealIcons.BadgeCheck,
-                R.string.thanks_step_statement_3_title,
-                R.string.thanks_step_statement_3_desc
-            )
-        )
+            ThanksEffect.OpenSellRequests -> onOpenSellRequests()
 
-        ThanksKind.SWAP -> listOf(
-            ThanksStepItem(
-                DealIcons.Phone,
-                R.string.thanks_step_swap_1_title,
-                R.string.thanks_step_swap_1_desc
-            ),
-            ThanksStepItem(
-                DealIcons.ArrowLeftRight,
-                R.string.thanks_step_swap_2_title,
-                R.string.thanks_step_swap_2_desc
-            ),
-            ThanksStepItem(
-                DealIcons.BadgeCheck,
-                R.string.thanks_step_swap_3_title,
-                R.string.thanks_step_swap_3_desc
-            )
-        )
+            ThanksEffect.OpenSwap -> onOpenSwap()
 
-        ThanksKind.SELL -> listOf(
-            ThanksStepItem(
-                DealIcons.Phone,
-                R.string.thanks_step_sell_1_title,
-                R.string.thanks_step_sell_1_desc
-            ),
-            ThanksStepItem(
-                DealIcons.FileSearch,
-                R.string.thanks_step_sell_2_title,
-                R.string.thanks_step_sell_2_desc
-            ),
-            ThanksStepItem(
-                DealIcons.Users,
-                R.string.thanks_step_sell_3_title,
-                R.string.thanks_step_sell_3_desc
-            )
-        )
+            is ThanksEffect.OpenUnit -> onOpenUnit(effect.unitId)
 
-        ThanksKind.CONTACT -> listOf(
-            ThanksStepItem(
-                DealIcons.FileSearch,
-                R.string.thanks_step_contact_1_title,
-                R.string.thanks_step_contact_1_desc
-            ),
-            ThanksStepItem(
-                DealIcons.Phone,
-                R.string.thanks_step_contact_2_title,
-                R.string.thanks_step_contact_2_desc
-            ),
-            ThanksStepItem(
-                DealIcons.MessageCircle,
-                R.string.thanks_step_contact_3_title,
-                R.string.thanks_step_contact_3_desc
-            )
-        )
-    }
-
-    val whatsAppMessage = when {
-        kind == ThanksKind.VIEWING && !referenceCode.isNullOrBlank() && inquiryId != null ->
-            stringResource(
-                R.string.thanks_whatsapp_msg_viewing,
-                referenceCode,
-                inquiryId.toString()
+            ThanksEffect.OpenWhatsApp -> uriHandler.openUri(
+                SupportContacts.whatsAppUrl(whatsAppMessage)
             )
 
-        inquiryId != null ->
-            stringResource(R.string.thanks_whatsapp_msg_generic, inquiryId.toString())
-
-        else ->
-            stringResource(R.string.contact_whatsapp_prefill)
+            is ThanksEffect.CopyCode -> context.getSystemService(ClipboardManager::class.java)
+                ?.setPrimaryClip(ClipData.newPlainText(effect.code, effect.code))
+        }
     }
 
     ThanksContent(
-        titleRes = titleRes,
-        subtitleRes = subtitleRes,
-        inquiryId = inquiryId,
-        referenceCode = referenceCode,
-        steps = steps,
-        onCopyReference = { textToCopy ->
-            val clipboard = context.getSystemService(ClipboardManager::class.java)
-            clipboard?.setPrimaryClip(ClipData.newPlainText(textToCopy, textToCopy))
-            Toast.makeText(context, R.string.thanks_reference_copied, Toast.LENGTH_SHORT).show()
-        },
-        onWhatsAppClick = {
-            uriHandler.openUri(SupportContacts.whatsAppUrl(whatsAppMessage))
-        },
-        onDone = onDone,
+        state = state,
+        onIntent = viewModel::onIntent,
         onBack = onBack,
         modifier = modifier
     )
 }
 
+/** The website sends "About request <code>" for a sell request; the app also names the inquiry when it has one. */
+@Composable
+private fun whatsAppMessage(state: ThanksState): String {
+    val code = state.referenceCode
+    val id = state.inquiryId
+    return when {
+        state.kind == ThanksKind.SELL && code != null -> stringResource(
+            R.string.thanks_whatsapp_msg_request,
+            code
+        )
+
+        state.kind == ThanksKind.VIEWING && code != null && id != null ->
+            stringResource(R.string.thanks_whatsapp_msg_viewing, code, id)
+
+        id != null -> stringResource(R.string.thanks_whatsapp_msg_generic, id)
+
+        else -> stringResource(R.string.contact_whatsapp_prefill)
+    }
+}
+
 @Composable
 internal fun ThanksContent(
-    titleRes: Int,
-    subtitleRes: Int,
-    inquiryId: Int?,
-    referenceCode: String?,
-    steps: List<ThanksStepItem>,
-    onCopyReference: (String) -> Unit,
-    onWhatsAppClick: () -> Unit,
-    onDone: () -> Unit,
+    state: ThanksState,
+    onIntent: (ThanksIntent) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
+    val kind = state.kind
+    val steps = thanksSteps(kind)
 
     Column(
         modifier
             .fillMaxSize()
             .background(colors.paper)
     ) {
-        DealTopBar(
-            title = "",
-            onBack = onBack
-        )
+        DealTopBar(title = "", onBack = onBack)
 
         Column(
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = DealSpacing.pageHorizontal, vertical = DealSpacing.lg),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)
+                .padding(vertical = DealSpacing.lg)
         ) {
-            // Checkmark icon badge
-            Box(
-                Modifier
-                    .size(DealSize.iconLarge + DealSpacing.xxl)
-                    .clip(CircleShape)
-                    .background(colors.brand)
-                    .padding(DealSpacing.lg),
-                contentAlignment = Alignment.Center
+            Column(
+                Modifier.padding(horizontal = DealSpacing.pageHorizontal),
+                verticalArrangement = Arrangement.spacedBy(DealSpacing.xxl)
             ) {
-                Icon(
-                    DealIcons.Check,
-                    contentDescription = null,
-                    tint = colors.onBrand,
-                    modifier = Modifier.size(DealSize.iconLarge)
-                )
+                ThanksHeader(kind)
+
+                val code = state.referenceCode
+                if (kind == ThanksKind.SELL && code != null) {
+                    RequestNumberCard(
+                        code = code,
+                        copied = state.copied,
+                        onCopy = { onIntent(ThanksIntent.CopyCodeClicked) }
+                    )
+                }
+                state.unit?.let { unit ->
+                    when (kind) {
+                        ThanksKind.VIEWING ->
+                            ViewingUnitCard(unit, onOpenUnit = {
+                                onIntent(ThanksIntent.UnitClicked(unit.id))
+                            })
+
+                        ThanksKind.SWAP ->
+                            SwapUnitCard(unit, onClick = {
+                                onIntent(ThanksIntent.UnitClicked(unit.id))
+                            })
+
+                        else -> Unit
+                    }
+                }
+
+                if (steps.isNotEmpty()) {
+                    if (kind == ThanksKind.SELL || kind == ThanksKind.STATEMENT ||
+                        kind == ThanksKind.SWAP
+                    ) {
+                        AsyncImage(
+                            model = HOME_CTA_IMAGE,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(KeysImageHeight)
+                                .clip(RoundedCornerShape(DealRadius.card))
+                                .background(colors.line)
+                        )
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)) {
+                        Text(
+                            stringResource(R.string.thanks_next_steps),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.ink
+                        )
+                        ThanksSteps(steps)
+                    }
+                }
+
+                ThanksActions(kind, onIntent)
             }
 
-            // Title
-            Text(
-                stringResource(titleRes),
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.ExtraBold,
-                color = colors.ink
-            )
-
-            // Subtitle
-            Text(
-                stringResource(subtitleRes),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Normal,
-                color = colors.inkSoft
-            )
-
-            // Reference code card (if available)
-            if (inquiryId != null || !referenceCode.isNullOrBlank()) {
-                ReferenceCard(
-                    inquiryId = inquiryId,
-                    referenceCode = referenceCode,
-                    onCopy = onCopyReference
-                )
+            if (kind == ThanksKind.VIEWING && state.suggestions.isNotEmpty()) {
+                Spacer(Modifier.height(DealSpacing.xxxl + DealSpacing.xxl))
+                ThanksSuggestions(state.suggestions, onOpenUnit = {
+                    onIntent(ThanksIntent.UnitClicked(it))
+                })
             }
-
-            // Next steps header
-            Text(
-                stringResource(R.string.thanks_next_steps),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink,
-                modifier = Modifier.padding(top = DealSpacing.xs)
-            )
-
-            // Next steps timeline
-            steps.forEachIndexed { index, step ->
-                ThanksStepRow(
-                    step = step,
-                    stepNumber = index + 1,
-                    highlighted = index == 0
-                )
-            }
-
-            Spacer(Modifier.height(DealSpacing.xs))
-
-            // WhatsApp direct CTA
-            DealButton(
-                text = stringResource(R.string.thanks_whatsapp_button),
-                onClick = onWhatsAppClick,
-                leadingIcon = DealIcons.MessageCircle,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            // Done / Back to Home CTA
-            DealButton(
-                text = stringResource(R.string.thanks_button_home),
-                onClick = onDone,
-                variant = DealButtonVariant.Ghost,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(Modifier.height(DealSpacing.xl))
+            Spacer(Modifier.height(DealSpacing.xxxl))
         }
     }
 }
 
 @Composable
-private fun ReferenceCard(inquiryId: Int?, referenceCode: String?, onCopy: (String) -> Unit) {
+private fun ThanksHeader(kind: ThanksKind) {
     val colors = DealTheme.colors
-    val shape = RoundedCornerShape(DealRadius.xxl)
-
-    val displayText = buildString {
-        if (inquiryId != null) {
-            append("#$inquiryId")
-        }
-        if (!referenceCode.isNullOrBlank()) {
-            if (isNotEmpty()) append(" • ")
-            append(referenceCode)
-        }
+    val (title, subtitle) = when (kind) {
+        ThanksKind.SELL -> R.string.thanks_title_sell to R.string.thanks_sub_sell
+        ThanksKind.VIEWING -> R.string.thanks_title_viewing to R.string.thanks_sub_viewing
+        ThanksKind.STATEMENT -> R.string.thanks_title_statement to R.string.thanks_sub_statement
+        ThanksKind.SWAP -> R.string.thanks_title_swap to R.string.thanks_sub_swap
+        ThanksKind.ALERT -> R.string.thanks_title_alert to R.string.thanks_sub_alert
+        ThanksKind.CONTACT -> R.string.thanks_title_contact to R.string.thanks_sub_contact
     }
-
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.surface)
-            .border(BorderStroke(DealSize.border * 2, colors.brand.copy(alpha = 0.5f)), shape)
-            .padding(DealSpacing.xl),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-    ) {
-        if (inquiryId != null) {
-            Text(
-                stringResource(R.string.thanks_request_number, inquiryId.toString()),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        Box(
+            Modifier
+                .size(DealSize.headerButton + DealSpacing.xl)
+                .clip(CircleShape)
+                .background(colors.brand),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                DealIcons.Check,
+                contentDescription = null,
+                tint = colors.onBrand,
+                modifier = Modifier.size(DealSize.iconLarge + DealSpacing.sm)
             )
         }
-        if (!referenceCode.isNullOrBlank()) {
-            Text(
-                stringResource(R.string.thanks_unit_code, referenceCode),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.inkSoft
-            )
-        }
-        DealButton(
-            text = stringResource(R.string.thanks_copy_reference),
-            onClick = { onCopy(displayText) },
-            variant = DealButtonVariant.Ghost,
-            leadingIcon = DealIcons.Copy,
-            modifier = Modifier.padding(top = DealSpacing.xs)
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink,
+            modifier = Modifier.padding(top = DealSpacing.md)
+        )
+        Text(
+            stringResource(subtitle),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Normal,
+            color = colors.inkSoft
         )
     }
 }
 
+/** The kind's main button(s), then "In a hurry? WhatsApp us" for every kind, as on the website. */
 @Composable
-private fun ThanksStepRow(step: ThanksStepItem, stepNumber: Int, highlighted: Boolean) {
-    val colors = DealTheme.colors
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.lg)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(StepIconSize)
-                .clip(CircleShape)
-                .background(if (highlighted) colors.brand else colors.surface)
-                .border(
-                    BorderStroke(DealSize.border, if (highlighted) colors.brand else colors.line),
-                    CircleShape
+private fun ThanksActions(kind: ThanksKind, onIntent: (ThanksIntent) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+        when (kind) {
+            ThanksKind.SELL -> {
+                DealButton(
+                    text = stringResource(R.string.thanks_complete_details),
+                    onClick = { onIntent(ThanksIntent.CompleteDetailsClicked) },
+                    leadingIcon = DealIcons.ClipboardList,
+                    modifier = Modifier.fillMaxWidth()
                 )
-                .padding(DealSpacing.md),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                step.icon,
-                contentDescription = null,
-                tint = if (highlighted) colors.onBrand else colors.ink,
-                modifier = Modifier.size(DealSize.iconMedium)
+                DealButton(
+                    text = stringResource(R.string.thanks_swap_instead),
+                    onClick = { onIntent(ThanksIntent.SwapInsteadClicked) },
+                    variant = DealButtonVariant.Ghost,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            ThanksKind.VIEWING, ThanksKind.ALERT, ThanksKind.SWAP -> DealButton(
+                text = stringResource(R.string.thanks_keep_browsing),
+                onClick = { onIntent(ThanksIntent.BrowseClicked) },
+                leadingIcon = DealIcons.Search,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            ThanksKind.STATEMENT -> DealButton(
+                text = stringResource(R.string.thanks_list_now),
+                onClick = { onIntent(ThanksIntent.ListUnitClicked) },
+                leadingIcon = DealIcons.ClipboardList,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            ThanksKind.CONTACT -> DealButton(
+                text = stringResource(R.string.thanks_home),
+                onClick = { onIntent(ThanksIntent.HomeClicked) },
+                leadingIcon = DealIcons.Home,
+                modifier = Modifier.fillMaxWidth()
             )
         }
-        Column(Modifier.weight(1f)) {
+        DealButton(
+            text = stringResource(R.string.thanks_whatsapp),
+            onClick = { onIntent(ThanksIntent.WhatsAppClicked) },
+            variant = DealButtonVariant.Ghost,
+            leadingIcon = DealIcons.MessageCircle,
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (kind == ThanksKind.SELL) {
             Text(
-                stringResource(step.titleRes),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.ink
-            )
-            Text(
-                stringResource(step.descRes),
+                stringResource(R.string.thanks_sell_note),
                 style = MaterialTheme.typography.bodyMedium,
-                color = colors.muted,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                color = DealTheme.colors.muted
             )
         }
     }
@@ -428,34 +319,38 @@ private fun ThanksStepRow(step: ThanksStepItem, stepNumber: Int, highlighted: Bo
 
 @DealPreviews
 @Composable
-private fun ThanksScreenViewingPreview() {
+private fun ThanksViewingPreview() {
     DealPreviewSurface {
         ThanksContent(
-            titleRes = R.string.thanks_title_viewing,
-            subtitleRes = R.string.thanks_subtitle_viewing,
-            inquiryId = 9482,
-            referenceCode = "WHD-PH-0284",
-            steps = listOf(
-                ThanksStepItem(
-                    DealIcons.Phone,
-                    R.string.thanks_step_viewing_1_title,
-                    R.string.thanks_step_viewing_1_desc
-                ),
-                ThanksStepItem(
-                    DealIcons.CalendarPlus,
-                    R.string.thanks_step_viewing_2_title,
-                    R.string.thanks_step_viewing_2_desc
-                ),
-                ThanksStepItem(
-                    DealIcons.BadgeCheck,
-                    R.string.thanks_step_viewing_3_title,
-                    R.string.thanks_step_viewing_3_desc
-                )
+            state = ThanksState(
+                kind = ThanksKind.VIEWING,
+                inquiryId = "9482",
+                referenceCode = "WHD-PH-0284",
+                unit = previewUnit,
+                suggestions = listOf(previewUnit.copy(id = "2"), previewUnit.copy(id = "3"))
             ),
-            onCopyReference = {},
-            onWhatsAppClick = {},
-            onDone = {},
+            onIntent = {},
             onBack = {}
         )
+    }
+}
+
+@DealPreviews
+@Composable
+private fun ThanksSellPreview() {
+    DealPreviewSurface {
+        ThanksContent(
+            state = ThanksState(kind = ThanksKind.SELL, referenceCode = "SR-20481"),
+            onIntent = {},
+            onBack = {}
+        )
+    }
+}
+
+@DealPreviews
+@Composable
+private fun ThanksAlertPreview() {
+    DealPreviewSurface {
+        ThanksContent(state = ThanksState(kind = ThanksKind.ALERT), onIntent = {}, onBack = {})
     }
 }

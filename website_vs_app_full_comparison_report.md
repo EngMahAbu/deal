@@ -18,9 +18,8 @@ This document provides an exhaustive, screen-by-screen, and flow-by-flow compari
    - **Promise of Sale Details (`#promise`):** Fully implemented with all 4 legal sections and tab synchronization.
    - **About Us (`#about`), Contact Us (`#contact`), and Statement Inquiry (`#statement`):** High fidelity with complete calculators, forms, and brand tokens.
 2. **Critical Gaps Identified:**
-   - **Terms & Conditions (`#terms`):** The website has an extensive 14-section legal contract with table of contents, 5-point summary callout, and plain-version cross-link. The Android app currently displays a placeholder screen (`PlaceholderScreen` — "هذه الشاشة قيد التطوير").
-   - **Privacy Policy (`#privacy`):** Complete 9-section document on the website adhering to Egypt's Data Protection Law No. 151 of 2020. The Android app has **no route or screen** for privacy policy.
-   - **Thanks / Confirmation Screen (`#thanks/*`):** Missing the `alert` kind, displays simplified 3-step timelines instead of 4–5 detailed steps, and lacks the unit recommendations carousel and request code copy card.
+   - **Terms & Conditions (`#terms`) and Privacy Policy (`#privacy`):** Implemented after this audit (commit `1bb80e7`); see the matrix below.
+   - **Thanks / Confirmation Screen (`#thanks/*`):** Brought to parity on `feature/thanks-screen-parity` (2026-11-19): `alert` kind, 4–5 step timelines, viewing breakdown card and suggestions, sell request number card.
    - **Floating Back-to-Top Button:** Present on web when scrolling deep; absent on mobile app.
 
 ---
@@ -49,7 +48,7 @@ The website router defines 21 routes in `l4`:
 | `#about` (`h5`) | About us & mission | [AboutRoute](file:///home/mahabu/AndroidStudioProjects/deal/app/src/main/java/com/korashigroup/deal/navigation/DealRoutes.kt#L78) | **Matched (100%)** | Hero, problem on navy, what we do, what makes us different, our promise. |
 | **`#terms` (`_5`)** | **Terms & Conditions** | [TermsRoute](file:///home/mahabu/AndroidStudioProjects/deal/app/src/main/java/com/korashigroup/deal/navigation/DealRoutes.kt#L46) | ✅ **Matched (100%)** | **Fully implemented matching component `_5` (14 sections, 5-point summary, rules cross-link, support footer).** |
 | **`#privacy` (`M5`)** | **Privacy Policy** | [PrivacyRoute](file:///home/mahabu/AndroidStudioProjects/deal/app/src/main/java/com/korashigroup/deal/navigation/DealRoutes.kt#L48) | **Matched (100%)** | Full 9-section Egypt Law No. 151/2020 document, summary box, expandable contents nav, support footer. |
-| **`#thanks/:kind/:ref` (`R5`)** | **Confirmation screen** | [ThanksRoute](file:///home/mahabu/AndroidStudioProjects/deal/app/src/main/java/com/korashigroup/deal/navigation/DealRoutes.kt#L69) | ⚠️ **Partial (60%)** | **Missing `alert` kind; steps are hardcoded to 3 instead of 4-5; missing unit carousel.** |
+| **`#thanks/:kind/:ref` (`R5`)** | **Confirmation screen** | ThanksRoute (`navigation/DealRoutes.kt`) | ✅ **Matched (Viewing, Statement, Contact, Alert)** | **All six kinds with the website copy, steps, cards and buttons. Viewing, Contact, Statement and the search alert open it; Sell and Swap keep their iOS "sent" views by owner decision (2026-11-19).** |
 | `#admin` (`B5`/`F5`) | Staff admin dashboard | Out of scope | — | Per [AGENTS.md](file:///home/mahabu/AndroidStudioProjects/deal/AGENTS.md#L94), app must never call admin. |
 | `#mobile-design` (`K5`) | Design preview showcase | Internal dev | — | Web design artifact; not part of the user app. |
 

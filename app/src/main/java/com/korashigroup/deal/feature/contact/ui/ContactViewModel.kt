@@ -84,18 +84,6 @@ class ContactViewModel @Inject constructor(
             ContactIntent.AboutClicked -> {
                 sendEffect(ContactEffect.OpenAbout)
             }
-
-            ContactIntent.ResetSent -> {
-                setState {
-                    copy(
-                        sent = false,
-                        message = "",
-                        createdInquiryId = null,
-                        validationErrors = emptyList(),
-                        submitError = null
-                    )
-                }
-            }
         }
     }
 
@@ -139,14 +127,8 @@ class ContactViewModel @Inject constructor(
 
             when (val result = inquiriesRepository.submitContactInquiry(inquiry)) {
                 is ApiResult.Success -> {
-                    setState {
-                        copy(
-                            isSubmitting = false,
-                            sent = true,
-                            createdInquiryId = result.data.id
-                        )
-                    }
-                    sendEffect(ContactEffect.ShowSuccess)
+                    setState { copy(isSubmitting = false) }
+                    sendEffect(ContactEffect.OpenThanks(result.data.id))
                 }
 
                 is ApiResult.Failure -> {

@@ -159,6 +159,13 @@ Slices: `units-data` (DTOs, `UnitStatus` enum, mappers, repository, paging) → 
 
 **Done when:** each sheet validates and submits in one approved test session; verify screen works for a known code.
 
+**Shared confirmation (2026-11-19):** `ThanksRoute` matches the website's `#thanks/:kind` page for all six kinds. Viewing, Contact, Free statement and the search alert open it.
+
+**Open question for the owner, to decide later:** should Sell and Swap also end on the shared Thanks screen, as on the website?
+- Today they keep their own iOS-built "sent" views: `feature/sell/ui/SellSentContent.kt` ("We got your request") and `feature/swap/ui/SwapSentContent.kt` ("Swap request received"). The owner chose this on 2026-11-19 because those views follow iOS screenshots.
+- `ThanksKind.SELL` and `ThanksKind.SWAP` already hold the website's copy, steps, keys photo, request number card (sell), unit card (swap) and buttons, so switching is wiring only: send the sell code as `referenceCode` or the swap unit id as `unitId`, then delete the two sent views and their strings.
+- Things to settle first: the website's sell page has "Complete your unit details" (the app opens the Account tab) and no upload-failure note, while `SellSentContent` shows how many files failed to upload. Keep or drop that note?
+
 ---
 
 ## M8 — Release readiness

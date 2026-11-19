@@ -10,7 +10,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import androidx.navigation.toRoute
 import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
@@ -95,7 +94,8 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
         BuyScreen(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
-            onOpenLogin = { navigate(AuthGraph) }
+            onOpenLogin = { navigate(AuthGraph) },
+            onOpenAlertThanks = { navigate(ThanksRoute(kind = ThanksKind.ALERT.id)) }
         )
     }
     composable<AccountRoute> {
@@ -137,14 +137,22 @@ private fun NavGraphBuilder.details(
         StatementRequestScreen(
             onBack = back,
             onOpenLogin = { navigate(AuthGraph) },
-            onOpenSellTab = { openTab(TopLevelDestination.Sell) }
+            onOpenThanks = { inquiryId ->
+                navController.replaceWithThanks<StatementRequestRoute>(
+                    ThanksRoute(kind = ThanksKind.STATEMENT.id, inquiryId = inquiryId.toString())
+                )
+            }
         )
     }
     composable<ContactRoute> {
         ContactScreen(
             onBack = back,
             onOpenAbout = { navigate(AboutRoute) },
-            onOpenHome = { openTab(TopLevelDestination.Home) },
+            onOpenThanks = { inquiryId ->
+                navController.replaceWithThanks<ContactRoute>(
+                    ThanksRoute(kind = ThanksKind.CONTACT.id, inquiryId = inquiryId.toString())
+                )
+            },
             onOpenPrivacy = { navigate(PrivacyRoute) }
         )
     }
@@ -192,12 +200,13 @@ private fun NavGraphBuilder.details(
             onOpenCompare = { navigate(CompareRoute) },
             onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
             onOpenLogin = { navigate(AuthGraph) },
-            onOpenThanks = { inquiryId, unitCode ->
+            onOpenThanks = { inquiryId, unitId, unitCode ->
                 navigate(
                     ThanksRoute(
-                        kind = "viewing",
-                        inquiryId = inquiryId,
-                        referenceCode = unitCode
+                        kind = ThanksKind.VIEWING.id,
+                        inquiryId = inquiryId.toString(),
+                        referenceCode = unitCode,
+                        unitId = unitId
                     )
                 )
             },
@@ -212,14 +221,16 @@ private fun NavGraphBuilder.details(
             }
         )
     }
-    composable<ThanksRoute> { entry ->
-        val route = entry.toRoute<ThanksRoute>()
+    composable<ThanksRoute> {
         ThanksScreen(
-            kind = ThanksKind.fromId(route.kind),
-            inquiryId = route.inquiryId,
-            referenceCode = route.referenceCode,
-            onDone = { openTab(TopLevelDestination.Home) },
-            onBack = back
+            onBack = back,
+            onOpenBuy = { openTab(TopLevelDestination.Buy) },
+            onOpenSell = { openTab(TopLevelDestination.Sell) },
+            onOpenHome = { openTab(TopLevelDestination.Home) },
+            // iOS: the sell requests are listed on My account.
+            onOpenSellRequests = { openTab(TopLevelDestination.Account) },
+            onOpenSwap = { openTab(TopLevelDestination.Swap) },
+            onOpenUnit = { navigate(UnitDetailRoute(it)) }
         )
     }
     composable<LookupsDebugRoute> { LookupsScreen(onBack = back) }
@@ -310,6 +321,11 @@ private fun NavGraphBuilder.authGraph(
             PlaceholderScreen(R.string.screen_reset_password, navigate, onBack = back)
         }
     }
+}
+
+/** Opens the confirmation in place of the form [T] that was sent, so Back skips the finished form. */
+private inline fun <reified T : Any> NavHostController.replaceWithThanks(route: ThanksRoute) {
+    navigate(route) { popUpTo<T> { inclusive = true } }
 }
 
 /** Maps the previous screen to its drawer row so it is highlighted on open. */

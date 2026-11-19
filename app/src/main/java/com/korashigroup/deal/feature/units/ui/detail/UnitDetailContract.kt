@@ -104,7 +104,8 @@ sealed interface UnitDetailEffect {
     /** Saving, booking a viewing and asking on WhatsApp need an account: while signed out opens Login. */
     data object OpenLogin : UnitDetailEffect
 
-    data class OpenThanks(val inquiryId: Int, val unitCode: String?) : UnitDetailEffect
+    data class OpenThanks(val inquiryId: Int, val unitId: String, val unitCode: String?) :
+        UnitDetailEffect
 
     data class ShowToast(val messageRes: Int) : UnitDetailEffect
 }

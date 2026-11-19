@@ -80,7 +80,7 @@ fun UnitDetailScreen(
     onOpenCompare: () -> Unit = {},
     onOpenBuyerRules: () -> Unit = {},
     onOpenLogin: () -> Unit,
-    onOpenThanks: (inquiryId: Int, unitCode: String?) -> Unit = { _, _ -> },
+    onOpenThanks: (inquiryId: Int, unitId: String, unitCode: String?) -> Unit = { _, _, _ -> },
     offerPanel: @Composable (Modifier) -> Unit = {},
     viewModel: UnitDetailViewModel = hiltViewModel()
 ) {
@@ -136,7 +136,11 @@ fun UnitDetailScreen(
 
             UnitDetailEffect.OpenLogin -> onOpenLogin()
 
-            is UnitDetailEffect.OpenThanks -> onOpenThanks(effect.inquiryId, effect.unitCode)
+            is UnitDetailEffect.OpenThanks -> onOpenThanks(
+                effect.inquiryId,
+                effect.unitId,
+                effect.unitCode
+            )
 
             is UnitDetailEffect.ShowToast -> Toast.makeText(
                 context,

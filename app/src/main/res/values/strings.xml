@@ -385,9 +385,6 @@
     <string name="buy_alert_phone_placeholder">01xxxxxxxxx</string>
     <string name="buy_alert_submit">نبّهني</string>
     <string name="buy_alert_submitting">جاري التسجيل...</string>
-    <string name="buy_alert_success_title">تم تسجيل طلبك بنجاح!</string>
-    <string name="buy_alert_success_subtitle">هنبعتلك رسالة على الواتساب أول ما تنزل وحدة مطابقة لمواصفات بحثك.</string>
-    <string name="buy_alert_reset">تعديل الرقم أو البحث</string>
     <string name="buy_alert_error">تعذر تسجيل التنبيه، حاول مرة أخرى.</string>
     <string name="filters_title">الفلاتر</string>
     <string name="filters_close">إغلاق</string>
@@ -1774,20 +1771,6 @@
     <string name="statement_error_paid_exceeds_price">المدفوع أكبر من سعر العقد</string>
     <string name="statement_error_general">تعذر إرسال الطلب، يرجى المحاولة مرة أخرى.</string>
 
-    <string name="statement_success_title">طلب كشف الحساب وصل.</string>
-    <string name="statement_success_subtitle">ومفيش أي التزام — وحدتك مش هتتعرض لحد ما إنت تقرر.</string>
-    <string name="statement_success_next">اللي هيحصل بعد كده</string>
-    <string name="statement_success_step1_title">مكالمة من مستشارك</string>
-    <string name="statement_success_step1_desc">خلال يوم عمل</string>
-    <string name="statement_success_step2_title">نراجع عقدك والمديونية</string>
-    <string name="statement_success_step2_desc">ونحسب كل اختيار بالأرقام</string>
-    <string name="statement_success_step3_title">الكشف يوصلك على واتساب</string>
-    <string name="statement_success_step3_desc">إلغاء، بيع، تبديل، أو تكمّل — ونصيحتنا</string>
-    <string name="statement_success_step4_title">القرار ليك</string>
-    <string name="statement_success_step4_desc">ولو قررت تبيع، بياناتك جاهزة</string>
-    <string name="statement_success_sell_button">عايز تعرضها للبيع دلوقتي؟</string>
-    <string name="statement_success_whatsapp_button">مستعجل؟ كلمنا واتساب</string>
-    <string name="statement_success_done_button">الرئيسية</string>
 
     <!-- Contact screen (web component D5) -->
     <string name="screen_contact">تواصل معنا</string>
@@ -1827,10 +1810,6 @@
     <string name="contact_submitting">بنبعت...</string>
     <string name="contact_privacy_prefix">بالإرسال إنت موافق على </string>
     <string name="contact_privacy_link">سياسة الخصوصية</string>
-    <string name="contact_success_title">رسالتك وصلت.</string>
-    <string name="contact_success_subtitle">هنرد عليك في أقرب وقت، غالباً في نفس اليوم.</string>
-    <string name="contact_success_home">الرئيسية</string>
-    <string name="contact_success_whatsapp">مستعجل؟ كلمنا واتساب</string>
 
     <!-- Viewing booking sheet (Slice 8) -->
     <string name="booking_sheet_title">احجز ميعاد للمعاينة</string>
@@ -1848,66 +1827,84 @@
     <string name="booking_sheet_unit_code">كود الوحدة: %1$s</string>
     <string name="booking_sheet_error_general">تعذر إرسال طلب المعاينة، برجاء المحاولة مرة أخرى.</string>
 
-    <!-- Thanks / confirmation screen (Slice 8) -->
-    <string name="thanks_title_default">وصلنا طلبك.</string>
-    <string name="thanks_title_viewing">وصلنا طلب المعاينة.</string>
-    <string name="thanks_title_statement">وصلنا طلب كشف الحساب.</string>
-    <string name="thanks_title_swap">وصلنا طلب التبديل.</string>
-    <string name="thanks_title_sell">وصلنا طلب البيع.</string>
-    <string name="thanks_title_contact">وصلتنا رسالتك.</string>
+    <!-- Thanks / confirmation screen: website component R5 (#thanks/:kind) -->
+    <string name="thanks_title_sell">وصلنا طلبك.</string>
+    <string name="thanks_sub_sell">هنراجع بيانات وحدتك والمستندات، وهنكلمك لو في بيانات ناقصة.</string>
+    <string name="thanks_title_viewing">وصلنا إنك مهتم بالشراء.</string>
+    <string name="thanks_sub_viewing">هنكلمك خلال يوم عمل نجاوب على أسئلتك ونكمّل الإجراءات.</string>
+    <string name="thanks_title_statement">طلب كشف الحساب وصل.</string>
+    <string name="thanks_sub_statement">ومفيش أي التزام — وحدتك مش هتتعرض لحد ما إنت تقرر.</string>
+    <string name="thanks_title_swap">طلب التبديل وصل.</string>
+    <string name="thanks_sub_swap">مستشارك هيكلمك خلال يوم عمل يراجع معاك الأرقام.</string>
+    <string name="thanks_title_alert">تمام، هنبلّغك.</string>
+    <string name="thanks_sub_alert">أول ما تنزل وحدة زي اللي بتدوّر عليها، هنبعتلك على واتساب.</string>
+    <string name="thanks_title_contact">رسالتك وصلت.</string>
+    <string name="thanks_sub_contact">هنرد عليك في أقرب وقت، غالباً في نفس اليوم.</string>
 
-    <string name="thanks_subtitle_viewing">مستشارك العقاري هيتواصل معاك خلال يوم عمل لتنسيق موعد المعاينة المناسب ليك ولمالك الوحدة.</string>
-    <string name="thanks_subtitle_statement">مستشارك هيكلمك خلال يوم عمل عشان يبدأ معاك مراجعة العقد وكشف الحساب المجاني.</string>
-    <string name="thanks_subtitle_swap">مستشارك العقاري هيتواصل معاك لمراجعة تفاصيل وحدتك والوحدة المطلوبة للبدل.</string>
-    <string name="thanks_subtitle_sell">مستشارك هيكلمك خلال يوم عمل عشان يبدأ معاك مراجعة بيانات الوحدة ونشرها.</string>
-    <string name="thanks_subtitle_contact">فريق خدمة عملاء DEAL هيتواصل معاك للرد على استفسارك ومساعدتك في أقرب وقت.</string>
+    <string name="thanks_step_sell_1_title">نراجع طلبك</string>
+    <string name="thanks_step_sell_1_desc">العقد والمديونية والمستندات</string>
+    <string name="thanks_step_sell_2_title">هنكلمك لو في بيانات ناقصة</string>
+    <string name="thanks_step_sell_2_desc">غير كده إعلانك بينزل بعد المراجعة</string>
+    <string name="thanks_step_sell_3_title">نوصلك بمشتري جاد</string>
+    <string name="thanks_step_sell_3_desc">لو قررت تبيع، واسمك ورقمك مش بيظهروا</string>
+    <string name="thanks_step_sell_4_title">تتنازل وتقبض</string>
+    <string name="thanks_step_sell_4_desc">في مقر المطور بشيك مصرفي</string>
 
-    <string name="thanks_request_number">رقم طلبك: #%1$s</string>
-    <string name="thanks_unit_code">الوحدة: %1$s</string>
-    <string name="thanks_copy_reference">نسخ الرقم</string>
-    <string name="thanks_reference_copied">تم نسخ الرقم</string>
-    <string name="thanks_next_steps">إيه اللي هيحصل بعد كده</string>
-
-    <string name="thanks_step_viewing_1_title">مكالمة من مستشارك</string>
-    <string name="thanks_step_viewing_1_desc">خلال يوم عمل لتحديد الميعاد وتأكيد التفاصيل</string>
-    <string name="thanks_step_viewing_2_title">تنسيق موعد مع المالك</string>
-    <string name="thanks_step_viewing_2_desc">والتأكد من جهوزية الوحدة للمعاينة</string>
-    <string name="thanks_step_viewing_3_title">معاينة على أرض الواقع</string>
-    <string name="thanks_step_viewing_3_desc">مستشارك هيكون معاك خطوة بخطوة في الزيارة</string>
+    <string name="thanks_step_viewing_1_title">نكلمك</string>
+    <string name="thanks_step_viewing_1_desc">خلال يوم عمل</string>
+    <string name="thanks_step_viewing_2_title">نرتب مع صاحبها</string>
+    <string name="thanks_step_viewing_2_desc">ونقولك الخطوات</string>
+    <string name="thanks_step_viewing_3_title">تطمن على الورق</string>
+    <string name="thanks_step_viewing_3_desc">العقد والمديونية متراجعين قبلها</string>
+    <string name="thanks_step_viewing_4_title">وعد بيع</string>
+    <string name="thanks_step_viewing_4_desc">بيتكتب بينك وبين صاحبها في مقر شركتنا، فيه كل البنود الخاصة بالوحدة والسعر</string>
+    <string name="thanks_step_viewing_5_title">تنازل رسمي</string>
+    <string name="thanks_step_viewing_5_desc">في مقر المطور. عمولتنا %1$s%% من إجمالي قيمة الوحدة طبقًا للعقد، والعمولة بشيك مصرفي في جلسة إتمام التنازل عند المطور</string>
 
     <string name="thanks_step_statement_1_title">مكالمة من مستشارك</string>
-    <string name="thanks_step_statement_1_desc">خلال يوم عمل لاستلام ومراجعة العقد</string>
-    <string name="thanks_step_statement_2_title">مراجعة العقد والمديونية</string>
-    <string name="thanks_step_statement_2_desc">حساب الأقساط وغرامات التأخير إن وجدت</string>
-    <string name="thanks_step_statement_3_title">تقرير كشف الحساب المجاني</string>
-    <string name="thanks_step_statement_3_desc">هتعرف بالضبط هتسترد كام وتوفر كام</string>
+    <string name="thanks_step_statement_1_desc">خلال يوم عمل</string>
+    <string name="thanks_step_statement_2_title">نراجع عقدك والمديونية</string>
+    <string name="thanks_step_statement_2_desc">ونحسب كل اختيار بالأرقام</string>
+    <string name="thanks_step_statement_3_title">الكشف يوصلك على واتساب</string>
+    <string name="thanks_step_statement_3_desc">إلغاء، بيع، تبديل، أو تكمّل — ونصيحتنا</string>
+    <string name="thanks_step_statement_4_title">القرار ليك</string>
+    <string name="thanks_step_statement_4_desc">ولو قررت تبيع، بياناتك جاهزة</string>
 
     <string name="thanks_step_swap_1_title">مكالمة من مستشارك</string>
-    <string name="thanks_step_swap_1_desc">لمراجعة بيانات الوحدتين وتأكيد الرغبة</string>
-    <string name="thanks_step_swap_2_title">تقييم وحساب الفروق</string>
-    <string name="thanks_step_swap_2_desc">طبقاً للأسعار الرسمية بدون أوفر برايس</string>
-    <string name="thanks_step_swap_3_title">جلسة التنازل المزدوجة</string>
-    <string name="thanks_step_swap_3_desc">بمقر المطورين في نفس اليوم بشيك مصرفي</string>
+    <string name="thanks_step_swap_1_desc">خلال يوم عمل</string>
+    <string name="thanks_step_swap_2_title">نراجع العقدين</string>
+    <string name="thanks_step_swap_2_desc">وبنساعدكم في تقييم سعر الوحدتين النهارده</string>
+    <string name="thanks_step_swap_3_title">ناخد موافقة الطرف التاني</string>
+    <string name="thanks_step_swap_3_desc">بنعرض عليه وحدتك، واسمك ورقمك مش بيظهروا</string>
+    <string name="thanks_step_swap_4_title">تنازلين مترتبين مع بعض</string>
+    <string name="thanks_step_swap_4_desc">تدفع أو تاخد الفرق بس. عمولتنا %1$s%% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه، بشيك مصرفي في جلسة التنازل</string>
 
-    <string name="thanks_step_sell_1_title">مكالمة من مستشارك</string>
-    <string name="thanks_step_sell_1_desc">خلال يوم عمل لبدء مراجعة الوحدة</string>
-    <string name="thanks_step_sell_2_title">اعتماد الوحدة ونشرها</string>
-    <string name="thanks_step_sell_2_desc">بدون أي عمولة على البائع</string>
-    <string name="thanks_step_sell_3_title">نوصلك بمشتري جاد</string>
-    <string name="thanks_step_sell_3_desc">والتنازل في مقر المطور بشيك مصرفي</string>
+    <string name="thanks_next_steps">اللي هيحصل بعد كده</string>
+    <string name="thanks_request_number_label">رقم طلبك — احتفظ بيه عشان تتابع</string>
+    <string name="thanks_copy_number">انسخ الرقم</string>
+    <string name="thanks_copied">اتنسخ</string>
 
-    <string name="thanks_step_contact_1_title">مراجعة رسالتك</string>
-    <string name="thanks_step_contact_1_desc">بواسطة الفريق المختص</string>
-    <string name="thanks_step_contact_2_title">مكالمة أو رسالة من مستشارك</string>
-    <string name="thanks_step_contact_2_desc">خلال ساعات العمل للرد على استفسارك</string>
-    <string name="thanks_step_contact_3_title">متابعة مستمرة</string>
-    <string name="thanks_step_contact_3_desc">لحد ما كل استفساراتك تتجاوب</string>
+    <string name="thanks_cash_now">المطلوب كاش دلوقتي</string>
+    <string name="thanks_fee_row">عمولتنا %1$s%% من إجمالي قيمة الوحدة طبقًا للعقد (بشيك مصرفي في جلسة إتمام التنازل عند المطور)</string>
+    <string name="thanks_installment">القسط</string>
+    <string name="thanks_left_to_developer">الباقي للمطور</string>
+    <string name="thanks_arrears">متأخرات بتتخصم يوم التنازل</string>
+    <string name="thanks_total_now">هتدفع إجمالي دلوقتي</string>
+    <string name="thanks_floor">الدور %1$s</string>
+    <string name="thanks_open_unit">افتح صفحة الوحدة</string>
 
-    <string name="thanks_whatsapp_button">تواصل مع مستشارك الآن</string>
+    <string name="thanks_complete_details">كمّل بيانات وحدتك</string>
+    <string name="thanks_swap_instead">ولا تحب تبدّلها؟</string>
+    <string name="thanks_keep_browsing">كمّل تصفح الوحدات</string>
+    <string name="thanks_list_now">عايز تعرضها للبيع دلوقتي؟</string>
+    <string name="thanks_home">الرئيسية</string>
+    <string name="thanks_whatsapp">مستعجل؟ كلمنا واتساب</string>
+    <string name="thanks_sell_note">كل ما تكمّل بيانات أكتر، كل ما كشف الحساب يطلع أدق وأسرع.</string>
+    <string name="thanks_suggestions">وحدات ممكن تعجبك كمان</string>
+
+    <string name="thanks_whatsapp_msg_request">بخصوص طلب %1$s</string>
     <string name="thanks_whatsapp_msg_viewing">مرحباً ديل، حجزت معاينة للوحدة %1$s (طلب رقم %2$s)</string>
     <string name="thanks_whatsapp_msg_generic">مرحباً ديل، بخصوص طلبي رقم %1$s</string>
-    <string name="thanks_button_home">العودة للرئيسية</string>
-    <string name="thanks_button_done">تمام</string>
     <!-- Phone field with country code (DealPhoneField); countries and order from the website -->
     <string name="phone_country_code">كود الدولة</string>
     <string name="phone_placeholder_egypt">01xxxxxxxxx</string>
@@ -2006,7 +2003,7 @@
     <string name="privacy_section_6_p6">• تقدّم شكوى لمركز حماية البيانات الشخصية</string>
     <string name="privacy_section_6_p7">كلمنا على %1$s أو واتساب وبنرد خلال 30 يوم بحد أقصى.</string>
     <string name="privacy_section_7_title">الحماية</string>
-    <string name="privacy_section_7_p1">المستندات بتتخزن بشكل آمن، ومحدش بيشوفها غير فريق المراجعة. بنستخدم اتصال مشفّر، وبنراجع مين عنده صلاحية دورياً. ومع ذلك، مفيش نظام على الإنترنت آمن 100%، ولو حصل أي تسريب هنبلّغك وهنبلّغ الجهات المختصة زي ما القانون بيقول.</string>
+    <string name="privacy_section_7_p1" formatted="false">المستندات بتتخزن بشكل آمن، ومحدش بيشوفها غير فريق المراجعة. بنستخدم اتصال مشفّر، وبنراجع مين عنده صلاحية دورياً. ومع ذلك، مفيش نظام على الإنترنت آمن 100%، ولو حصل أي تسريب هنبلّغك وهنبلّغ الجهات المختصة زي ما القانون بيقول.</string>
     <string name="privacy_section_8_title">السن</string>
     <string name="privacy_section_8_p1">المنصة للي عندهم 21 سنة أو أكتر. مش بنجمع بيانات أطفال عن قصد.</string>
     <string name="privacy_section_9_title">التعديلات</string>

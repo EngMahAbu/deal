@@ -14,8 +14,6 @@ data class ContactState(
     val selectedTopic: ContactTopic = ContactTopic.SELL,
     val message: String = "",
     val isSubmitting: Boolean = false,
-    val sent: Boolean = false,
-    val createdInquiryId: Int? = null,
     val validationErrors: List<Int> = emptyList(),
     val submitError: DataError? = null
 )
@@ -33,7 +31,6 @@ sealed interface ContactIntent {
     data object HotlineClicked : ContactIntent
     data object EmailClicked : ContactIntent
     data object AboutClicked : ContactIntent
-    data object ResetSent : ContactIntent
 }
 
 /**
@@ -44,7 +41,9 @@ sealed interface ContactEffect {
     data class DialHotline(val uri: String) : ContactEffect
     data class OpenEmail(val uri: String) : ContactEffect
     data object OpenAbout : ContactEffect
-    data object ShowSuccess : ContactEffect
+
+    /** The message was sent: open the shared confirmation, as the website's `#thanks/contact`. */
+    data class OpenThanks(val inquiryId: Int) : ContactEffect
     data class ShowToast(val messageRes: Int) : ContactEffect
     data object ScrollToTop : ContactEffect
 }

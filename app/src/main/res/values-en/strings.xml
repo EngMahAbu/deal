@@ -383,9 +383,6 @@
     <string name="buy_alert_phone_placeholder">01xxxxxxxxx</string>
     <string name="buy_alert_submit">Alert me</string>
     <string name="buy_alert_submitting">Setting alert...</string>
-    <string name="buy_alert_success_title">Alert registered successfully!</string>
-    <string name="buy_alert_success_subtitle">We\'ll message you on WhatsApp as soon as a matching unit is listed.</string>
-    <string name="buy_alert_reset">Change number or search</string>
     <string name="buy_alert_error">Failed to set alert, please try again.</string>
     <string name="filters_title">Filters</string>
     <string name="filters_close">Close</string>
@@ -1762,20 +1759,6 @@
     <string name="statement_error_paid_exceeds_price">Paid is more than contract price</string>
     <string name="statement_error_general">Failed to submit request, please try again.</string>
 
-    <string name="statement_success_title">Statement request received.</string>
-    <string name="statement_success_subtitle">No commitment — your unit isn\'t listed unless you decide to.</string>
-    <string name="statement_success_next">What happens next</string>
-    <string name="statement_success_step1_title">A call from your advisor</string>
-    <string name="statement_success_step1_desc">Within one business day</string>
-    <string name="statement_success_step2_title">We check your contract and dues</string>
-    <string name="statement_success_step2_desc">And work out every option in numbers</string>
-    <string name="statement_success_step3_title">Your statement on WhatsApp</string>
-    <string name="statement_success_step3_desc">Cancel, sell, swap or keep — with our advice</string>
-    <string name="statement_success_step4_title">Your call</string>
-    <string name="statement_success_step4_desc">And if you sell, your details are ready</string>
-    <string name="statement_success_sell_button">Want to list it now?</string>
-    <string name="statement_success_whatsapp_button">In a hurry? WhatsApp us</string>
-    <string name="statement_success_done_button">Home</string>
 
     <!-- Contact screen (web component D5) -->
     <string name="screen_contact">Contact us</string>
@@ -1815,10 +1798,6 @@
     <string name="contact_submitting">Sending...</string>
     <string name="contact_privacy_prefix">By sending you agree to the </string>
     <string name="contact_privacy_link">Privacy policy</string>
-    <string name="contact_success_title">Message received.</string>
-    <string name="contact_success_subtitle">We\'ll get back to you soon — usually the same day.</string>
-    <string name="contact_success_home">Home</string>
-    <string name="contact_success_whatsapp">In a hurry? WhatsApp us</string>
 
     <!-- Viewing booking sheet (Slice 8) -->
     <string name="booking_sheet_title">Book a viewing</string>
@@ -1836,66 +1815,84 @@
     <string name="booking_sheet_unit_code">Unit code: %1$s</string>
     <string name="booking_sheet_error_general">Failed to submit viewing booking, please try again.</string>
 
-    <!-- Thanks / confirmation screen (Slice 8) -->
-    <string name="thanks_title_default">We got your request.</string>
-    <string name="thanks_title_viewing">We got your viewing request.</string>
-    <string name="thanks_title_statement">We got your statement request.</string>
-    <string name="thanks_title_swap">We got your swap request.</string>
-    <string name="thanks_title_sell">We got your sell request.</string>
+    <!-- Thanks / confirmation screen: website component R5 (#thanks/:kind) -->
+    <string name="thanks_title_sell">We got your request.</string>
+    <string name="thanks_sub_sell">We\'ll review your unit\'s details and documents, and call you if anything is missing.</string>
+    <string name="thanks_title_viewing">We got your interest in buying.</string>
+    <string name="thanks_sub_viewing">We\'ll call within one business day to answer your questions and go ahead.</string>
+    <string name="thanks_title_statement">Statement request received.</string>
+    <string name="thanks_sub_statement">No commitment — your unit isn\'t listed unless you decide to.</string>
+    <string name="thanks_title_swap">Swap request received.</string>
+    <string name="thanks_sub_swap">Your advisor will call within one business day to go over the numbers.</string>
+    <string name="thanks_title_alert">Done — we\'ll let you know.</string>
+    <string name="thanks_sub_alert">As soon as a matching unit is listed, we\'ll WhatsApp you.</string>
     <string name="thanks_title_contact">Message received.</string>
+    <string name="thanks_sub_contact">We\'ll get back to you soon — usually the same day.</string>
 
-    <string name="thanks_subtitle_viewing">Your real estate advisor will contact you within a business day to schedule a convenient viewing time.</string>
-    <string name="thanks_subtitle_statement">Your advisor will call you within a business day to review your contract and free statement.</string>
-    <string name="thanks_subtitle_swap">Your advisor will contact you to review both units and arrange the swap.</string>
-    <string name="thanks_subtitle_sell">Your advisor will call you within a business day to verify and list your unit.</string>
-    <string name="thanks_subtitle_contact">The DEAL customer support team will contact you shortly to answer your inquiry.</string>
+    <string name="thanks_step_sell_1_title">We review your request</string>
+    <string name="thanks_step_sell_1_desc">Contract, dues and documents</string>
+    <string name="thanks_step_sell_2_title">We call you if anything\'s missing</string>
+    <string name="thanks_step_sell_2_desc">Otherwise your listing goes live after review</string>
+    <string name="thanks_step_sell_3_title">We find a serious buyer</string>
+    <string name="thanks_step_sell_3_desc">If you decide to sell; your name and number stay hidden</string>
+    <string name="thanks_step_sell_4_title">Transfer &amp; get paid</string>
+    <string name="thanks_step_sell_4_desc">At the developer, by bank cheque</string>
 
-    <string name="thanks_request_number">Request number: #%1$s</string>
-    <string name="thanks_unit_code">Unit: %1$s</string>
-    <string name="thanks_copy_reference">Copy code</string>
-    <string name="thanks_reference_copied">Code copied</string>
+    <string name="thanks_step_viewing_1_title">We call you</string>
+    <string name="thanks_step_viewing_1_desc">Within one business day</string>
+    <string name="thanks_step_viewing_2_title">We arrange it with the owner</string>
+    <string name="thanks_step_viewing_2_desc">And walk you through the steps</string>
+    <string name="thanks_step_viewing_3_title">Check the papers</string>
+    <string name="thanks_step_viewing_3_desc">Contract and dues already verified</string>
+    <string name="thanks_step_viewing_4_title">Promise of sale</string>
+    <string name="thanks_step_viewing_4_desc">Signed by you and the owner at our office, with all unit terms and the price</string>
+    <string name="thanks_step_viewing_5_title">Official transfer</string>
+    <string name="thanks_step_viewing_5_desc">At the developer. Our fee is %1$s%% of the total unit value per the contract, paid by bank cheque at the transfer session at the developer</string>
+
+    <string name="thanks_step_statement_1_title">A call from your advisor</string>
+    <string name="thanks_step_statement_1_desc">Within one business day</string>
+    <string name="thanks_step_statement_2_title">We check your contract and dues</string>
+    <string name="thanks_step_statement_2_desc">And work out every option in numbers</string>
+    <string name="thanks_step_statement_3_title">Your statement on WhatsApp</string>
+    <string name="thanks_step_statement_3_desc">Cancel, sell, swap or keep — with our advice</string>
+    <string name="thanks_step_statement_4_title">Your call</string>
+    <string name="thanks_step_statement_4_desc">And if you sell, your details are ready</string>
+
+    <string name="thanks_step_swap_1_title">A call from your advisor</string>
+    <string name="thanks_step_swap_1_desc">Within one business day</string>
+    <string name="thanks_step_swap_2_title">We check both contracts</string>
+    <string name="thanks_step_swap_2_desc">And we help you value both units at today\'s price</string>
+    <string name="thanks_step_swap_3_title">We get the other owner\'s OK</string>
+    <string name="thanks_step_swap_3_desc">We show them your unit; your name and number stay hidden</string>
+    <string name="thanks_step_swap_4_title">Two transfers, arranged together</string>
+    <string name="thanks_step_swap_4_desc">You just settle the difference. Our fee is %1$s%% from each side, of the total price of the unit whose ownership passes to them, by bank cheque at the transfer session</string>
+
     <string name="thanks_next_steps">What happens next</string>
+    <string name="thanks_request_number_label">Your request number — keep it to follow up</string>
+    <string name="thanks_copy_number">Copy number</string>
+    <string name="thanks_copied">Copied</string>
 
-    <string name="thanks_step_viewing_1_title">Call from your advisor</string>
-    <string name="thanks_step_viewing_1_desc">Within a business day to set a time and confirm details</string>
-    <string name="thanks_step_viewing_2_title">Coordinating with the owner</string>
-    <string name="thanks_step_viewing_2_desc">Ensuring the unit is ready for your visit</string>
-    <string name="thanks_step_viewing_3_title">On-site viewing</string>
-    <string name="thanks_step_viewing_3_desc">Your advisor will accompany you step by step</string>
+    <string name="thanks_cash_now">Cash now</string>
+    <string name="thanks_fee_row">Our %1$s%% of the total unit value per the contract (by bank cheque at the transfer session at the developer)</string>
+    <string name="thanks_installment">Instalment</string>
+    <string name="thanks_left_to_developer">Left to the developer</string>
+    <string name="thanks_arrears">Arrears deducted on transfer day</string>
+    <string name="thanks_total_now">Total you pay now</string>
+    <string name="thanks_floor">Floor %1$s</string>
+    <string name="thanks_open_unit">Open the unit page</string>
 
-    <string name="thanks_step_statement_1_title">Call from your advisor</string>
-    <string name="thanks_step_statement_1_desc">Within a business day to receive contract details</string>
-    <string name="thanks_step_statement_2_title">Contract &amp; liability review</string>
-    <string name="thanks_step_statement_2_desc">Calculating installments and late penalties if any</string>
-    <string name="thanks_step_statement_3_title">Free statement report</string>
-    <string name="thanks_step_statement_3_desc">You\'ll know exactly how much you can recover</string>
+    <string name="thanks_complete_details">Complete your unit details</string>
+    <string name="thanks_swap_instead">Or swap it instead?</string>
+    <string name="thanks_keep_browsing">Keep browsing</string>
+    <string name="thanks_list_now">Want to list it now?</string>
+    <string name="thanks_home">Home</string>
+    <string name="thanks_whatsapp">In a hurry? WhatsApp us</string>
+    <string name="thanks_sell_note">The more details you add, the faster and more accurate your statement.</string>
+    <string name="thanks_suggestions">You might also like</string>
 
-    <string name="thanks_step_swap_1_title">Call from your advisor</string>
-    <string name="thanks_step_swap_1_desc">To review both units and confirm preferences</string>
-    <string name="thanks_step_swap_2_title">Valuation &amp; difference calculation</string>
-    <string name="thanks_step_swap_2_desc">Based on official prices with zero overprice</string>
-    <string name="thanks_step_swap_3_title">Simultaneous transfer session</string>
-    <string name="thanks_step_swap_3_desc">At developers\' headquarters on the same day</string>
-
-    <string name="thanks_step_sell_1_title">Call from your advisor</string>
-    <string name="thanks_step_sell_1_desc">Within a business day to start unit review</string>
-    <string name="thanks_step_sell_2_title">Verification &amp; listing</string>
-    <string name="thanks_step_sell_2_desc">Zero commission on the seller</string>
-    <string name="thanks_step_sell_3_title">Connecting with a serious buyer</string>
-    <string name="thanks_step_sell_3_desc">And transfer at developer\'s office via cashier\'s cheque</string>
-
-    <string name="thanks_step_contact_1_title">Reviewing your message</string>
-    <string name="thanks_step_contact_1_desc">By our specialized team</string>
-    <string name="thanks_step_contact_2_title">Call or message from your advisor</string>
-    <string name="thanks_step_contact_2_desc">During business hours to answer your query</string>
-    <string name="thanks_step_contact_3_title">Continuous support</string>
-    <string name="thanks_step_contact_3_desc">Until all your questions are answered</string>
-
-    <string name="thanks_whatsapp_button">Chat with your advisor now</string>
+    <string name="thanks_whatsapp_msg_request">About request %1$s</string>
     <string name="thanks_whatsapp_msg_viewing">Hello DEAL, I booked a viewing for unit %1$s (Request #%2$s)</string>
     <string name="thanks_whatsapp_msg_generic">Hello DEAL, regarding my request #%1$s</string>
-    <string name="thanks_button_home">Back to Home</string>
-    <string name="thanks_button_done">Done</string>
     <!-- Phone field with country code (DealPhoneField); countries and order from the website -->
     <string name="phone_country_code">Country code</string>
     <string name="phone_placeholder_egypt">01xxxxxxxxx</string>
@@ -1994,7 +1991,7 @@
     <string name="privacy_section_6_p6">• Complain to the Personal Data Protection Center</string>
     <string name="privacy_section_6_p7">Contact us on %1$s or WhatsApp; we reply within 30 days at most.</string>
     <string name="privacy_section_7_title">Security</string>
-    <string name="privacy_section_7_p1">Documents are stored securely and seen only by the review team. We use encrypted connections and regularly review who has access. No online system is 100% secure; if a breach happens we\'ll notify you and the authorities as the law requires.</string>
+    <string name="privacy_section_7_p1" formatted="false">Documents are stored securely and seen only by the review team. We use encrypted connections and regularly review who has access. No online system is 100% secure; if a breach happens we\'ll notify you and the authorities as the law requires.</string>
     <string name="privacy_section_8_title">Age</string>
     <string name="privacy_section_8_p1">The platform is for people aged 21 or over. We don\'t knowingly collect children\'s data.</string>
     <string name="privacy_section_9_title">Changes</string>

@@ -8,9 +8,9 @@ import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.inquiries.InquiriesRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.data.units.UnitsRepository
-import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.ViewingInquiry
 import com.korashigroup.deal.core.model.cashRequired
+import com.korashigroup.deal.core.model.similarUnits
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.network.onFailure
@@ -18,7 +18,6 @@ import com.korashigroup.deal.core.ui.MviViewModel
 import com.korashigroup.deal.core.util.MobileNumber
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlin.math.abs
 import kotlinx.coroutines.launch
 
 /** Key of `UnitDetailRoute.unitId` in the saved state: type-safe routes store arguments under their property names. */
@@ -158,6 +157,7 @@ class UnitDetailViewModel @Inject constructor(
                     sendEffect(
                         UnitDetailEffect.OpenThanks(
                             inquiryId = result.data.id,
+                            unitId = unit.id,
                             unitCode = unit.codeForDisplay
                         )
                     )
@@ -213,7 +213,7 @@ class UnitDetailViewModel @Inject constructor(
                         val cashList =
                             otherInProject.map { it.cashRequired } + unit.cashRequired
                         val lowestCash = cashList.minOrNull() ?: unit.cashRequired
-                        val similar = rankSimilarUnits(unit, allUnits)
+                        val similar = unit.similarUnits(allUnits)
                         setState {
                             copy(
                                 projectOtherUnitsCount = otherInProject.size,
@@ -232,26 +232,4 @@ class UnitDetailViewModel @Inject constructor(
             }
         }
     }
-
-    private fun rankSimilarUnits(
-        current: UnitListing,
-        allUnits: List<UnitListing>,
-        count: Int = 3
-    ): List<UnitListing> = allUnits
-        .filter { it.id != current.id }
-        .sortedWith(
-            compareByDescending<UnitListing> { other ->
-                current.place.districtId != null &&
-                    other.place.districtId == current.place.districtId
-            }.thenByDescending { other ->
-                current.place.subAreaId != null &&
-                    other.place.subAreaId == current.place.subAreaId
-            }.thenByDescending { other ->
-                other.place.region.ar.equals(current.place.region.ar, ignoreCase = true) ||
-                    other.place.region.en.equals(current.place.region.en, ignoreCase = true)
-            }.thenBy { other ->
-                abs(other.cashRequired - current.cashRequired)
-            }
-        )
-        .take(count)
 }

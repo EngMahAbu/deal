@@ -155,10 +155,6 @@ class StatementRequestViewModel @Inject constructor(
                 sendEffect(StatementRequestEffect.OpenWhatsApp(url))
             }
 
-            StatementRequestIntent.ListUnitClicked -> {
-                sendEffect(StatementRequestEffect.OpenSellTab)
-            }
-
             StatementRequestIntent.DismissError -> {
                 setState { copy(submitError = null, validationErrors = emptyList()) }
             }
@@ -226,14 +222,8 @@ class StatementRequestViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = inquiriesRepository.submitStatementInquiry(inquiry)) {
                 is ApiResult.Success -> {
-                    setState {
-                        copy(
-                            isSubmitting = false,
-                            submissionSuccess = true
-                        )
-                    }
-                    sendEffect(StatementRequestEffect.ShowSuccess)
-                    sendEffect(StatementRequestEffect.ScrollToTop)
+                    setState { copy(isSubmitting = false) }
+                    sendEffect(StatementRequestEffect.OpenThanks(result.data.id))
                 }
 
                 is ApiResult.Failure -> {

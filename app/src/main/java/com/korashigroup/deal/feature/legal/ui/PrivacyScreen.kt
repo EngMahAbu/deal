@@ -227,7 +227,7 @@ private fun PrivacyContentPreview() {
             onIntent = {},
             onBack = {},
             sections = sections,
-            requesters = List(sections.size) { BringIntoViewRequester() }
+            requesters = remember { List(sections.size) { BringIntoViewRequester() } }
         )
     }
 }

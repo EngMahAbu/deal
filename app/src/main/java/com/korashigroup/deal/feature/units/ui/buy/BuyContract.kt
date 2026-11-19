@@ -42,7 +42,6 @@ data class BuyState(
     /** WhatsApp phone number for the Search Alert ("نبّهني") box on empty results. */
     val alertPhone: String = "",
     val isSubmittingAlert: Boolean = false,
-    val alertSuccess: Boolean = false,
     val alertErrorRes: Int? = null,
     val alertPhoneErrorRes: Int? = null
 ) {
@@ -57,8 +56,6 @@ sealed interface BuyIntent {
     data class AlertPhoneChanged(val phone: String) : BuyIntent
 
     data object SubmitAlertClicked : BuyIntent
-
-    data object ResetAlert : BuyIntent
 
     data object DealsToggled : BuyIntent
 
@@ -143,6 +140,9 @@ sealed interface BuyEffect {
 
     /** "Have a unit to sell?" opens the Sell tab. */
     data object OpenSell : BuyEffect
+
+    /** The search alert was saved: open the shared confirmation, as the website's `#thanks/alert`. */
+    data object OpenAlertThanks : BuyEffect
 
     data class ShowToast(val messageRes: Int) : BuyEffect
 }
