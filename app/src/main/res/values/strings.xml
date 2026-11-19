@@ -1786,22 +1786,6 @@
     <string name="contact_privacy_prefix">بالإرسال إنت موافق على </string>
     <string name="contact_privacy_link">سياسة الخصوصية</string>
 
-    <!-- Viewing booking sheet (Slice 8) -->
-    <string name="booking_sheet_title">احجز ميعاد للمعاينة</string>
-    <string name="booking_sheet_subtitle">سيب بياناتك ومستشارك العقاري هيتواصل معاك لتحديد ميعاد مناسب.</string>
-    <string name="booking_sheet_name">الاسم بالكامل</string>
-    <string name="booking_sheet_name_placeholder">اسمك بالكامل</string>
-    <string name="booking_sheet_name_error">اكتب اسمك بالكامل (حرفين على الأقل)</string>
-    <string name="booking_sheet_phone">رقم الموبايل</string>
-    <string name="booking_sheet_phone_placeholder">01xxxxxxxxx</string>
-    <string name="booking_sheet_phone_error">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01)</string>
-    <string name="booking_sheet_notes">الميعاد المفضل أو ملاحظات (اختياري)</string>
-    <string name="booking_sheet_notes_placeholder">مثال: يفضل يوم الجمعة بعد العصر</string>
-    <string name="booking_sheet_submit">تأكيد طلب المعاينة</string>
-    <string name="booking_sheet_submitting">بنأكد طلبك…</string>
-    <string name="booking_sheet_unit_code">كود الوحدة: %1$s</string>
-    <string name="booking_sheet_error_general">تعذر إرسال طلب المعاينة، برجاء المحاولة مرة أخرى.</string>
-
     <!-- Thanks / confirmation screen: website component R5 (#thanks/:kind) -->
     <string name="thanks_title_sell">وصلنا طلبك.</string>
     <string name="thanks_sub_sell">هنراجع بيانات وحدتك والمستندات، وهنكلمك لو في بيانات ناقصة.</string>
@@ -2057,4 +2041,18 @@
     <string name="terms_plain_title">عاوز الكلام ده ببساطة؟</string>
     <string name="terms_plain_subtitle">اقرا \"القواعد\" — نفس الفكرة في نقط قصيرة</string>
     <string name="terms_whatsapp_query">سؤال عن الشروط والأحكام</string>
+
+    <!-- Unit detail: the website's interest form in the price card -->
+    <string name="unit_interest_heading">بياناتك عشان نكلمك بخصوص الشراء</string>
+    <string name="unit_interest_cancel">إلغاء</string>
+    <string name="unit_interest_name_placeholder">اسمك بالكامل</string>
+    <string name="unit_interest_phone_placeholder">رقم الموبايل (مثال: 01012345678)</string>
+    <string name="unit_interest_name_error">اكتب اسمك</string>
+    <string name="unit_interest_phone_error">رقم الموبايل لازم يبدأ بـ 01 ويتكون من 11 رقم</string>
+    <string name="unit_interest_send">ابعت إني مهتم</string>
+    <string name="unit_interest_sending">بنبعت...</string>
+    <string name="unit_interest_terms_line">بالتأكيد إنت موافق على %1$s و%2$s</string>
+    <string name="unit_interest_terms">الشروط</string>
+    <string name="unit_interest_privacy">الخصوصية</string>
+    <string name="unit_interest_message">مهتم بشراء الوحدة %1$s (%2$s)</string>
 </resources>

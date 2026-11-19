@@ -209,6 +209,8 @@ private fun NavGraphBuilder.details(
             onOpenOffers = { navigate(OffersRoute()) },
             onOpenCompare = { navigate(CompareRoute) },
             onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
+            onOpenTerms = { navigate(TermsRoute) },
+            onOpenPrivacy = { navigate(PrivacyRoute) },
             onOpenLogin = { navigate(AuthGraph) },
             onOpenThanks = { inquiryId, unitId, unitCode ->
                 navigate(

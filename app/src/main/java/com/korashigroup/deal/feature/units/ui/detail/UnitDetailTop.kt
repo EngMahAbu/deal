@@ -483,11 +483,13 @@ internal fun UnitHeader(
 
 /**
  * The navy price card: the discount banner, cash now (and what the owner paid), negotiable note,
- * the rough monthly installment, then I'm interested in buying and Ask on WhatsApp.
+ * the rough monthly installment, then I'm interested in buying and Ask on WhatsApp. While [bookingForm] is open
+ * the website's interest form takes the two buttons' place.
  */
 @Composable
 internal fun PriceCard(
     unit: UnitListing,
+    bookingForm: ViewingBookingForm?,
     onIntent: (UnitDetailIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -596,34 +598,44 @@ internal fun PriceCard(
                 )
             }
             Spacer(Modifier.height(DealSpacing.xxs))
-            DealButton(
-                text = stringResource(R.string.unit_detail_book_viewing),
-                onClick = { onIntent(UnitDetailIntent.BookViewingClicked) },
-                variant = DealButtonVariant.Accent,
-                leadingIcon = DealIcons.CalendarCheck,
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedButton(
-                onClick = { onIntent(UnitDetailIntent.WhatsAppClicked) },
-                shape = RoundedCornerShape(DealRadius.xxl),
-                border = BorderStroke(DealSize.border, colors.onBrand.copy(alpha = ON_CARD_BORDER)),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onBrand),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(DealSize.buttonHeight)
-            ) {
-                Icon(
-                    DealIcons.MessageCircle,
-                    contentDescription = null,
-                    modifier = Modifier.size(DealSize.iconLarge)
-                )
-                Text(
-                    stringResource(R.string.unit_detail_ask_whatsapp),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = DealSpacing.sm)
-                )
+            if (bookingForm != null) {
+                InterestForm(unit, bookingForm, onIntent)
+            } else {
+                BuyButtons(onIntent)
             }
         }
+    }
+}
+
+@Composable
+private fun BuyButtons(onIntent: (UnitDetailIntent) -> Unit) {
+    val colors = DealTheme.colors
+    DealButton(
+        text = stringResource(R.string.unit_detail_book_viewing),
+        onClick = { onIntent(UnitDetailIntent.BookViewingClicked) },
+        variant = DealButtonVariant.Accent,
+        leadingIcon = DealIcons.CalendarCheck,
+        modifier = Modifier.fillMaxWidth()
+    )
+    OutlinedButton(
+        onClick = { onIntent(UnitDetailIntent.WhatsAppClicked) },
+        shape = RoundedCornerShape(DealRadius.xxl),
+        border = BorderStroke(DealSize.border, colors.onBrand.copy(alpha = ON_CARD_BORDER)),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onBrand),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(DealSize.buttonHeight)
+    ) {
+        Icon(
+            DealIcons.MessageCircle,
+            contentDescription = null,
+            modifier = Modifier.size(DealSize.iconLarge)
+        )
+        Text(
+            stringResource(R.string.unit_detail_ask_whatsapp),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(start = DealSpacing.sm)
+        )
     }
 }
 

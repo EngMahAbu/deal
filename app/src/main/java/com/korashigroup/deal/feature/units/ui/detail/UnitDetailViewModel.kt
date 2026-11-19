@@ -100,11 +100,11 @@ class UnitDetailViewModel @Inject constructor(
                 }
             }
 
-            is UnitDetailIntent.BookingNotesChanged -> setState {
-                copy(bookingForm = bookingForm?.copy(notes = intent.value))
-            }
+            is UnitDetailIntent.BookingSubmitClicked -> submitBooking(intent.message)
 
-            UnitDetailIntent.BookingSubmitClicked -> submitBooking()
+            UnitDetailIntent.TermsClicked -> sendEffect(UnitDetailEffect.OpenTerms)
+
+            UnitDetailIntent.PrivacyClicked -> sendEffect(UnitDetailEffect.OpenPrivacy)
 
             // Signed out it opens Login first, as the website does for this link.
             UnitDetailIntent.WhatsAppClicked -> when {
@@ -132,7 +132,7 @@ class UnitDetailViewModel @Inject constructor(
         }
     }
 
-    private fun submitBooking() {
+    private fun submitBooking(message: String) {
         val form = currentState.bookingForm ?: return
         val unit = currentState.unit ?: return
         if (form.isSubmitting) return
@@ -149,7 +149,7 @@ class UnitDetailViewModel @Inject constructor(
                 unitId = unit.id,
                 name = form.name.trim(),
                 phone = form.phone.trim(),
-                message = form.notes.trim().takeIf { it.isNotBlank() }
+                message = message
             )
             when (val result = inquiriesRepository.submitViewingInquiry(inquiry)) {
                 is ApiResult.Success -> {

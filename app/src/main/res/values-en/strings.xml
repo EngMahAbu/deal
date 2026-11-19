@@ -1778,22 +1778,6 @@
     <string name="contact_privacy_prefix">By sending you agree to the </string>
     <string name="contact_privacy_link">Privacy policy</string>
 
-    <!-- Viewing booking sheet (Slice 8) -->
-    <string name="booking_sheet_title">Book a viewing</string>
-    <string name="booking_sheet_subtitle">Leave your details and your real estate advisor will contact you to schedule a viewing.</string>
-    <string name="booking_sheet_name">Full name</string>
-    <string name="booking_sheet_name_placeholder">Your full name</string>
-    <string name="booking_sheet_name_error">Enter your full name (at least 2 letters)</string>
-    <string name="booking_sheet_phone">Mobile number</string>
-    <string name="booking_sheet_phone_placeholder">01xxxxxxxxx</string>
-    <string name="booking_sheet_phone_error">Enter a valid Egyptian mobile number (11 digits starting with 01)</string>
-    <string name="booking_sheet_notes">Preferred time or notes (optional)</string>
-    <string name="booking_sheet_notes_placeholder">e.g. Preferred Friday afternoon</string>
-    <string name="booking_sheet_submit">Confirm viewing booking</string>
-    <string name="booking_sheet_submitting">Confirming request…</string>
-    <string name="booking_sheet_unit_code">Unit code: %1$s</string>
-    <string name="booking_sheet_error_general">Failed to submit viewing booking, please try again.</string>
-
     <!-- Thanks / confirmation screen: website component R5 (#thanks/:kind) -->
     <string name="thanks_title_sell">We got your request.</string>
     <string name="thanks_sub_sell">We\'ll review your unit\'s details and documents, and call you if anything is missing.</string>
@@ -2049,4 +2033,18 @@
     <string name="terms_plain_title">Want the plain version?</string>
     <string name="terms_plain_subtitle">Read \"The rules\" — same ideas in short points</string>
     <string name="terms_whatsapp_query">Question about Terms &amp; conditions</string>
+
+    <!-- Unit detail: the website's interest form in the price card -->
+    <string name="unit_interest_heading">Your details so we can call you about buying</string>
+    <string name="unit_interest_cancel">Cancel</string>
+    <string name="unit_interest_name_placeholder">Your full name</string>
+    <string name="unit_interest_phone_placeholder">Mobile (e.g. 01012345678)</string>
+    <string name="unit_interest_name_error">Enter your name</string>
+    <string name="unit_interest_phone_error">Phone must start with 01 and be 11 digits</string>
+    <string name="unit_interest_send">Send my interest</string>
+    <string name="unit_interest_sending">Sending...</string>
+    <string name="unit_interest_terms_line">By confirming you agree to the %1$s and %2$s</string>
+    <string name="unit_interest_terms">Terms</string>
+    <string name="unit_interest_privacy">Privacy</string>
+    <string name="unit_interest_message">Interested in buying %1$s (%2$s)</string>
 </resources>
