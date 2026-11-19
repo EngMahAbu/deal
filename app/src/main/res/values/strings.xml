@@ -88,6 +88,7 @@
     <string name="home_all_areas">كل المناطق</string>
     <string name="home_all_activities">كل الأنشطة</string>
     <string name="home_all_sub_areas">كل مناطق %1$s</string>
+    <string name="home_all_types_of">كل أنواع %1$s</string>
     <string name="home_search">أبحث</string>
     <string name="home_quick">بحث سريع:</string>
     <string name="home_chip_top_deals">فرص مميزة</string>

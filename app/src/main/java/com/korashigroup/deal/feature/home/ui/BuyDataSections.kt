@@ -170,8 +170,8 @@ internal fun QuickSearchCard(
 }
 
 /**
- * The website's two-column grid of dropdowns: area, then (once an area is picked) its sub-areas beside it, then
- * activity, which wraps to the next row at half width.
+ * The website's two-column grid of dropdowns: area, its sub-areas (once an area is picked), activity, and the
+ * activity's unit types (once an activity is picked), flowing two per row.
  */
 @Composable
 private fun QuickSearchSelects(state: BuyHomeState, onIntent: (HomeIntent) -> Unit) {
@@ -200,30 +200,53 @@ private fun QuickSearchSelects(state: BuyHomeState, onIntent: (HomeIntent) -> Un
             modifier = modifier
         )
     }
-    if (region == null) {
-        Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-            regionSelect(Modifier.weight(1f))
-            categorySelect(Modifier.weight(1f))
+    val allSubAreas =
+        stringResource(R.string.home_all_sub_areas, region?.name?.get(language).orEmpty())
+    val subAreaSelect: (@Composable (Modifier) -> Unit)? = if (region == null) {
+        null
+    } else {
+        { modifier ->
+            DealSelectField(
+                selectedLabel =
+                    state.quickSubAreas.firstOrNull { it.id == search.subAreaId }
+                        ?.name?.get(language) ?: allSubAreas,
+                options = listOf(SelectOption<Int?>(null, allSubAreas)) +
+                    state.quickSubAreas.map { area ->
+                        SelectOption<Int?>(area.id, area.name.get(language))
+                    },
+                onSelect = { onIntent(HomeIntent.QuickSubAreaPicked(it)) },
+                modifier = modifier
+            )
         }
-        return
     }
-    val allSubAreas = stringResource(R.string.home_all_sub_areas, region.name.get(language))
-    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-        regionSelect(Modifier.weight(1f))
-        DealSelectField(
-            selectedLabel =
-                state.quickSubAreas.firstOrNull { it.id == search.subAreaId }?.name?.get(language)
-                    ?: allSubAreas,
-            options = listOf(SelectOption<Int?>(null, allSubAreas)) +
-                state.quickSubAreas.map { SelectOption<Int?>(it.id, it.name.get(language)) },
-            onSelect = { onIntent(HomeIntent.QuickSubAreaPicked(it)) },
-            modifier = Modifier.weight(1f)
-        )
+    // Shown once an activity is picked, with that activity's types from the lookups, as on the website.
+    val category = state.categories.firstOrNull { it.name.ar == search.category }
+    // The website lowercases the English name: "All residential types".
+    val categoryName = category?.name?.get(language).orEmpty()
+        .let { if (language == "en") it.lowercase() else it }
+    val allTypes = stringResource(R.string.home_all_types_of, categoryName)
+    val typeSelect: (@Composable (Modifier) -> Unit)? = if (category == null) {
+        null
+    } else {
+        { modifier ->
+            DealSelectField(
+                selectedLabel = category.types.firstOrNull { it.ar == search.type }
+                    ?.get(language) ?: allTypes,
+                options = listOf(SelectOption<String?>(null, allTypes)) +
+                    category.types.map { SelectOption<String?>(it.ar, it.get(language)) },
+                onSelect = { onIntent(HomeIntent.QuickTypePicked(it)) },
+                modifier = modifier
+            )
+        }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-        categorySelect(Modifier.weight(1f))
-        Spacer(Modifier.weight(1f))
-    }
+    listOfNotNull(regionSelect, subAreaSelect, categorySelect, typeSelect)
+        .chunked(2)
+        .forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                row.forEach { select -> select(Modifier.weight(1f)) }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
 }
 
 @OptIn(ExperimentalLayoutApi::class)

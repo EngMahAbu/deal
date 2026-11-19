@@ -58,6 +58,8 @@ data class QuickSearch(
     /** A sub-area of [regionId], or null for all of them. */
     val subAreaId: Int? = null,
     val category: String? = null,
+    /** A unit type of [category] (Arabic name), or null for all of them. */
+    val type: String? = null,
     val cash: Long? = null,
     val monthly: Long? = null
 ) {
@@ -85,6 +87,8 @@ sealed interface HomeIntent {
     data class QuickSubAreaPicked(val subAreaId: Int?) : HomeIntent
 
     data class QuickCategoryPicked(val category: String?) : HomeIntent
+
+    data class QuickTypePicked(val type: String?) : HomeIntent
 
     data class QuickCashChanged(val cash: Long) : HomeIntent
 
