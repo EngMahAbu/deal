@@ -88,6 +88,7 @@
     <string name="home_all_areas">كل المناطق</string>
     <string name="home_all_activities">كل الأنشطة</string>
     <string name="home_all_sub_areas">كل مناطق %1$s</string>
+    <string name="home_all_types_of">كل أنواع %1$s</string>
     <string name="home_search">أبحث</string>
     <string name="home_quick">بحث سريع:</string>
     <string name="home_chip_top_deals">فرص مميزة</string>
@@ -1117,9 +1118,9 @@
     <string name="sell_compound">الكمبوند / المشروع</string>
     <string name="sell_compound_choose">اختار الكمبوند / المشروع</string>
     <string name="sell_compound_developer_first">اختار المطور الأول</string>
-    <string name="sell_compound_other">✏️ كمبوند تاني (اكتبه بنفسك)</string>
-    <string name="sell_compound_other_selected">كمبوند تاني</string>
-    <string name="sell_compound_type">اكتب اسم الكمبوند</string>
+    <string name="sell_type_name">مش موجود؟ اكتب الاسم</string>
+    <string name="sell_type_name_placeholder">اكتب الاسم زي ما هو في العقد</string>
+    <string name="sell_back_to_list">ارجع للقايمة</string>
     <string name="sell_activity">النشاط</string>
     <string name="sell_activity_choose">اختار النشاط</string>
     <string name="sell_unit_type">نوع الوحدة</string>

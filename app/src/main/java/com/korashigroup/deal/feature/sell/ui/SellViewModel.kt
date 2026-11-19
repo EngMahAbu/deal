@@ -11,6 +11,7 @@ import com.korashigroup.deal.core.ui.PhoneInput
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.sell.data.SellFormDto
+import com.korashigroup.deal.feature.sell.domain.SellDeveloper
 import com.korashigroup.deal.feature.sell.domain.SellInstallments
 import com.korashigroup.deal.feature.sell.domain.SellRepository
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
@@ -108,6 +109,7 @@ class SellViewModel @Inject constructor(
                     copy(
                         unit = unit.copy(
                             developer = intent.developer,
+                            developerTyped = false,
                             compound = unit.compound.takeIf { sameDeveloper },
                             compoundTyped = unit.compoundTyped && sameDeveloper
                         ),
@@ -153,6 +155,46 @@ class SellViewModel @Inject constructor(
 
             SellIntent.CompoundTypingChosen -> setState {
                 copy(unit = unit.copy(compound = null, compoundTyped = true), sheet = null)
+            }
+
+            SellIntent.CompoundListChosen -> setState {
+                copy(unit = unit.copy(compound = null, compoundTyped = false))
+            }
+
+            // As on the website, a typed developer has no compound list, so its compound starts empty.
+            SellIntent.DeveloperTypingChosen -> setState {
+                copy(
+                    unit = unit.copy(
+                        developer = null,
+                        developerTyped = true,
+                        compound = null,
+                        compoundTyped = false
+                    ),
+                    options = options.copy(compounds = emptyList()),
+                    sheet = null
+                )
+            }
+
+            is SellIntent.DeveloperTyped -> setState {
+                // A typed name has no translation, so it stands for both languages.
+                val name = intent.value.takeIf { it.isNotBlank() }
+                copy(
+                    unit = unit.copy(
+                        developer = name?.let { SellDeveloper(name = LocalizedText(it, it)) }
+                    )
+                )
+            }
+
+            SellIntent.DeveloperListChosen -> setState {
+                copy(
+                    unit = unit.copy(
+                        developer = null,
+                        developerTyped = false,
+                        compound = null,
+                        compoundTyped = false
+                    ),
+                    options = options.copy(compounds = emptyList())
+                )
             }
 
             is SellIntent.CompoundTyped -> setState {
@@ -383,7 +425,7 @@ class SellViewModel @Inject constructor(
             subArea = unit.subArea?.name?.ar,
             districtId = unit.district?.id,
             district = unit.district?.name?.ar,
-            developer = developer.name.ar,
+            developer = developer.name.ar.trim(),
             compound = compound.ar.trim(),
             category = category.name.ar,
             type = type.ar,
@@ -577,7 +619,7 @@ class SellViewModel @Inject constructor(
             subArea = unit.subArea?.name?.ar,
             districtId = unit.district?.id,
             district = unit.district?.name?.ar,
-            developer = unit.developer?.name?.ar,
+            developer = unit.developer?.name?.ar?.trim(),
             compound = unit.compound?.ar?.trim(),
             propertyCategory = unit.category?.name?.ar,
             propertyType = unit.type?.ar,

@@ -88,9 +88,17 @@ fun offersView(
     val bySubArea =
         filter.subArea?.let { s -> byRegion.filter { it.place.subArea.ar == s } } ?: byRegion
 
-    val categoryChoices = choices(bySubArea, categories.map { it.name }) { it.category }
+    // Like the website's `Km`: a unit without a category takes the one its type belongs to.
+    val categoryOf = { unit: UnitListing ->
+        unit.category.ifBlank {
+            categories.firstOrNull { c ->
+                c.types.any { it.ar == unit.type.ar }
+            }?.name?.ar.orEmpty()
+        }
+    }
+    val categoryChoices = choices(bySubArea, categories.map { it.name }, categoryOf)
     val byCategory =
-        filter.category?.let { c -> bySubArea.filter { it.category == c } } ?: bySubArea
+        filter.category?.let { c -> bySubArea.filter { categoryOf(it) == c } } ?: bySubArea
 
     val typeLabels = filter.category
         ?.let { c -> categories.firstOrNull { it.name.ar == c }?.types }

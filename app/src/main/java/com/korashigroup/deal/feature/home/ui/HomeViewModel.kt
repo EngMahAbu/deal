@@ -75,9 +75,12 @@ class HomeViewModel @Inject constructor(
                 copy(subAreaId = intent.subAreaId)
             }
 
+            // As on the website, a new activity resets the unit type.
             is HomeIntent.QuickCategoryPicked -> updateQuickSearch {
-                copy(category = intent.category)
+                copy(category = intent.category, type = null)
             }
+
+            is HomeIntent.QuickTypePicked -> updateQuickSearch { copy(type = intent.type) }
 
             is HomeIntent.QuickCashChanged -> updateQuickSearch { copy(cash = intent.cash) }
 
@@ -119,13 +122,10 @@ class HomeViewModel @Inject constructor(
 
             is HomeIntent.OffersRegionPicked -> pickOffersRegion(intent.region)
 
+            // As on the website, a new location keeps the activity and resets only the unit type.
             is HomeIntent.OffersSubAreaPicked ->
                 updateOffers(
-                    currentState.buy.offersFilter.copy(
-                        subArea = intent.subArea,
-                        category = null,
-                        type = null
-                    )
+                    currentState.buy.offersFilter.copy(subArea = intent.subArea, type = null)
                 )
 
             is HomeIntent.OffersCategoryPicked ->
@@ -301,7 +301,8 @@ class HomeViewModel @Inject constructor(
                 query = search.query.trim(),
                 regionIds = listOfNotNull(search.regionId),
                 subAreaIds = listOfNotNull(search.subAreaId),
-                categories = listOfNotNull(search.category)
+                categories = listOfNotNull(search.category),
+                types = listOfNotNull(search.type)
             ),
             budget = search.budget
         )

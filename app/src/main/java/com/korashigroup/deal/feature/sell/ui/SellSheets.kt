@@ -11,12 +11,16 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -95,7 +99,8 @@ internal fun SellSheetHost(state: SellState, onIntent: (SellIntent) -> Unit) {
                 label = { it.name.get(language) },
                 searchText = { "${it.name.ar} ${it.name.en} ${it.matches.joinToString(" ")}" },
                 onSelect = { onIntent(SellIntent.DeveloperSelected(it)) },
-                onClose = dismiss
+                onClose = dismiss,
+                onTypeName = { onIntent(SellIntent.DeveloperTypingChosen) }
             )
 
             SellSheet.Compound -> SearchListSheet(
@@ -107,9 +112,7 @@ internal fun SellSheetHost(state: SellState, onIntent: (SellIntent) -> Unit) {
                 searchText = { "${it.ar} ${it.en}" },
                 onSelect = { onIntent(SellIntent.CompoundSelected(it)) },
                 onClose = dismiss,
-                trailingRow = stringResource(R.string.sell_compound_other) to {
-                    onIntent(SellIntent.CompoundTypingChosen)
-                }
+                onTypeName = { onIntent(SellIntent.CompoundTypingChosen) }
             )
 
             SellSheet.DeliveryDate -> DeliveryDateSheet(
@@ -131,7 +134,8 @@ private fun <T> SearchListSheet(
     onSelect: (T) -> Unit,
     onClose: () -> Unit,
     leadingRow: Pair<String, () -> Unit>? = null,
-    trailingRow: Pair<String, () -> Unit>? = null
+    /** Shows the website's orange "مش موجود؟ اكتب الاسم" button at the end of the list. */
+    onTypeName: (() -> Unit)? = null
 ) {
     val colors = DealTheme.colors
     var query by rememberSaveable { mutableStateOf("") }
@@ -166,17 +170,45 @@ private fun <T> SearchListSheet(
                 }
             }
             items(shown) { item -> SheetRow(label(item), colors.ink) { onSelect(item) } }
-            if (shown.isEmpty() && trailingRow == null) {
+            if (shown.isEmpty() && onTypeName == null) {
                 item(key = "empty") {
                     SheetRow(stringResource(R.string.sell_no_matches), colors.muted, null)
                 }
             }
-            if (trailingRow != null) {
-                item(key = "trailing") {
-                    SheetRow(trailingRow.first, colors.ink, trailingRow.second)
-                }
+            if (onTypeName != null) {
+                item(key = "type-name") { TypeNameButton(onTypeName) }
             }
         }
+    }
+}
+
+/** The website's solid orange "+ مش موجود؟ اكتب الاسم" button closing the developer and compound lists. */
+@Composable
+private fun TypeNameButton(onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    Button(
+        onClick = onClick,
+        shape = RoundedCornerShape(DealRadius.xl),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = colors.accent,
+            contentColor = colors.onBrand
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(DealSpacing.lg)
+            .height(DealSize.fieldHeight)
+    ) {
+        Icon(
+            DealIcons.Plus,
+            contentDescription = null,
+            modifier = Modifier.size(DealSize.iconMedium)
+        )
+        Text(
+            stringResource(R.string.sell_type_name),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = DealSpacing.sm)
+        )
     }
 }
 
