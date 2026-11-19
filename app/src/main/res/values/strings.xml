@@ -1474,11 +1474,12 @@
     <string name="swap_request">اطلب التبديل ده</string>
     <string name="swap_request_title">اطلب التبديل</string>
     <string name="swap_request_new_unit">الوحدة الجديدة</string>
-    <string name="swap_request_you_pay">هتدفع فرق</string>
-    <string name="swap_request_you_get">هتاخد فرق</string>
     <string name="swap_request_difference">الفرق</string>
-    <string name="swap_request_fee_note" formatted="false">محسوب بعد عمولة الوحدة الجديدة %1$s (1.25% من سعر الوحدة)</string>
-    <string name="swap_request_arrears_note">وبعد متأخراتك %1$s</string>
+    <string name="swap_request_difference_later">بيتحدد بعد تقييم الوحدتين</string>
+    <string name="swap_request_fee_title">عمولتنا %1$s%% من كل طرف من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه</string>
+    <string name="swap_request_fee_split">عليك: %1$s · على صاحب الوحدة: %2$s</string>
+    <string name="swap_request_fee_other_unknown">%1$s%% من إجمالي قيمة وحدتك طبقًا للعقد</string>
+    <string name="swap_request_fee_cheque">بتتدفع بشيك مصرفي في جلسة التنازل</string>
     <string name="swap_request_new_monthly">قسطك الجديد تقريباً</string>
     <string name="swap_request_amount">%1$s %2$s</string>
     <string name="swap_request_vs">بدل %1$s</string>
@@ -1488,7 +1489,7 @@
     <string name="swap_request_mobile_error">رقم موبايل مصري صحيح، 11 رقم</string>
     <string name="swap_request_send">ابعت طلب التبديل</string>
     <string name="swap_request_sending">بنبعت...</string>
-    <string name="swap_request_footnote">الأرقام تقديرية لحد ما نراجع العقدين. مفيش أي التزام دلوقتي.</string>
+    <string name="swap_request_footnote">الفرق بيتحسب بعد تحديد سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم. مفيش أي التزام دلوقتي.</string>
     <string name="swap_sent_title">طلب التبديل وصل.</string>
     <string name="swap_sent_text">مستشارك هيكلمك خلال يوم عمل يراجع معاك الأرقام.</string>
     <string name="swap_sent_next">اللي هيحصل بعد كده</string>

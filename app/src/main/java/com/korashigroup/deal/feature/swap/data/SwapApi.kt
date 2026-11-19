@@ -18,6 +18,7 @@ data class SwapRequestDto(
     val phone: String,
     val myPaid: Double? = null,
     val myMonthly: Double? = null,
+    val myContractPrice: Double? = null,
     val notes: String? = null
 )
 

@@ -1466,11 +1466,12 @@
     <string name="swap_request">Request this swap</string>
     <string name="swap_request_title">Request the swap</string>
     <string name="swap_request_new_unit">New unit</string>
-    <string name="swap_request_you_pay">You\'ll pay</string>
-    <string name="swap_request_you_get">You\'ll get</string>
     <string name="swap_request_difference">Difference</string>
-    <string name="swap_request_fee_note" formatted="false">Includes the new unit\'s fee of %1$s (1.25% of the unit price)</string>
-    <string name="swap_request_arrears_note">and your %1$s arrears</string>
+    <string name="swap_request_difference_later">Set after valuing both units</string>
+    <string name="swap_request_fee_title">Our fee: %1$s%% from each side, of the total price of the unit whose ownership passes to them</string>
+    <string name="swap_request_fee_split">You: %1$s · The other owner: %2$s</string>
+    <string name="swap_request_fee_other_unknown">%1$s%% of your unit\'s total value per the contract</string>
+    <string name="swap_request_fee_cheque">Paid by bank cheque at the transfer session</string>
     <string name="swap_request_new_monthly">New monthly, roughly</string>
     <string name="swap_request_amount">%1$s %2$s</string>
     <string name="swap_request_vs">vs %1$s</string>
@@ -1480,7 +1481,7 @@
     <string name="swap_request_mobile_error">A valid 11-digit Egyptian mobile</string>
     <string name="swap_request_send">Send swap request</string>
     <string name="swap_request_sending">Sending...</string>
-    <string name="swap_request_footnote">Figures are estimates until both contracts are reviewed. No commitment now.</string>
+    <string name="swap_request_footnote">The difference is worked out after setting both units\' price today, and we help you value them. No commitment now.</string>
     <string name="swap_sent_title">Swap request received.</string>
     <string name="swap_sent_text">Your advisor will call within one business day to go over the numbers.</string>
     <string name="swap_sent_next">What happens next</string>

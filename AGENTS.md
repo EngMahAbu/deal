@@ -179,6 +179,7 @@ The hooks live in `.githooks/` and are activated automatically: every Gradle syn
 
 Rules:
 - **Agents never bypass hooks** (`--no-verify` is forbidden). Only the owner may bypass, in an emergency, and says so in the commit summary.
+- Exception (owner, 2026-11-19): on website-sync branches (`feature/website-sync`), agents commit with `--no-verify`, and only after the owner has verified the change. They still check `git status` for secret files and write Conventional Commit messages without AI attribution, since the hooks no longer check either.
 - The checks run on the working tree, so stage everything you intend to commit, or stash the rest.
 - Do not edit or disable hooks without the owner's approval.
 
