@@ -1482,19 +1482,6 @@
     <string name="swap_request_send">Send swap request</string>
     <string name="swap_request_sending">Sending...</string>
     <string name="swap_request_footnote">The difference is worked out after setting both units\' price today, and we help you value them. No commitment now.</string>
-    <string name="swap_sent_title">Swap request received.</string>
-    <string name="swap_sent_text">Your advisor will call within one business day to go over the numbers.</string>
-    <string name="swap_sent_next">What happens next</string>
-    <string name="swap_sent_call">A call from your advisor</string>
-    <string name="swap_sent_call_text">Within one business day</string>
-    <string name="swap_sent_contracts">We check both contracts</string>
-    <string name="swap_sent_contracts_text">Yours and the new one, and the real difference</string>
-    <string name="swap_sent_buyer">We find a buyer for yours</string>
-    <string name="swap_sent_buyer_text">At what you paid; your name and number stay hidden</string>
-    <string name="swap_sent_transfers">Two transfers, arranged together</string>
-    <string name="swap_sent_transfers_text">You just settle the difference</string>
-    <string name="swap_sent_keep_browsing">Keep browsing</string>
-    <string name="swap_sent_whatsapp">In a hurry? WhatsApp us</string>
 
     <!-- App drawer -->
     <string name="menu_home">Home</string>

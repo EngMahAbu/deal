@@ -1490,19 +1490,6 @@
     <string name="swap_request_send">ابعت طلب التبديل</string>
     <string name="swap_request_sending">بنبعت...</string>
     <string name="swap_request_footnote">الفرق بيتحسب بعد تحديد سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم. مفيش أي التزام دلوقتي.</string>
-    <string name="swap_sent_title">طلب التبديل وصل.</string>
-    <string name="swap_sent_text">مستشارك هيكلمك خلال يوم عمل يراجع معاك الأرقام.</string>
-    <string name="swap_sent_next">اللي هيحصل بعد كده</string>
-    <string name="swap_sent_call">مكالمة من مستشارك</string>
-    <string name="swap_sent_call_text">خلال يوم عمل</string>
-    <string name="swap_sent_contracts">نراجع العقدين</string>
-    <string name="swap_sent_contracts_text">عقد وحدتك وعقد الوحدة الجديدة، والفرق الفعلي</string>
-    <string name="swap_sent_buyer">نلاقي مشتري لوحدتك</string>
-    <string name="swap_sent_buyer_text">باللي دفعته، واسمك ورقمك مش بيظهروا</string>
-    <string name="swap_sent_transfers">تنازلين مترتبين مع بعض</string>
-    <string name="swap_sent_transfers_text">تدفع أو تاخد الفرق بس</string>
-    <string name="swap_sent_keep_browsing">كمّل تصفح الوحدات</string>
-    <string name="swap_sent_whatsapp">مستعجل؟ كلمنا واتساب</string>
 
     <!-- App drawer -->
     <string name="menu_home">الرئيسية</string>

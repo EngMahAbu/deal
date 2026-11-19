@@ -87,7 +87,16 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
     composable<SwapRoute> {
         SwapScreen(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenLogin = { navigate(AuthGraph) }
+            onOpenLogin = { navigate(AuthGraph) },
+            onOpenThanks = { inquiryId, unitId ->
+                navigate(
+                    ThanksRoute(
+                        kind = ThanksKind.SWAP.id,
+                        inquiryId = inquiryId.toString(),
+                        unitId = unitId
+                    )
+                )
+            }
         )
     }
     composable<BuyRoute> {

@@ -46,6 +46,7 @@ import com.korashigroup.deal.feature.swap.domain.SwapMatch
 fun SwapScreen(
     onOpenUnit: (String) -> Unit,
     onOpenLogin: () -> Unit,
+    onOpenThanks: (inquiryId: Int, unitId: String) -> Unit,
     viewModel: SwapViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -57,6 +58,8 @@ fun SwapScreen(
             is SwapEffect.OpenUnit -> onOpenUnit(effect.unitId)
 
             SwapEffect.OpenLogin -> onOpenLogin()
+
+            is SwapEffect.OpenThanks -> onOpenThanks(effect.inquiryId, effect.unitId)
 
             SwapEffect.OpenWhatsApp ->
                 uriHandler.openUri(
@@ -92,10 +95,6 @@ fun SwapContent(state: SwapState, onIntent: (SwapIntent) -> Unit, modifier: Modi
                 .padding(vertical = DealSpacing.md)
         )
         HorizontalDivider(color = colors.line)
-        if (state.sent != null) {
-            SwapSentContent(state.sent, onIntent)
-            return@Column
-        }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(vertical = DealSpacing.xxl),

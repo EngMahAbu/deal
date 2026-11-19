@@ -3,7 +3,6 @@ package com.korashigroup.deal.feature.swap.ui
 import androidx.annotation.StringRes
 import com.korashigroup.deal.core.model.LocalizedText
 import com.korashigroup.deal.core.model.Region
-import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.network.DataError
 import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.swap.domain.MyUnit
@@ -24,9 +23,7 @@ data class SwapState(
     val savedIds: Set<String> = emptySet(),
     val compareIds: Set<String> = emptySet(),
     /** The "Request the swap" sheet while open. */
-    val request: SwapRequestForm? = null,
-    /** The unit just requested: "Swap request received" replaces the tab until Keep browsing. */
-    val sent: UnitListing? = null
+    val request: SwapRequestForm? = null
 )
 
 /** The request sheet for [match]; name and mobile start from the signed-in user, as on the website. */
@@ -74,7 +71,7 @@ sealed interface SwapIntent {
 
     data class CompareClicked(val unitId: String) : SwapIntent
 
-    /** "WhatsApp us" when nothing matches, and "In a hurry? WhatsApp us" after a request. */
+    /** "WhatsApp us" when nothing matches. */
     data object WhatsAppClicked : SwapIntent
 
     data class RequestClicked(val unitId: String) : SwapIntent
@@ -86,9 +83,6 @@ sealed interface SwapIntent {
     data class MobileChanged(val value: String) : SwapIntent
 
     data object SendClicked : SwapIntent
-
-    /** Back to the list from "Swap request received". */
-    data object KeepBrowsingClicked : SwapIntent
 }
 
 sealed interface SwapEffect {
@@ -97,6 +91,9 @@ sealed interface SwapEffect {
     data object OpenLogin : SwapEffect
 
     data object OpenWhatsApp : SwapEffect
+
+    /** The request was sent: open the shared confirmation for [unitId], as the website's `#thanks/swap`. */
+    data class OpenThanks(val inquiryId: Int, val unitId: String) : SwapEffect
 
     data class ShowToast(@StringRes val messageRes: Int) : SwapEffect
 }

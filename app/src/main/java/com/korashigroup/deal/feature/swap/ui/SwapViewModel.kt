@@ -99,8 +99,6 @@ class SwapViewModel @Inject constructor(
                 updateRequest { copy(mobile = MobileNumber.normalize(intent.value)) }
 
             SwapIntent.SendClicked -> send()
-
-            SwapIntent.KeepBrowsingClicked -> setState { copy(sent = null) }
         }
     }
 
@@ -143,8 +141,10 @@ class SwapViewModel @Inject constructor(
                 SwapRequest(unitId, form.name.trim(), form.mobile, currentState.mine)
             )
             when (result) {
-                is ApiResult.Success ->
-                    setState { copy(request = null, sent = form.match.unit) }
+                is ApiResult.Success -> {
+                    setState { copy(request = null) }
+                    sendEffect(SwapEffect.OpenThanks(result.data, form.match.unit.id))
+                }
 
                 is ApiResult.Failure ->
                     updateRequest { copy(isSending = false, sendError = result.error) }
