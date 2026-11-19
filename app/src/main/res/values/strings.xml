@@ -184,11 +184,17 @@
     <!-- Home > Sell: rules and FAQ -->
     <string name="home_sell_rules_subtitle">قواعد ثابتة تُطبَّق على كل وحدة تبيعها</string>
     <string name="home_sell_rule_fee_title">بدون عمولة</string>
+    <string name="home_sell_rule_fee_text">تسترد ما دفعته، مخصومًا منه ضريبة التصرفات العقارية</string>
     <string name="home_sell_rule_cheque_title">استلام بشيك مصرفي</string>
+    <string name="home_sell_rule_cheque_text">في مقر المطوّر يوم التنازل</string>
     <string name="home_sell_rule_arrears_title">المتأخرات ليست عائقًا</string>
+    <string name="home_sell_rule_arrears_text">تُخصم يوم التنازل دون الحاجة لسدادها مسبقًا</string>
     <string name="home_sell_rule_privacy_title">سرية بياناتك</string>
+    <string name="home_sell_rule_privacy_text">المشتري يتواصل معنا وليس معك</string>
     <string name="home_sell_rule_buyers_title">مشترون جادّون فقط</string>
+    <string name="home_sell_rule_buyers_text">مسجّلون برقم هاتف موثّق قبل التواصل</string>
     <string name="home_sell_rule_withdraw_title">حرية الانسحاب</string>
+    <string name="home_sell_rule_withdraw_text">قبل التوقيع على عقد وعد البيع، ودون أي تكلفة</string>
     <string name="home_sell_faq_fee_q">كام العمولة وعلى مين الرسوم؟</string>
     <string name="home_sell_faq_fee_a">مفيش عمولة عليك. ورسوم التنازل عند المطور على المشتري. وضريبة التصرفات العقارية عليك، وبتستلم العربون من المشتري وقت توقيع عقد وعد البيع وبتدفع الضريبة للمطور.</string>
 
@@ -240,11 +246,17 @@
     <string name="home_swap_rules_title">قواعد البدل</string>
     <string name="home_swap_rules_subtitle">قواعد ثابتة تُطبَّق على كل عملية بدل</string>
     <string name="home_swap_rule_dues_title">مديونية الوحدتين</string>
+    <string name="home_swap_rule_dues_text">مكتوبة قبل ما تقرر</string>
     <string name="home_swap_rule_cheque_title">فرق السعر بشيك مصرفي</string>
+    <string name="home_swap_rule_cheque_text">يستلمه صاحب الوحدة الأعلى سعرًا من الطرف التاني في جلسة التنازل</string>
     <string name="home_swap_rule_fee_title" formatted="false">عمولتنا 1.25% على الطرفين من كل طرف</string>
+    <string name="home_swap_rule_fee_text">من إجمالي سعر الوحدة اللي هتتنقل ملكيتها إليه، بشيك مصرفي في جلسة التنازل</string>
     <string name="home_swap_rule_valuation_title">تقييم الوحدتين</string>
+    <string name="home_swap_rule_valuation_text">الفرق بيتحسب بعد تحديد سعر الوحدتين النهارده، وإحنا بنساعدكم في التقييم</string>
     <string name="home_swap_rule_tax_title">ضريبة التصرفات العقارية ورسوم التنازل</string>
+    <string name="home_swap_rule_tax_text">التصرفات العقارية ورسوم التنازل يسددها الطرفين: ضريبة التصرفات العقارية عند المطور الخاص بكل طرف، ورسوم التنازل يسددها المتنازل إليه إلى المتنازل عند المطور التابع للمتنازل.</string>
     <string name="home_swap_rule_privacy_title">سرية بياناتك</string>
+    <string name="home_swap_rule_privacy_text">لا يظهر اسمك أو رقمك لأي طرف</string>
     <string name="home_swap_faq_work_q">إزاي البدل بيشتغل؟</string>
     <string name="home_swap_faq_work_a">بتختار وحدة صاحبها عايز يبدّل، وبعد موافقة المالكين الاتنين ومراجعة العقدين بيتم التنازل بين الطرفين في نفس اليوم عند كل مطور. وكل واحد بيكمّل أقساط الوحدة اللي خدها.</string>
     <string name="home_swap_faq_diff_q">الفرق بيتحسب إزاي؟</string>

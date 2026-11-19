@@ -180,11 +180,17 @@
     <!-- Home > Sell: rules and FAQ -->
     <string name="home_sell_rules_subtitle">Fixed rules on every unit you sell</string>
     <string name="home_sell_rule_fee_title">Zero fee for you</string>
+    <string name="home_sell_rule_fee_text">You get back what you paid, minus the disposal tax</string>
     <string name="home_sell_rule_cheque_title">Paid by bank cheque</string>
+    <string name="home_sell_rule_cheque_text">At the developer on transfer day</string>
     <string name="home_sell_rule_arrears_title">Arrears are no obstacle</string>
+    <string name="home_sell_rule_arrears_text">Deducted on transfer day — no need to clear them first</string>
     <string name="home_sell_rule_privacy_title">Your name and number stay hidden</string>
+    <string name="home_sell_rule_privacy_text">Buyers talk to us</string>
     <string name="home_sell_rule_buyers_title">Serious buyers only</string>
+    <string name="home_sell_rule_buyers_text">Signed up with their mobile before they get in touch</string>
     <string name="home_sell_rule_withdraw_title">You can withdraw</string>
+    <string name="home_sell_rule_withdraw_text">Before signing the promise of sale, at no cost</string>
     <string name="home_sell_faq_fee_q">What is the fee, and who pays the fees?</string>
     <string name="home_sell_faq_fee_a">You pay no fee. The developer\'s transfer fee is on the buyer. The disposal tax is on you: you receive the deposit from the buyer when the promise of sale is signed, and you pay the tax to the developer.</string>
 
@@ -237,11 +243,17 @@
     <string name="home_swap_rules_title">Swap rules</string>
     <string name="home_swap_rules_subtitle">Fixed rules on every swap</string>
     <string name="home_swap_rule_dues_title">Both units\' dues</string>
+    <string name="home_swap_rule_dues_text">In writing before you decide</string>
     <string name="home_swap_rule_cheque_title">The difference by bank cheque</string>
+    <string name="home_swap_rule_cheque_text">The owner of the pricier unit receives it from the other side at the transfer session</string>
     <string name="home_swap_rule_fee_title" formatted="false">Our 1.25% from each side</string>
+    <string name="home_swap_rule_fee_text">Of the total price of the unit whose ownership passes to them, by bank cheque at the transfer session</string>
     <string name="home_swap_rule_valuation_title">Valuing both units</string>
+    <string name="home_swap_rule_valuation_text">The difference is worked out after setting both units\' price today, and we help you value them</string>
     <string name="home_swap_rule_tax_title">Disposal tax and transfer fee</string>
+    <string name="home_swap_rule_tax_text">Both sides pay the disposal tax and the transfer fee: the disposal tax at each side\'s own developer, and the transfer fee is paid by the transferee to the transferor at the transferor\'s developer.</string>
     <string name="home_swap_rule_privacy_title">Your details stay hidden</string>
+    <string name="home_swap_rule_privacy_text">Nobody sees your name or number</string>
     <string name="home_swap_faq_work_q">How does a swap work?</string>
     <string name="home_swap_faq_work_a">Pick a unit whose owner wants to swap. Once both owners agree and both contracts are checked, the transfer takes place between both sides on the same day at each developer. Each of you carries on the plan of the unit you took.</string>
     <string name="home_swap_faq_diff_q">How is the difference worked out?</string>
