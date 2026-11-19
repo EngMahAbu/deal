@@ -203,8 +203,10 @@ data class SellUnitAnswers(
     val subArea: SubArea? = null,
     val district: District? = null,
     val developer: SellDeveloper? = null,
+    /** "مش موجود؟ اكتب الاسم" was picked: [developer] holds whatever the seller types. */
+    val developerTyped: Boolean = false,
     val compound: LocalizedText? = null,
-    /** "Other compound (manual entry)" was picked: [compound] is whatever the seller types. */
+    /** "مش موجود؟ اكتب الاسم" was picked: [compound] is whatever the seller types. */
     val compoundTyped: Boolean = false,
     val category: Category? = null,
     val type: LocalizedText? = null,
@@ -270,6 +272,16 @@ sealed interface SellIntent {
     data class CompoundSelected(val compound: LocalizedText) : SellIntent
 
     data object CompoundTypingChosen : SellIntent
+
+    /** The X beside a typed compound: back to the list. */
+    data object CompoundListChosen : SellIntent
+
+    data object DeveloperTypingChosen : SellIntent
+
+    data class DeveloperTyped(val value: String) : SellIntent
+
+    /** The X beside a typed developer: back to the list. */
+    data object DeveloperListChosen : SellIntent
 
     data class CompoundTyped(val value: String) : SellIntent
 

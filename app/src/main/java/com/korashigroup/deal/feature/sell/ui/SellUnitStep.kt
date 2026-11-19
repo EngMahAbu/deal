@@ -90,12 +90,21 @@ internal fun UnitStep(state: SellState, onIntent: (SellIntent) -> Unit) {
             itemLabel = { it.name.get(language) },
             onSelect = { onIntent(SellIntent.LocationSelected(it)) }
         )
-        PickerField(
-            label = stringResource(R.string.sell_developer),
-            value = unit.developer?.name?.get(language),
-            placeholder = stringResource(R.string.sell_developer_choose),
-            onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Developer)) }
-        )
+        if (unit.developerTyped) {
+            TypedNameField(
+                label = stringResource(R.string.sell_developer),
+                value = unit.developer?.name?.ar.orEmpty(),
+                onValueChange = { onIntent(SellIntent.DeveloperTyped(it)) },
+                onBackToList = { onIntent(SellIntent.DeveloperListChosen) }
+            )
+        } else {
+            PickerField(
+                label = stringResource(R.string.sell_developer),
+                value = unit.developer?.name?.get(language),
+                placeholder = stringResource(R.string.sell_developer_choose),
+                onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Developer)) }
+            )
+        }
         CompoundField(unit, language, onIntent)
         MenuPicker(
             label = stringResource(R.string.sell_activity),
@@ -136,30 +145,75 @@ internal fun UnitStep(state: SellState, onIntent: (SellIntent) -> Unit) {
 
 @Composable
 private fun CompoundField(unit: SellUnitAnswers, language: String, onIntent: (SellIntent) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-        PickerField(
+    if (unit.compoundTyped) {
+        TypedNameField(
             label = stringResource(R.string.sell_compound),
-            value = if (unit.compoundTyped) {
-                stringResource(R.string.sell_compound_other_selected)
-            } else {
-                unit.compound?.get(language)
-            },
-            placeholder = stringResource(
-                if (unit.developer == null) {
-                    R.string.sell_compound_developer_first
-                } else {
-                    R.string.sell_compound_choose
-                }
-            ),
-            enabled = unit.developer != null,
-            onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Compound)) }
+            value = unit.compound?.ar.orEmpty(),
+            onValueChange = { onIntent(SellIntent.CompoundTyped(it)) },
+            onBackToList = { onIntent(SellIntent.CompoundListChosen) }
         )
-        if (unit.compoundTyped) {
+        return
+    }
+    PickerField(
+        label = stringResource(R.string.sell_compound),
+        value = unit.compound?.get(language),
+        placeholder = stringResource(
+            if (unit.developer == null) {
+                R.string.sell_compound_developer_first
+            } else {
+                R.string.sell_compound_choose
+            }
+        ),
+        enabled = unit.developer != null,
+        onClick = { onIntent(SellIntent.SheetOpened(SellSheet.Compound)) }
+    )
+}
+
+/**
+ * The website's free-text mode after "مش موجود؟ اكتب الاسم": the name as on the contract, with an X beside it that
+ * goes back to the list.
+ */
+@Composable
+private fun TypedNameField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    onBackToList: () -> Unit
+) {
+    val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.xl)
+    Column {
+        RequiredLabel(label)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             DealTextField(
-                value = unit.compound?.ar.orEmpty(),
-                onValueChange = { onIntent(SellIntent.CompoundTyped(it)) },
-                placeholder = stringResource(R.string.sell_compound_type)
+                value = value,
+                onValueChange = onValueChange,
+                placeholder = stringResource(R.string.sell_type_name_placeholder),
+                modifier = Modifier.weight(1f)
             )
+            Box(
+                Modifier
+                    .size(DealSize.fieldHeight)
+                    .clip(shape)
+                    .background(colors.surface)
+                    .border(BorderStroke(DealSize.border, colors.line), shape)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = stringResource(R.string.sell_back_to_list),
+                        onClick = onBackToList
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    DealIcons.Close,
+                    contentDescription = stringResource(R.string.sell_back_to_list),
+                    tint = colors.inkSoft,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+            }
         }
     }
 }

@@ -1114,9 +1114,9 @@
     <string name="sell_compound">Compound / Project</string>
     <string name="sell_compound_choose">Choose compound / project</string>
     <string name="sell_compound_developer_first">Choose the developer first</string>
-    <string name="sell_compound_other">✏️ Other compound (manual entry)</string>
-    <string name="sell_compound_other_selected">Other compound</string>
-    <string name="sell_compound_type">Type the compound name</string>
+    <string name="sell_type_name">Not listed? Type the name</string>
+    <string name="sell_type_name_placeholder">Type the name as it is on the contract</string>
+    <string name="sell_back_to_list">Back to the list</string>
     <string name="sell_activity">Activity</string>
     <string name="sell_activity_choose">Choose an activity</string>
     <string name="sell_unit_type">Unit type</string>
