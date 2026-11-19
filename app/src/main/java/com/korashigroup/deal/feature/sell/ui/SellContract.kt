@@ -13,7 +13,6 @@ import com.korashigroup.deal.core.ui.PhoneInput
 import com.korashigroup.deal.feature.sell.domain.InstallmentFrequency
 import com.korashigroup.deal.feature.sell.domain.SellDeveloper
 import com.korashigroup.deal.feature.sell.domain.SellPayout
-import com.korashigroup.deal.feature.sell.domain.SellSent
 import java.time.YearMonth
 
 /** The four steps of the sell form, in order, as on the website and iOS. */
@@ -241,9 +240,7 @@ data class SellState(
     /** The server's own reasons (such as which papers are missing), shown under [sendError]. Always Arabic. */
     val sendErrorDetails: List<String> = emptyList(),
     /** Content URIs already on the draft, so a retry after a failed send does not upload them twice. */
-    val uploadedFiles: Set<String> = emptySet(),
-    /** Set once the request is in: the form gives way to "We got your request". */
-    val sent: SellSent? = null
+    val uploadedFiles: Set<String> = emptySet()
 )
 
 sealed interface SellIntent {
@@ -325,13 +322,6 @@ sealed interface SellIntent {
 
     data object SendClicked : SellIntent
 
-    data object CopyCodeClicked : SellIntent
-
-    data object TrackClicked : SellIntent
-
-    /** "Done" on the success screen: back to an empty form. */
-    data object DoneClicked : SellIntent
-
     data object LoginClicked : SellIntent
 }
 
@@ -347,7 +337,6 @@ sealed interface SellEffect {
 
     data object OpenTerms : SellEffect
 
-    data class CopyCode(val code: String) : SellEffect
-
-    data object OpenSellRequests : SellEffect
+    /** The request is in: open the shared confirmation, as the website's `#thanks/sell/<code>`. */
+    data class OpenThanks(val code: String) : SellEffect
 }

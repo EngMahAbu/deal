@@ -33,5 +33,7 @@ sealed interface VerifyUnitIntent {
 sealed interface VerifyUnitEffect {
     data class OpenUnit(val unitId: String) : VerifyUnitEffect
     data class ShowToast(@StringRes val messageRes: Int) : VerifyUnitEffect
-    data object OpenSupport : VerifyUnitEffect
+
+    /** "Tell us on WhatsApp" under "not found", with [code] in the website's message. */
+    data class ReportOnWhatsApp(val code: String) : VerifyUnitEffect
 }

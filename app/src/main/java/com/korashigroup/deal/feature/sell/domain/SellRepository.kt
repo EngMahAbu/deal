@@ -44,9 +44,6 @@ data class SellSubmission(
 /** What is left to pay the developer: the website's frequency word, one installment, how many and over how many years. */
 data class SellInstallments(val frequency: String, val value: Long, val count: Int, val years: Int)
 
-/** The request is in; [failedUploads] files did not make it and can be added later from My account. */
-data class SellSent(val code: String, val failedUploads: Int)
-
 /** The content URIs that reached the server, and how many did not. */
 data class SellUploads(val uploaded: Set<String>, val failed: Int)
 

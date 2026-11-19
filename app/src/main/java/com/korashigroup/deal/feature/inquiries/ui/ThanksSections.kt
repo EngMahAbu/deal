@@ -208,7 +208,7 @@ internal fun RequestNumberCard(code: String, copied: Boolean, onCopy: () -> Unit
                 if (copied) R.string.thanks_copied else R.string.thanks_copy_number
             ),
             onClick = onCopy,
-            variant = DealButtonVariant.Ghost,
+            variant = DealButtonVariant.Accent,
             leadingIcon = if (copied) DealIcons.Check else DealIcons.Copy
         )
     }

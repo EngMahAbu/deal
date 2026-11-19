@@ -44,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -76,6 +77,7 @@ import com.korashigroup.deal.core.model.VerificationCheck
 import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.monthlyInstallment
 import com.korashigroup.deal.core.ui.CollectEffects
+import com.korashigroup.deal.core.ui.DealLogoText
 import com.korashigroup.deal.core.ui.SupportCallDialog
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.unit.previewUnit
@@ -95,7 +97,7 @@ fun VerifyUnitScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    var showSupportDialog by rememberSaveable { mutableStateOf(false) }
+    val resources = LocalResources.current
 
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
@@ -105,20 +107,12 @@ fun VerifyUnitScreen(
                 Toast.makeText(context, effect.messageRes, Toast.LENGTH_SHORT).show()
             }
 
-            VerifyUnitEffect.OpenSupport -> {
-                showSupportDialog = true
-            }
+            is VerifyUnitEffect.ReportOnWhatsApp -> uriHandler.openUri(
+                SupportContacts.whatsAppUrl(
+                    resources.getString(R.string.verify_unit_report_whatsapp_msg, effect.code)
+                )
+            )
         }
-    }
-
-    if (showSupportDialog) {
-        SupportCallDialog(
-            onCall = {
-                showSupportDialog = false
-                uriHandler.openUri(SupportContacts.HOTLINE_DIAL_URI)
-            },
-            onDismiss = { showSupportDialog = false }
-        )
     }
 
     VerifyUnitContent(
@@ -205,10 +199,7 @@ fun VerifyUnitContent(
                         )
                     } else {
                         VerifyNotFoundCard(
-                            code = result.code,
-                            onContactSupport = {
-                                onIntent(VerifyUnitIntent.ContactSupportClicked)
-                            }
+                            onReport = { onIntent(VerifyUnitIntent.ContactSupportClicked) }
                         )
                     }
                 }
@@ -634,69 +625,51 @@ private fun UnitSummarySection(unit: UnitListing, language: String, modifier: Mo
     }
 }
 
+/**
+ * The website's "not found" box: light red with a 2px red border at 40%, a shield-alert title, the warning with the
+ * DEAL badge inline, and "Tell us on WhatsApp" (navy) with the code in the message.
+ */
 @Composable
-private fun VerifyNotFoundCard(
-    code: String,
-    onContactSupport: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+private fun VerifyNotFoundCard(onReport: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.card)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(DealRadius.xxxl))
-            .background(colors.surface)
-            .border(BorderStroke(1.5.dp, colors.danger), RoundedCornerShape(DealRadius.xxxl))
-            .padding(DealSpacing.xl),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+            .clip(shape)
+            .background(colors.dangerSoft)
+            .border(BorderStroke(DealSize.border * 2, colors.danger.copy(alpha = 0.4f)), shape)
+            .padding(DealSpacing.xl)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
         ) {
-            DealBadge(
-                text = stringResource(R.string.verify_unit_not_found_badge),
-                type = DealBadgeType.Rejected,
-                icon = DealIcons.AlertTriangle
+            Icon(
+                DealIcons.ShieldAlert,
+                contentDescription = null,
+                tint = colors.danger,
+                modifier = Modifier.size(DealSize.iconLarge)
             )
-            Surface(
-                color = colors.dangerSoft,
-                shape = RoundedCornerShape(DealRadius.sm)
-            ) {
-                Text(
-                    text = code,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.danger,
-                    modifier = Modifier.padding(
-                        horizontal = DealSpacing.sm,
-                        vertical = DealSpacing.xxs
-                    )
-                )
-            }
+            Text(
+                text = stringResource(R.string.verify_unit_not_found_title),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.danger
+            )
         }
-
-        Text(
-            text = stringResource(R.string.verify_unit_not_found_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = colors.danger
-        )
-
-        Text(
+        DealLogoText(
             text = stringResource(R.string.verify_unit_not_found_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.ink
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.inkSoft,
+            modifier = Modifier.padding(top = DealSpacing.sm)
         )
-
         DealButton(
-            text = stringResource(R.string.verify_unit_action_contact_support),
-            onClick = onContactSupport,
-            modifier = Modifier.fillMaxWidth(),
-            variant = DealButtonVariant.Ghost,
-            leadingIcon = DealIcons.Headphones
+            text = stringResource(R.string.verify_unit_report_whatsapp),
+            onClick = onReport,
+            leadingIcon = DealIcons.MessageCircle,
+            modifier = Modifier.padding(top = DealSpacing.lg)
         )
     }
 }

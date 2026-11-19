@@ -48,7 +48,7 @@ private const val FORM_INDEX = 3
 fun SellScreen(
     onOpenRules: () -> Unit,
     onOpenTerms: () -> Unit,
-    onOpenSellRequests: () -> Unit,
+    onOpenThanks: (code: String) -> Unit,
     onOpenLogin: () -> Unit = {},
     viewModel: SellViewModel = hiltViewModel()
 ) {
@@ -72,13 +72,7 @@ fun SellScreen(
 
             SellEffect.OpenTerms -> onOpenTerms()
 
-            SellEffect.OpenSellRequests -> onOpenSellRequests()
-
-            is SellEffect.CopyCode -> {
-                val clipboard = context.getSystemService(ClipboardManager::class.java)
-                clipboard.setPrimaryClip(ClipData.newPlainText(effect.code, effect.code))
-                Toast.makeText(context, R.string.sell_sent_copied, Toast.LENGTH_SHORT).show()
-            }
+            is SellEffect.OpenThanks -> onOpenThanks(effect.code)
         }
     }
     SellContent(state, viewModel::onIntent, listState = listState)
@@ -108,10 +102,6 @@ fun SellContent(
                 .padding(vertical = DealSpacing.md)
         )
         HorizontalDivider(color = colors.line)
-        if (state.sent != null) {
-            SellSentContent(state.sent, onIntent)
-            return@Column
-        }
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),

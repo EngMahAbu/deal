@@ -161,12 +161,7 @@ Slices: `units-data` (DTOs, `UnitStatus` enum, mappers, repository, paging) → 
 
 **Shared confirmation (2026-11-19):** `ThanksRoute` matches the website's `#thanks/:kind` page for all six kinds. Viewing, Contact, Free statement and the search alert open it.
 
-Swap joined it on 2026-11-19 (owner asked to sync the swap confirmation with the website): a sent swap request opens `ThanksRoute(kind = swap, unitId)`, and the iOS `SwapSentContent` was removed.
-
-**Open question for the owner, to decide later:** should Sell also end on the shared Thanks screen, as on the website?
-- Today it keeps its own iOS-built "sent" view: `feature/sell/ui/SellSentContent.kt` ("We got your request"). The owner chose this on 2026-11-19 because it follows iOS screenshots.
-- `ThanksKind.SELL` already holds the website's copy, steps, keys photo, request number card and buttons, so switching is wiring only: send the sell code as `referenceCode`, then delete the sent view and its strings.
-- Thing to settle first: the website's sell page has "Complete your unit details" (the app opens the Account tab) and no upload-failure note, while `SellSentContent` shows how many files failed to upload. Keep or drop that note?
+Swap and Sell joined it on 2026-11-19 (owner asked to match the website): a sent swap request opens `ThanksRoute(kind = swap, unitId)` and a sent sell request opens `ThanksRoute(kind = sell, referenceCode = code)`; the iOS `SwapSentContent` and `SellSentContent` were removed. On the sell confirmation, "Complete your unit details" opens that request's page (`SellRequestDetailRoute`), as the website's `#requests/<code>`. The old "N files didn't upload" note is gone, as on the website.
 
 ---
 

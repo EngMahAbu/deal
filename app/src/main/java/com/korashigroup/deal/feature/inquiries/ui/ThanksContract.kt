@@ -51,7 +51,9 @@ sealed interface ThanksEffect {
     data object OpenBuy : ThanksEffect
     data object OpenSell : ThanksEffect
     data object OpenHome : ThanksEffect
-    data object OpenSellRequests : ThanksEffect
+
+    /** "Complete your unit details": the sell request's own page, as the website's `#requests/<code>`. */
+    data class OpenSellRequest(val code: String) : ThanksEffect
     data object OpenSwap : ThanksEffect
     data object OpenWhatsApp : ThanksEffect
     data class CopyCode(val code: String) : ThanksEffect

@@ -61,7 +61,7 @@ fun ThanksScreen(
     onOpenBuy: () -> Unit,
     onOpenSell: () -> Unit,
     onOpenHome: () -> Unit,
-    onOpenSellRequests: () -> Unit,
+    onOpenSellRequest: (code: String) -> Unit,
     onOpenSwap: () -> Unit,
     onOpenUnit: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -80,7 +80,7 @@ fun ThanksScreen(
 
             ThanksEffect.OpenHome -> onOpenHome()
 
-            ThanksEffect.OpenSellRequests -> onOpenSellRequests()
+            is ThanksEffect.OpenSellRequest -> onOpenSellRequest(effect.code)
 
             ThanksEffect.OpenSwap -> onOpenSwap()
 
@@ -274,7 +274,7 @@ private fun ThanksActions(kind: ThanksKind, onIntent: (ThanksIntent) -> Unit) {
                 DealButton(
                     text = stringResource(R.string.thanks_swap_instead),
                     onClick = { onIntent(ThanksIntent.SwapInsteadClicked) },
-                    variant = DealButtonVariant.Ghost,
+                    variant = DealButtonVariant.Accent,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -303,7 +303,7 @@ private fun ThanksActions(kind: ThanksKind, onIntent: (ThanksIntent) -> Unit) {
         DealButton(
             text = stringResource(R.string.thanks_whatsapp),
             onClick = { onIntent(ThanksIntent.WhatsAppClicked) },
-            variant = DealButtonVariant.Ghost,
+            variant = DealButtonVariant.Accent,
             leadingIcon = DealIcons.MessageCircle,
             modifier = Modifier.fillMaxWidth()
         )

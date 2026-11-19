@@ -4,21 +4,35 @@ import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
@@ -28,7 +42,10 @@ import com.korashigroup.deal.core.designsystem.component.DealTopBar
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
+import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
+import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.ui.CollectEffects
 import kotlinx.coroutines.launch
@@ -144,14 +161,7 @@ internal fun StatementRequestContent(
             // What's in the statement?
             StatementWhatIsInReportCard()
 
-            // Direct WhatsApp fallback
-            DealButton(
-                text = stringResource(R.string.statement_whatsapp_button),
-                onClick = { onIntent(StatementRequestIntent.WhatsAppClicked) },
-                variant = DealButtonVariant.Ghost,
-                leadingIcon = DealIcons.MessageCircle,
-                modifier = Modifier.fillMaxWidth()
-            )
+            WhatsAppLink(onClick = { onIntent(StatementRequestIntent.WhatsAppClicked) })
 
             // Auth Gating card or 4-Step Form
             if (state.user == null) {
@@ -166,6 +176,40 @@ internal fun StatementRequestContent(
                 )
             }
         }
+    }
+}
+
+/**
+ * "Or request the statement on WhatsApp", in the website's own style (not a `btn-*` class): white, a light border,
+ * small bold ink text and a green WhatsApp icon.
+ */
+@Composable
+private fun WhatsAppLink(onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.xxl)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = DealSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            DealIcons.MessageCircle,
+            contentDescription = null,
+            tint = colors.success,
+            modifier = Modifier.size(DealSize.iconSmall)
+        )
+        Text(
+            stringResource(R.string.statement_whatsapp_button),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink
+        )
     }
 }
 

@@ -67,7 +67,8 @@ class VerifyUnitViewModel @Inject constructor(
             }
 
             VerifyUnitIntent.ContactSupportClicked -> {
-                sendEffect(VerifyUnitEffect.OpenSupport)
+                val code = currentState.result?.code ?: currentState.query.trim()
+                sendEffect(VerifyUnitEffect.ReportOnWhatsApp(code))
             }
 
             VerifyUnitIntent.Retry -> {
