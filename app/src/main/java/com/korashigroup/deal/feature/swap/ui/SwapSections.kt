@@ -39,8 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
@@ -68,7 +66,6 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.Region
 import com.korashigroup.deal.core.ui.AmountTransformation
 import com.korashigroup.deal.core.ui.appLanguage
-import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.ui.unit.UnitCard
 import com.korashigroup.deal.core.ui.unit.previewUnit
@@ -77,7 +74,6 @@ import com.korashigroup.deal.feature.swap.domain.MyUnit
 import com.korashigroup.deal.feature.swap.domain.SwapMatch
 import com.korashigroup.deal.feature.swap.domain.SwapTypeFilter
 import com.korashigroup.deal.feature.swap.domain.filtersByMonthly
-import kotlin.math.abs
 
 /** Width of a card in the sideways list, as on Home; the next card peeks in at the edge. */
 private val SwapCardWidth = 300.dp
@@ -443,66 +439,11 @@ private fun SwapFacts(wants: String, match: SwapMatch, onRequest: () -> Unit) {
                 color = colors.ink
             )
         }
-        match.difference?.let { difference ->
-            FactLine(
-                icon = DealIcons.ArrowLeftRight,
-                text = when {
-                    difference > 0 -> stringResource(
-                        R.string.swap_you_pay,
-                        compactAmount(difference)
-                    )
-
-                    difference < 0 -> stringResource(
-                        R.string.swap_you_get,
-                        compactAmount(-difference)
-                    )
-
-                    else -> stringResource(R.string.swap_even)
-                },
-                color = colors.ink
-            )
-        }
-        match.monthlyChange?.let { change ->
-            // As on the website: anything not lower counts as a rise.
-            val drops = change < 0
-            FactLine(
-                icon = DealIcons.TrendingDown,
-                text = stringResource(
-                    if (drops) R.string.swap_monthly_drops else R.string.swap_monthly_rises,
-                    compactAmount(abs(change))
-                ),
-                color = if (drops) colors.ink else colors.danger,
-                flipIcon = !drops
-            )
-        }
         DealButton(
             text = stringResource(R.string.swap_request),
             onClick = onRequest,
             leadingIcon = DealIcons.ArrowLeftRight,
             modifier = Modifier.fillMaxWidth()
-        )
-    }
-}
-
-@Composable
-private fun FactLine(icon: ImageVector, text: String, color: Color, flipIcon: Boolean = false) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = color,
-            modifier = Modifier
-                .size(DealSize.iconSmall)
-                .graphicsLayer { if (flipIcon) scaleY = -1f }
-        )
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold,
-            color = color
         )
     }
 }

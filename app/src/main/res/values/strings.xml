@@ -1455,11 +1455,6 @@
     <string name="swap_units_label">وحدة أصحابها عايزين يبدلوا</string>
     <string name="swap_units_lower">قسطها أقل من قسطك</string>
     <string name="swap_owner_wants">صاحبها عايز بدالها:</string>
-    <string name="swap_you_pay">تدفع فرق %1$s</string>
-    <string name="swap_you_get">تاخد فرق %1$s</string>
-    <string name="swap_even">من غير فرق</string>
-    <string name="swap_monthly_drops">قسطك هيقل %1$s في الشهر</string>
-    <string name="swap_monthly_rises">قسطك هيزيد %1$s في الشهر</string>
     <string name="swap_empty_title">مفيش وحدة بالمواصفات دي دلوقتي</string>
     <string name="swap_empty_text">جرّب منطقة أو نوع تاني، أو ابعتلنا وإحنا ندوّرلك.</string>
     <string name="swap_whatsapp">كلمنا واتساب</string>
@@ -1475,7 +1470,6 @@
     <string name="swap_request_fee_cheque">بتتدفع بشيك مصرفي في جلسة التنازل</string>
     <string name="swap_request_new_monthly">قسطك الجديد تقريباً</string>
     <string name="swap_request_amount">%1$s %2$s</string>
-    <string name="swap_request_vs">بدل %1$s</string>
     <string name="swap_request_name">اسمك</string>
     <string name="swap_request_name_error">اكتب اسمك</string>
     <string name="swap_request_mobile">موبايل (واتساب)</string>

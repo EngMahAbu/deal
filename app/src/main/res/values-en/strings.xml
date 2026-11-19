@@ -1451,11 +1451,6 @@
     <string name="swap_units_label">units whose owners want to swap</string>
     <string name="swap_units_lower">lower monthly than yours</string>
     <string name="swap_owner_wants">Owner wants:</string>
-    <string name="swap_you_pay">You pay %1$s</string>
-    <string name="swap_you_get">You get %1$s</string>
-    <string name="swap_even">Even swap</string>
-    <string name="swap_monthly_drops">Your monthly drops by %1$s</string>
-    <string name="swap_monthly_rises">Your monthly rises by %1$s</string>
     <string name="swap_empty_title">Nothing matches right now</string>
     <string name="swap_empty_text">Try another area or type, or message us and we’ll look for you.</string>
     <string name="swap_whatsapp">WhatsApp us</string>
@@ -1471,7 +1466,6 @@
     <string name="swap_request_fee_cheque">Paid by bank cheque at the transfer session</string>
     <string name="swap_request_new_monthly">New monthly, roughly</string>
     <string name="swap_request_amount">%1$s %2$s</string>
-    <string name="swap_request_vs">vs %1$s</string>
     <string name="swap_request_name">Your name</string>
     <string name="swap_request_name_error">Enter your name</string>
     <string name="swap_request_mobile">Mobile (WhatsApp)</string>

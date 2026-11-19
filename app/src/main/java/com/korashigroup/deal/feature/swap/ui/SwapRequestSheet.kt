@@ -25,14 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
 import com.korashigroup.deal.core.designsystem.component.DealTextField
@@ -88,7 +85,7 @@ private fun SwapRequestContent(
         verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
         TitleRow(onClose = { onIntent(SwapIntent.RequestDismissed) })
-        Summary(form.match, mine)
+        Summary(form.match)
         FeeBox(form.match, mine)
         Column(
             Modifier.padding(top = DealSpacing.sm),
@@ -167,9 +164,9 @@ private fun TitleRow(onClose: () -> Unit) {
     }
 }
 
-/** New unit, the difference (set later, as on the website) and the new monthly against the current one. */
+/** New unit, the difference (set later, as on the website) and the new monthly installment. */
 @Composable
-private fun Summary(match: SwapMatch, mine: MyUnit) {
+private fun Summary(match: SwapMatch) {
     val colors = DealTheme.colors
     val unit = match.unit
     val egp = stringResource(R.string.currency_egp)
@@ -195,15 +192,7 @@ private fun Summary(match: SwapMatch, mine: MyUnit) {
             compactAmount(unit.monthlyInstallment),
             egp
         )
-        SummaryRow(
-            stringResource(R.string.swap_request_new_monthly),
-            monthly,
-            note = if (mine.monthly > 0) {
-                stringResource(R.string.swap_request_vs, compactAmount(mine.monthly))
-            } else {
-                null
-            }
-        )
+        SummaryRow(stringResource(R.string.swap_request_new_monthly), monthly)
     }
 }
 
@@ -251,7 +240,7 @@ private fun FeeBox(match: SwapMatch, mine: MyUnit) {
 }
 
 @Composable
-private fun SummaryRow(label: String, value: String, note: String? = null) {
+private fun SummaryRow(label: String, value: String) {
     val colors = DealTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -259,15 +248,10 @@ private fun SummaryRow(label: String, value: String, note: String? = null) {
     ) {
         Text(label, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
         Text(
-            buildAnnotatedString {
-                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = colors.ink)) {
-                    append(value)
-                }
-                if (note != null) {
-                    withStyle(SpanStyle(color = colors.muted)) { append(" $note") }
-                }
-            },
+            value,
             style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.ink,
             textAlign = TextAlign.End,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
