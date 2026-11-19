@@ -1,6 +1,7 @@
 package com.korashigroup.deal.feature.favorites.ui
 
 import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -28,8 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +48,7 @@ import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviewSurface
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
@@ -53,7 +57,7 @@ import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.ui.unit.UnitCard
 import com.korashigroup.deal.core.util.formatNumber
 
-private val emptyIconSize = 64.dp
+private val emptyIconSize = 80.dp
 
 /**
  * "Saved", after the iOS sheet (IMG_1021 empty, IMG_1082 with a unit): a big title with the count, then the saved
@@ -137,7 +141,10 @@ fun SavedContent(
             contentPadding = PaddingValues(vertical = DealSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(DealSpacing.xl)
         ) {
-            item(key = "header") { Header(state.units.size, page) }
+            item(key = "header") {
+                // The website's mt-8 under the header: 20dp list spacing plus 12dp.
+                Header(state.units.size, page.padding(bottom = DealSpacing.md))
+            }
             when {
                 state.loading -> item(key = "loading") {
                     LoadingIndicator(page.padding(vertical = DealSpacing.giant))
@@ -179,13 +186,12 @@ private fun Header(count: Int, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
         Text(
             stringResource(R.string.saved_title),
-            style = MaterialTheme.typography.displaySmall,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.headlineMedium,
             color = colors.ink
         )
         Text(
             if (count > 0) {
-                pluralStringResource(R.plurals.saved_count, count, formatNumber(count))
+                stringResource(R.string.saved_count_text, formatNumber(count))
             } else {
                 stringResource(R.string.saved_subtitle)
             },
@@ -195,42 +201,46 @@ private fun Header(count: Int, modifier: Modifier = Modifier) {
     }
 }
 
+/** The website's empty card (`card p-12 text-center`): its box drawing, title, hint and "Browse units". */
 @Composable
 private fun EmptyCard(onBrowse: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.card)
     Column(
         modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraLarge)
+            .shadow(elevation = 1.dp, shape = shape)
+            .clip(shape)
             .background(colors.surface)
-            .border(DealSize.border, colors.line, MaterialTheme.shapes.extraLarge)
-            .padding(horizontal = DealSpacing.xxl, vertical = DealSpacing.xxxl),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+            .border(DealSize.border, colors.line, shape)
+            .padding(DealSpacing.giant),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            DealIcons.Package,
+        Image(
+            painter = painterResource(R.drawable.ill_empty_box),
             contentDescription = null,
-            tint = colors.brand,
             modifier = Modifier.size(emptyIconSize)
         )
         Text(
             stringResource(R.string.saved_empty_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = colors.ink,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = DealSpacing.lg)
         )
         Text(
             stringResource(R.string.saved_empty_text),
             style = MaterialTheme.typography.bodyLarge,
             color = colors.muted,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = DealSpacing.xxs)
         )
         DealButton(
             text = stringResource(R.string.protection_browse_units),
             onClick = onBrowse,
-            leadingIcon = DealIcons.Search
+            leadingIcon = DealIcons.Search,
+            modifier = Modifier.padding(top = DealSpacing.xxl)
         )
     }
 }

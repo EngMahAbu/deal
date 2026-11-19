@@ -937,7 +937,7 @@
     <string name="account_member_since">عضو من %1$s</string>
     <string name="account_logout">تسجيل الخروج</string>
     <string name="account_tile_sell_requests">طلبات البيع</string>
-    <string name="account_tile_saved">المحفوظة</string>
+    <string name="account_tile_saved">المفضلة</string>
     <string name="account_tile_comparisons">مقارنات السوق</string>
 
     <!-- Market comparisons -->
@@ -1044,25 +1044,18 @@
     <string name="account_request_server_error">مش قادرين نوصل للسيرفر دلوقتي، جرّب تاني.</string>
     <string name="account_request_updated">آخر تحديث</string>
     <string name="account_tracked_device_only">التفاصيل بتظهر بس على الجهاز اللي اتبعت منه الطلب، أو كلم مستشارك.</string>
-    <string name="account_no_requests_title">لسه مقدمتش طلبات وحدات</string>
-    <string name="account_no_requests_text">اعرض وحدتك في دقيقة وتابع كل خطوات المراجعة والمشترين من هنا</string>
-    <string name="account_list_your_unit">اعرض وحدتك</string>
+    <string name="account_no_requests_title">لسه ما قدمتش طلب لعرض وحدتك</string>
+    <string name="account_no_requests_text">اعرض وحدتك في دقيقة وهتقدر تتابع كل خطوات المراجعة والمشتري من هنا</string>
+    <string name="account_list_your_unit">اعرض وحدتك للبيع</string>
     <string name="account_signed_out_title">سجّل الدخول برقم موبايلك</string>
     <string name="account_signed_out_text">شوف طلباتك والوحدات المحفوظة من أي جهاز.</string>
     <string name="account_sign_in">تسجيل الدخول</string>
 
-    <string name="saved_title">المحفوظة</string>
-    <string name="saved_subtitle">الوحدات اللي بتحبها ❤️ بتتجمع هنا</string>
-    <plurals name="saved_count">
-        <item quantity="zero">%1$s وحدة محفوظة</item>
-        <item quantity="one">وحدة محفوظة واحدة</item>
-        <item quantity="two">وحدتين محفوظتين</item>
-        <item quantity="few">%1$s وحدات محفوظة</item>
-        <item quantity="many">%1$s وحدة محفوظة</item>
-        <item quantity="other">%1$s وحدة محفوظة</item>
-    </plurals>
-    <string name="saved_empty_title">لسه محفظتش أي وحدة</string>
-    <string name="saved_empty_text">دوس ❤️ على أي وحدة عشان ترجعلها بعدين</string>
+    <string name="saved_title">المفضلة</string>
+    <string name="saved_subtitle">الوحدات اللي تدوس عليها ❤️ بتتجمع هنا</string>
+    <string name="saved_count_text">%1$s وحدة حفظتها</string>
+    <string name="saved_empty_title">لسه ما حفظتش حاجة</string>
+    <string name="saved_empty_text">دوس على ❤️ في أي وحدة عشان ترجعلها بعدين</string>
     <string name="saved_unsave_failed">معرفناش نشيل الوحدة من المحفوظة، جرّب تاني</string>
     <!-- Sell tab (iOS IMG_0947–0950, website sell page) -->
     <string name="sell_badge">دقيقة واحدة · مجاناً · من غير عمولة عليك</string>

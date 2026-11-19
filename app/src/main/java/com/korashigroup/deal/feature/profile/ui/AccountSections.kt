@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.profile.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
@@ -53,7 +55,6 @@ import com.korashigroup.deal.feature.profile.domain.SellRequestSummary
 private const val AVATAR_RING_ALPHA = 0.15f
 private const val SOFT_TEXT_ALPHA = 0.7f
 private val avatarSize = 56.dp
-private val stateIconSize = 48.dp
 
 /** A white rounded card with the thin border used across the iOS account screen. */
 @Composable
@@ -434,39 +435,52 @@ internal fun SellRequestsHeader(state: AccountState, onIntent: (AccountIntent) -
     }
 }
 
+/**
+ * No sell requests yet, as the website's empty card (`card p-10 text-center`): its box drawing, title, hint and
+ * "List your unit for sale" with the tag icon.
+ */
 @Composable
 internal fun NoSellRequestsCard(onList: () -> Unit) {
     val colors = DealTheme.colors
     AccountCard {
         Column(
-            Modifier.padding(horizontal = DealSpacing.xxxl, vertical = DealSpacing.xxxl),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
+            Modifier
+                .fillMaxWidth()
+                .padding(DealSpacing.xxxl + DealSpacing.sm),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                DealIcons.Building,
+            Image(
+                painter = painterResource(R.drawable.ill_empty_box),
                 contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(stateIconSize)
+                modifier = Modifier.size(EmptyBoxSize)
             )
             Text(
                 text = stringResource(R.string.account_no_requests_title),
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = colors.ink
+                color = colors.ink,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = DealSpacing.lg)
             )
             Text(
                 text = stringResource(R.string.account_no_requests_text),
                 style = MaterialTheme.typography.bodyLarge,
-                color = colors.muted
+                color = colors.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = DealSpacing.xxs)
             )
             DealButton(
                 text = stringResource(R.string.account_list_your_unit),
                 onClick = onList,
-                modifier = Modifier.fillMaxWidth()
+                leadingIcon = DealIcons.Tag,
+                modifier = Modifier.padding(top = DealSpacing.xxl)
             )
         }
     }
 }
+
+/** The website's 80px empty-state drawing (`w-20 h-20`). */
+private val EmptyBoxSize = 80.dp
 
 /**
  * One of the user's sell requests (iOS IMG_1126): code and stage, the compound, the date and "You'll get", and

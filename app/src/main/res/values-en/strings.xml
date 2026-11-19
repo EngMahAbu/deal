@@ -1049,10 +1049,7 @@
 
     <string name="saved_title">Saved</string>
     <string name="saved_subtitle">Units you ❤️ collect here</string>
-    <plurals name="saved_count">
-        <item quantity="one">%1$s saved unit</item>
-        <item quantity="other">%1$s saved units</item>
-    </plurals>
+    <string name="saved_count_text">%1$s saved units</string>
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_text">Tap ❤️ on any unit to come back to it later</string>
     <string name="saved_unsave_failed">Couldn\'t remove the unit from Saved, try again</string>
