@@ -136,6 +136,7 @@ fun CompareContent(
             else -> CompareTable(
                 units = state.units,
                 onRemoveUnit = { onIntent(CompareIntent.RemoveUnit(it)) },
+                onReplaceUnit = { onIntent(CompareIntent.ReplaceUnitClicked(it)) },
                 onOpenUnit = { onIntent(CompareIntent.UnitClicked(it)) },
                 onAddUnitClick = { onIntent(CompareIntent.OpenAddSheet) },
                 onClearAll = { onIntent(CompareIntent.ClearAll) }

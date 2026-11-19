@@ -61,6 +61,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_trending_down)
     val ShieldCheck: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_shield_check)
+    val RefreshCw: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_refresh_cw)
     val ShieldAlert: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_shield_alert)
     val Check: ImageVector

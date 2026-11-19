@@ -3,6 +3,7 @@ package com.korashigroup.deal.feature.comparisons.ui.custom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,23 +31,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealRadius
+import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.util.formatNumber
+import com.korashigroup.deal.feature.comparisons.ui.CellTone
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonCategory
 import com.korashigroup.deal.feature.comparisons.ui.ComparisonRow
 import com.korashigroup.deal.feature.comparisons.ui.bestIndex
@@ -58,6 +65,7 @@ private const val THUMBNAIL_RATIO = 1.7f
 internal fun CompareTable(
     units: List<UnitListing>,
     onRemoveUnit: (String) -> Unit,
+    onReplaceUnit: (String) -> Unit,
     onOpenUnit: (String) -> Unit,
     onAddUnitClick: () -> Unit,
     onClearAll: () -> Unit,
@@ -105,6 +113,7 @@ internal fun CompareTable(
         ComparedUnitsOverview(
             units = units,
             onRemoveUnit = onRemoveUnit,
+            onReplaceUnit = onReplaceUnit,
             onOpenUnit = onOpenUnit,
             onAddUnitClick = onAddUnitClick
         )
@@ -134,6 +143,7 @@ internal fun CompareTable(
 private fun ComparedUnitsOverview(
     units: List<UnitListing>,
     onRemoveUnit: (String) -> Unit,
+    onReplaceUnit: (String) -> Unit,
     onOpenUnit: (String) -> Unit,
     onAddUnitClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -152,6 +162,7 @@ private fun ComparedUnitsOverview(
                 number = index + 1,
                 unit = unit,
                 onRemove = { onRemoveUnit(unit.id) },
+                onReplace = { onReplaceUnit(unit.id) },
                 onOpen = { onOpenUnit(unit.id) }
             )
         }
@@ -167,6 +178,7 @@ private fun ComparedUnitCard(
     number: Int,
     unit: UnitListing,
     onRemove: () -> Unit,
+    onReplace: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -213,23 +225,25 @@ private fun ComparedUnitCard(
                     }
                 }
 
-                Surface(
-                    onClick = onRemove,
-                    shape = CircleShape,
-                    color = colors.brandInk.copy(alpha = 0.65f),
-                    contentColor = colors.onBrand,
+                // The website's two round buttons on the photo: replace this unit, then remove it.
+                Row(
                     modifier = Modifier
                         .padding(DealSpacing.xs)
-                        .size(24.dp)
-                        .align(Alignment.TopEnd)
+                        .align(Alignment.TopEnd),
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            DealIcons.Close,
-                            contentDescription = stringResource(R.string.compare_remove_unit),
-                            modifier = Modifier.size(14.dp)
-                        )
-                    }
+                    PhotoButton(
+                        icon = DealIcons.RefreshCw,
+                        label = stringResource(R.string.compare_replace_unit),
+                        iconSize = 14.dp,
+                        onClick = onReplace
+                    )
+                    PhotoButton(
+                        icon = DealIcons.Close,
+                        label = stringResource(R.string.compare_remove_unit),
+                        iconSize = DealSize.iconSmall,
+                        onClick = onRemove
+                    )
                 }
             }
 
@@ -276,6 +290,28 @@ private fun ComparedUnitCard(
                 }
             }
         }
+    }
+}
+
+/** The website's photo buttons (`w-8 h-8 rounded-full bg-surface/95 text-ink-soft shadow-sm`). */
+@Composable
+private fun PhotoButton(icon: ImageVector, label: String, iconSize: Dp, onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    Box(
+        modifier = Modifier
+            .size(32.dp)
+            .shadow(elevation = 1.dp, shape = CircleShape)
+            .clip(CircleShape)
+            .background(colors.surface.copy(alpha = 0.95f))
+            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            icon,
+            contentDescription = label,
+            tint = colors.inkSoft,
+            modifier = Modifier.size(iconSize)
+        )
     }
 }
 
@@ -484,11 +520,31 @@ private fun SpecMetricBlock(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
                     ) {
+                        val cell = row.cell(unit)
+                        val cellColor = when {
+                            isBest -> colors.success
+                            cell.tone == CellTone.Brand -> colors.brand
+                            cell.tone == CellTone.Success -> colors.success
+                            cell.tone == CellTone.Muted -> colors.muted
+                            else -> colors.ink
+                        }
+                        cell.icon?.let {
+                            Icon(
+                                it,
+                                contentDescription = null,
+                                tint = cellColor,
+                                modifier = Modifier.size(DealSize.iconSmall)
+                            )
+                        }
                         Text(
-                            text = row.value(unit),
+                            text = cell.text,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isBest) colors.success else colors.ink
+                            fontWeight = if (cell.tone == CellTone.Muted && !isBest) {
+                                FontWeight.Normal
+                            } else {
+                                FontWeight.Bold
+                            },
+                            color = cellColor
                         )
 
                         if (isBest) {

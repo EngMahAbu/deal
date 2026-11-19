@@ -8,10 +8,12 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
+import com.korashigroup.deal.core.model.hasSellerDiscount
 import com.korashigroup.deal.core.model.isReadyNow
 import com.korashigroup.deal.core.model.monthlyInstallment
 import com.korashigroup.deal.core.model.savings
 import com.korashigroup.deal.core.model.savingsPercent
+import com.korashigroup.deal.core.model.sellerDiscount
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.util.formatNumber
 import kotlin.math.roundToLong
@@ -25,6 +27,7 @@ enum class ComparisonCategory(
     Verification(R.string.compare_group_verification, { DealIcons.ShieldCheck })
 }
 
+/** The website's My Compare rows (its JS `P5`, checked 2026-11-19), in its order. */
 enum class ComparisonRowType {
     CashNow,
     MonthlyInstallment,
@@ -32,13 +35,16 @@ enum class ComparisonRowType {
     ContractPrice,
     PricePerM2,
     Saving,
+    OwnerDiscount,
+    Negotiable,
     Area,
     Rooms,
     Delivery,
     Finishing,
     ContractVerified,
     NoLatePenalties,
-    TransferFeePolicy
+    TransferFeePolicy,
+    MaintenanceFee
 }
 
 val ComparisonRowType.category: ComparisonCategory
@@ -48,7 +54,9 @@ val ComparisonRowType.category: ComparisonCategory
         ComparisonRowType.RemainingDeveloper,
         ComparisonRowType.ContractPrice,
         ComparisonRowType.PricePerM2,
-        ComparisonRowType.Saving -> ComparisonCategory.Financials
+        ComparisonRowType.Saving,
+        ComparisonRowType.OwnerDiscount,
+        ComparisonRowType.Negotiable -> ComparisonCategory.Financials
 
         ComparisonRowType.Area,
         ComparisonRowType.Rooms,
@@ -57,25 +65,34 @@ val ComparisonRowType.category: ComparisonCategory
 
         ComparisonRowType.ContractVerified,
         ComparisonRowType.NoLatePenalties,
-        ComparisonRowType.TransferFeePolicy -> ComparisonCategory.Verification
+        ComparisonRowType.TransferFeePolicy,
+        ComparisonRowType.MaintenanceFee -> ComparisonCategory.Verification
     }
 
+/** How the website colours a cell: navy for cash and the owner's discount, green for savings and "Yes", grey for "No". */
+enum class CellTone { Default, Brand, Success, Muted }
+
+/** One cell's text, colour and optional leading icon (the website's check for "Yes", minus for "No"). */
+internal data class CompareCell(
+    val text: String,
+    val tone: CellTone = CellTone.Default,
+    val icon: ImageVector? = null
+)
+
 /**
- * One row of the comparison table: type, label, icon, value formatter, optional scoring logic to determine
+ * One row of the comparison table: type, label, icon, cell, optional scoring logic to determine
  * the "Best" cell, and whether higher is better.
  */
 internal class ComparisonRow(
     val type: ComparisonRowType,
     @StringRes val label: Int,
     val icon: ImageVector,
-    val value: @Composable (UnitListing) -> String,
+    val cell: @Composable (UnitListing) -> CompareCell,
     val score: ((UnitListing) -> Long)? = null,
     val higherIsBetter: Boolean = false
 ) {
     val category: ComparisonCategory get() = type.category
 }
-
-private const val YEAR_LENGTH = 4
 
 /**
  * Position of the one unit with the best score, for the "Best" pill. Null with fewer than two units or when the
@@ -93,7 +110,7 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.CashNow,
         label = R.string.comparisons_row_cash,
         icon = DealIcons.Banknote,
-        value = { money(it.cashRequired) },
+        cell = { CompareCell(money(it.cashRequired), CellTone.Brand) },
         score = { it.cashRequired },
         higherIsBetter = false
     ),
@@ -101,7 +118,7 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.MonthlyInstallment,
         label = R.string.comparisons_row_monthly,
         icon = DealIcons.Calendar,
-        value = { money(it.monthlyInstallment) },
+        cell = { CompareCell(money(it.monthlyInstallment)) },
         score = { it.monthlyInstallment },
         higherIsBetter = false
     ),
@@ -109,7 +126,7 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.RemainingDeveloper,
         label = R.string.comparisons_row_remaining,
         icon = DealIcons.Landmark,
-        value = { money(it.price.remaining) },
+        cell = { CompareCell(money(it.price.remaining)) },
         score = { it.price.remaining },
         higherIsBetter = false
     ),
@@ -117,7 +134,7 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.ContractPrice,
         label = R.string.comparisons_row_contract,
         icon = DealIcons.FileText,
-        value = { money(it.price.originalContract) },
+        cell = { CompareCell(money(it.price.originalContract)) },
         score = { it.price.originalContract },
         higherIsBetter = false
     ),
@@ -125,7 +142,7 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.PricePerM2,
         label = R.string.comparisons_row_price_per_m2,
         icon = DealIcons.SquareDashed,
-        value = { money(it.pricePerM2) },
+        cell = { CompareCell(money(it.pricePerM2)) },
         score = { it.pricePerM2 },
         higherIsBetter = false
     ),
@@ -133,22 +150,45 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.Saving,
         label = R.string.comparisons_row_saving,
         icon = DealIcons.ArrowDownRight,
-        value = {
-            stringResource(
-                R.string.comparisons_saving_value,
-                formatNumber(it.savings),
-                formatNumber(it.savingsPercent)
+        cell = {
+            CompareCell(
+                stringResource(
+                    R.string.comparisons_saving_value,
+                    formatNumber(it.savings),
+                    formatNumber(it.savingsPercent)
+                ),
+                CellTone.Success
             )
         },
         score = { it.savings },
         higherIsBetter = true
     ),
     ComparisonRow(
+        type = ComparisonRowType.OwnerDiscount,
+        label = R.string.comparisons_row_owner_discount,
+        icon = DealIcons.Tag,
+        cell = {
+            if (it.hasSellerDiscount) {
+                CompareCell(money(it.sellerDiscount), CellTone.Brand)
+            } else {
+                CompareCell(DASH, CellTone.Muted)
+            }
+        }
+    ),
+    ComparisonRow(
+        type = ComparisonRowType.Negotiable,
+        label = R.string.comparisons_row_negotiable,
+        icon = DealIcons.Handshake,
+        cell = { yesNo(it.terms.negotiable) }
+    ),
+    ComparisonRow(
         type = ComparisonRowType.Area,
         label = R.string.comparisons_row_area,
         icon = DealIcons.Ruler,
-        value = {
-            stringResource(R.string.unit_card_area, formatNumber(it.specs.areaM2.roundToLong()))
+        cell = {
+            CompareCell(
+                stringResource(R.string.unit_card_area, formatNumber(it.specs.areaM2.roundToLong()))
+            )
         },
         score = { it.specs.areaM2.roundToLong() },
         higherIsBetter = true
@@ -157,11 +197,13 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.Rooms,
         label = R.string.comparisons_row_rooms,
         icon = DealIcons.BedDouble,
-        value = {
-            stringResource(
-                R.string.comparisons_rooms_value,
-                countOrDash(it.specs.bedrooms),
-                countOrDash(it.specs.bathrooms)
+        cell = {
+            CompareCell(
+                stringResource(
+                    R.string.comparisons_rooms_value,
+                    countOrDash(it.specs.bedrooms),
+                    countOrDash(it.specs.bathrooms)
+                )
             )
         }
     ),
@@ -169,33 +211,50 @@ internal fun comparisonRows(): List<ComparisonRow> = listOf(
         type = ComparisonRowType.Delivery,
         label = R.string.comparisons_row_delivery,
         icon = DealIcons.Key,
-        value = { deliveryYear(it) }
+        cell = { CompareCell(deliveryLabel(it)) }
     ),
     ComparisonRow(
         type = ComparisonRowType.Finishing,
         label = R.string.comparisons_row_finishing,
         icon = DealIcons.Paintbrush,
-        value = { it.specs.finishing.get(appLanguage()) }
+        cell = { CompareCell(it.specs.finishing.get(appLanguage())) }
     ),
     ComparisonRow(
         type = ComparisonRowType.ContractVerified,
         label = R.string.comparisons_row_contract_reviewed,
         icon = DealIcons.ShieldCheck,
-        value = { yesNo(it.verification.verifiedContract) }
+        cell = { yesNo(it.verification.verifiedContract) }
     ),
     ComparisonRow(
         type = ComparisonRowType.NoLatePenalties,
         label = R.string.comparisons_row_no_penalties,
         icon = DealIcons.AlertTriangle,
-        value = { yesNo(!it.terms.hasLatePenalties) }
+        cell = { yesNo(!it.terms.hasLatePenalties) }
     ),
     ComparisonRow(
         type = ComparisonRowType.TransferFeePolicy,
         label = R.string.comparisons_row_transfer_fees,
         icon = DealIcons.ArrowLeftRight,
-        value = { it.terms.transferFeePolicy.get(appLanguage()) }
+        cell = { CompareCell(it.terms.transferFeePolicy.get(appLanguage())) }
+    ),
+    ComparisonRow(
+        type = ComparisonRowType.MaintenanceFee,
+        label = R.string.comparisons_row_maintenance,
+        icon = DealIcons.Coins,
+        cell = {
+            if (it.price.maintenanceFee > 0) {
+                CompareCell(money(it.price.maintenanceFee))
+            } else {
+                CompareCell(
+                    stringResource(R.string.comparisons_maintenance_included),
+                    CellTone.Muted
+                )
+            }
+        }
     )
 )
+
+private const val DASH = "—"
 
 /** The website divides by 1 when the area is missing, so the price per m² is then the whole contract price. */
 internal val UnitListing.pricePerM2: Long
@@ -205,16 +264,20 @@ internal val UnitListing.pricePerM2: Long
 private fun money(amount: Long): String =
     stringResource(R.string.comparisons_money, formatNumber(amount))
 
+/** The website's "Yes" (green check) and "No" (grey minus). */
 @Composable
-private fun yesNo(yes: Boolean): String =
-    stringResource(if (yes) R.string.comparisons_yes else R.string.comparisons_no)
+private fun yesNo(yes: Boolean): CompareCell = if (yes) {
+    CompareCell(stringResource(R.string.comparisons_yes), CellTone.Success, DealIcons.Check)
+} else {
+    CompareCell(stringResource(R.string.comparisons_no), CellTone.Muted, DealIcons.Minus)
+}
 
-internal fun countOrDash(count: Int): String = if (count > 0) formatNumber(count) else "—"
+internal fun countOrDash(count: Int): String = if (count > 0) formatNumber(count) else DASH
 
-/** "Ready", or the delivery year (the website's helper `Ts`); the year comes from the date when there is one. */
+/** "Ready", or the delivery status without "استلام " (the website's helper `pl`). */
 @Composable
-internal fun deliveryYear(unit: UnitListing): String = when {
-    unit.isReadyNow -> stringResource(R.string.comparisons_ready)
-    !unit.delivery.date.isNullOrBlank() -> unit.delivery.date.take(YEAR_LENGTH)
-    else -> unit.delivery.status.get(appLanguage()).replace("استلام ", "")
+internal fun deliveryLabel(unit: UnitListing): String = if (unit.isReadyNow) {
+    stringResource(R.string.comparisons_ready)
+} else {
+    unit.delivery.status.get(appLanguage()).replace("استلام ", "")
 }
