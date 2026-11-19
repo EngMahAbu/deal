@@ -51,6 +51,14 @@
     <string name="unit_card_delivery">استلام %1$s</string>
     <string name="unit_card_ready_now">استلام فوري</string>
     <string name="unit_card_area">%1$s م²</string>
+    <string name="unit_card_baths">%1$s حمام</string>
+    <string name="unit_card_code">كود الوحدة</string>
+    <string name="unit_card_per_month">قسط/شهر</string>
+    <string name="unit_card_remaining">الباقي من الأقساط</string>
+    <string name="unit_card_installment_type">نوع القسط</string>
+    <string name="unit_card_duration">مدة التقسيط</string>
+    <string name="unit_card_months">%1$s شهر</string>
+    <string name="unit_card_no_value">—</string>
     <string name="unit_card_savings">خصم %1$s ج.م عن سعر السوق تقريبًا</string>
     <string name="unit_card_more_details">تفاصيل أكتر</string>
     <string name="unit_card_save">حفظ</string>

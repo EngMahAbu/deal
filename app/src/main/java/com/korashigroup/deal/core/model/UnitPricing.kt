@@ -50,5 +50,24 @@ val UnitListing.monthlyInstallment: Long
         return (installments.value.toDouble() / months).roundToLong()
     }
 
+/**
+ * Months of installments left, like the website's `yr`: the remaining count (or remaining / installment) times the
+ * months per installment, else the plan's period in months. Zero when unknown.
+ */
+val UnitListing.remainingInstallmentMonths: Int
+    get() {
+        val count = installments.remainingCount?.takeIf { it > 0 }
+            ?: if (installments.value > 0) {
+                (price.remaining.toDouble() / installments.value).roundToInt()
+            } else {
+                0
+            }
+        return if (count > 0) {
+            count * (monthsPerInstallment[installments.frequency] ?: 3)
+        } else {
+            (installments.periodYears * 12).roundToInt()
+        }
+    }
+
 /** The website's "Ready now" delivery status. */
 val UnitListing.isReadyNow: Boolean get() = delivery.status.ar == "استلام فوري"

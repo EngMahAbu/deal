@@ -51,6 +51,14 @@
     <string name="unit_card_delivery">Delivery %1$s</string>
     <string name="unit_card_ready_now">Ready now</string>
     <string name="unit_card_area">%1$s m²</string>
+    <string name="unit_card_baths">%1$s baths</string>
+    <string name="unit_card_code">Unit code</string>
+    <string name="unit_card_per_month">/month</string>
+    <string name="unit_card_remaining">Remaining</string>
+    <string name="unit_card_installment_type">Installment type</string>
+    <string name="unit_card_duration">Duration</string>
+    <string name="unit_card_months">%1$s months</string>
+    <string name="unit_card_no_value">—</string>
     <string name="unit_card_savings">About %1$s EGP below market</string>
     <string name="unit_card_more_details">More details</string>
     <string name="unit_card_save">Save</string>
