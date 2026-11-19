@@ -378,9 +378,15 @@ class BuyViewModel @Inject constructor(
     }
 
     private fun submitAlert() {
+        if (currentState.isSubmittingAlert) return
+        // The website asks the visitor to log in before it sends the alert.
+        if (currentState.user == null) {
+            sendEffect(BuyEffect.OpenLogin)
+            return
+        }
         val rawPhone = currentState.alertPhone.trim()
         if (!MobileNumber.isValid(rawPhone)) {
-            setState { copy(alertPhoneErrorRes = R.string.auth_error_mobile_invalid) }
+            setState { copy(alertPhoneErrorRes = R.string.buy_alert_phone_invalid) }
             return
         }
 

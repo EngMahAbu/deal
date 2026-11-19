@@ -390,13 +390,12 @@
     <string name="buy_clear_all">Clear all</string>
     <string name="buy_remove_filter">Remove %1$s</string>
     <string name="buy_empty_title">Nothing matches this search today</string>
-    <string name="buy_empty_text">New units go up every day.</string>
-    <string name="buy_alert_card_title">Alert me when a matching unit is listed</string>
-    <string name="buy_alert_card_subtitle">Enter your WhatsApp number and we\'ll alert you as soon as a matching unit is listed with zero overprice.</string>
-    <string name="buy_alert_phone_label">WhatsApp number</string>
+    <string name="buy_empty_text">New units go up every day. Leave your number and we\'ll WhatsApp you as soon as one like this is listed.</string>
+    <string name="buy_empty_clear">Or clear filters and see everything</string>
     <string name="buy_alert_phone_placeholder">01xxxxxxxxx</string>
     <string name="buy_alert_submit">Alert me</string>
-    <string name="buy_alert_submitting">Setting alert...</string>
+    <string name="buy_alert_submitting">Sending...</string>
+    <string name="buy_alert_phone_invalid">A valid 11-digit Egyptian mobile</string>
     <string name="buy_alert_error">Failed to set alert, please try again.</string>
     <string name="filters_title">Filters</string>
     <string name="filters_close">Close</string>

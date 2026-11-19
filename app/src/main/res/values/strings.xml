@@ -392,13 +392,12 @@
     <string name="buy_clear_all">امسح الكل</string>
     <string name="buy_remove_filter">شيل %1$s</string>
     <string name="buy_empty_title">مفيش وحدة بالمواصفات دي النهارده</string>
-    <string name="buy_empty_text">بس فيه وحدات جديدة بتنزل كل يوم.</string>
-    <string name="buy_alert_card_title">نبّهني أول ما تنزل وحدة مطابقة</string>
-    <string name="buy_alert_card_subtitle">اكتب رقم الواتساب وهنبعتلك أول ما تنزل وحدة تناسب بحثك بدون أي أوڤربرايس.</string>
-    <string name="buy_alert_phone_label">رقم الواتساب</string>
+    <string name="buy_empty_text">بس فيه وحدات جديدة بتنزل كل يوم. سيب رقمك ونبعتلك على واتساب أول ما تنزل وحدة زي اللي بتدوّر عليها.</string>
+    <string name="buy_empty_clear">أو امسح الفلاتر وشوف كل الوحدات</string>
     <string name="buy_alert_phone_placeholder">01xxxxxxxxx</string>
     <string name="buy_alert_submit">نبّهني</string>
-    <string name="buy_alert_submitting">جاري التسجيل...</string>
+    <string name="buy_alert_submitting">بنبعت...</string>
+    <string name="buy_alert_phone_invalid">رقم موبايل مصري صحيح، 11 رقم</string>
     <string name="buy_alert_error">تعذر تسجيل التنبيه، حاول مرة أخرى.</string>
     <string name="filters_title">الفلاتر</string>
     <string name="filters_close">إغلاق</string>
