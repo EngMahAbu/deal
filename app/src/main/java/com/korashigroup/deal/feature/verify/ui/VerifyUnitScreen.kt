@@ -297,7 +297,11 @@ private fun VerifyFoundCard(
             )
             Text(
                 text = stringResource(
-                    if (result.verified) R.string.verify_unit_found_verified else R.string.verify_unit_found_pending
+                    if (result.verified) {
+                        R.string.verify_unit_found_verified
+                    } else {
+                        R.string.verify_unit_found_pending
+                    }
                 ),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
@@ -333,7 +337,9 @@ private fun VerifyFoundCard(
                 )
                 Text(
                     text = unit.verification.code ?: result.code,
-                    style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        textDirection = TextDirection.Ltr
+                    ),
                     color = colors.muted,
                     modifier = Modifier.padding(top = DealSpacing.xxxs)
                 )

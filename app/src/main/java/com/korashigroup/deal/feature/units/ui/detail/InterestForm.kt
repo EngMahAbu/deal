@@ -125,7 +125,11 @@ internal fun InterestForm(
         if (problems.isNotEmpty()) ErrorBox(problems)
         DealButton(
             text = stringResource(
-                if (form.isSubmitting) R.string.unit_interest_sending else R.string.unit_interest_send
+                if (form.isSubmitting) {
+                    R.string.unit_interest_sending
+                } else {
+                    R.string.unit_interest_send
+                }
             ),
             onClick = { onIntent(UnitDetailIntent.BookingSubmitClicked(message)) },
             enabled = !form.isSubmitting,
@@ -160,7 +164,11 @@ private fun CardField(
         isError = isError,
         textStyle = textStyle,
         placeholder = {
-            Text(placeholder, style = textStyle, color = colors.muted.copy(alpha = PLACEHOLDER_ALPHA))
+            Text(
+                placeholder,
+                style = textStyle,
+                color = colors.muted.copy(alpha = PLACEHOLDER_ALPHA)
+            )
         },
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
         shape = RoundedCornerShape(DealRadius.xl),

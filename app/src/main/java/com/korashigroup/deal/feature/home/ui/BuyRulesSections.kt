@@ -36,11 +36,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.feature.faq.ui.QuestionCard
 
-internal class HomeRule(
-    val icon: ImageVector,
-    @StringRes val title: Int,
-    @StringRes val text: Int
-)
+internal class HomeRule(val icon: ImageVector, @StringRes val title: Int, @StringRes val text: Int)
 
 /** The website's Buy FAQ, in its order: two of the drawer FAQ's questions and two of its own. */
 private val buyFaq = listOf(
