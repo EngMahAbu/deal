@@ -328,7 +328,7 @@ private fun WhySellSection(onStatement: () -> Unit) {
             )
             Spacer(Modifier.width(DealSpacing.xs))
             Image(
-                painterResource(R.drawable.logo_deal),
+                painterResource(R.drawable.logo_deal_misr),
                 contentDescription = stringResource(R.string.app_name),
                 modifier = Modifier.height(DealSize.iconLarge)
             )

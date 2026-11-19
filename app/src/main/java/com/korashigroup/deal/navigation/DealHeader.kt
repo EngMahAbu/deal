@@ -128,11 +128,11 @@ fun DealHeader(
     }
 }
 
-/** The owner's logo badge (res/drawable/logo_deal.xml); brand art, so it is not mirrored in RTL. */
+/** The owner's DEAL MISR logo badge (res/drawable/logo_deal_misr.xml); brand art, so it is not mirrored in RTL. */
 @Composable
 private fun DealLogo() {
     Image(
-        painter = painterResource(R.drawable.logo_deal),
+        painter = painterResource(R.drawable.logo_deal_misr),
         contentDescription = stringResource(R.string.header_logo),
         modifier = Modifier.height(DealSize.headerLogoHeight)
     )
