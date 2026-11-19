@@ -1,5 +1,6 @@
 package com.korashigroup.deal.feature.swap.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ fun SwapScreen(
     viewModel: SwapViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val uriHandler = LocalUriHandler.current
     val resources = LocalResources.current
     CollectEffects(viewModel.effects) { effect ->
@@ -60,6 +62,12 @@ fun SwapScreen(
                 uriHandler.openUri(
                     WebLinks.whatsApp(resources.getString(R.string.swap_whatsapp_text))
                 )
+
+            is SwapEffect.ShowToast -> Toast.makeText(
+                context,
+                effect.messageRes,
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
     SwapContent(state, viewModel::onIntent)

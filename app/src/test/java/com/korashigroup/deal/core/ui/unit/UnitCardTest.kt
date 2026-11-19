@@ -1,5 +1,8 @@
 package com.korashigroup.deal.core.ui.unit
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -78,5 +81,28 @@ class UnitCardTest {
 
         assertEquals(1, clicks)
         assertEquals(1, favouriteClicks)
+    }
+
+    @Test
+    fun `compare button shows add and in compare states and handles clicks`() {
+        var compareClicks = 0
+        var isCompared by androidx.compose.runtime.mutableStateOf(false)
+        rule.setContent {
+            DealTheme {
+                UnitCard(
+                    unit = previewUnit,
+                    onClick = { clicks++ },
+                    onCompareClick = { compareClicks++ },
+                    isCompared = isCompared
+                )
+            }
+        }
+
+        rule.onNodeWithText("Add to compare").assertIsDisplayed().performClick()
+        assertEquals(1, compareClicks)
+        assertEquals(0, clicks)
+
+        isCompared = true
+        rule.onNodeWithText("In compare").assertIsDisplayed()
     }
 }

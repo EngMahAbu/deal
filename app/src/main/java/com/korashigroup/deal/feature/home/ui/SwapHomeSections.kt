@@ -328,6 +328,8 @@ private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
                     onClick = { onIntent(HomeIntent.UnitClicked(unit.id)) },
                     onFavouriteClick = { onIntent(HomeIntent.FavouriteClicked(unit.id)) },
                     saved = unit.id in state.savedIds,
+                    onCompareClick = { onIntent(HomeIntent.CompareClicked(unit.id)) },
+                    isCompared = unit.id in state.compareIds,
                     inBudget = false,
                     showDiscount = false,
                     modifier = Modifier.width(SwapCardWidth)

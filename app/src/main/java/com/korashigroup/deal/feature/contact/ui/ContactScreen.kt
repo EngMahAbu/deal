@@ -35,6 +35,7 @@ fun ContactScreen(
     onBack: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenHome: () -> Unit,
+    onOpenPrivacy: () -> Unit = {},
     viewModel: ContactViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -79,6 +80,7 @@ fun ContactScreen(
         onBack = onBack,
         onOpenAbout = onOpenAbout,
         onOpenHome = onOpenHome,
+        onOpenPrivacy = onOpenPrivacy,
         scrollState = scrollState
     )
 }
@@ -93,6 +95,7 @@ internal fun ContactContent(
     onBack: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenHome: () -> Unit,
+    onOpenPrivacy: () -> Unit = {},
     modifier: Modifier = Modifier,
     scrollState: androidx.compose.foundation.ScrollState = rememberScrollState()
 ) {
@@ -136,7 +139,8 @@ internal fun ContactContent(
 
                 ContactFormSection(
                     state = state,
-                    onIntent = onIntent
+                    onIntent = onIntent,
+                    onOpenPrivacy = onOpenPrivacy
                 )
             }
         }

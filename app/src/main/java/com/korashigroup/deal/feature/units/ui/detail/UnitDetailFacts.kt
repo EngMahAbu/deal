@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -50,8 +51,10 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.BUYER_FEE_PERCENT
 import com.korashigroup.deal.core.model.UnitListing
+import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.hasSellerDiscount
 import com.korashigroup.deal.core.model.isReadyNow
+import com.korashigroup.deal.core.model.monthlyInstallment
 import com.korashigroup.deal.core.model.savings
 import com.korashigroup.deal.core.model.savingsPercent
 import com.korashigroup.deal.core.model.sellerDiscount
@@ -59,11 +62,339 @@ import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.ui.unit.UnitCard
 import com.korashigroup.deal.core.util.formatNumber
+import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 private val BarHeight = 12.dp
 private val SimilarCardWidth = 300.dp
 private val CheckMarkSize = 28.dp
+
+/**
+ * Section after photos: 5/6 core property specs
+ * (Type, Area, Bedrooms, Bathrooms, Finishing, Delivery) + Views.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun UnitSpecsGrid(unit: UnitListing, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val language = appLanguage()
+    val specs = unit.specs
+
+    val items = listOfNotNull(
+        SpecItem(
+            icon = DealIcons.Building,
+            label = stringResource(R.string.unit_detail_spec_type),
+            value = unit.type.get(language).ifBlank { unit.category }
+        ),
+        SpecItem(
+            icon = DealIcons.Maximize2,
+            label = stringResource(R.string.unit_detail_spec_area),
+            value = stringResource(
+                R.string.unit_detail_sqm,
+                formatNumber(specs.areaM2.roundToLong())
+            )
+        ),
+        if (specs.bedrooms > 0) {
+            SpecItem(
+                icon = DealIcons.BedDouble,
+                label = stringResource(R.string.unit_detail_spec_bedrooms),
+                value = formatNumber(specs.bedrooms)
+            )
+        } else {
+            null
+        },
+        if (specs.bathrooms > 0) {
+            SpecItem(
+                icon = DealIcons.Bath,
+                label = stringResource(R.string.unit_detail_spec_bathrooms),
+                value = formatNumber(specs.bathrooms)
+            )
+        } else {
+            null
+        },
+        specs.finishing.get(language).takeIf { it.isNotBlank() }?.let {
+            SpecItem(
+                icon = DealIcons.Paintbrush,
+                label = stringResource(R.string.unit_detail_spec_finishing),
+                value = it
+            )
+        },
+        SpecItem(
+            icon = DealIcons.Key,
+            label = stringResource(R.string.unit_detail_spec_delivery),
+            value = deliveryShort(unit)
+        )
+    )
+
+    Box(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xxl))
+            .background(colors.surface)
+            .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxl))
+            .padding(DealSpacing.md)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+            items.chunked(2).forEachIndexed { index, rowItems ->
+                if (index > 0) {
+                    HorizontalDivider(color = colors.line)
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    SpecTile(rowItems[0], modifier = Modifier.weight(1f))
+                    if (rowItems.size > 1) {
+                        Box(
+                            Modifier
+                                .width(DealSize.border)
+                                .height(44.dp)
+                                .background(colors.line)
+                        )
+                        SpecTile(rowItems[1], modifier = Modifier.weight(1f))
+                    } else {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+            if (specs.views.isNotEmpty()) {
+                HorizontalDivider(color = colors.line)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                ) {
+                    Text(
+                        stringResource(R.string.unit_detail_spec_views_label),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.muted
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
+                        verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+                    ) {
+                        specs.views.forEach { view ->
+                            Text(
+                                view,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.inkSoft,
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(colors.surface)
+                                    .border(BorderStroke(DealSize.border, colors.line), CircleShape)
+                                    .padding(
+                                        horizontal = DealSpacing.md,
+                                        vertical = DealSpacing.xxs
+                                    )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class SpecItem(val icon: ImageVector, val label: String, val value: String)
+
+@Composable
+private fun SpecTile(item: SpecItem, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    Row(
+        modifier.padding(horizontal = DealSpacing.xs, vertical = DealSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(DealRadius.lg))
+                .background(colors.brandSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                item.icon,
+                contentDescription = null,
+                tint = colors.brand,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(item.label, style = MaterialTheme.typography.labelSmall, color = colors.muted)
+            Text(
+                item.value,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/**
+ * "The numbers" 6-tile grid from the website: Owner paid, Left to developer, Contract price,
+ * Monthly, Instalments left, Duration.
+ */
+@Composable
+internal fun TheNumbersCard(unit: UnitListing, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    val language = appLanguage()
+    val currency = stringResource(R.string.unit_detail_currency)
+
+    val remainingCount = unit.installments.remainingCount?.takeIf { it > 0 }
+        ?: if (unit.installments.value >
+            0
+        ) {
+            (unit.price.remaining.toDouble() / unit.installments.value).roundToInt()
+        } else {
+            0
+        }
+    val monthsPerFreq = mapOf("شهري" to 1, "ربع سنوي" to 3, "نصف سنوي" to 6, "سنوي" to 12)
+    val totalMonths = if (remainingCount > 0) {
+        remainingCount * (monthsPerFreq[unit.installments.frequency] ?: 3)
+    } else {
+        (unit.installments.periodYears * 12).roundToInt()
+    }
+
+    val installmentsLeftStr = if (remainingCount > 0) {
+        when (unit.installments.frequency) {
+            "ربع سنوي" -> stringResource(
+                R.string.unit_detail_installments_left_quarterly,
+                formatNumber(remainingCount)
+            )
+
+            "شهري" -> stringResource(
+                R.string.unit_detail_installments_left_monthly,
+                formatNumber(remainingCount)
+            )
+
+            "نصف سنوي" -> stringResource(
+                R.string.unit_detail_installments_left_semiannual,
+                formatNumber(remainingCount)
+            )
+
+            "سنوي" -> stringResource(
+                R.string.unit_detail_installments_left_annual,
+                formatNumber(remainingCount)
+            )
+
+            else -> stringResource(
+                R.string.unit_detail_installments_left_default,
+                formatNumber(remainingCount)
+            )
+        }
+    } else {
+        null
+    }
+
+    val durationStr = if (totalMonths > 0) {
+        val years = totalMonths / 12
+        val months = totalMonths % 12
+        formatDuration(years, months, language)
+    } else {
+        null
+    }
+
+    DetailCard(modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+            Text(
+                stringResource(R.string.unit_detail_numbers_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                NumberTile(
+                    label = stringResource(R.string.unit_detail_number_owner_paid),
+                    value = "${formatNumber(unit.price.paidCash)} $currency",
+                    modifier = Modifier.weight(1f)
+                )
+                NumberTile(
+                    label = stringResource(R.string.unit_detail_number_left_to_developer),
+                    value = "${formatNumber(unit.price.remaining)} $currency",
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                NumberTile(
+                    label = stringResource(R.string.unit_detail_number_contract_price),
+                    value = "${formatNumber(unit.price.originalContract)} $currency",
+                    modifier = Modifier.weight(1f)
+                )
+                NumberTile(
+                    label = stringResource(R.string.unit_detail_number_monthly),
+                    value = "${formatNumber(unit.monthlyInstallment)} $currency",
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            if (installmentsLeftStr != null || durationStr != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
+                    if (installmentsLeftStr != null) {
+                        NumberTile(
+                            label = stringResource(R.string.unit_detail_number_installments_left),
+                            value = installmentsLeftStr,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (durationStr != null) {
+                        NumberTile(
+                            label = stringResource(R.string.unit_detail_number_duration),
+                            value = durationStr,
+                            modifier = Modifier.weight(1f)
+                        )
+                    } else if (installmentsLeftStr != null) {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NumberTile(label: String, value: String, modifier: Modifier = Modifier) {
+    val colors = DealTheme.colors
+    Column(
+        modifier
+            .clip(RoundedCornerShape(DealRadius.xl))
+            .background(colors.paper)
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+    ) {
+        Text(label, style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        Text(
+            value,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink
+        )
+    }
+}
+
+private fun formatDuration(years: Int, months: Int, language: String): String = if (language ==
+    "ar"
+) {
+    val yStr = when {
+        years == 0 -> ""
+        years == 1 -> "سنة"
+        years == 2 -> "سنتين"
+        years in 3..10 -> "$years سنين"
+        else -> "$years سنة"
+    }
+    val mStr = when {
+        months == 0 -> ""
+        months == 1 -> "شهر"
+        months == 2 -> "شهرين"
+        months in 3..10 -> "$months شهور"
+        else -> "$months شهر"
+    }
+    listOf(yStr, mStr).filter { it.isNotBlank() }.joinToString(" و ").ifBlank { "—" }
+} else {
+    val yStr = if (years > 0) "$years yr${if (years > 1) "s" else ""}" else ""
+    val mStr = if (months > 0) "$months mo" else ""
+    listOf(yStr, mStr).filter { it.isNotBlank() }.joinToString(" ").ifBlank { "—" }
+}
 
 /** "How much you save": contract price against today's developer price, as two bars. */
 @Composable
@@ -73,13 +404,17 @@ internal fun SavingsCard(unit: UnitListing, modifier: Modifier = Modifier) {
     if (market <= 0) return
     DetailCard(modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
                 Text(
                     stringResource(R.string.unit_detail_savings_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = colors.ink,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 Text(
                     stringResource(
@@ -90,11 +425,11 @@ internal fun SavingsCard(unit: UnitListing, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = colors.accent,
+                    maxLines = 1,
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(colors.accentSoft)
-                        .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
-                        .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.sm)
+                        .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs)
                 )
             }
             PriceBar(
@@ -125,7 +460,7 @@ internal fun SavingsCard(unit: UnitListing, modifier: Modifier = Modifier) {
                     ),
                     stringResource(R.string.unit_detail_savings_note_estimate)
                 ).joinToString(" "),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.muted
             )
         }
@@ -305,10 +640,9 @@ private fun SpecChip(icon: ImageVector, text: String) {
     }
 }
 
-/** "We've checked" (struck through when a check fails, as on the website), then the payment plan. */
+/** "We've checked": 4 verification checks with green circled checkmark, matching website. */
 @Composable
-internal fun ChecksAndPlanCard(unit: UnitListing, modifier: Modifier = Modifier) {
-    val colors = DealTheme.colors
+internal fun WeveCheckedCard(unit: UnitListing, modifier: Modifier = Modifier) {
     val checks = listOf(
         unit.verification.verifiedContract to R.string.unit_detail_check_contract,
         (unit.verification.developerStatementVerified || unit.verification.verifiedContract) to
@@ -320,15 +654,21 @@ internal fun ChecksAndPlanCard(unit: UnitListing, modifier: Modifier = Modifier)
         Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
             CardTitle(R.string.unit_detail_checked_title)
             checks.forEach { (ok, label) -> CheckLine(ok, stringResource(label)) }
-            HorizontalDivider(
-                color = colors.line,
-                modifier = Modifier.padding(vertical = DealSpacing.sm)
-            )
+        }
+    }
+}
+
+/** "Payment plan": separate card with installment, schedule, total payment plan, and next due date. */
+@Composable
+internal fun PaymentPlanCard(unit: UnitListing, modifier: Modifier = Modifier) {
+    val installments = unit.installments
+    val currency = stringResource(R.string.unit_detail_currency)
+    DetailCard(modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
             CardTitle(R.string.unit_detail_plan_title)
-            val installments = unit.installments
             InfoRow(
                 stringResource(R.string.unit_detail_plan_installment),
-                stringResource(R.string.unit_detail_amount, formatNumber(installments.value))
+                "${formatNumber(installments.value)} $currency"
             )
             InfoRow(
                 stringResource(R.string.unit_detail_plan_every),
@@ -355,20 +695,12 @@ private fun CheckLine(ok: Boolean, text: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        Box(
-            Modifier
-                .size(CheckMarkSize)
-                .clip(CircleShape)
-                .background(if (ok) colors.brand else colors.lineStrong),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                DealIcons.Check,
-                contentDescription = null,
-                tint = colors.onBrand,
-                modifier = Modifier.size(DealSize.iconSmall)
-            )
-        }
+        Icon(
+            DealIcons.CircleCheck,
+            contentDescription = null,
+            tint = if (ok) Color(0xFF059669) else colors.lineStrong,
+            modifier = Modifier.size(20.dp)
+        )
         Text(
             text,
             style = MaterialTheme.typography.bodyLarge,
@@ -394,99 +726,171 @@ private fun yearsLabel(years: Double): String =
 
 /** Overdue and fines, transfer fee, maintenance deposit, tax, seller discount, swap, and the two-payment terms. */
 @Composable
-internal fun DuesCard(unit: UnitListing, modifier: Modifier = Modifier) {
+internal fun DuesCard(
+    unit: UnitListing,
+    onIntent: (UnitDetailIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val colors = DealTheme.colors
     val language = appLanguage()
     val terms = unit.terms
+
+    val overdueValue = if (terms.hasLatePenalties || terms.overdueFinesAmount > 0) {
+        val amount = stringResource(
+            R.string.unit_detail_amount,
+            formatNumber(terms.overdueFinesAmount)
+        )
+        if (terms.hasOverdueFinesDeducted) {
+            stringResource(R.string.unit_detail_dues_deducted, amount)
+        } else {
+            amount
+        }
+    } else {
+        stringResource(R.string.unit_detail_dues_none)
+    }
+    val overdueBad = terms.hasLatePenalties || terms.overdueFinesAmount > 0
+
     DetailCard(modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
             CardTitle(R.string.unit_detail_dues_title)
-            if (terms.hasLatePenalties || terms.overdueFinesAmount > 0) {
-                val amount =
-                    stringResource(
+
+            Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
+                DuesTile(
+                    label = stringResource(R.string.unit_detail_dues_overdue),
+                    value = overdueValue,
+                    isBad = overdueBad
+                )
+                DuesTile(
+                    label = stringResource(R.string.unit_detail_dues_transfer),
+                    value = stringResource(R.string.unit_detail_dues_transfer_buyer)
+                )
+                DuesTile(
+                    label = stringResource(R.string.unit_detail_dues_maintenance),
+                    value = stringResource(
+                        if (terms.hasMaintenanceDepositPaid) {
+                            R.string.unit_detail_dues_paid
+                        } else {
+                            R.string.unit_detail_dues_not_paid
+                        }
+                    )
+                )
+                taxLabel(terms.taxCategory)?.let {
+                    DuesTile(
+                        label = stringResource(R.string.unit_detail_dues_tax),
+                        value = stringResource(it)
+                    )
+                }
+                if (unit.hasSellerDiscount) {
+                    val formatted = stringResource(
                         R.string.unit_detail_amount,
-                        formatNumber(terms.overdueFinesAmount)
+                        formatNumber(unit.sellerDiscount)
                     )
-                InfoRow(
-                    stringResource(R.string.unit_detail_dues_overdue),
-                    if (terms.hasOverdueFinesDeducted) {
-                        stringResource(R.string.unit_detail_dues_deducted, amount)
-                    } else {
-                        amount
-                    },
-                    valueColor = colors.danger
-                )
-            } else {
-                InfoRow(
-                    stringResource(R.string.unit_detail_dues_overdue),
-                    stringResource(R.string.unit_detail_dues_none),
-                    valueColor = colors.success
-                )
-            }
-            if (terms.transferFeePercent > 0) {
-                InfoRow(
-                    stringResource(R.string.unit_detail_dues_transfer),
-                    stringResource(
-                        R.string.unit_detail_dues_transfer_percent,
-                        percentLabel(terms.transferFeePercent)
+                    DuesTile(
+                        label = stringResource(R.string.unit_detail_dues_seller_discount),
+                        value = stringResource(
+                            R.string.unit_detail_dues_discount_format,
+                            formatted
+                        )
                     )
-                )
-            } else {
-                InfoRow(
-                    stringResource(R.string.unit_detail_dues_transfer),
-                    stringResource(R.string.unit_detail_dues_exempt),
-                    valueColor = colors.success
-                )
+                }
+                if (terms.eligibleForSwap) {
+                    val anyUnit = stringResource(R.string.unit_detail_dues_swap_any)
+                    DuesTile(
+                        label = stringResource(R.string.unit_detail_dues_swap),
+                        value = terms.swapTarget.get(language).ifBlank { anyUnit }
+                    )
+                }
             }
-            InfoRow(
-                stringResource(R.string.unit_detail_dues_maintenance),
-                stringResource(
-                    if (terms.hasMaintenanceDepositPaid) {
-                        R.string.unit_detail_dues_paid
-                    } else {
-                        R.string.unit_detail_dues_not_paid
-                    }
-                ),
-                valueColor = if (terms.hasMaintenanceDepositPaid) colors.success else colors.ink
+
+            // Explanatory note matching website
+            Text(
+                stringResource(R.string.unit_detail_dues_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.inkSoft,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(DealRadius.xl))
+                    .background(colors.paper)
+                    .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md)
             )
-            taxLabel(terms.taxCategory)?.let {
-                InfoRow(stringResource(R.string.unit_detail_dues_tax), stringResource(it))
-            }
-            if (unit.hasSellerDiscount) {
-                InfoRow(
-                    stringResource(R.string.unit_detail_dues_seller_discount),
-                    stringResource(R.string.unit_detail_amount, formatNumber(unit.sellerDiscount)),
-                    valueColor = colors.success
+
+            // Before paying anything, read the buyer rules
+            Row(
+                Modifier
+                    .clickable(role = Role.Button) {
+                        onIntent(UnitDetailIntent.BuyerRulesClicked)
+                    }
+                    .padding(vertical = DealSpacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+            ) {
+                Icon(
+                    DealIcons.ScrollText,
+                    contentDescription = null,
+                    tint = colors.ink,
+                    modifier = Modifier.size(DealSize.iconSmall)
+                )
+                Text(
+                    stringResource(R.string.unit_detail_read_buyer_rules),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.ink,
+                    textDecoration = TextDecoration.Underline
                 )
             }
-            if (terms.eligibleForSwap) {
-                val anyUnit = stringResource(R.string.unit_detail_dues_swap_any)
-                InfoRow(
-                    stringResource(R.string.unit_detail_dues_swap),
-                    terms.swapTarget.get(language).ifBlank { anyUnit }
-                )
-            }
+
+            // Cash in two payments terms
             val cashTerms = terms.cashInstallmentsTerms
             if (terms.acceptsInstallmentsForCash && !cashTerms.isNullOrBlank()) {
-                Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = colors.ink)) {
-                            append(stringResource(R.string.unit_detail_cash_two_payments))
-                        }
-                        append(cashTerms)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.inkSoft,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
+                Row(
+                    Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(DealRadius.xl))
                         .background(colors.paper)
-                        .padding(DealSpacing.md)
-                )
+                        .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md)
+                ) {
+                    Text(
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = colors.ink)) {
+                                append(stringResource(R.string.unit_detail_cash_two_payments))
+                            }
+                            withStyle(SpanStyle(color = colors.inkSoft)) {
+                                append(cashTerms)
+                            }
+                        },
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun DuesTile(label: String, value: String, isBad: Boolean = false) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xl))
+            .background(colors.paper)
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.muted
+        )
+        Text(
+            value,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = if (isBad) colors.danger else colors.ink,
+            textAlign = TextAlign.End,
+            modifier = Modifier.padding(start = DealSpacing.md)
+        )
     }
 }
 
@@ -530,53 +934,94 @@ private fun InfoRow(label: String, value: String, valueColor: Color = DealTheme.
 internal fun AboutSection(unit: UnitListing, modifier: Modifier = Modifier) {
     val description = unit.description.get(appLanguage())
     if (description.isBlank()) return
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-        Text(
-            stringResource(R.string.unit_detail_about),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = DealTheme.colors.ink
-        )
-        Text(
-            description,
-            style = MaterialTheme.typography.bodyLarge,
-            color = DealTheme.colors.muted
-        )
+    DetailCard(modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
+            CardTitle(R.string.unit_detail_about)
+            Text(
+                description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = DealTheme.colors.inkSoft,
+                lineHeight = MaterialTheme.typography.bodyLarge.lineHeight
+            )
+        }
     }
 }
 
-/** Opens Offers (M5 builds the negotiation). */
+/**
+ * Banner replacing OffersRow: compares other units in the same project/compound.
+ */
 @Composable
-internal fun OffersRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun CompareProjectBanner(
+    unit: UnitListing,
+    otherUnitsCount: Int,
+    lowestCash: Long,
+    onCompareClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (otherUnitsCount <= 0) return
     val colors = DealTheme.colors
+
     Row(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(DealRadius.xxl))
-            .background(colors.surface)
+            .background(colors.paper.copy(alpha = 0.7f))
             .border(BorderStroke(DealSize.border, colors.line), RoundedCornerShape(DealRadius.xxl))
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(DealSpacing.lg),
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Icon(
-            DealIcons.ArrowLeftRight,
-            contentDescription = null,
-            tint = colors.brand,
-            modifier = Modifier
-                .border(BorderStroke(DealSize.border, colors.brand), CircleShape)
-                .padding(DealSpacing.xs)
-                .size(DealSize.iconMedium)
-        )
+        Row(
+            Modifier.weight(1f, fill = false).padding(end = DealSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
+        ) {
+            Box(
+                Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(colors.surface)
+                    .border(BorderStroke(DealSize.border, colors.line), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    DealIcons.ChartColumn,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)) {
+                Text(
+                    stringResource(
+                        R.string.unit_detail_compare_project_title,
+                        formatNumber(otherUnitsCount),
+                        stringResource(R.string.unit_detail_compare_project_same)
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.ink
+                )
+                Text(
+                    stringResource(
+                        R.string.unit_detail_compare_project_subtitle,
+                        formatNumber(lowestCash),
+                        formatNumber(unit.cashRequired)
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSoft
+                )
+            }
+        }
         Text(
-            stringResource(R.string.unit_detail_offers),
-            style = MaterialTheme.typography.titleMedium,
+            stringResource(R.string.unit_detail_compare_project_action),
+            style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = colors.ink,
-            modifier = Modifier.weight(1f)
+            color = colors.brand,
+            modifier = Modifier
+                .clickable(role = Role.Button, onClick = onCompareClick)
+                .padding(DealSpacing.xs)
         )
-        Icon(DealIcons.ChevronRight, contentDescription = null, tint = colors.muted)
     }
 }
 

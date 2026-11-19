@@ -55,6 +55,7 @@ fun ProtectionScreen(
     onOpenSell: () -> Unit,
     onOpenBuy: () -> Unit,
     onOpenSwap: () -> Unit,
+    onOpenPromise: (ProtectionTab) -> Unit = {},
     viewModel: ProtectionViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -66,6 +67,8 @@ fun ProtectionScreen(
             ProtectionEffect.ScrollToRules -> listState.animateScrollToItem(RULES_INDEX)
 
             ProtectionEffect.OpenTerms -> onOpenTerms()
+
+            is ProtectionEffect.OpenPromise -> onOpenPromise(effect.tab)
 
             ProtectionEffect.OpenWhatsApp ->
                 uriHandler.openUri(
@@ -141,7 +144,6 @@ fun ProtectionContent(
             item(key = "header") {
                 Header(
                     tab = state.tab,
-                    onTerms = { onIntent(ProtectionIntent.TermsClicked) },
                     modifier = page
                 )
             }
@@ -185,18 +187,15 @@ fun ProtectionContent(
     }
 }
 
-/** Big title, and the tab subtitle whose "Terms & Conditions" opens the terms page. */
+/** Big title and simple subtitle matching website. */
 @Composable
-private fun Header(tab: ProtectionTab, onTerms: () -> Unit, modifier: Modifier = Modifier) {
+private fun Header(tab: ProtectionTab, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
-    val link = stringResource(R.string.protection_terms_link)
     val subtitleRes = when (tab) {
         ProtectionTab.Buy -> R.string.protection_subtitle_buy
         ProtectionTab.Sell -> R.string.protection_subtitle_sell
         ProtectionTab.Swap -> R.string.protection_subtitle_swap
     }
-    val subtitle = stringResource(subtitleRes, link)
-    val start = subtitle.indexOf(link)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
         Text(
             stringResource(R.string.protection_title),
@@ -204,31 +203,11 @@ private fun Header(tab: ProtectionTab, onTerms: () -> Unit, modifier: Modifier =
             fontWeight = FontWeight.Bold,
             color = colors.ink
         )
-        if (start >= 0) {
-            Text(
-                buildAnnotatedString {
-                    append(subtitle.substring(0, start))
-                    withLink(
-                        LinkAnnotation.Clickable(
-                            tag = "terms",
-                            styles = TextLinkStyles(
-                                SpanStyle(color = colors.brand, fontWeight = FontWeight.SemiBold)
-                            ),
-                            linkInteractionListener = { onTerms() }
-                        )
-                    ) { append(link) }
-                    append(subtitle.substring(start + link.length))
-                },
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.muted
-            )
-        } else {
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.muted
-            )
-        }
+        Text(
+            stringResource(subtitleRes),
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.muted
+        )
     }
 }
 

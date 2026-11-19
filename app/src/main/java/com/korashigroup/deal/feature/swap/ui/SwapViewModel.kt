@@ -1,6 +1,8 @@
 package com.korashigroup.deal.feature.swap.ui
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.lookups.LookupsRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
@@ -34,7 +36,8 @@ class SwapViewModel @Inject constructor(
     private val lookupsRepository: LookupsRepository,
     private val favoritesRepository: FavoritesRepository,
     private val sessionRepository: SessionRepository,
-    private val swapRepository: SwapRepository
+    private val swapRepository: SwapRepository,
+    private val compareRepository: CompareRepository
 ) : MviViewModel<SwapState, SwapIntent, SwapEffect>(SwapState()) {
     private var units: List<UnitListing> = emptyList()
     private var residentialTypes: Set<String> = emptySet()
@@ -43,6 +46,9 @@ class SwapViewModel @Inject constructor(
         load()
         viewModelScope.launch {
             favoritesRepository.savedIds.collect { ids -> setState { copy(savedIds = ids) } }
+        }
+        viewModelScope.launch {
+            compareRepository.compareIds.collect { ids -> setState { copy(compareIds = ids) } }
         }
     }
 
@@ -71,6 +77,13 @@ class SwapViewModel @Inject constructor(
             is SwapIntent.FavouriteClicked -> viewModelScope.launch {
                 favoritesRepository.toggle(intent.unitId).onFailure { error ->
                     if (error == DataError.Unauthorized) sendEffect(SwapEffect.OpenLogin)
+                }
+            }
+
+            is SwapIntent.CompareClicked -> viewModelScope.launch {
+                val added = compareRepository.toggleCompare(intent.unitId)
+                if (!added) {
+                    sendEffect(SwapEffect.ShowToast(R.string.compare_max_reached))
                 }
             }
 

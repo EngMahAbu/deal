@@ -392,12 +392,12 @@ internal fun goldenRules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_golden_zero_buy_text
         ),
         rule(
-            DealIcons.Building,
+            DealIcons.HandCoins,
             R.string.protection_golden_developer_title,
             R.string.protection_golden_dev_buy_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FileCheck2,
             R.string.protection_golden_writing_title,
             R.string.protection_golden_writing_buy_text
         )
@@ -410,12 +410,12 @@ internal fun goldenRules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_golden_zero_sell_text
         ),
         rule(
-            DealIcons.Building,
+            DealIcons.HandCoins,
             R.string.protection_golden_developer_title,
             R.string.protection_golden_dev_sell_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FileCheck2,
             R.string.protection_golden_writing_title,
             R.string.protection_golden_writing_sell_text
         )
@@ -423,17 +423,17 @@ internal fun goldenRules(tab: ProtectionTab): List<Rule> = when (tab) {
 
     ProtectionTab.Swap -> listOf(
         rule(
-            DealIcons.Users,
+            DealIcons.Handshake,
             R.string.protection_golden_agreement_title,
             R.string.protection_golden_agreement_text
         ),
         rule(
-            DealIcons.Building,
+            DealIcons.HandCoins,
             R.string.protection_golden_developer_title,
             R.string.protection_golden_dev_swap_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FileCheck2,
             R.string.protection_golden_writing_title,
             R.string.protection_golden_writing_swap_text
         )
@@ -449,7 +449,7 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_buyer_pay_text
         ),
         Rule(
-            DealIcons.Receipt,
+            DealIcons.HandCoins,
             stringResource(R.string.protection_buyer_deposit_title),
             stringResource(R.string.protection_buyer_deposit_text, DEPOSIT_PERCENT.toString())
         ),
@@ -464,17 +464,17 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_buyer_costs_text
         ),
         rule(
-            DealIcons.Heart,
+            DealIcons.Eye,
             R.string.protection_buyer_interest_title,
             R.string.protection_buyer_interest_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_buyer_promise_title,
             R.string.protection_buyer_promise_text
         ),
         rule(
-            DealIcons.ClipboardList,
+            DealIcons.FileCheck2,
             R.string.protection_buyer_cheques_title,
             R.string.protection_buyer_cheques_text
         ),
@@ -484,7 +484,7 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_buyer_overdue_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_buyer_contract_title,
             R.string.protection_buyer_contract_text
         ),
@@ -517,27 +517,27 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_seller_review_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_seller_promise_title,
             R.string.protection_seller_promise_text
         ),
         Rule(
-            DealIcons.Receipt,
+            DealIcons.HandCoins,
             stringResource(R.string.protection_seller_tax_title),
             stringResource(R.string.protection_seller_tax_text, DEPOSIT_PERCENT.toString())
         ),
         rule(
-            DealIcons.Calendar,
+            DealIcons.Building,
             R.string.protection_seller_booking_title,
             R.string.protection_seller_booking_text
         ),
         rule(
-            DealIcons.Banknote,
+            DealIcons.Building,
             R.string.protection_seller_paid_title,
             R.string.protection_seller_paid_text
         ),
         rule(
-            DealIcons.MessageSquare,
+            DealIcons.MessageSquareHeart,
             R.string.protection_seller_advice_title,
             R.string.protection_seller_advice_text
         ),
@@ -555,7 +555,7 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_swap_review_text
         ),
         rule(
-            DealIcons.Tag,
+            DealIcons.Scale,
             R.string.protection_swap_difference_title,
             R.string.protection_swap_difference_text
         ),
@@ -570,12 +570,12 @@ internal fun rules(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_swap_fees_text
         ),
         rule(
-            DealIcons.Building,
+            DealIcons.Repeat,
             R.string.protection_swap_transfer_title,
             R.string.protection_swap_transfer_text
         ),
         rule(
-            DealIcons.Key,
+            DealIcons.KeyRound,
             R.string.protection_swap_plan_title,
             R.string.protection_swap_plan_text
         ),
@@ -641,12 +641,12 @@ internal fun transferDaySteps(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_day_buyer_step3_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_day_buyer_step4_title,
             R.string.protection_day_buyer_step4_text
         ),
         rule(
-            DealIcons.Key,
+            DealIcons.KeyRound,
             R.string.protection_day_buyer_step5_title,
             R.string.protection_day_buyer_step5_text
         ),
@@ -669,7 +669,7 @@ internal fun transferDaySteps(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_day_seller_step2_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_day_seller_step3_title,
             R.string.protection_day_seller_step3_text
         ),
@@ -692,12 +692,12 @@ internal fun transferDaySteps(tab: ProtectionTab): List<Rule> = when (tab) {
             R.string.protection_day_swap_step2_text
         ),
         rule(
-            DealIcons.FileText,
+            DealIcons.FilePenLine,
             R.string.protection_day_swap_step3_title,
             R.string.protection_day_swap_step3_text
         ),
         rule(
-            DealIcons.Key,
+            DealIcons.KeyRound,
             R.string.protection_day_swap_step4_title,
             R.string.protection_day_swap_step4_text
         ),

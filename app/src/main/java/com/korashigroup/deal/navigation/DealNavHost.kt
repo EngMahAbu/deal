@@ -15,7 +15,6 @@ import com.korashigroup.deal.R
 import com.korashigroup.deal.feature.about.ui.AboutScreen
 import com.korashigroup.deal.feature.auth.ui.LoginScreen
 import com.korashigroup.deal.feature.auth.ui.RegisterScreen
-import com.korashigroup.deal.feature.comparisons.ui.ComparisonsScreen
 import com.korashigroup.deal.feature.comparisons.ui.custom.CompareScreen
 import com.korashigroup.deal.feature.contact.ui.ContactScreen
 import com.korashigroup.deal.feature.faq.ui.FaqScreen
@@ -23,6 +22,8 @@ import com.korashigroup.deal.feature.favorites.ui.SavedScreen
 import com.korashigroup.deal.feature.home.ui.HomeScreen
 import com.korashigroup.deal.feature.inquiries.ui.ThanksKind
 import com.korashigroup.deal.feature.inquiries.ui.ThanksScreen
+import com.korashigroup.deal.feature.legal.ui.PrivacyScreen
+import com.korashigroup.deal.feature.legal.ui.TermsScreen
 import com.korashigroup.deal.feature.lookups.ui.LookupsScreen
 import com.korashigroup.deal.feature.menu.ui.MenuItem
 import com.korashigroup.deal.feature.menu.ui.MenuScreen
@@ -30,6 +31,7 @@ import com.korashigroup.deal.feature.notifications.ui.NotificationsScreen
 import com.korashigroup.deal.feature.offers.ui.OffersScreen
 import com.korashigroup.deal.feature.offers.ui.unit.UnitOfferPanel
 import com.korashigroup.deal.feature.profile.ui.AccountScreen
+import com.korashigroup.deal.feature.protection.ui.PromiseScreen
 import com.korashigroup.deal.feature.protection.ui.ProtectionScreen
 import com.korashigroup.deal.feature.sell.ui.SellScreen
 import com.korashigroup.deal.feature.sell.ui.request.SellRequestScreen
@@ -142,7 +144,8 @@ private fun NavGraphBuilder.details(
         ContactScreen(
             onBack = back,
             onOpenAbout = { navigate(AboutRoute) },
-            onOpenHome = { openTab(TopLevelDestination.Home) }
+            onOpenHome = { openTab(TopLevelDestination.Home) },
+            onOpenPrivacy = { navigate(PrivacyRoute) }
         )
     }
     composable<ProtectionRoute> {
@@ -151,7 +154,14 @@ private fun NavGraphBuilder.details(
             onOpenTerms = { navigate(TermsRoute) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenSwap = { openTab(TopLevelDestination.Swap) }
+            onOpenSwap = { openTab(TopLevelDestination.Swap) },
+            onOpenPromise = { tab -> navigate(PromiseRoute(tab = tab.name.lowercase())) }
+        )
+    }
+    composable<PromiseRoute> {
+        PromiseScreen(
+            onClose = back,
+            onOpenRules = { tab -> navigate(ProtectionRoute(tab = tab.name.lowercase())) }
         )
     }
     composable<VerifyUnitRoute> {
@@ -179,6 +189,8 @@ private fun NavGraphBuilder.details(
             onOpenVerify = { code -> navigate(VerifyUnitRoute(code)) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenOffers = { navigate(OffersRoute()) },
+            onOpenCompare = { navigate(CompareRoute) },
+            onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
             onOpenLogin = { navigate(AuthGraph) },
             onOpenThanks = { inquiryId, unitCode ->
                 navigate(
@@ -236,21 +248,18 @@ private fun NavGraphBuilder.profileScreens(
             onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) }
         )
     }
-    composable<TermsRoute> { PlaceholderScreen(R.string.screen_terms, navigate, onBack = back) }
-    composable<ComparisonsRoute> {
-        ComparisonsScreen(
-            onClose = back,
-            onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenCompare = { navigate(CompareRoute) }
+    composable<TermsRoute> {
+        TermsScreen(
+            onBack = back,
+            onOpenRules = { navigate(ProtectionRoute) }
         )
     }
+    composable<PrivacyRoute> { PrivacyScreen(onBack = back) }
     composable<CompareRoute> {
         CompareScreen(
             onClose = back,
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenBuy = { openTab(TopLevelDestination.Buy) },
-            onOpenComparisons = { navigate(ComparisonsRoute) }
+            onOpenBuy = { openTab(TopLevelDestination.Buy) }
         )
     }
     composable<FaqRoute> { FaqScreen(onClose = back) }
@@ -313,10 +322,8 @@ private fun NavDestination.toMenuItem(): MenuItem? {
         r.contains("BuyRoute") -> MenuItem.Buy
         r.contains("ProtectionRoute") -> MenuItem.Protection
         r.contains("ContactRoute") -> MenuItem.Contact
-        r.contains("ComparisonsRoute") -> MenuItem.Comparisons
         r.contains("FavouritesRoute") -> MenuItem.Saved
         r.contains("AccountRoute") || r.contains("MySellRequestsRoute") -> MenuItem.MyAccount
-        r.contains("OffersRoute") -> MenuItem.Offers
         r.contains("AboutRoute") -> MenuItem.About
         else -> null
     }
@@ -330,10 +337,8 @@ private fun NavHostController.openMenuItem(item: MenuItem, openTab: (TopLevelDes
         MenuItem.Buy -> openTab(TopLevelDestination.Buy)
         MenuItem.Protection -> navigate(ProtectionRoute(tab = "buy"))
         MenuItem.Contact -> navigate(ContactRoute)
-        MenuItem.Comparisons -> navigate(ComparisonsRoute)
         MenuItem.Saved -> navigate(FavouritesRoute)
         MenuItem.MyAccount -> openTab(TopLevelDestination.Account)
-        MenuItem.Offers -> navigate(OffersRoute())
         MenuItem.About -> navigate(AboutRoute)
     }
 }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -28,11 +30,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -42,12 +46,14 @@ import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.preview.DealPreviews
+import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.monthlyInstallment
+import com.korashigroup.deal.core.model.sellerDiscount
 import com.korashigroup.deal.core.ui.CollectEffects
 import com.korashigroup.deal.core.ui.appLanguage
 import com.korashigroup.deal.core.ui.compactAmount
@@ -70,7 +76,9 @@ fun UnitDetailScreen(
     onOpenUnit: (String) -> Unit,
     onOpenVerify: (String?) -> Unit,
     onOpenSell: () -> Unit,
-    onOpenOffers: () -> Unit,
+    onOpenOffers: () -> Unit = {},
+    onOpenCompare: () -> Unit = {},
+    onOpenBuyerRules: () -> Unit = {},
     onOpenLogin: () -> Unit,
     onOpenThanks: (inquiryId: Int, unitCode: String?) -> Unit = { _, _ -> },
     offerPanel: @Composable (Modifier) -> Unit = {},
@@ -91,6 +99,10 @@ fun UnitDetailScreen(
             UnitDetailEffect.OpenSell -> onOpenSell()
 
             UnitDetailEffect.OpenOffers -> onOpenOffers()
+
+            UnitDetailEffect.OpenCompare -> onOpenCompare()
+
+            UnitDetailEffect.OpenBuyerRules -> onOpenBuyerRules()
 
             is UnitDetailEffect.OpenWhatsApp -> {
                 val message = if (effect.viewing) {
@@ -160,9 +172,7 @@ fun UnitDetailContent(
             .background(DealTheme.colors.paper)
     ) {
         UnitDetailTopBar(
-            title = state.unit?.compound?.get(language)
-                ?: stringResource(R.string.screen_unit_detail),
-            backLabel = backLabel,
+            unit = state.unit,
             onBack = onBack
         )
         val unit = state.unit
@@ -205,76 +215,107 @@ private fun UnitDetailBody(
         verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
     ) {
         val page = Modifier.padding(horizontal = DealSpacing.pageHorizontal)
-        PhotoGallery(unit.images, state.photoIndex, onIntent, page)
         UnitHeader(
-            unit,
+            unit = unit,
             saved = unit.id in state.savedIds,
-            compared = unit.id in state.compareIds,
             onIntent = onIntent,
             modifier = page
         )
+        PhotoGallery(
+            images = unit.images,
+            selected = state.photoIndex,
+            onIntent = onIntent,
+            modifier = page,
+            discount = unit.sellerDiscount
+        )
+        UnitSpecsGrid(unit, page)
         PriceCard(unit, onIntent, page)
-        // The website shows it only on negotiable units; it hides itself while loading or when it has nothing.
+        // The website shows it only on negotiable units; it hides itself while loading
+        // or when it has nothing.
         if (unit.terms.negotiable) offerPanel(page)
         TrustCard(page)
         OwnUnitLink(onClick = { onIntent(UnitDetailIntent.OwnUnitClicked) }, modifier = page)
+        TheNumbersCard(unit, page)
         SavingsCard(unit, page)
-        KeyFigures(unit, page)
-        SpecChips(unit, page)
-        ChecksAndPlanCard(unit, page)
-        DuesCard(unit, page)
+        WeveCheckedCard(unit, page)
+        PaymentPlanCard(unit, page)
+        DuesCard(unit, onIntent, page)
         AboutSection(unit, page)
-        OffersRow(onClick = { onIntent(UnitDetailIntent.OffersClicked) }, modifier = page)
+        CompareProjectBanner(
+            unit = unit,
+            otherUnitsCount = state.projectOtherUnitsCount,
+            lowestCash = state.projectLowestCash,
+            onCompareClick = { onIntent(UnitDetailIntent.CompareProjectClicked) },
+            modifier = page
+        )
         SimilarUnits(state.similar, state.savedIds, state.compareIds, onIntent)
         // Room for the floating support buttons over the last section.
         Spacer(Modifier.height(DealSize.floatingButton + DealSpacing.lg))
     }
 }
 
-/** "‹ Buy" on the start side and the compound name centred, as on iOS. */
+/** Breadcrumb navigation matching website: "← Units / [Region] / [SubArea] / [Compound]". */
 @Composable
-private fun UnitDetailTopBar(title: String, backLabel: String?, onBack: () -> Unit) {
+private fun UnitDetailTopBar(unit: UnitListing?, onBack: () -> Unit) {
     val colors = DealTheme.colors
+    val language = appLanguage()
     Column(Modifier.background(colors.paper)) {
-        Box(
+        Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = DealSize.buttonHeight)
-                .padding(horizontal = DealSpacing.sm)
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
         ) {
             Row(
                 Modifier
-                    .align(Alignment.CenterStart)
+                    .clip(RoundedCornerShape(DealRadius.md))
                     .clickable(role = Role.Button, onClick = onBack)
-                    .padding(DealSpacing.sm),
+                    .padding(vertical = DealSpacing.xs, horizontal = DealSpacing.xxs),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+                horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
             ) {
                 Icon(
                     DealIcons.ArrowBack,
                     contentDescription = stringResource(R.string.action_back),
                     tint = colors.brand,
-                    modifier = Modifier.size(DealSize.iconLarge)
+                    modifier = Modifier.size(DealSize.iconMedium)
                 )
-                if (backLabel != null) {
+                Text(
+                    stringResource(R.string.unit_detail_nav_units),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.brand
+                )
+            }
+            if (unit != null) {
+                val region = unit.place.region.get(language)
+                val subArea = unit.place.subArea.get(language).ifBlank {
+                    unit.place.district.get(language)
+                }
+                val compound = unit.compound.get(language)
+
+                if (region.isNotBlank()) {
+                    Text("/", style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+                    Text(region, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+                }
+                if (subArea.isNotBlank()) {
+                    Text("/", style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+                    Text(subArea, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+                }
+                if (compound.isNotBlank()) {
+                    Text("/", style = MaterialTheme.typography.bodyMedium, color = colors.muted)
                     Text(
-                        backLabel,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = colors.brand
+                        compound,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.inkSoft,
+                        maxLines = 1
                     )
                 }
             }
-            Text(
-                title,
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.ink,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(horizontal = DealSpacing.giant + DealSpacing.huge)
-            )
         }
         HorizontalDivider(color = colors.line)
     }

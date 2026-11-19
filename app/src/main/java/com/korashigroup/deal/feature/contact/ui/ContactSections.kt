@@ -1,21 +1,23 @@
 package com.korashigroup.deal.feature.contact.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,17 +29,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealButton
 import com.korashigroup.deal.core.designsystem.component.DealButtonVariant
-import com.korashigroup.deal.core.designsystem.component.DealFilterChip
+import com.korashigroup.deal.core.designsystem.component.DealSelectField
 import com.korashigroup.deal.core.designsystem.component.DealTextField
+import com.korashigroup.deal.core.designsystem.component.SelectOption
 import com.korashigroup.deal.core.designsystem.icon.DealIcons
 import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
@@ -260,11 +269,33 @@ internal fun CompanyInfoCard(onAboutClick: () -> Unit, modifier: Modifier = Modi
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.muted
             )
+            val inlineContentId = "deal_logo"
+            val whoWeAreText = buildAnnotatedString {
+                appendInlineContent(inlineContentId, "DEAL")
+                append(" ")
+                append(stringResource(R.string.contact_who_we_are_desc))
+            }
+            val inlineContent = mapOf(
+                inlineContentId to InlineTextContent(
+                    Placeholder(
+                        width = 54.sp,
+                        height = 19.sp,
+                        placeholderVerticalAlign = PlaceholderVerticalAlign.Center
+                    )
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.logo_deal),
+                        contentDescription = "DEAL",
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+            )
             Text(
-                text = stringResource(R.string.contact_who_we_are_desc),
+                text = whoWeAreText,
+                inlineContent = inlineContent,
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.inkSoft,
-                lineHeight = MaterialTheme.typography.bodyMedium.lineHeight
+                lineHeight = 22.sp
             )
             Row(
                 modifier = Modifier
@@ -279,12 +310,12 @@ internal fun CompanyInfoCard(onAboutClick: () -> Unit, modifier: Modifier = Modi
                     text = stringResource(R.string.contact_more_about_us),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = colors.brand
+                    color = colors.ink
                 )
                 Icon(
-                    DealIcons.ChevronRight,
+                    DealIcons.ArrowForward,
                     contentDescription = null,
-                    tint = colors.brand,
+                    tint = colors.ink,
                     modifier = Modifier.size(DealSize.iconSmall)
                 )
             }
@@ -295,11 +326,11 @@ internal fun CompanyInfoCard(onAboutClick: () -> Unit, modifier: Modifier = Modi
 /**
  * Contact message submission form matching web component D5.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ContactFormSection(
     state: ContactState,
     onIntent: (ContactIntent) -> Unit,
+    onOpenPrivacy: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val colors = DealTheme.colors
@@ -328,32 +359,26 @@ internal fun ContactFormSection(
             )
         }
 
-        // Topic chips selector
-        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-            Text(
-                text = stringResource(R.string.contact_topic_label),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.inkSoft
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
-                verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-            ) {
-                val topics = listOf(
-                    ContactTopic.SELL to R.string.contact_topic_sell,
-                    ContactTopic.BUY to R.string.contact_topic_buy,
-                    ContactTopic.SWAP to R.string.contact_topic_swap,
-                    ContactTopic.OTHER to R.string.contact_topic_other
-                )
-                topics.forEach { (topic, labelRes) ->
-                    DealFilterChip(
-                        label = stringResource(labelRes),
-                        selected = state.selectedTopic == topic,
-                        onSelectedChange = { onIntent(ContactIntent.TopicSelected(topic)) }
-                    )
-                }
-            }
+        // Topic dropdown selector matching web select
+        val topicOptions = listOf(
+            SelectOption(ContactTopic.SELL, stringResource(R.string.contact_topic_sell)),
+            SelectOption(ContactTopic.BUY, stringResource(R.string.contact_topic_buy)),
+            SelectOption(ContactTopic.SWAP, stringResource(R.string.contact_topic_swap)),
+            SelectOption(ContactTopic.OTHER, stringResource(R.string.contact_topic_other))
+        )
+        val selectedTopicLabel = when (state.selectedTopic) {
+            ContactTopic.SELL -> stringResource(R.string.contact_topic_sell)
+            ContactTopic.BUY -> stringResource(R.string.contact_topic_buy)
+            ContactTopic.SWAP -> stringResource(R.string.contact_topic_swap)
+            ContactTopic.OTHER -> stringResource(R.string.contact_topic_other)
         }
+        DealSelectField(
+            selectedLabel = selectedTopicLabel,
+            options = topicOptions,
+            onSelect = { onIntent(ContactIntent.TopicSelected(it)) },
+            label = stringResource(R.string.contact_topic_label),
+            modifier = Modifier.fillMaxWidth()
+        )
 
         // Name input
         val isNameError = R.string.contact_error_name in state.validationErrors
@@ -418,6 +443,32 @@ internal fun ContactFormSection(
             leadingIcon = DealIcons.Send,
             modifier = Modifier.fillMaxWidth()
         )
+
+        // Privacy Policy agreement disclaimer matching website
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = DealSpacing.xs),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.contact_privacy_prefix),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted
+            )
+            Text(
+                text = stringResource(R.string.contact_privacy_link),
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Bold,
+                textDecoration = TextDecoration.Underline,
+                color = colors.ink,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(DealRadius.sm))
+                    .clickable(role = Role.Button, onClick = onOpenPrivacy)
+                    .padding(horizontal = DealSpacing.xxs, vertical = DealSpacing.xxs)
+            )
+        }
     }
 }
 

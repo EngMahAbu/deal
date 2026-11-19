@@ -4,7 +4,7 @@ import com.korashigroup.deal.core.model.User
 
 /**
  * The drawer's rows in the website's order:
- * Home, List your unit, Swap, Buy, Rights & duties, Contact, Market Comparisons, Saved, My account, Offers, About us.
+ * Home, List your unit, Swap, Buy, Rights & duties, Contact, Saved, My account, About us.
  */
 enum class MenuItem {
     Home,
@@ -13,10 +13,8 @@ enum class MenuItem {
     Buy,
     Protection,
     Contact,
-    Comparisons,
     Saved,
     MyAccount,
-    Offers,
     About
 }
 

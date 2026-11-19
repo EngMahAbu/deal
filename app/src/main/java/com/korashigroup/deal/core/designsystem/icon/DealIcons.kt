@@ -17,6 +17,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_home)
     val Search: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_search)
+    val Plus: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_plus)
     val PlusCircle: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_plus_circle)
     val MessageSquare: ImageVector
@@ -151,6 +153,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_hand_coins)
     val ArrowDownRight: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_arrow_down_right)
+    val Radar: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_radar)
     val Star: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_star)
     val Building: ImageVector
@@ -167,10 +171,16 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_calendar)
     val BedDouble: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_bed_double)
+    val Bed: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_bed)
     val Bath: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_bath)
     val SquareDashed: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_square_dashed)
+    val Maximize2: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_maximize_2)
+    val Hash: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_hash)
     val Paintbrush: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_paintbrush)
     val ChevronRight: ImageVector
@@ -203,6 +213,8 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_ruler)
     val Zap: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_zap)
+    val ChartColumn: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_chart_column)
     val Lock: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_lock)
     val Crosshair: ImageVector
@@ -217,4 +229,10 @@ object DealIcons {
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_upload)
     val ScrollText: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ic_scroll_text)
+    val FileCheck2: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_file_check_2)
+    val MessageSquareHeart: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_message_square_heart)
+    val KeyRound: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ic_key_round)
 }

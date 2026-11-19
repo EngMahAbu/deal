@@ -1,6 +1,8 @@
 package com.korashigroup.deal.feature.favorites.ui
 
 import androidx.lifecycle.viewModelScope
+import com.korashigroup.deal.R
+import com.korashigroup.deal.core.data.compare.CompareRepository
 import com.korashigroup.deal.core.data.favorites.FavoritesRepository
 import com.korashigroup.deal.core.data.session.SessionRepository
 import com.korashigroup.deal.core.network.onFailure
@@ -14,7 +16,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class SavedViewModel @Inject constructor(
     private val sessionRepository: SessionRepository,
-    private val favoritesRepository: FavoritesRepository
+    private val favoritesRepository: FavoritesRepository,
+    private val compareRepository: CompareRepository
 ) : MviViewModel<SavedState, SavedIntent, SavedEffect>(SavedState()) {
     private var loadJob: Job? = null
     private var signedIn = false
@@ -33,14 +36,30 @@ class SavedViewModel @Inject constructor(
                 }
             }
         }
+        viewModelScope.launch {
+            compareRepository.compareIds.collect { ids ->
+                setState { copy(compareIds = ids) }
+            }
+        }
     }
 
     override fun onIntent(intent: SavedIntent) {
         when (intent) {
             SavedIntent.Refresh -> if (signedIn && loadJob?.isActive != true) load()
+
             SavedIntent.Retry -> if (signedIn) load()
+
             is SavedIntent.UnitClicked -> sendEffect(SavedEffect.OpenUnit(intent.id))
+
             is SavedIntent.UnsaveClicked -> unsave(intent.id)
+
+            is SavedIntent.CompareClicked -> viewModelScope.launch {
+                val added = compareRepository.toggleCompare(intent.id)
+                if (!added) {
+                    sendEffect(SavedEffect.ShowToast(R.string.compare_max_reached))
+                }
+            }
+
             SavedIntent.BrowseClicked -> sendEffect(SavedEffect.OpenBuy)
         }
     }

@@ -45,14 +45,14 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.BUYER_FEE_PERCENT
 import com.korashigroup.deal.core.util.SupportContacts
 
-private val HeroLogoHeight = 72.dp
+private val HeroLogoHeight = 64.dp
 private val InlineLogoHeight = 32.dp
 private val WhatIconBox = 56.dp
 private val PromiseIconBox = 48.dp
 
 // Alphas of the problem cards on navy and of the contact card's text and outline, after the website
 // (bg-white/[0.04], border-white/10, text-white/60, text-white/70, border-white/30).
-private const val PROBLEM_CARD_ALPHA = 0.08f
+private const val PROBLEM_CARD_ALPHA = 0.04f
 private const val PROBLEM_BORDER_ALPHA = 0.1f
 private const val PROBLEM_TEXT_ALPHA = 0.6f
 private const val CONTACT_TEXT_ALPHA = 0.7f
@@ -99,7 +99,7 @@ internal fun IntroSection(modifier: Modifier = Modifier) {
             stringResource(R.string.about_intro),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Normal,
-            color = colors.ink,
+            color = colors.inkSoft,
             textAlign = TextAlign.Center
         )
     }
@@ -111,7 +111,7 @@ internal fun ProblemSection(modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val items = listOf(
         AboutItem(
-            DealIcons.ArrowDownRight,
+            DealIcons.TrendingDown,
             stringResource(R.string.about_problem_penalty_value),
             stringResource(R.string.about_problem_penalty_text)
         ),
@@ -152,7 +152,12 @@ internal fun ProblemSection(modifier: Modifier = Modifier) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
             ) {
-                Icon(item.icon, contentDescription = null, tint = colors.accentLight)
+                Icon(
+                    item.icon,
+                    contentDescription = null,
+                    tint = colors.accentLight,
+                    modifier = Modifier.size(28.dp)
+                )
                 Text(
                     item.title,
                     style = MaterialTheme.typography.headlineLarge,
@@ -192,7 +197,7 @@ internal fun WhatWeDoSection(
             stringResource(R.string.about_buyers_text)
         ) to onBuyers,
         AboutItem(
-            DealIcons.ArrowLeftRight,
+            DealIcons.Repeat,
             stringResource(R.string.about_swappers_title),
             stringResource(R.string.about_swappers_text)
         ) to onSwappers
@@ -226,7 +231,12 @@ internal fun WhatWeDoSection(
                         .background(colors.brand),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(item.icon, contentDescription = null, tint = colors.onBrand)
+                    Icon(
+                        item.icon,
+                        contentDescription = null,
+                        tint = colors.onBrand,
+                        modifier = Modifier.size(28.dp)
+                    )
                 }
                 Text(
                     item.title,
@@ -252,12 +262,12 @@ internal fun ApartSection(modifier: Modifier = Modifier) {
             stringResource(R.string.about_apart_monthly_text)
         ),
         AboutItem(
-            DealIcons.ArrowLeftRight,
+            DealIcons.Repeat,
             stringResource(R.string.about_apart_swap_title),
             stringResource(R.string.about_apart_swap_text)
         ),
         AboutItem(
-            DealIcons.Crosshair,
+            DealIcons.Radar,
             stringResource(R.string.about_apart_track_title),
             stringResource(R.string.about_apart_track_text)
         ),
@@ -285,7 +295,12 @@ internal fun ApartSection(modifier: Modifier = Modifier) {
                     .padding(DealSpacing.xxl),
                 verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
             ) {
-                Icon(item.icon, contentDescription = null, tint = colors.ink)
+                Icon(
+                    item.icon,
+                    contentDescription = null,
+                    tint = colors.ink,
+                    modifier = Modifier.size(28.dp)
+                )
                 Text(
                     item.title,
                     style = MaterialTheme.typography.titleLarge,
@@ -320,7 +335,7 @@ internal fun PromiseSection(onFullRules: () -> Unit, modifier: Modifier = Modifi
             stringResource(R.string.about_promise_speed_text)
         ),
         AboutItem(
-            DealIcons.ClipboardList,
+            DealIcons.Wallet,
             stringResource(R.string.about_promise_fairness_title),
             stringResource(R.string.about_promise_fairness_text, BUYER_FEE_PERCENT.toString())
         )
@@ -424,8 +439,8 @@ internal fun ContactCard(
             onClick = onWhatsApp,
             shape = RoundedCornerShape(DealRadius.xxl),
             colors = ButtonDefaults.buttonColors(
-                containerColor = colors.onBrand,
-                contentColor = colors.brandInk
+                containerColor = colors.accent,
+                contentColor = Color.White
             ),
             modifier = Modifier
                 .fillMaxWidth()

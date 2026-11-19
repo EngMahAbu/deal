@@ -126,17 +126,22 @@ fun UnitCard(
                 inBudget = inBudget,
                 onFavouriteClick = onFavouriteClick,
                 saved = saved,
-                onCompareClick = onCompareClick,
-                isCompared = isCompared,
                 showDiscount = showDiscount
             )
             Spacer(Modifier.weight(1f).heightIn(min = DealSpacing.lg))
-            CardFacts(unit, onClick, showDiscount, Modifier)
+            CardFacts(
+                unit = unit,
+                onClick = onClick,
+                showDiscount = showDiscount,
+                onCompareClick = onCompareClick,
+                isCompared = isCompared,
+                modifier = Modifier
+            )
         }
     }
 }
 
-/** Status chips wrap on the start side; the icon buttons stack on the end side so the two never meet. */
+/** Status chips wrap on the start side; the favorite button sits on the end side so the two never meet. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TopBar(
@@ -144,8 +149,6 @@ private fun TopBar(
     inBudget: Boolean,
     onFavouriteClick: (() -> Unit)?,
     saved: Boolean,
-    onCompareClick: (() -> Unit)?,
-    isCompared: Boolean,
     showDiscount: Boolean = true
 ) {
     val colors = DealTheme.colors
@@ -185,44 +188,21 @@ private fun TopBar(
                 )
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
-            if (onFavouriteClick != null) {
-                Surface(
-                    onClick = onFavouriteClick,
-                    shape = CircleShape,
-                    color = colors.surface,
-                    contentColor = if (saved) colors.accent else colors.inkSoft,
-                    modifier = Modifier.size(DealSize.headerButton)
-                ) {
-                    Icon(
-                        if (saved) DealIcons.HeartFilled else DealIcons.Heart,
-                        contentDescription = stringResource(
-                            if (saved) R.string.unit_card_unsave else R.string.unit_card_save
-                        ),
-                        modifier = Modifier.padding(DealSpacing.md)
-                    )
-                }
-            }
-            if (onCompareClick != null) {
-                Surface(
-                    onClick = onCompareClick,
-                    shape = CircleShape,
-                    color = if (isCompared) colors.brand else colors.surface,
-                    contentColor = if (isCompared) colors.onBrand else colors.ink,
-                    modifier = Modifier.size(DealSize.headerButton)
-                ) {
-                    Icon(
-                        DealIcons.ArrowLeftRight,
-                        contentDescription = stringResource(
-                            if (isCompared) {
-                                R.string.unit_card_uncompare
-                            } else {
-                                R.string.unit_card_compare
-                            }
-                        ),
-                        modifier = Modifier.padding(DealSpacing.md)
-                    )
-                }
+        if (onFavouriteClick != null) {
+            Surface(
+                onClick = onFavouriteClick,
+                shape = CircleShape,
+                color = colors.surface,
+                contentColor = if (saved) colors.accent else colors.inkSoft,
+                modifier = Modifier.size(DealSize.headerButton)
+            ) {
+                Icon(
+                    if (saved) DealIcons.HeartFilled else DealIcons.Heart,
+                    contentDescription = stringResource(
+                        if (saved) R.string.unit_card_unsave else R.string.unit_card_save
+                    ),
+                    modifier = Modifier.padding(DealSpacing.md)
+                )
             }
         }
     }
@@ -234,6 +214,8 @@ private fun CardFacts(
     unit: UnitListing,
     onClick: () -> Unit,
     showDiscount: Boolean,
+    onCompareClick: (() -> Unit)?,
+    isCompared: Boolean,
     modifier: Modifier
 ) {
     val language = appLanguage()
@@ -277,17 +259,88 @@ private fun CardFacts(
         FactChips(unit, language)
         SavingsLine(unit)
         Spacer(Modifier.height(DealSpacing.xs))
+        if (onCompareClick != null) {
+            CompareCardButton(
+                isCompared = isCompared,
+                onClick = onCompareClick
+            )
+        } else {
+            OutlinedButton(
+                onClick = onClick,
+                shape = RoundedCornerShape(DealRadius.xxxl),
+                border = BorderStroke(DealSize.border, onPhoto.copy(alpha = 0.5f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(DealSize.buttonHeight)
+            ) {
+                Text(
+                    stringResource(R.string.unit_card_more_details),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = onPhoto
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CompareCardButton(
+    isCompared: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = DealTheme.colors
+    val onPhoto = colors.onBrand
+    if (isCompared) {
+        Surface(
+            onClick = onClick,
+            shape = RoundedCornerShape(DealRadius.xxxl),
+            color = colors.surface,
+            contentColor = colors.brand,
+            modifier = modifier
+                .fillMaxWidth()
+                .height(DealSize.buttonHeight)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    DealIcons.Check,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(DealSize.iconMedium)
+                )
+                Spacer(Modifier.width(DealSpacing.sm))
+                Text(
+                    stringResource(R.string.unit_card_in_compare),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.brand
+                )
+            }
+        }
+    } else {
         OutlinedButton(
             onClick = onClick,
             shape = RoundedCornerShape(DealRadius.xxxl),
             border = BorderStroke(DealSize.border, onPhoto.copy(alpha = 0.5f)),
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .height(DealSize.buttonHeight)
         ) {
+            Icon(
+                DealIcons.Scale,
+                contentDescription = null,
+                tint = onPhoto,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+            Spacer(Modifier.width(DealSpacing.sm))
             Text(
-                stringResource(R.string.unit_card_more_details),
+                stringResource(R.string.unit_card_compare),
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
                 color = onPhoto
             )
         }
@@ -419,6 +472,24 @@ private fun UnitCardPreview() {
             onClick = {},
             inBudget = true,
             onFavouriteClick = {},
+            onCompareClick = {},
+            isCompared = false,
+            modifier = Modifier.width(PreviewWidth)
+        )
+    }
+}
+
+@DealPreviews
+@Composable
+private fun UnitCardComparedPreview() {
+    DealPreviewSurface {
+        UnitCard(
+            unit = previewUnit,
+            onClick = {},
+            inBudget = true,
+            onFavouriteClick = {},
+            onCompareClick = {},
+            isCompared = true,
             modifier = Modifier.width(PreviewWidth)
         )
     }
