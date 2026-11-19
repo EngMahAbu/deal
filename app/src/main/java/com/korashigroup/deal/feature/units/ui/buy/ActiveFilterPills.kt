@@ -93,7 +93,7 @@ internal fun ActiveFilterPills(
 }
 
 @Composable
-private fun ActiveFilter.label(): String {
+internal fun ActiveFilter.label(): String {
     val language = appLanguage()
     return when (this) {
         is ActiveFilter.Region -> name.get(language)

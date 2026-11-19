@@ -174,6 +174,14 @@ internal fun NavDestination.topLevelDestination(): TopLevelDestination? =
  * go through `openTab` in [DealApp], which applies [TopLevelDestination.requiresSignIn] first.
  */
 internal fun NavHostController.navigateToTab(tab: TopLevelDestination) {
+    // Already inside this tab (e.g. Compare pushed from Buy, then "Browse units"): go back to the tab's own screen.
+    // Saving and restoring here would bring back the very stack we are on, so the button would seem to do nothing.
+    val currentTab = currentBackStack.value.lastOrNull {
+        it.destination.topLevelDestination() !=
+            null
+    }
+        ?.destination?.topLevelDestination()
+    if (currentTab == tab && popBackStack(tab.route, inclusive = false)) return
     navigate(tab.route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true

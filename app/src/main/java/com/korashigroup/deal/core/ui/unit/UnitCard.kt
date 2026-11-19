@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -51,6 +50,9 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.hasSellerDiscount
+import com.korashigroup.deal.core.model.isReadyNow
+import com.korashigroup.deal.core.model.monthlyInstallment
+import com.korashigroup.deal.core.model.remainingInstallmentMonths
 import com.korashigroup.deal.core.model.savings
 import com.korashigroup.deal.core.model.sellerDiscount
 import com.korashigroup.deal.core.ui.appLanguage
@@ -58,8 +60,14 @@ import com.korashigroup.deal.core.ui.compactAmount
 import com.korashigroup.deal.core.util.formatNumber
 import kotlin.math.roundToLong
 
-/** Height of every unit card, whatever its width: fits the longest content (two chip rows, a two-line savings note). */
-private val CardHeight = 536.dp
+/**
+ * Height of every unit card, whatever its width: fits the longest content (two-line location, two chip rows, a two-line
+ * savings note).
+ */
+private val CardHeight = 580.dp
+
+/** The compare and details buttons, a little lower than the app's standard button, as on iOS. */
+private val CardButtonHeight = 48.dp
 
 private val PreviewWidth = 320.dp
 
@@ -172,13 +180,6 @@ private fun TopBar(
                     container = colors.accent
                 )
             }
-            if (unit.verification.verifiedContract) {
-                Badge(
-                    text = stringResource(R.string.unit_card_verified),
-                    icon = DealIcons.BadgeCheck,
-                    container = colors.ink.copy(alpha = 0.6f)
-                )
-            }
             if (inBudget) {
                 Badge(
                     text = stringResource(R.string.unit_card_in_budget),
@@ -219,46 +220,41 @@ private fun CardFacts(
     modifier: Modifier
 ) {
     val language = appLanguage()
-    val onPhoto = DealTheme.colors.onBrand
+    val colors = DealTheme.colors
+    val onPhoto = colors.onBrand
     Column(
         modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
+        if (unit.verification.verifiedContract) {
+            Badge(
+                text = stringResource(R.string.unit_card_verified),
+                icon = DealIcons.BadgeCheck,
+                container = colors.ink.copy(alpha = 0.6f),
+                small = true
+            )
+        }
         Text(
             unit.compound.get(language),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.ExtraBold,
             color = onPhoto,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         LocationLine(unit, language)
+        CodeChip(unit.publicCode)
         Text(
             stringResource(R.string.unit_card_cash_required),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
             color = onPhoto.copy(alpha = 0.8f)
         )
-        Text(
-            stringResource(
-                R.string.price_egp,
-                formatNumber(if (showDiscount) unit.cashRequired else unit.price.paidCash)
-            ),
-            style = MaterialTheme.typography.headlineSmall,
-            color = onPhoto,
-            maxLines = 1
-        )
-        // On its own line, as on the website: beside the price it has no room on a phone-width card.
-        if (showDiscount && unit.hasSellerDiscount) {
-            Text(
-                stringResource(R.string.price_egp, formatNumber(unit.price.paidCash)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = onPhoto.copy(alpha = 0.6f),
-                textDecoration = TextDecoration.LineThrough,
-                maxLines = 1
-            )
-        }
+        PriceRow(unit, showDiscount)
+        MonthlyLine(unit)
+        InstallmentsBox(unit)
         FactChips(unit, language)
         SavingsLine(unit)
-        Spacer(Modifier.height(DealSpacing.xs))
+        Spacer(Modifier.height(DealSpacing.xxs))
         if (onCompareClick != null) {
             CompareCardButton(
                 isCompared = isCompared,
@@ -271,11 +267,11 @@ private fun CardFacts(
                 border = BorderStroke(DealSize.border, onPhoto.copy(alpha = 0.5f)),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(DealSize.buttonHeight)
+                    .height(CardButtonHeight)
             ) {
                 Text(
                     stringResource(R.string.unit_card_more_details),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     color = onPhoto
                 )
             }
@@ -299,7 +295,7 @@ private fun CompareCardButton(
             contentColor = colors.brand,
             modifier = modifier
                 .fillMaxWidth()
-                .height(DealSize.buttonHeight)
+                .height(CardButtonHeight)
         ) {
             Row(
                 modifier = Modifier.fillMaxSize(),
@@ -315,7 +311,7 @@ private fun CompareCardButton(
                 Spacer(Modifier.width(DealSpacing.sm))
                 Text(
                     stringResource(R.string.unit_card_in_compare),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = colors.brand
                 )
@@ -328,7 +324,7 @@ private fun CompareCardButton(
             border = BorderStroke(DealSize.border, onPhoto.copy(alpha = 0.5f)),
             modifier = modifier
                 .fillMaxWidth()
-                .height(DealSize.buttonHeight)
+                .height(CardButtonHeight)
         ) {
             Icon(
                 DealIcons.Scale,
@@ -339,7 +335,7 @@ private fun CompareCardButton(
             Spacer(Modifier.width(DealSpacing.sm))
             Text(
                 stringResource(R.string.unit_card_compare),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = onPhoto
             )
@@ -354,16 +350,160 @@ private fun LocationLine(unit: UnitListing, language: String) {
         it.isNotBlank()
     }
     if (parts.isEmpty()) return
-    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.xxs)) {
         Icon(
             DealIcons.MapPin,
             contentDescription = null,
             tint = onPhoto,
-            modifier = Modifier.size(DealSize.iconMedium)
+            modifier = Modifier
+                .padding(top = DealSpacing.xxxs)
+                .size(DealSize.iconSmall)
         )
         Text(
             parts.joinToString(" · "),
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodySmall,
+            color = onPhoto,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** "كود الوحدة" and the unit's public code on a glass chip. */
+@Composable
+private fun CodeChip(code: String) {
+    if (code.isBlank()) return
+    val onPhoto = DealTheme.colors.onBrand
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(DealRadius.lg))
+            .background(onPhoto.copy(alpha = GLASS_ALPHA))
+            .padding(horizontal = DealSpacing.sm, vertical = DealSpacing.xxs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+    ) {
+        Text(
+            stringResource(R.string.unit_card_code),
+            style = MaterialTheme.typography.labelSmall,
+            color = onPhoto.copy(alpha = 0.8f)
+        )
+        Text(
+            code,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = onPhoto,
+            maxLines = 1
+        )
+    }
+}
+
+/** The cash price with the pre-discount price struck through beside it. */
+@Composable
+private fun PriceRow(unit: UnitListing, showDiscount: Boolean) {
+    val onPhoto = DealTheme.colors.onBrand
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            stringResource(
+                R.string.price_egp,
+                formatNumber(if (showDiscount) unit.cashRequired else unit.price.paidCash)
+            ),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.ExtraBold,
+            color = onPhoto,
+            maxLines = 1
+        )
+        if (showDiscount && unit.hasSellerDiscount) {
+            Text(
+                stringResource(R.string.price_egp, formatNumber(unit.price.paidCash)),
+                style = MaterialTheme.typography.bodySmall,
+                color = onPhoto.copy(alpha = 0.6f),
+                textDecoration = TextDecoration.LineThrough,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/** "45.83 ألف قسط/شهر", from the website's monthly figure. */
+@Composable
+private fun MonthlyLine(unit: UnitListing) {
+    val monthly = unit.monthlyInstallment
+    if (monthly <= 0) return
+    val onPhoto = DealTheme.colors.onBrand
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            compactAmount(monthly),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = onPhoto
+        )
+        Text(
+            stringResource(R.string.unit_card_per_month),
+            style = MaterialTheme.typography.bodySmall,
+            color = onPhoto.copy(alpha = 0.8f)
+        )
+    }
+}
+
+/** The website card's three-cell box: remaining amount, installment type and months left. */
+@Composable
+private fun InstallmentsBox(unit: UnitListing) {
+    val onPhoto = DealTheme.colors.onBrand
+    val months = unit.remainingInstallmentMonths
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(DealRadius.xl))
+            .background(onPhoto.copy(alpha = GLASS_ALPHA))
+            .padding(vertical = DealSpacing.sm)
+    ) {
+        InstallmentCell(
+            label = stringResource(R.string.unit_card_remaining),
+            value = stringResource(R.string.price_egp, compactAmount(unit.price.remaining)),
+            modifier = Modifier.weight(1f)
+        )
+        InstallmentCell(
+            label = stringResource(R.string.unit_card_installment_type),
+            value = frequencyLabel(unit.installments.frequency),
+            modifier = Modifier.weight(1f)
+        )
+        InstallmentCell(
+            label = stringResource(R.string.unit_card_duration),
+            value = if (months > 0) {
+                stringResource(R.string.unit_card_months, formatNumber(months))
+            } else {
+                stringResource(R.string.unit_card_no_value)
+            },
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun InstallmentCell(label: String, value: String, modifier: Modifier = Modifier) {
+    val onPhoto = DealTheme.colors.onBrand
+    Column(
+        modifier.padding(horizontal = DealSpacing.xxs),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = onPhoto.copy(alpha = 0.75f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            value,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.ExtraBold,
             color = onPhoto,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -371,14 +511,26 @@ private fun LocationLine(unit: UnitListing, language: String) {
     }
 }
 
+/** The backend sends frequencies in Arabic only; unknown values are shown as sent, "—" when blank. */
+@Composable
+private fun frequencyLabel(frequency: String): String = when (frequency) {
+    "شهري" -> stringResource(R.string.filters_freq_monthly)
+    "ربع سنوي" -> stringResource(R.string.unit_detail_freq_quarterly)
+    "نصف سنوي" -> stringResource(R.string.unit_detail_freq_semiannual)
+    "سنوي" -> stringResource(R.string.unit_detail_freq_annual)
+    "" -> stringResource(R.string.unit_card_no_value)
+    else -> frequency
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FactChips(unit: UnitListing, language: String) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
         unit.type.get(language).takeIf { it.isNotBlank() }?.let { FactChip(it) }
+        DeliveryChip(unit)
         if (unit.specs.bedrooms > 0) {
             FactChip(stringResource(R.string.unit_card_beds, formatNumber(unit.specs.bedrooms)))
         }
@@ -390,42 +542,63 @@ private fun FactChips(unit: UnitListing, language: String) {
                 )
             )
         }
+        if (unit.specs.bathrooms > 0) {
+            FactChip(stringResource(R.string.unit_card_baths, formatNumber(unit.specs.bathrooms)))
+        }
     }
 }
 
-/** The website's "about X below market" line, under a thin rule. */
+/**
+ * The delivery chip: "استلام 2027" on solid accent, or "استلام فوري" on solid green. The year comes from the Arabic
+ * status without "استلام ", like the website's `pl` helper.
+ */
+@Composable
+private fun DeliveryChip(unit: UnitListing) {
+    val colors = DealTheme.colors
+    val ready = unit.isReadyNow
+    val deliveryYear = unit.delivery.status.ar.replace("استلام ", "").trim()
+    if (!ready && deliveryYear.isBlank()) return
+    FactChip(
+        text = if (ready) {
+            stringResource(R.string.unit_card_ready_now)
+        } else {
+            stringResource(R.string.unit_card_delivery, deliveryYear)
+        },
+        container = if (ready) colors.success else colors.accent,
+        bold = true
+    )
+}
+
+/** The website's "about X below market" line. */
 @Composable
 private fun SavingsLine(unit: UnitListing) {
     if (unit.savings <= 0) return
-    val colors = DealTheme.colors
-    Column(
-        Modifier.padding(top = DealSpacing.xs),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
-    ) {
-        HorizontalDivider(thickness = DealSize.border, color = colors.onBrand.copy(alpha = 0.2f))
-        Text(
-            stringResource(R.string.unit_card_savings, compactAmount(unit.savings)),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.success
-        )
-    }
+    Text(
+        stringResource(R.string.unit_card_savings, compactAmount(unit.savings)),
+        style = MaterialTheme.typography.bodyMedium,
+        fontWeight = FontWeight.Bold,
+        color = DealTheme.colors.success,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+    )
 }
 
 @Composable
 private fun FactChip(
     text: String,
-    container: Color = DealTheme.colors.onBrand.copy(alpha = GLASS_ALPHA)
+    container: Color = DealTheme.colors.onBrand.copy(alpha = GLASS_ALPHA),
+    bold: Boolean = false
 ) {
     Text(
         text,
-        style = MaterialTheme.typography.labelLarge,
+        style = MaterialTheme.typography.bodySmall,
+        fontWeight = if (bold) FontWeight.ExtraBold else FontWeight.SemiBold,
         color = DealTheme.colors.onBrand,
         maxLines = 1,
         modifier = Modifier
             .clip(CircleShape)
             .background(container)
-            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs)
+            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xxs)
     )
 }
 
@@ -434,13 +607,17 @@ private fun Badge(
     text: String,
     icon: ImageVector?,
     container: Color,
-    content: Color = DealTheme.colors.onBrand
+    content: Color = DealTheme.colors.onBrand,
+    small: Boolean = false
 ) {
     Row(
         Modifier
             .clip(CircleShape)
             .background(container)
-            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs),
+            .padding(
+                horizontal = if (small) DealSpacing.sm else DealSpacing.md,
+                vertical = if (small) DealSpacing.xxs else DealSpacing.xs
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
@@ -449,12 +626,12 @@ private fun Badge(
                 icon,
                 contentDescription = null,
                 tint = content,
-                modifier = Modifier.size(DealSize.iconMedium)
+                modifier = Modifier.size(if (small) DealSize.iconSmall else DealSize.iconMedium)
             )
         }
         Text(
             text,
-            style = MaterialTheme.typography.titleSmall,
+            style = with(MaterialTheme.typography) { if (small) bodySmall else titleSmall },
             color = content,
             fontWeight = FontWeight.Bold,
             maxLines = 1,

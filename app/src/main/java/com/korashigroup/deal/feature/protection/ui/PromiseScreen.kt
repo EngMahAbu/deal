@@ -103,8 +103,9 @@ fun PromiseContent(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(vertical = DealSpacing.md),
-            verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+            contentPadding = PaddingValues(top = DealSpacing.md, bottom = DealSpacing.xxxl),
+            // The website's `gap-3` between clause cards; sections add their own `mt-10` / `mt-5` below.
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
         ) {
             item(key = "tabs") {
                 ProtectionTabSelector(
@@ -118,8 +119,7 @@ fun PromiseContent(
                 Column(page, verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)) {
                     Text(
                         stringResource(R.string.promise_screen_title),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineMedium,
                         color = colors.ink
                     )
                     Text(
@@ -132,8 +132,11 @@ fun PromiseContent(
 
             sections.forEachIndexed { secIdx, section ->
                 item(key = "section_header_$secIdx") {
-                    Spacer(Modifier.height(DealSpacing.sm))
-                    PromiseSectionBadge(section.title, modifier = page)
+                    Column {
+                        Spacer(Modifier.height(DealSpacing.xxl))
+                        PromiseSectionBadge(section.title, modifier = page)
+                        Spacer(Modifier.height(DealSpacing.sm))
+                    }
                 }
 
                 items(
@@ -148,7 +151,7 @@ fun PromiseContent(
             }
 
             item(key = "bottom_actions") {
-                Spacer(Modifier.height(DealSpacing.md))
+                Spacer(Modifier.height(DealSpacing.xxxl + DealSpacing.sm))
                 PromiseBottomActions(
                     onOpenRules = { onIntent(PromiseIntent.RulesClicked) },
                     onWhatsApp = { onIntent(PromiseIntent.WhatsAppClicked) },

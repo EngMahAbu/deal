@@ -26,6 +26,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import com.korashigroup.deal.R
@@ -64,12 +65,14 @@ fun DealTextField(
     /** Content at the start of the field, such as a country code; replaces [leadingIcon]. */
     leadingContent: (@Composable () -> Unit)? = null,
     /** Lays the text out left to right in Arabic too, for numbers such as phones. */
-    ltrInput: Boolean = false
+    ltrInput: Boolean = false,
+    /** Overrides the text alignment, e.g. an LTR code kept on the right in Arabic like the website. */
+    textAlign: TextAlign? = null
 ) {
     val colors = DealTheme.colors
     val textStyle = MaterialTheme.typography.labelMedium.let {
         if (ltrInput) it.copy(textDirection = TextDirection.Ltr) else it
-    }
+    }.let { if (textAlign != null) it.copy(textAlign = textAlign) else it }
     // A password field brings its own show/hide eye (iOS), which replaces any trailing icon.
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val trailing: (@Composable () -> Unit)? = when {

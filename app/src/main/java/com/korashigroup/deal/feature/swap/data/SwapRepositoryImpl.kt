@@ -30,6 +30,7 @@ private fun SwapRequest.toDto(): SwapRequestDto {
         phone = phone,
         myPaid = mine.paid.takeIf { it > 0 }?.toDouble(),
         myMonthly = mine.monthly.takeIf { it > 0 }?.toDouble(),
+        myContractPrice = mine.price.takeIf { it > 0 }?.toDouble(),
         notes = if (arrears > 0) "متأخرات على وحدته: ${formatNumber(arrears)} ج.م" else null
     )
 }

@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -41,6 +42,12 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 
 private const val BUYER_FEE_PERCENT = 1.25
 private const val DEPOSIT_PERCENT = 2.5
+
+// The website's leading-relaxed at 15px, the 24px step numbers, their 10px gap and the badge's 10px padding.
+private val RelaxedLineHeight = 24.4.sp
+private val StepNumberSize = 24.dp
+private val StepGap = 10.dp
+private val BadgeVerticalPadding = 10.dp
 
 data class PromiseClause(
     val title: String,
@@ -147,11 +154,11 @@ private fun sellerPromiseSections(): List<PromiseSection> = listOf(
         clauses = listOf(
             clause(R.string.promise_parties_title, R.string.promise_parties_desc),
             clause(R.string.promise_unit_details_title, R.string.promise_unit_details_desc),
-            clause(R.string.promise_price_title, R.string.promise_price_desc),
+            clause(R.string.promise_price_title, R.string.promise_price_desc_seller),
             PromiseClause(
                 title = stringResource(R.string.promise_deposit_title),
                 description = stringResource(
-                    R.string.promise_deposit_desc,
+                    R.string.promise_deposit_desc_seller,
                     DEPOSIT_PERCENT.toString()
                 )
             ),
@@ -222,13 +229,13 @@ private fun swapPromiseSections(): List<PromiseSection> = listOf(
     PromiseSection(
         title = stringResource(R.string.promise_sec_contract_details),
         clauses = listOf(
-            clause(R.string.promise_parties_title, R.string.promise_parties_desc),
+            clause(R.string.promise_parties_title, R.string.promise_parties_desc_swap),
             clause(R.string.promise_swap_units_title, R.string.promise_swap_units_desc),
             clause(R.string.promise_swap_difference_title, R.string.promise_swap_difference_desc),
             clause(R.string.promise_swap_tax_fees_title, R.string.promise_swap_tax_fees_desc),
             clause(R.string.promise_swap_dues_title, R.string.promise_swap_dues_desc),
             clause(R.string.promise_swap_clear_title, R.string.promise_swap_clear_desc),
-            clause(R.string.promise_term_title, R.string.promise_term_desc)
+            clause(R.string.promise_term_title, R.string.promise_term_desc_swap)
         )
     ),
     PromiseSection(
@@ -317,101 +324,95 @@ internal fun PromiseSectionBadge(title: String, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     Box(
         modifier = modifier
+            .shadow(elevation = 1.dp, shape = RoundedCornerShape(DealRadius.xl))
             .clip(RoundedCornerShape(DealRadius.xl))
             .background(colors.accent)
-            .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.sm)
+            .padding(horizontal = DealSpacing.xl, vertical = BadgeVerticalPadding)
     ) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = colors.onBrand
         )
     }
 }
 
+/** The website's clause card (`card p-5`): 16dp corners, a hairline border and the faint `shadow-xs`. */
 @Composable
 internal fun PromiseClauseCard(clause: PromiseClause, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
+    val shape = RoundedCornerShape(DealRadius.card)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(DealRadius.xxxl))
+            .shadow(elevation = 1.dp, shape = shape)
+            .clip(shape)
             .background(colors.surface)
-            .border(
-                BorderStroke(DealSize.border, colors.line),
-                RoundedCornerShape(DealRadius.xxxl)
-            )
-            .padding(DealSpacing.xxl),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .padding(DealSpacing.xl)
     ) {
+        val titleStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold)
         if (clause.isStage && clause.title.contains(":")) {
             val colonIdx = clause.title.indexOf(":")
-            val prefix = clause.title.substring(0, colonIdx + 1)
-            val rest = clause.title.substring(colonIdx + 1)
             Text(
                 text = buildAnnotatedString {
                     withStyle(
-                        SpanStyle(
-                            color = colors.accent,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp
-                        )
+                        MaterialTheme.typography.titleLarge.toSpanStyle()
+                            .copy(color = colors.accent, fontWeight = FontWeight.Bold)
                     ) {
-                        append(prefix)
+                        append(clause.title.substring(0, colonIdx + 1))
                     }
-                    append(rest)
+                    append(clause.title.substring(colonIdx + 1))
                 },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
+                style = titleStyle,
                 color = colors.ink
             )
         } else {
-            Text(
-                text = clause.title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink
-            )
+            Text(text = clause.title, style = titleStyle, color = colors.ink)
         }
 
         Text(
             text = clause.description,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = colors.inkSoft,
-            lineHeight = 24.sp
+            lineHeight = RelaxedLineHeight,
+            modifier = Modifier.padding(top = DealSpacing.xxs)
         )
 
         if (clause.steps.isNotEmpty()) {
-            Spacer(Modifier.height(DealSpacing.xs))
-            clause.steps.forEachIndexed { index, stepText ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.md),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .padding(top = 2.dp)
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .background(colors.accent),
-                        contentAlignment = Alignment.Center
+            Column(
+                Modifier.padding(top = DealSpacing.md),
+                verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+            ) {
+                clause.steps.forEachIndexed { index, stepText ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(StepGap),
+                        verticalAlignment = Alignment.Top
                     ) {
+                        Box(
+                            modifier = Modifier
+                                .size(StepNumberSize)
+                                .clip(CircleShape)
+                                .background(colors.accent),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "${index + 1}",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.onBrand
+                            )
+                        }
                         Text(
-                            text = "${index + 1}",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            text = stepText,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.inkSoft,
+                            lineHeight = RelaxedLineHeight,
+                            modifier = Modifier.weight(1f)
                         )
                     }
-                    Text(
-                        text = stepText,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.inkSoft,
-                        lineHeight = 22.sp,
-                        modifier = Modifier.weight(1f)
-                    )
                 }
             }
         }

@@ -513,7 +513,7 @@ internal fun BudgetSection(
     }
 }
 
-/** "Offers you shouldn't miss": discount chip, four cascading dropdowns, a row of unit cards and See all units. */
+/** "Offers you shouldn't miss": discount chip and See all link, four cascading dropdowns and a row of unit cards. */
 @Composable
 internal fun OffersSection(
     state: BuyHomeState,
@@ -538,30 +538,37 @@ internal fun OffersSection(
                 stringResource(R.string.home_offers_subtitle)
             )
             Row(
-                Modifier
-                    .clip(CircleShape)
-                    .background(colors.accentSoft)
-                    .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
-                    .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
-                    .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
+                Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Icon(
-                    DealIcons.Flame,
-                    contentDescription = null,
-                    tint = colors.accent,
-                    modifier = Modifier.size(DealSize.iconMedium)
-                )
-                Text(
-                    stringResource(
-                        R.string.home_offers_discounted,
-                        formatNumber(state.discountedCount)
-                    ),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.accent
-                )
+                Row(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(colors.accentSoft)
+                        .border(BorderStroke(DealSize.border, colors.accentLight), CircleShape)
+                        .clickable(role = Role.Button) { onIntent(HomeIntent.DiscountedClicked) }
+                        .padding(horizontal = DealSpacing.xl, vertical = DealSpacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
+                ) {
+                    Icon(
+                        DealIcons.Flame,
+                        contentDescription = null,
+                        tint = colors.accent,
+                        modifier = Modifier.size(DealSize.iconMedium)
+                    )
+                    Text(
+                        stringResource(
+                            R.string.home_offers_discounted,
+                            formatNumber(state.discountedCount)
+                        ),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.accent
+                    )
+                }
+                SeeAllLink(onClick = { onIntent(HomeIntent.SeeAllUnitsClicked) })
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)) {
                 FilterSelect(
@@ -629,25 +636,33 @@ internal fun OffersSection(
                 )
             }
         }
-        Button(
-            onClick = { onIntent(HomeIntent.SeeAllUnitsClicked) },
-            shape = RoundedCornerShape(DealRadius.xxl),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = colors.accent,
-                contentColor = colors.onBrand
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = DealSpacing.lg)
-                .height(DealSize.buttonHeight)
-        ) {
-            Text(
-                stringResource(R.string.home_see_all_units),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.onBrand
-            )
-        }
+    }
+}
+
+/** The website's plain "See all ←" link beside the discount chip. */
+@Composable
+private fun SeeAllLink(onClick: () -> Unit) {
+    val colors = DealTheme.colors
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(DealRadius.sm))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = DealSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+    ) {
+        Text(
+            stringResource(R.string.home_offers_see_all),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.brand
+        )
+        Icon(
+            DealIcons.ArrowForward,
+            contentDescription = null,
+            tint = colors.brand,
+            modifier = Modifier.size(DealSize.iconMedium)
+        )
     }
 }
 

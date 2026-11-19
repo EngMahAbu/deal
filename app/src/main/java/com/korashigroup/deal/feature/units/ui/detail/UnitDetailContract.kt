@@ -3,21 +3,27 @@ package com.korashigroup.deal.feature.units.ui.detail
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.User
 import com.korashigroup.deal.core.network.DataError
-import com.korashigroup.deal.core.util.MobileNumber
 
+/** The website's "I'm interested in buying" form, open inside the price card in place of its two buttons. */
 data class ViewingBookingForm(
     val name: String = "",
     val phone: String = "",
-    val notes: String = "",
     val showErrors: Boolean = false,
     val isSubmitting: Boolean = false,
     val submitError: DataError? = null
 ) {
     val nameMissing: Boolean get() = name.trim().length < MIN_NAME_LENGTH
-    val phoneInvalid: Boolean get() = !MobileNumber.isValid(phone)
+
+    // The website's own check, which accepts any 01 prefix.
+    val phoneInvalid: Boolean get() = !PHONE.matches(phone)
+
+    /** As on the website: after a send attempt, or as soon as the number is 11 digits long. */
+    val showPhoneError: Boolean get() = (showErrors || phone.length >= PHONE_LENGTH) && phoneInvalid
 
     private companion object {
         const val MIN_NAME_LENGTH = 2
+        const val PHONE_LENGTH = 11
+        val PHONE = Regex("01\\d{9}")
     }
 }
 
@@ -36,7 +42,7 @@ data class UnitDetailState(
     val compareIds: Set<String> = emptySet(),
     /** Current session user, needed to gate booking viewing and prefill form. */
     val user: User? = null,
-    /** The active viewing booking sheet form while open. */
+    /** The "I'm interested in buying" form while it is open in the price card. */
     val bookingForm: ViewingBookingForm? = null
 )
 
@@ -61,9 +67,12 @@ sealed interface UnitDetailIntent {
 
     data class BookingPhoneChanged(val value: String) : UnitDetailIntent
 
-    data class BookingNotesChanged(val value: String) : UnitDetailIntent
+    /** [message] is the website's note ("Interested in buying <compound> (<code>)") in the app's language. */
+    data class BookingSubmitClicked(val message: String) : UnitDetailIntent
 
-    data object BookingSubmitClicked : UnitDetailIntent
+    data object TermsClicked : UnitDetailIntent
+
+    data object PrivacyClicked : UnitDetailIntent
 
     data object WhatsAppClicked : UnitDetailIntent
 
@@ -95,6 +104,10 @@ sealed interface UnitDetailEffect {
     data object OpenCompare : UnitDetailEffect
 
     data object OpenBuyerRules : UnitDetailEffect
+
+    data object OpenTerms : UnitDetailEffect
+
+    data object OpenPrivacy : UnitDetailEffect
 
     /** Opens the support WhatsApp chat about [unit]; [viewing] picks the "book a free viewing" message. */
     data class OpenWhatsApp(val unit: UnitListing, val viewing: Boolean) : UnitDetailEffect

@@ -42,12 +42,20 @@ class ThanksViewModel @Inject constructor(
     override fun onIntent(intent: ThanksIntent) {
         when (intent) {
             ThanksIntent.BrowseClicked -> sendEffect(ThanksEffect.OpenBuy)
+
             ThanksIntent.ListUnitClicked -> sendEffect(ThanksEffect.OpenSell)
+
             ThanksIntent.HomeClicked -> sendEffect(ThanksEffect.OpenHome)
-            ThanksIntent.CompleteDetailsClicked -> sendEffect(ThanksEffect.OpenSellRequests)
+
+            ThanksIntent.CompleteDetailsClicked ->
+                currentState.referenceCode?.let { sendEffect(ThanksEffect.OpenSellRequest(it)) }
+
             ThanksIntent.SwapInsteadClicked -> sendEffect(ThanksEffect.OpenSwap)
+
             ThanksIntent.WhatsAppClicked -> sendEffect(ThanksEffect.OpenWhatsApp)
+
             is ThanksIntent.UnitClicked -> sendEffect(ThanksEffect.OpenUnit(intent.unitId))
+
             ThanksIntent.CopyCodeClicked -> copyCode()
         }
     }

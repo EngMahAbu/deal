@@ -339,18 +339,40 @@ private fun SwapUnits(state: HomeState, onIntent: (HomeIntent) -> Unit) {
     }
 }
 
-private data class SwapRule(val icon: ImageVector, @StringRes val title: Int)
-
 @Composable
 internal fun SwapRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val rules = listOf(
-        SwapRule(DealIcons.FileText, R.string.home_swap_rule_dues_title),
-        SwapRule(DealIcons.Landmark, R.string.home_swap_rule_cheque_title),
-        SwapRule(DealIcons.Percent, R.string.home_swap_rule_fee_title),
-        SwapRule(DealIcons.Scale, R.string.home_swap_rule_valuation_title),
-        SwapRule(DealIcons.Receipt, R.string.home_swap_rule_tax_title),
-        SwapRule(DealIcons.EyeOff, R.string.home_swap_rule_privacy_title)
+        HomeRule(
+            DealIcons.FileText,
+            R.string.home_swap_rule_dues_title,
+            R.string.home_swap_rule_dues_text
+        ),
+        HomeRule(
+            DealIcons.Landmark,
+            R.string.home_swap_rule_cheque_title,
+            R.string.home_swap_rule_cheque_text
+        ),
+        HomeRule(
+            DealIcons.Percent,
+            R.string.home_swap_rule_fee_title,
+            R.string.home_swap_rule_fee_text
+        ),
+        HomeRule(
+            DealIcons.Scale,
+            R.string.home_swap_rule_valuation_title,
+            R.string.home_swap_rule_valuation_text
+        ),
+        HomeRule(
+            DealIcons.Receipt,
+            R.string.home_swap_rule_tax_title,
+            R.string.home_swap_rule_tax_text
+        ),
+        HomeRule(
+            DealIcons.EyeOff,
+            R.string.home_swap_rule_privacy_title,
+            R.string.home_swap_rule_privacy_text
+        )
     )
     Column(
         modifier.fillMaxWidth().padding(DealSpacing.lg),
@@ -377,7 +399,7 @@ internal fun SwapRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifie
                 horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
             ) {
                 pair.forEach { rule ->
-                    SwapRuleCard(
+                    HomeRuleCard(
                         rule = rule,
                         modifier = Modifier
                             .weight(1f)
@@ -387,42 +409,6 @@ internal fun SwapRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifie
             }
         }
         VerifyCard(onVerify)
-    }
-}
-
-@Composable
-private fun SwapRuleCard(rule: SwapRule, modifier: Modifier = Modifier) {
-    val colors = DealTheme.colors
-    val shape = RoundedCornerShape(DealRadius.card)
-    Column(
-        modifier
-            .clip(shape)
-            .background(colors.surface)
-            .border(BorderStroke(DealSize.border, colors.line), shape)
-            .padding(DealSpacing.lg),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.md),
-        horizontalAlignment = Alignment.Start
-    ) {
-        Box(
-            modifier = Modifier
-                .size(DealSpacing.huge)
-                .clip(RoundedCornerShape(DealRadius.xl))
-                .background(colors.brandSoft),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                rule.icon,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
-        }
-        Text(
-            stringResource(rule.title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink
-        )
     }
 }
 
@@ -467,4 +453,10 @@ internal fun SwapFaqSection(modifier: Modifier = Modifier) {
 @Composable
 private fun OnlyOnDealPreview() {
     DealPreviewSurface { Box { OnlyOnDealSection() } }
+}
+
+@DealPreviews
+@Composable
+private fun SwapRulesSectionPreview() {
+    DealPreviewSurface { SwapRulesSection(onVerify = {}) }
 }

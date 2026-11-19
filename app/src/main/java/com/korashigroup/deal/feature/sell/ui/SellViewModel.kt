@@ -13,7 +13,6 @@ import com.korashigroup.deal.core.util.MobileNumber
 import com.korashigroup.deal.feature.sell.data.SellFormDto
 import com.korashigroup.deal.feature.sell.domain.SellInstallments
 import com.korashigroup.deal.feature.sell.domain.SellRepository
-import com.korashigroup.deal.feature.sell.domain.SellSent
 import com.korashigroup.deal.feature.sell.domain.SellSubmission
 import com.korashigroup.deal.feature.sell.domain.sellDevelopers
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -276,25 +275,6 @@ class SellViewModel @Inject constructor(
 
             SellIntent.SendClicked -> send()
 
-            SellIntent.CopyCodeClicked -> currentState.sent?.let {
-                sendEffect(SellEffect.CopyCode(it.code))
-            }
-
-            SellIntent.TrackClicked -> sendEffect(SellEffect.OpenSellRequests)
-
-            // A fresh form for the next unit; the loaded areas and activities stay.
-            SellIntent.DoneClicked -> setState {
-                SellState(
-                    user = user,
-                    options = options.copy(subAreas = emptyList(), districts = emptyList()),
-                    ownerName = user?.fullName.orEmpty(),
-                    ownerMobile = user?.phone?.let {
-                        val (country, local) = MobileNumber.split(it)
-                        PhoneInput(country, local)
-                    } ?: PhoneInput()
-                )
-            }
-
             SellIntent.LoginClicked -> sendEffect(SellEffect.OpenLogin)
         }
     }
@@ -354,8 +334,21 @@ class SellViewModel @Inject constructor(
             setState { copy(uploadedFiles = uploadedFiles + uploads.uploaded) }
 
             when (val result = sellRepository.submit(code, token, submission)) {
-                is ApiResult.Success -> setState {
-                    copy(sending = false, sent = SellSent(code, uploads.failed))
+                is ApiResult.Success -> {
+                    // A fresh form for the next unit (the loaded areas and activities stay), then the website's
+                    // `#thanks/sell/<code>` confirmation.
+                    setState {
+                        SellState(
+                            user = user,
+                            options = options.copy(subAreas = emptyList(), districts = emptyList()),
+                            ownerName = user?.fullName.orEmpty(),
+                            ownerMobile = user?.phone?.let {
+                                val (country, local) = MobileNumber.split(it)
+                                PhoneInput(country, local)
+                            } ?: PhoneInput()
+                        )
+                    }
+                    sendEffect(SellEffect.OpenThanks(code))
                 }
 
                 is ApiResult.Failure -> sendFailed(result.error)

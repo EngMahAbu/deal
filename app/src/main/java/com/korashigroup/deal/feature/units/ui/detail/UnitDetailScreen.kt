@@ -79,6 +79,8 @@ fun UnitDetailScreen(
     onOpenOffers: () -> Unit = {},
     onOpenCompare: () -> Unit = {},
     onOpenBuyerRules: () -> Unit = {},
+    onOpenTerms: () -> Unit = {},
+    onOpenPrivacy: () -> Unit = {},
     onOpenLogin: () -> Unit,
     onOpenThanks: (inquiryId: Int, unitId: String, unitCode: String?) -> Unit = { _, _, _ -> },
     offerPanel: @Composable (Modifier) -> Unit = {},
@@ -103,6 +105,10 @@ fun UnitDetailScreen(
             UnitDetailEffect.OpenCompare -> onOpenCompare()
 
             UnitDetailEffect.OpenBuyerRules -> onOpenBuyerRules()
+
+            UnitDetailEffect.OpenTerms -> onOpenTerms()
+
+            UnitDetailEffect.OpenPrivacy -> onOpenPrivacy()
 
             is UnitDetailEffect.OpenWhatsApp -> {
                 val message = if (effect.viewing) {
@@ -183,13 +189,6 @@ fun UnitDetailContent(
         when {
             unit != null -> {
                 UnitDetailBody(unit, state, onIntent, offerPanel)
-                if (state.bookingForm != null) {
-                    ViewingBookingBottomSheet(
-                        form = state.bookingForm,
-                        unit = unit,
-                        onIntent = onIntent
-                    )
-                }
             }
 
             state.error != null -> ErrorState(
@@ -233,7 +232,7 @@ private fun UnitDetailBody(
             discount = unit.sellerDiscount
         )
         UnitSpecsGrid(unit, page)
-        PriceCard(unit, onIntent, page)
+        PriceCard(unit, state.bookingForm, onIntent, page)
         // The website shows it only on negotiable units; it hides itself while loading
         // or when it has nothing.
         if (unit.terms.negotiable) offerPanel(page)

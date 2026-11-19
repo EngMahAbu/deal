@@ -79,15 +79,25 @@ private fun NavGraphBuilder.tabs(navigate: (Any) -> Unit, openTab: (TopLevelDest
         SellScreen(
             onOpenRules = { navigate(ProtectionRoute(tab = "sell")) },
             onOpenTerms = { navigate(TermsRoute) },
-            // iOS: "Track your request" opens My account, where the sell requests are listed.
-            onOpenSellRequests = { openTab(TopLevelDestination.Account) },
+            onOpenThanks = { code ->
+                navigate(ThanksRoute(kind = ThanksKind.SELL.id, referenceCode = code))
+            },
             onOpenLogin = { navigate(AuthGraph) }
         )
     }
     composable<SwapRoute> {
         SwapScreen(
             onOpenUnit = { navigate(UnitDetailRoute(it)) },
-            onOpenLogin = { navigate(AuthGraph) }
+            onOpenLogin = { navigate(AuthGraph) },
+            onOpenThanks = { inquiryId, unitId ->
+                navigate(
+                    ThanksRoute(
+                        kind = ThanksKind.SWAP.id,
+                        inquiryId = inquiryId.toString(),
+                        unitId = unitId
+                    )
+                )
+            }
         )
     }
     composable<BuyRoute> {
@@ -199,6 +209,8 @@ private fun NavGraphBuilder.details(
             onOpenOffers = { navigate(OffersRoute()) },
             onOpenCompare = { navigate(CompareRoute) },
             onOpenBuyerRules = { navigate(ProtectionRoute(buyer = true)) },
+            onOpenTerms = { navigate(TermsRoute) },
+            onOpenPrivacy = { navigate(PrivacyRoute) },
             onOpenLogin = { navigate(AuthGraph) },
             onOpenThanks = { inquiryId, unitId, unitCode ->
                 navigate(
@@ -227,8 +239,7 @@ private fun NavGraphBuilder.details(
             onOpenBuy = { openTab(TopLevelDestination.Buy) },
             onOpenSell = { openTab(TopLevelDestination.Sell) },
             onOpenHome = { openTab(TopLevelDestination.Home) },
-            // iOS: the sell requests are listed on My account.
-            onOpenSellRequests = { openTab(TopLevelDestination.Account) },
+            onOpenSellRequest = { navigate(SellRequestDetailRoute(it)) },
             onOpenSwap = { openTab(TopLevelDestination.Swap) },
             onOpenUnit = { navigate(UnitDetailRoute(it)) }
         )

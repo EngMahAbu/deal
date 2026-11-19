@@ -71,7 +71,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.korashigroup.deal.R
 import com.korashigroup.deal.core.designsystem.component.DealSelectField
-import com.korashigroup.deal.core.designsystem.component.EmptyState
 import com.korashigroup.deal.core.designsystem.component.ErrorState
 import com.korashigroup.deal.core.designsystem.component.LoadingIndicator
 import com.korashigroup.deal.core.designsystem.component.SelectOption
@@ -166,22 +165,16 @@ fun BuyContent(state: BuyState, onIntent: (BuyIntent) -> Unit, modifier: Modifie
                 }
                 item(key = "sort") { SortRow(state, onIntent) }
                 if (state.results.isEmpty()) {
-                    item(key = "empty") {
-                        EmptyState(
-                            title = stringResource(R.string.buy_empty_title),
-                            subtitle = stringResource(R.string.buy_empty_text),
-                            actionLabel = stringResource(R.string.buy_clear_all),
-                            onAction = { onIntent(BuyIntent.ClearAll) }
-                        )
-                    }
                     item(key = "alert") {
                         SearchAlertCard(
+                            filters = state.activeFilters,
                             phone = state.alertPhone,
                             isSubmitting = state.isSubmittingAlert,
                             errorMessage = state.alertErrorRes?.let { stringResource(it) },
                             phoneError = state.alertPhoneErrorRes?.let { stringResource(it) },
                             onPhoneChange = { onIntent(BuyIntent.AlertPhoneChanged(it)) },
                             onSubmit = { onIntent(BuyIntent.SubmitAlertClicked) },
+                            onClearAll = { onIntent(BuyIntent.ClearAll) },
                             modifier = Modifier
                                 .padding(horizontal = DealSpacing.lg)
                                 .padding(bottom = DealSpacing.xl)

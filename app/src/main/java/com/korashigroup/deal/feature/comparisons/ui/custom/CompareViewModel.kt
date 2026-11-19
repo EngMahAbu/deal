@@ -69,18 +69,33 @@ class CompareViewModel @Inject constructor(
                 compareRepository.clearCompare()
             }
 
-            CompareIntent.OpenAddSheet -> setState { copy(showAddSheet = true, searchQuery = "") }
+            CompareIntent.OpenAddSheet -> setState { copy(showAddSheet = true, replacingId = null) }
+
+            is CompareIntent.ReplaceUnitClicked ->
+                setState { copy(showAddSheet = true, replacingId = intent.unitId) }
 
             CompareIntent.DismissAddSheet -> setState {
-                copy(showAddSheet = false, searchQuery = "")
+                copy(showAddSheet = false, replacingId = null)
             }
 
             is CompareIntent.SearchQueryChanged -> setState { copy(searchQuery = intent.query) }
 
+            is CompareIntent.RegionSelected -> setState { copy(selectedRegion = intent.region) }
+
             is CompareIntent.AddUnit -> viewModelScope.launch {
+                val replacing = currentState.replacingId
+                if (replacing != null) {
+                    // As the website: the new unit takes the replaced unit's place in the list.
+                    val swapped = compareRepository.compareIds.value.map { id ->
+                        if (id == replacing) intent.unitId else id
+                    }
+                    compareRepository.setCompare(swapped)
+                    setState { copy(showAddSheet = false, replacingId = null) }
+                    return@launch
+                }
                 val added = compareRepository.add(intent.unitId)
                 if (added) {
-                    setState { copy(showAddSheet = false, searchQuery = "") }
+                    setState { copy(showAddSheet = false) }
                 } else {
                     sendEffect(CompareEffect.ShowToast(R.string.compare_max_reached))
                 }

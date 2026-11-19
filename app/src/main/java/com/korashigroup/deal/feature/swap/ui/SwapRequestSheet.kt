@@ -4,20 +4,21 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,6 +40,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealRadius
 import com.korashigroup.deal.core.designsystem.theme.DealSize
 import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
+import com.korashigroup.deal.core.model.BUYER_FEE_PERCENT
 import com.korashigroup.deal.core.model.buyerFee
 import com.korashigroup.deal.core.model.monthlyInstallment
 import com.korashigroup.deal.core.ui.appLanguage
@@ -47,9 +49,12 @@ import com.korashigroup.deal.core.ui.messageRes
 import com.korashigroup.deal.core.ui.unit.previewUnit
 import com.korashigroup.deal.feature.swap.domain.MyUnit
 import com.korashigroup.deal.feature.swap.domain.SwapMatch
-import kotlin.math.abs
+import kotlin.math.roundToLong
 
-/** "Request the swap" (iOS IMG_1135–1136): the new unit and its figures, then name, mobile and Send. */
+/**
+ * "Request the swap", as the website's swap dialog (its JS `m5`): the new unit, "Difference: set after valuing both
+ * units", the new monthly, both sides' fee, then name, mobile and Send.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SwapRequestSheetHost(state: SwapState, onIntent: (SwapIntent) -> Unit) {
@@ -57,7 +62,7 @@ internal fun SwapRequestSheetHost(state: SwapState, onIntent: (SwapIntent) -> Un
     ModalBottomSheet(
         onDismissRequest = { onIntent(SwapIntent.RequestDismissed) },
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = DealTheme.colors.paper,
+        containerColor = DealTheme.colors.surface,
         dragHandle = null
     ) {
         SwapRequestContent(form, state.mine, onIntent)
@@ -76,40 +81,47 @@ private fun SwapRequestContent(
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .imePadding()
-            .padding(DealSpacing.lg),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+            .padding(DealSpacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
         TitleRow(onClose = { onIntent(SwapIntent.RequestDismissed) })
-        Summary(form.match, mine)
-        DealTextField(
-            value = form.name,
-            onValueChange = { onIntent(SwapIntent.NameChanged(it)) },
-            label = stringResource(R.string.swap_request_name),
-            placeholder = stringResource(R.string.swap_request_name),
-            isError = form.showErrors && form.nameMissing,
-            errorMessage = stringResource(R.string.swap_request_name_error)
-                .takeIf { form.showErrors && form.nameMissing },
-            imeAction = ImeAction.Next
-        )
-        DealTextField(
-            value = form.mobile,
-            onValueChange = { onIntent(SwapIntent.MobileChanged(it)) },
-            label = stringResource(R.string.swap_request_mobile),
-            placeholder = MOBILE_PLACEHOLDER,
-            isError = form.showErrors && form.mobileInvalid,
-            errorMessage = stringResource(R.string.swap_request_mobile_error)
-                .takeIf { form.showErrors && form.mobileInvalid },
-            keyboardType = KeyboardType.Phone,
-            imeAction = ImeAction.Done
-        )
+        Summary(form.match)
+        FeeBox(form.match, mine)
+        Column(
+            Modifier.padding(top = DealSpacing.sm),
+            verticalArrangement = Arrangement.spacedBy(DealSpacing.lg)
+        ) {
+            DealTextField(
+                value = form.name,
+                onValueChange = { onIntent(SwapIntent.NameChanged(it)) },
+                label = stringResource(R.string.swap_request_name),
+                isError = form.showErrors && form.nameMissing,
+                errorMessage = stringResource(R.string.swap_request_name_error)
+                    .takeIf { form.showErrors && form.nameMissing },
+                imeAction = ImeAction.Next
+            )
+            DealTextField(
+                value = form.mobile,
+                onValueChange = { onIntent(SwapIntent.MobileChanged(it)) },
+                label = stringResource(R.string.swap_request_mobile),
+                placeholder = MOBILE_PLACEHOLDER,
+                isError = form.showErrors && form.mobileInvalid,
+                errorMessage = stringResource(R.string.swap_request_mobile_error)
+                    .takeIf { form.showErrors && form.mobileInvalid },
+                keyboardType = KeyboardType.Phone,
+                imeAction = ImeAction.Done
+            )
+        }
         DealButton(
             text = stringResource(
                 if (form.isSending) R.string.swap_request_sending else R.string.swap_request_send
             ),
             onClick = { onIntent(SwapIntent.SendClicked) },
             enabled = !form.isSending,
-            leadingIcon = DealIcons.ArrowLeftRight,
-            modifier = Modifier.fillMaxWidth()
+            leadingIcon = DealIcons.Repeat,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = DealSpacing.sm)
         )
         form.sendError?.let { error ->
             Text(
@@ -121,7 +133,9 @@ private fun SwapRequestContent(
         Text(
             stringResource(R.string.swap_request_footnote),
             style = MaterialTheme.typography.bodySmall,
-            color = colors.muted
+            color = colors.muted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -131,38 +145,37 @@ private const val MOBILE_PLACEHOLDER = "01xxxxxxxxx"
 @Composable
 private fun TitleRow(onClose: () -> Unit) {
     val colors = DealTheme.colors
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        TextButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterStart)) {
-            Text(
-                stringResource(R.string.action_close),
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.brand
-            )
-        }
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(R.string.swap_request_title),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = colors.ink,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = DealSpacing.giant + DealSpacing.xxl)
+            modifier = Modifier.weight(1f)
         )
+        IconButton(onClick = onClose) {
+            Icon(
+                DealIcons.Close,
+                contentDescription = stringResource(R.string.action_close),
+                tint = colors.ink,
+                modifier = Modifier.size(DealSize.iconMedium)
+            )
+        }
     }
 }
 
-/** New unit, the difference (once "Paid so far" is in) and the new monthly, as on the website. */
+/** New unit, the difference (set later, as on the website) and the new monthly installment. */
 @Composable
-private fun Summary(match: SwapMatch, mine: MyUnit) {
+private fun Summary(match: SwapMatch) {
     val colors = DealTheme.colors
     val unit = match.unit
     val egp = stringResource(R.string.currency_egp)
-    val shape = RoundedCornerShape(DealRadius.xxl)
+    val shape = RoundedCornerShape(DealRadius.xl)
     Column(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(colors.surface)
-            .border(BorderStroke(DealSize.border, colors.line), shape)
+            .background(colors.paper)
             .padding(DealSpacing.lg),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.sm)
     ) {
@@ -170,57 +183,58 @@ private fun Summary(match: SwapMatch, mine: MyUnit) {
             stringResource(R.string.swap_request_new_unit),
             unit.compound.get(appLanguage())
         )
-        match.difference?.let { difference ->
-            SummaryRow(
-                stringResource(
-                    when {
-                        difference > 0 -> R.string.swap_request_you_pay
-                        difference < 0 -> R.string.swap_request_you_get
-                        else -> R.string.swap_request_difference
-                    }
-                ),
-                if (difference == 0L) {
-                    stringResource(R.string.swap_even)
-                } else {
-                    stringResource(
-                        R.string.swap_request_amount,
-                        compactAmount(abs(difference)),
-                        egp
-                    )
-                }
-            )
-            val arrears = if (mine.hasArrears) mine.arrears else 0L
-            Text(
-                buildString {
-                    append(
-                        stringResource(R.string.swap_request_fee_note, compactAmount(unit.buyerFee))
-                    )
-                    if (arrears > 0) {
-                        append(" ")
-                        append(
-                            stringResource(
-                                R.string.swap_request_arrears_note,
-                                compactAmount(arrears)
-                            )
-                        )
-                    }
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted
-            )
-        }
+        SummaryRow(
+            stringResource(R.string.swap_request_difference),
+            stringResource(R.string.swap_request_difference_later)
+        )
         val monthly = stringResource(
             R.string.swap_request_amount,
             compactAmount(unit.monthlyInstallment),
             egp
         )
-        SummaryRow(
-            stringResource(R.string.swap_request_new_monthly),
-            if (mine.monthly > 0) {
-                "$monthly ${stringResource(R.string.swap_request_vs, compactAmount(mine.monthly))}"
-            } else {
-                monthly
-            }
+        SummaryRow(stringResource(R.string.swap_request_new_monthly), monthly)
+    }
+}
+
+/** Both sides pay the fee on the unit they receive: the user's on the new unit, the owner's on the user's unit. */
+@Composable
+private fun FeeBox(match: SwapMatch, mine: MyUnit) {
+    val colors = DealTheme.colors
+    val percent = BUYER_FEE_PERCENT.toString()
+    val egp = stringResource(R.string.currency_egp)
+    val shape = RoundedCornerShape(DealRadius.xl)
+    val yours =
+        stringResource(R.string.swap_request_amount, compactAmount(match.unit.buyerFee), egp)
+    val otherFee = (mine.price * BUYER_FEE_PERCENT / 100).roundToLong()
+    val theirs = if (otherFee > 0) {
+        stringResource(R.string.swap_request_amount, compactAmount(otherFee), egp)
+    } else {
+        stringResource(R.string.swap_request_fee_other_unknown, percent)
+    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(colors.brandSoft)
+            .border(BorderStroke(DealSize.border, colors.brand.copy(alpha = 0.25f)), shape)
+            .padding(horizontal = DealSpacing.lg, vertical = DealSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DealSpacing.xxs)
+    ) {
+        Text(
+            stringResource(R.string.swap_request_fee_title, percent),
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.brandInk
+        )
+        Text(
+            stringResource(R.string.swap_request_fee_split, yours, theirs),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.brandInk
+        )
+        Text(
+            stringResource(R.string.swap_request_fee_cheque),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.brandInk
         )
     }
 }
@@ -232,11 +246,11 @@ private fun SummaryRow(label: String, value: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.md)
     ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = colors.inkSoft)
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
         Text(
             value,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
             color = colors.ink,
             textAlign = TextAlign.End,
             maxLines = 1,
@@ -252,7 +266,7 @@ private fun SwapRequestPreview() {
     DealPreviewSurface {
         SwapRequestContent(
             form = SwapRequestForm(SwapMatch(previewUnit, 250_000, -12_000), name = "Houda"),
-            mine = MyUnit(paid = 1_500_000, monthly = 55_000),
+            mine = MyUnit(paid = 1_500_000, monthly = 55_000, price = 4_000_000),
             onIntent = {}
         )
     }

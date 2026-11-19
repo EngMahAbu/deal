@@ -36,7 +36,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealSpacing
 import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.feature.faq.ui.QuestionCard
 
-private class BuyRule(val icon: ImageVector, @StringRes val title: Int)
+internal class HomeRule(val icon: ImageVector, @StringRes val title: Int, @StringRes val text: Int)
 
 /** The website's Buy FAQ, in its order: two of the drawer FAQ's questions and two of its own. */
 private val buyFaq = listOf(
@@ -51,12 +51,36 @@ private val buyFaq = listOf(
 internal fun BuyRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val rules = listOf(
-        BuyRule(DealIcons.Landmark, R.string.home_buy_rule_developer_title),
-        BuyRule(DealIcons.Ban, R.string.home_buy_rule_overprice_title),
-        BuyRule(DealIcons.FileText, R.string.home_buy_rule_papers_title),
-        BuyRule(DealIcons.UserCheck, R.string.home_buy_rule_owner_title),
-        BuyRule(DealIcons.Percent, R.string.home_buy_rule_fee_title),
-        BuyRule(DealIcons.Undo, R.string.home_buy_rule_withdraw_title)
+        HomeRule(
+            DealIcons.Landmark,
+            R.string.home_buy_rule_developer_title,
+            R.string.home_buy_rule_developer_text
+        ),
+        HomeRule(
+            DealIcons.Ban,
+            R.string.home_buy_rule_overprice_title,
+            R.string.home_buy_rule_overprice_text
+        ),
+        HomeRule(
+            DealIcons.FileText,
+            R.string.home_buy_rule_papers_title,
+            R.string.home_buy_rule_papers_text
+        ),
+        HomeRule(
+            DealIcons.UserCheck,
+            R.string.home_buy_rule_owner_title,
+            R.string.home_buy_rule_owner_text
+        ),
+        HomeRule(
+            DealIcons.Percent,
+            R.string.home_buy_rule_fee_title,
+            R.string.home_buy_rule_fee_text
+        ),
+        HomeRule(
+            DealIcons.Undo,
+            R.string.home_buy_rule_withdraw_title,
+            R.string.home_buy_rule_withdraw_text
+        )
     )
     Column(
         modifier.fillMaxWidth().padding(DealSpacing.lg),
@@ -83,7 +107,7 @@ internal fun BuyRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier
                 horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
             ) {
                 pair.forEach { rule ->
-                    RuleCard(
+                    HomeRuleCard(
                         rule = rule,
                         modifier = Modifier
                             .weight(1f)
@@ -97,7 +121,7 @@ internal fun BuyRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun RuleCard(rule: BuyRule, modifier: Modifier = Modifier) {
+internal fun HomeRuleCard(rule: HomeRule, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val shape = RoundedCornerShape(DealRadius.card)
     Column(
@@ -123,12 +147,19 @@ private fun RuleCard(rule: BuyRule, modifier: Modifier = Modifier) {
                 modifier = Modifier.size(DealSize.iconMedium)
             )
         }
-        Text(
-            stringResource(rule.title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)) {
+            Text(
+                stringResource(rule.title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink
+            )
+            Text(
+                stringResource(rule.text),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted
+            )
+        }
     }
 }
 

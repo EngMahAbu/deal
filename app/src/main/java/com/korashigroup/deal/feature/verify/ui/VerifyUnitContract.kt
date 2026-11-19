@@ -1,6 +1,5 @@
 package com.korashigroup.deal.feature.verify.ui
 
-import androidx.annotation.StringRes
 import com.korashigroup.deal.core.model.UnitVerificationResult
 import com.korashigroup.deal.core.network.DataError
 
@@ -11,8 +10,7 @@ data class VerifyUnitState(
     val query: String = "",
     val isLoading: Boolean = false,
     val result: UnitVerificationResult? = null,
-    val error: DataError? = null,
-    val emptyQueryError: Boolean = false
+    val error: DataError? = null
 )
 
 /**
@@ -21,10 +19,8 @@ data class VerifyUnitState(
 sealed interface VerifyUnitIntent {
     data class QueryChanged(val query: String) : VerifyUnitIntent
     data object VerifyClicked : VerifyUnitIntent
-    data object ClearClicked : VerifyUnitIntent
     data class UnitClicked(val unitId: String) : VerifyUnitIntent
     data object ContactSupportClicked : VerifyUnitIntent
-    data object Retry : VerifyUnitIntent
 }
 
 /**
@@ -32,6 +28,7 @@ sealed interface VerifyUnitIntent {
  */
 sealed interface VerifyUnitEffect {
     data class OpenUnit(val unitId: String) : VerifyUnitEffect
-    data class ShowToast(@StringRes val messageRes: Int) : VerifyUnitEffect
-    data object OpenSupport : VerifyUnitEffect
+
+    /** "Tell us on WhatsApp" under "not found", with [code] in the website's message. */
+    data class ReportOnWhatsApp(val code: String) : VerifyUnitEffect
 }

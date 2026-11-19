@@ -265,7 +265,7 @@ private fun Actions(thread: OfferThread, sending: Boolean, onIntent: (OfferPanel
                     if (counter) R.string.offers_counter else R.string.offers_raise
                 ),
                 onClick = { onIntent(OfferPanelIntent.ComposeClicked) },
-                variant = DealButtonVariant.Ghost,
+                variant = DealButtonVariant.Accent,
                 enabled = !sending,
                 leadingIcon = if (counter) DealIcons.Repeat else DealIcons.TrendingDown,
                 modifier = Modifier.fillMaxWidth()
@@ -382,7 +382,7 @@ private fun Composer(
         DealButton(
             text = stringResource(R.string.action_cancel),
             onClick = { onIntent(OfferPanelIntent.CancelClicked) },
-            variant = DealButtonVariant.Ghost,
+            variant = DealButtonVariant.Accent,
             enabled = !panel.sending,
             modifier = Modifier.fillMaxWidth()
         )
@@ -432,7 +432,7 @@ private fun Confirm(
             DealButton(
                 text = stringResource(R.string.offers_confirm_no),
                 onClick = { onIntent(OfferPanelIntent.CancelClicked) },
-                variant = DealButtonVariant.Ghost,
+                variant = DealButtonVariant.Accent,
                 enabled = !sending
             )
         }

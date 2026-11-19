@@ -328,7 +328,7 @@ private fun WhySellSection(onStatement: () -> Unit) {
             )
             Spacer(Modifier.width(DealSpacing.xs))
             Image(
-                painterResource(R.drawable.logo_deal),
+                painterResource(R.drawable.logo_deal_misr),
                 contentDescription = stringResource(R.string.app_name),
                 modifier = Modifier.height(DealSize.iconLarge)
             )
@@ -482,19 +482,41 @@ private fun RowScope.ReasonCard(icon: ImageVector, title: Int, text: Int) {
     }
 }
 
-private class SellRule(val icon: ImageVector, @StringRes val title: Int)
-
 /** "Selling rules": the six rules every sale follows, then the verify-a-unit card. */
 @Composable
 internal fun SellRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifier) {
     val colors = DealTheme.colors
     val rules = listOf(
-        SellRule(DealIcons.Wallet, R.string.home_sell_rule_fee_title),
-        SellRule(DealIcons.Landmark, R.string.home_sell_rule_cheque_title),
-        SellRule(DealIcons.Receipt, R.string.home_sell_rule_arrears_title),
-        SellRule(DealIcons.EyeOff, R.string.home_sell_rule_privacy_title),
-        SellRule(DealIcons.UserCheck, R.string.home_sell_rule_buyers_title),
-        SellRule(DealIcons.Undo, R.string.home_sell_rule_withdraw_title)
+        HomeRule(
+            DealIcons.Wallet,
+            R.string.home_sell_rule_fee_title,
+            R.string.home_sell_rule_fee_text
+        ),
+        HomeRule(
+            DealIcons.Landmark,
+            R.string.home_sell_rule_cheque_title,
+            R.string.home_sell_rule_cheque_text
+        ),
+        HomeRule(
+            DealIcons.Receipt,
+            R.string.home_sell_rule_arrears_title,
+            R.string.home_sell_rule_arrears_text
+        ),
+        HomeRule(
+            DealIcons.EyeOff,
+            R.string.home_sell_rule_privacy_title,
+            R.string.home_sell_rule_privacy_text
+        ),
+        HomeRule(
+            DealIcons.UserCheck,
+            R.string.home_sell_rule_buyers_title,
+            R.string.home_sell_rule_buyers_text
+        ),
+        HomeRule(
+            DealIcons.Undo,
+            R.string.home_sell_rule_withdraw_title,
+            R.string.home_sell_rule_withdraw_text
+        )
     )
     Column(
         modifier.fillMaxWidth().padding(DealSpacing.lg),
@@ -521,7 +543,7 @@ internal fun SellRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifie
                 horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm)
             ) {
                 pair.forEach { rule ->
-                    SellRuleCard(
+                    HomeRuleCard(
                         rule = rule,
                         modifier = Modifier
                             .weight(1f)
@@ -531,42 +553,6 @@ internal fun SellRulesSection(onVerify: () -> Unit, modifier: Modifier = Modifie
             }
         }
         VerifyCard(onVerify)
-    }
-}
-
-@Composable
-private fun SellRuleCard(rule: SellRule, modifier: Modifier = Modifier) {
-    val colors = DealTheme.colors
-    val shape = RoundedCornerShape(DealRadius.card)
-    Column(
-        modifier
-            .clip(shape)
-            .background(colors.surface)
-            .border(BorderStroke(DealSize.border, colors.line), shape)
-            .padding(DealSpacing.lg),
-        verticalArrangement = Arrangement.spacedBy(DealSpacing.md),
-        horizontalAlignment = Alignment.Start
-    ) {
-        Box(
-            modifier = Modifier
-                .size(DealSpacing.huge)
-                .clip(RoundedCornerShape(DealRadius.xl))
-                .background(colors.brandSoft),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                rule.icon,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(DealSize.iconMedium)
-            )
-        }
-        Text(
-            stringResource(rule.title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink
-        )
     }
 }
 
