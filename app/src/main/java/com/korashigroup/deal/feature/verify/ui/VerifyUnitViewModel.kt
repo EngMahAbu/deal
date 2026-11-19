@@ -2,7 +2,6 @@ package com.korashigroup.deal.feature.verify.ui
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import com.korashigroup.deal.R
 import com.korashigroup.deal.core.data.verify.VerifyRepository
 import com.korashigroup.deal.core.network.ApiResult
 import com.korashigroup.deal.core.ui.MviViewModel
@@ -12,18 +11,23 @@ import kotlinx.coroutines.launch
 
 private const val VERIFY_CODE_ARG = "code"
 
+private val WHITESPACE = Regex("\\s+")
+
+/** The website's code cleanup: trimmed, upper case, no spaces inside. */
+private fun normalizeCode(raw: String): String = raw.trim().uppercase().replace(WHITESPACE, "")
+
 @HiltViewModel
 class VerifyUnitViewModel @Inject constructor(
     private val verifyRepository: VerifyRepository,
     savedStateHandle: SavedStateHandle
 ) : MviViewModel<VerifyUnitState, VerifyUnitIntent, VerifyUnitEffect>(
     VerifyUnitState(
-        query = savedStateHandle.get<String>(VERIFY_CODE_ARG)?.trim()?.uppercase().orEmpty()
+        query = savedStateHandle.get<String>(VERIFY_CODE_ARG)?.let(::normalizeCode).orEmpty()
     )
 ) {
     init {
-        val initialCode = savedStateHandle.get<String>(VERIFY_CODE_ARG)?.trim()?.uppercase()
-        if (!initialCode.isNullOrBlank()) {
+        val initialCode = currentState.query
+        if (initialCode.isNotBlank()) {
             verify(initialCode)
         }
     }
@@ -31,35 +35,13 @@ class VerifyUnitViewModel @Inject constructor(
     override fun onIntent(intent: VerifyUnitIntent) {
         when (intent) {
             is VerifyUnitIntent.QueryChanged -> {
-                val cleaned = intent.query.trimStart().uppercase()
-                setState {
-                    copy(
-                        query = cleaned,
-                        emptyQueryError = false,
-                        error = null
-                    )
-                }
+                setState { copy(query = intent.query.trimStart().uppercase()) }
             }
 
+            // Like the website, an empty code does nothing.
             VerifyUnitIntent.VerifyClicked -> {
-                val code = currentState.query.trim()
-                if (code.isBlank()) {
-                    setState { copy(emptyQueryError = true) }
-                    sendEffect(VerifyUnitEffect.ShowToast(R.string.verify_unit_error_empty_code))
-                } else {
-                    verify(code)
-                }
-            }
-
-            VerifyUnitIntent.ClearClicked -> {
-                setState {
-                    copy(
-                        query = "",
-                        result = null,
-                        error = null,
-                        emptyQueryError = false
-                    )
-                }
+                val code = normalizeCode(currentState.query)
+                if (code.isNotBlank()) verify(code)
             }
 
             is VerifyUnitIntent.UnitClicked -> {
@@ -67,41 +49,23 @@ class VerifyUnitViewModel @Inject constructor(
             }
 
             VerifyUnitIntent.ContactSupportClicked -> {
-                val code = currentState.result?.code ?: currentState.query.trim()
+                val code = currentState.result?.code ?: normalizeCode(currentState.query)
                 sendEffect(VerifyUnitEffect.ReportOnWhatsApp(code))
-            }
-
-            VerifyUnitIntent.Retry -> {
-                val code = currentState.query.trim()
-                if (code.isNotBlank()) {
-                    verify(code)
-                }
             }
         }
     }
 
     private fun verify(code: String) {
         if (currentState.isLoading) return
-        setState { copy(isLoading = true, error = null, emptyQueryError = false) }
+        setState { copy(isLoading = true, result = null, error = null) }
         viewModelScope.launch {
             when (val res = verifyRepository.verifyUnit(code)) {
                 is ApiResult.Success -> {
-                    setState {
-                        copy(
-                            isLoading = false,
-                            result = res.data,
-                            error = null
-                        )
-                    }
+                    setState { copy(isLoading = false, result = res.data) }
                 }
 
                 is ApiResult.Failure -> {
-                    setState {
-                        copy(
-                            isLoading = false,
-                            error = res.error
-                        )
-                    }
+                    setState { copy(isLoading = false, error = res.error) }
                 }
             }
         }
