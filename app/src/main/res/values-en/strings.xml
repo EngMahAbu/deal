@@ -48,6 +48,8 @@
     <string name="unit_card_in_budget">In budget</string>
     <string name="unit_card_cash_required">Cash required now</string>
     <string name="unit_card_beds">%1$s beds</string>
+    <string name="unit_card_delivery">Delivery %1$s</string>
+    <string name="unit_card_ready_now">Ready now</string>
     <string name="unit_card_area">%1$s m²</string>
     <string name="unit_card_savings">About %1$s EGP below market</string>
     <string name="unit_card_more_details">More details</string>

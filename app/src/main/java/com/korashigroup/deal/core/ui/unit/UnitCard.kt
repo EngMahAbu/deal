@@ -51,6 +51,7 @@ import com.korashigroup.deal.core.designsystem.theme.DealTheme
 import com.korashigroup.deal.core.model.UnitListing
 import com.korashigroup.deal.core.model.cashRequired
 import com.korashigroup.deal.core.model.hasSellerDiscount
+import com.korashigroup.deal.core.model.isReadyNow
 import com.korashigroup.deal.core.model.savings
 import com.korashigroup.deal.core.model.sellerDiscount
 import com.korashigroup.deal.core.ui.appLanguage
@@ -378,6 +379,7 @@ private fun FactChips(unit: UnitListing, language: String) {
         horizontalArrangement = Arrangement.spacedBy(DealSpacing.sm),
         verticalArrangement = Arrangement.spacedBy(DealSpacing.xs)
     ) {
+        DeliveryChip(unit)
         unit.type.get(language).takeIf { it.isNotBlank() }?.let { FactChip(it) }
         if (unit.specs.bedrooms > 0) {
             FactChip(stringResource(R.string.unit_card_beds, formatNumber(unit.specs.bedrooms)))
@@ -390,6 +392,45 @@ private fun FactChips(unit: UnitListing, language: String) {
                 )
             )
         }
+    }
+}
+
+/**
+ * The website card's delivery chip: a key with "Delivery 2028" on navy-soft, or "Ready now" on green-soft. The year
+ * comes from the Arabic status without "استلام ", like the website's `pl` helper.
+ */
+@Composable
+private fun DeliveryChip(unit: UnitListing) {
+    val colors = DealTheme.colors
+    val ready = unit.isReadyNow
+    val deliveryYear = unit.delivery.status.ar.replace("استلام ", "").trim()
+    if (!ready && deliveryYear.isBlank()) return
+    val content = if (ready) colors.success else colors.brandInk
+    Row(
+        Modifier
+            .clip(CircleShape)
+            .background(if (ready) colors.successSoft else colors.brandSoft)
+            .padding(horizontal = DealSpacing.md, vertical = DealSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DealSpacing.xs)
+    ) {
+        Icon(
+            DealIcons.KeyRound,
+            contentDescription = null,
+            tint = content,
+            modifier = Modifier.size(DealSize.iconSmall)
+        )
+        Text(
+            if (ready) {
+                stringResource(R.string.unit_card_ready_now)
+            } else {
+                stringResource(R.string.unit_card_delivery, deliveryYear)
+            },
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.ExtraBold,
+            color = content,
+            maxLines = 1
+        )
     }
 }
 

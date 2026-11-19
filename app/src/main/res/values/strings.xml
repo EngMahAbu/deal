@@ -48,6 +48,8 @@
     <string name="unit_card_in_budget">في ميزانيتك</string>
     <string name="unit_card_cash_required">المطلوب كاش دلوقتي</string>
     <string name="unit_card_beds">%1$s غرف</string>
+    <string name="unit_card_delivery">استلام %1$s</string>
+    <string name="unit_card_ready_now">استلام فوري</string>
     <string name="unit_card_area">%1$s م²</string>
     <string name="unit_card_savings">خصم %1$s ج.م عن سعر السوق تقريبًا</string>
     <string name="unit_card_more_details">تفاصيل أكتر</string>
